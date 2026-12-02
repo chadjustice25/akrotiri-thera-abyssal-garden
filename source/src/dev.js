@@ -13,13 +13,13 @@
 //
 // THE CHOOSER (work order 004). Three choices are Chad's, and the panel at the foot of the screen names each and the
 // option in force in plain words; a click or the key shown beside it goes to the next option. What the released page does
-// is the option marked "built" (TONE, CROSS and LIFT in main.js). docs/layers/README.md has what each costs.
+// is the option marked "built" (TONE, CROSS and LIFT in main.js): Chad chose 1D, 2A and 3A on 2026-12-02. docs/layers/README.md has what each costs.
 //   U, I    the year back and on by 25 (no control in the released page: nothing in the world is dated). To show that the
 //           year's plumbing works, DATED below gives four buildings years of their own HERE ONLY. They are dice, not evidence.
 {
   const CH = [
     { name: 'The plain tones of Found', key: 'Z', code: 'KeyZ', at: 0, opts: [['Plaster on stone', 'white buildings on land a third deeper, a warm grey', [0.2, 0.193, 0.176], [0.33, 0.32, 0.295]], ['Plaster on card', 'white buildings on a dark neutral ground, as a model on its board', [0.16, 0.158, 0.15], [0.33, 0.32, 0.295]], ['Plaster on slate', 'white buildings on blue-grey land, as in a drawing', [0.14, 0.16, 0.19], [0.32, 0.32, 0.31]]], set: (o) => { TONE = o[2]; TONEB = o[3] || o[2]; } },
-    { name: 'The wave crosses the town in', key: 'V', code: 'KeyV', at: 1, opts: [['3 seconds', 'brisk', 3], ['5 seconds', 'unhurried', 5], ['10 seconds', 'slow enough to follow house by house', 10]], set: (o) => { CROSS = o[2]; } },
+    { name: 'The wave crosses the town in', key: 'V', code: 'KeyV', at: 0, opts: [['3 seconds', 'brisk', 3], ['5 seconds', 'unhurried', 5], ['10 seconds', 'slow enough to follow house by house', 10]], set: (o) => { CROSS = o[2]; } },
     { name: 'A viewer standing where a house appears', key: 'C', code: 'KeyC', at: 0, opts: [['is lifted to its roof', 'never inside a wall', 1], ['is left inside it', 'its walls are not solid for them until they walk out', 0]], set: (o) => { LIFT = o[2]; } },
   ], BUILT = CH.map((c) => c.at);
   const panel = document.createElement('div');

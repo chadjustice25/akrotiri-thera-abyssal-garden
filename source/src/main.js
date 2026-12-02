@@ -199,7 +199,7 @@ const TB = buildTown(hAt), vbTown = buf(TB.v, BU.VERTEX), ibTown = buf(TB.ix, BU
 // (with the sea floor) and of buildings, where a colour has no source; CROSS, the seconds the wave takes to cross the
 // town; LIFT, 1 if a viewer standing where a house appears is lifted to its roof, 0 if the house is not solid for them
 // until they have walked out of it.
-let TONE = [0.2, 0.193, 0.176], TONEB = [0.33, 0.32, 0.295], CROSS = 5, LIFT = 1, layTo = 1, yearTo = 1628, dayTo = DAY0, fading = 0, ghost = 0;
+let TONE = [0.2, 0.193, 0.176], TONEB = [0.33, 0.32, 0.295], CROSS = 3, LIFT = 1, layTo = 1, yearTo = 1628, dayTo = DAY0, fading = 0, ghost = 0;
 const WAVE = 3, SHOWN = new Float32Array(NTB), LAY = 25, YEAR = 26, DAY = 27;
 // how far each building is shown, 0 to 1: the same sum as vis() in the shaders, worked out again only when a number has moved
 function showAll() {

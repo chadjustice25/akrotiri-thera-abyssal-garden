@@ -102,21 +102,21 @@ Nothing else new reads the screen. The plain tone, the wave and the colours are 
 
 ## 6. The choices put to Chad
 
-Three choices are Chad's (work order 004, "Choices for Chad"). They are on one page, each defined, with its options side by side, its cost, its drawback and a recommendation: **Thera Layers 004**, <https://claude.ai/artifact/3iJQ1P5ceCnhF53g5kmEJB> (private). The recommendation is built into the released page, so nothing waits on the answer.
+Three choices are Chad's (work order 004, "Choices for Chad"). They are on one page, each defined, with its options side by side, its cost, its drawback and a recommendation: **Thera Layers 004**, <https://claude.ai/artifact/3iJQ1P5ceCnhF53g5kmEJB> (private). **Chad answered on 2026-12-02: 1D, 2A, 3A.** The first and third were the recommendations and were built already; the wave was built at 5 seconds, the recommendation, and is 3 seconds since his answer.
 
 | Choice | Options | Built | Where |
 |---|---|---|---|
-| 1. The plain tones of Found | Plaster buildings on stone (a warm grey land, a third deeper than Plaster); on card (a darker neutral); or on slate (a blue-grey) | Plaster on stone | `TONE` (land and sea floor), `TONEB` (buildings) in `main.js` |
-| 2. How long the wave takes to cross the town | 3, 5 or 10 seconds (the whole change, to the far end of the island: 5.0, 8.3 or 16.7 s; timed at 5.3, 8.7 and 17.0 s with its last shadow map) | 5 seconds | `CROSS` |
-| 3. A viewer standing where a house appears | lifted to its roof; or left inside it, the house not solid for them until they walk out | lifted | `LIFT` |
+| 1. The plain tones of Found | Plaster buildings on stone (a warm grey land, a third deeper than Plaster); on card (a darker neutral); or on slate (a blue-grey) | Plaster on stone (1D, Chad's choice) | `TONE` (land and sea floor), `TONEB` (buildings) in `main.js` |
+| 2. How long the wave takes to cross the town | 3, 5 or 10 seconds (the whole change, to the far end of the island: 5.0, 8.3 or 16.7 s; timed at 5.3, 8.7 and 17.0 s with its last shadow map) | 3 seconds (2A, Chad's choice; 5 seconds until 2026-12-02) | `CROSS` |
+| 3. A viewer standing where a house appears | lifted to its roof; or left inside it, the house not solid for them until they walk out | lifted (3A, Chad's choice) | `LIFT` |
 
-**Choice 1 was put twice.** The first three options were single tones: Plaster (a warm off-white), Clay (a pale earth) and Grey. Chad set all three aside on 2026-11-21: "I like the Plaster but that makes the water and land looked washed out and my husband likes the Clay but it's so much like the regular ground." The three options in the table answer that: the buildings keep Plaster, and the land and sea floor get a deeper tone of their own, so the shallows are not milky and the ground is not a colour the regular ground has. Nine candidates were looked at from the air, from over the coast and from high above the island; a green-grey was dropped because it reads as plants, and terracotta buildings because they read as painted. Choices 2 and 3 are not answered yet.
+**Choice 1 was put twice.** The first three options were single tones: Plaster (a warm off-white), Clay (a pale earth) and Grey. Chad set all three aside on 2026-11-21: "I like the Plaster but that makes the water and land looked washed out and my husband likes the Clay but it's so much like the regular ground." The three options in the table answer that: the buildings keep Plaster, and the land and sea floor get a deeper tone of their own, so the shallows are not milky and the ground is not a colour the regular ground has. Nine candidates were looked at from the air, from over the coast and from high above the island; a green-grey was dropped because it reads as plants, and terracotta buildings because they read as painted. Chad answered all three on 2026-12-02, from the second set: Plaster on stone.
 
-**Three clips of the wave**, at 3, 5 and 10 seconds, are on the chooser page under choice 2 since 2026-11-21, because Chad was away from the Mac and could not run the page. Each is the page itself, recording its own canvas while the layer changed from Found to Inferred at view 9 (the browser's MediaRecorder; 960 × 488 pixels and 30 frames a second, so that the files are 0.7 to 1.5 MB). The page ran at 60 frames a second during each, with no frame over 19 ms. Claude checked that each plays from start to end and looked at single frames from them; it cannot judge the motion. They are not in the repository.
+**Three clips of the wave**, at 3, 5 and 10 seconds, are on the chooser page under choice 2 since 2026-11-21, because Chad was away from the Mac and could not run the page. He chose 3 seconds on 2026-12-02; he did not say what he had looked at. Each is the page itself, recording its own canvas while the layer changed from Found to Inferred at view 9 (the browser's MediaRecorder; 960 × 488 pixels and 30 frames a second, so that the files are 0.7 to 1.5 MB). The page ran at 60 frames a second during each, with no frame over 19 ms. Claude checked that each plays from start to end and looked at single frames from them; it cannot judge the motion. They are not in the repository.
 
 In `dev.html` (`cd source && npm run build:dev`) a panel at the foot of the screen names each choice and the option in force, in words; a click on a line, or the key shown beside it (`Z`, `V`, `C`), goes to the next option.
 
-What each option costs, as far as it could be measured: the tones and the two rules for a viewer make **no measurable difference** (a tone is three numbers in a uniform block; the rule is one comparison in JavaScript). The three durations were timed once, from over the roofs (view 9) on High: the 3-second wave averaged 9.3 ms of GPU time a frame against 7.0 ms for 5 seconds and 6.8 ms for 10, with the page at rest at 6.1 to 7.9 ms. A brisk wave has more houses part shown at once; between 5 and 10 seconds there is no measurable difference.
+What each option costs, as far as it could be measured: the tones and the two rules for a viewer make **no measurable difference** (a tone is three numbers in a uniform block; the rule is one comparison in JavaScript). The three durations were timed once, from over the roofs (view 9) on High: the 3-second wave averaged 9.3 ms of GPU time a frame against 7.0 ms for 5 seconds and 6.8 ms for 10, with the page at rest at 6.1 to 7.9 ms. A brisk wave has more houses part shown at once; between 5 and 10 seconds there is no measurable difference. Timed again on 2026-12-02 over 36 changes (§7), the 3-second wave is within the noise of the 5-second one.
 
 ## 7. Measurements
 
@@ -176,7 +176,7 @@ The frame rate was 60 in every state of every run (the lowest mean over 2.5 s wa
 
 ### During a change of layer
 
-Every frame from the change to its end, 8.6 to 8.7 s, at the three town views.
+Every frame from the change to its end, 8.6 to 8.7 s, at the three town views. **This table is the wave at 5 seconds, as it was built until 2026-12-02.** The wave at 3 seconds, as built since, is timed in the next section.
 
 | view, change | detail | GPU ms added to the two layers' mean at rest | highest GPU ms of a frame | frames a second | lowest over any half second | slowest frame, ms |
 |---|---|--:|--:|--:|--:|--:|
@@ -204,6 +204,35 @@ Every frame from the change to its end, 8.6 to 8.7 s, at the three town views.
 - **But single frames stalled, rarely, and the cause was not found.** In the three full runs, 5 of 54 changes had one frame far over the rest, 4 of them at view 9: 353 ms and 247 ms (High) and 270 ms (Medium) in the first run, while other commands ran beside it; 25 ms (view 8, High) in the first; and **843 ms (view 9, Low, Found to Inferred) in the third, with nothing of this session's running beside it**. That last change is the 42 frames a second in the table. Against that: 38 further changes at view 9, run by themselves on High and Low, had no frame over 30 ms; and at rest one frame of 98 ms turned up in 243 windows (view 6, High, second run). So stalls happen on this Mac with and without a fade, and were seen more often during one from above. Whether the page causes them cannot be told from these runs. **It is the first thing to look for on the iPad**, and when Chad watches a change at view 9.
 - **Done-when asks that a change hold 55 frames a second at views 7, 8 and 9 on the three levels.** The second run does, throughout. The third does in 17 of 18 changes, and the first in 15 of 18.
 
+### During a change of layer, with the wave at 3 seconds (as built since 2026-12-02)
+
+Chad chose 3 seconds on 2026-12-02 (§6). The same tool, two runs on that day, on the page as it stands after work order 006; every frame from the change to its end, 5.3 s. Other sessions were at work on the Mac during both runs.
+
+| view, change | detail | GPU ms added to the two layers' mean at rest | highest GPU ms of a frame | frames a second | lowest over any half second | slowest frame, ms |
+|---|---|--:|--:|--:|--:|--:|
+| 7, Inferred to Found | High | +0.82 / +0.76 | 8.5 / 7.5 | 60.0 / 60.0 | 59.9 / 59.9 | 17.8 / 17.8 |
+| 7, Inferred to Found | Medium | +0.47 / +0.64 | 7.6 / 7.6 | 60.0 / 60.0 | 59.9 / 59.9 | 17.6 / 17.4 |
+| 7, Inferred to Found | Low | +0.63 / +0.65 | 5.4 / 6.0 | 60.0 / 60.0 | 59.9 / 59.7 | 17.4 / 18.8 |
+| 7, Found to Inferred | High | +0.70 / +0.76 | 8.3 / 7.6 | 60.0 / 60.0 | 59.9 / 59.9 | 17.7 / 17.8 |
+| 7, Found to Inferred | Medium | +0.47 / +0.65 | 7.9 / 8.5 | 60.0 / 60.0 | 59.9 / 60.0 | 17.7 / 17.0 |
+| 7, Found to Inferred | Low | +0.75 / +0.26 | 5.8 / 5.6 | 60.0 / 60.0 | 59.9 / 59.8 | 17.8 / 18.7 |
+| 8, Inferred to Found | High | +0.50 / +0.65 | 6.9 / 7.5 | 60.0 / 60.0 | 59.9 / 59.9 | 17.6 / 17.7 |
+| 8, Inferred to Found | Medium | +0.38 / +0.42 | 7.0 / 7.1 | 60.0 / 60.0 | 59.9 / 59.8 | 17.3 / 18.7 |
+| 8, Inferred to Found | Low | +0.75 / +0.78 | 5.2 / 5.1 | 60.0 / 60.0 | 59.9 / 59.7 | 17.7 / 18.8 |
+| 8, Found to Inferred | High | +0.61 / +0.65 | 7.6 / 8.3 | 60.0 / 60.0 | 59.9 / 59.9 | 17.4 / 17.9 |
+| 8, Found to Inferred | Medium | +0.46 / +0.43 | 7.1 / 7.2 | 60.0 / 60.0 | 59.9 / 59.8 | 17.2 / 18.9 |
+| 8, Found to Inferred | Low | +0.90 / +0.73 | 5.4 / 5.2 | 60.0 / 60.0 | 59.9 / 59.7 | 17.8 / 18.6 |
+| 9, Inferred to Found | High | +1.06 / +2.13 | 11.1 / 13.8 | 60.0 / 60.0 | 59.7 / 59.7 | 19.0 / 19.3 |
+| 9, Inferred to Found | Medium | +0.08 / +1.11 | 11.3 / 11.5 | 60.0 / 60.0 | 59.9 / 59.7 | 17.9 / 18.8 |
+| 9, Inferred to Found | Low | +1.22 / +0.89 | 7.5 / 7.6 | 60.0 / 60.0 | 59.9 / 59.8 | 17.8 / 18.7 |
+| 9, Found to Inferred | High | +1.28 / +1.96 | 11.5 / 13.3 | 60.0 / 60.0 | 59.9 / 59.9 | 17.8 / 17.7 |
+| 9, Found to Inferred | Medium | +0.78 / +1.25 | 12.4 / 11.3 | 60.0 / 60.0 | 59.8 / 59.7 | 17.6 / 18.7 |
+| 9, Found to Inferred | Low | +1.34 / +0.63 | 7.5 / 6.7 | 60.0 / 60.0 | 59.7 / 59.8 | 17.7 / 18.6 |
+
+- **All 36 changes held 60 frames a second, with no half second below 59.7 and no frame over 19.3 ms.** Done-when's 55 frames a second is met in both runs.
+- **The 3-second wave costs about what the 5-second one did**: 0.1 to 1.3 ms added in the streets and up to 2.1 ms from over the roofs, with 13.8 ms the highest GPU time of a frame (14.5 at 5 seconds). The single earlier reading that put it about 2 ms dearer (§6) is not borne out; the difference is within the noise.
+- **No stalled frame was seen in these two runs.** That does not explain the stalls of 2026-11-21 above, and 36 changes are too few to say they are gone.
+
 ### JavaScript's memory
 
 The heap after a forced collection, at view 9 on High, with the layer changed every two seconds (so every change is turned round part way) and the date sent to a new day every two seconds:
@@ -230,7 +259,7 @@ The heap after a forced collection, at view 9 on High, with the layer changed ev
 | After Part C, the date | 178,726 | 102.3 kB | +1,818: engine code 976; menu and styles 842 |
 | After the second set of tones (a tone for buildings beside the land's) | 178,790 | 102.3 kB | +64 |
 
-**The three parts add 9,061 bytes, and the second tone 64 more** (the order's limit before stopping to report: 20 kB). The page is 174.6 kB of the 256 kB budget.
+**The three parts add 9,061 bytes, and the second tone 64 more** (the order's limit before stopping to report: 20 kB). The page was 174.6 kB of the 256 kB budget. With work order 006's opening page it is 181,122 bytes (176.9 kB); the 3-second wave changed one digit and no size.
 
 ### Load
 
@@ -266,7 +295,7 @@ Seen and worth knowing:
 - **In Found the shaded side of a building is dark**, and its windows are hard to see there: with one tone, only light tells surfaces apart.
 - **The menu is taller.** On a desktop window of 1600 × 813 the key list ends at the foot of the window and the notes are below it, reached by scrolling; on an iPad lying down everything fits; on a phone it scrolls, as it did. Nothing was shrunk. If it is to fit a desktop window again without scrolling, the candidate to leave is the row of four marks under the date slider.
 
-**Nobody has watched a change of layer, or the date gliding, in motion**: every look above is at stills, and the timings say only how long frames took. **Chad has looked at the chooser's first page, in stills** (2026-11-21), and set aside its three tones; he has not yet seen a change in motion. Nobody has tried touch on a device: the slider on a phone held upright sits in a page turned on its side, and worked only under emulation.
+**Nobody has watched a change of layer, or the date gliding, in motion**: every look above is at stills, and the timings say only how long frames took. **Chad has looked at the chooser's first page, in stills** (2026-11-21), and set aside its three tones. He answered the three choices on 2026-12-02 (1D, 2A, 3A) without saying what he had looked at, and has not yet said whether a change is smooth when he runs one himself. Nobody has tried touch on a device: the slider on a phone held upright sits in a page turned on its side, and worked only under emulation.
 
 ## 9. Known gaps
 
