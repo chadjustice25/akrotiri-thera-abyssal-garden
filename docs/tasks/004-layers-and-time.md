@@ -333,5 +333,19 @@ The worker session's report of 2026-11-21 (Claude Fable 5.2), as it sent it to t
 
 **The integrator's notes.** What the order calls O22 was settled as D44 on 2026-11-20, and the two places that named it are corrected below. The menu this order built was replaced by work order 006's opening page, which keeps every control. The main checkout held a `dev.html` from 18 November, with no layers, which may be what Chad opened when the keys seemed to do nothing.
 
+**Answered since (the integrator, 2026-12-03).** Points 1 to 3 are decided (D56): 1D, 2A and 3A. The wave was changed from 5 seconds to 3 in `d16d0d0`, on this order's branch, and timed again (`docs/layers/README.md` §7). Point 5 is decided (D57): Pre-Kameni is redrawn in an order of its own. Point 4 was never answered and is not to be pressed (Review, below).
+
 ## Review
-(To be filled in after Chad has looked.)
+By the integrator, 2026-12-03. (The session in the order's own worktree became the integrator that day, at Chad's word, after a power cut ended the earlier sessions; `HANDOFF.md` says how.)
+
+- **Merged and published on 2026-11-21, with work order 006.** Chad, remote: "Merge it." The integrator's session of that day pushed the branch `task/006-opening-page`, which contained this order's branch, straight to GitHub's `main`.
+- **The first tones were set aside.** Chad, 2026-11-21: "I like the Plaster but that makes the water and land looked washed out and my husband likes the Clay but it's so much like the regular ground." The worker answered with two tones, one for buildings and a deeper one for the land and the sea floor, in three options.
+- **The three choices are decided (D56).** Chad, 2026-12-02: "1. 1D 2. 2A (3 seconds) 3. 3A (Lifted to roof)". Plaster on stone and the lift were the worker's recommendations and were built. The wave was built at 5 seconds, the recommendation, and he chose 3; it was changed the same day, and its commit waited for his push when this was written.
+- **What the 3-second wave costs.** The chooser page said, from one run, that it cost about 2 ms more of GPU time a frame than the others. Timed twice on 2026-12-02 over 36 changes, it is within the noise of the 5-second wave, and every change held 60 frames a second. A cost from a single run should not have been put beside an option.
+- **What he looked at is not recorded.** The chooser page had stills, and from 2026-11-21 three clips of the wave. He did not say which he saw.
+- **Nobody is on record as having watched a change of layer in the page itself.** On 2026-11-21 Chad opened `dev.html` and reported that the keys `9` and `K` did nothing: most likely the copy of 18 November in the main checkout, or the world not yet entered. He was asked several times after that to watch a change and say whether it froze, and did not answer. He is deliberately reporting nothing of what he sees, so that his testers are not led; the question is left for their reports and for a reading on an iPad.
+- **The stalled frames of 2026-11-21 are unexplained.** None was seen in the 36 changes of 2026-12-02.
+- **Pre-Kameni (D57).** Part A stopped at 14.98 km³ because edit E7 fills the middle of the bay. Chad's "2. Yes." of 2026-11-21, to "Whether to redraw Pre-Kameni together with E4 to reach 17.1 km³. That needs its own order.", is in the worker session's log. It becomes an order of its own, before the plants.
+- **O20 and O21** were never answered in words. The order was built to their leanings and merged at Chad's word.
+- **Still unmeasured:** any iPad or phone.
+- **What follows:** D56 and D57; the order for Pre-Kameni, to be written; then the plant order (005), and the dig's order (D44, D49).
