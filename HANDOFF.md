@@ -1,6 +1,6 @@
 # Handoff
 
-As of 2026-12-03. Work orders 004 (layers and time) and 006 (the opening page) are merged and on the public address since 2026-11-21. On 2026-12-02 Chad answered the three choices of the layers (D56), and the wave was changed to 3 seconds; that commit and the records of 2 and 3 December are **not pushed yet**. Pre-Kameni is to be redrawn (D57): its order, 007, is written and not started. Only the integrator's session edits this file.
+As of 2026-12-03. Work orders 004 (layers and time) and 006 (the opening page) are merged and on the public address since 2026-11-21. On 2026-12-02 Chad answered the three choices of the layers (D56), and the wave was changed to 3 seconds; Chad pushed that commit and the records of 2 and 3 December on 2026-12-03. Pre-Kameni is to be redrawn (D57): its order, 007, is written, its two limits are settled (D58), and Chad started its session on 2026-12-03. Only the integrator's session edits this file.
 
 **Who the integrator is.** A power cut on 2026-12-02 ended the open sessions, and the integrator's session of November (named "Akrotiri work order 002") could not be recovered. On 2026-12-03 Chad made the session in the worktree `~/Developer/akrotiri-thera-004` the integrator ("please act as the integrator because it will not be able to be recovered currently, and I think you're the closest to it"). It is a new session, begun after the power cut, that rebuilt its picture from these records and from the log of the session that built work order 004. It wrote this version, on the branch `task/004-layers-and-time`, which contains GitHub's `main`.
 
@@ -13,9 +13,9 @@ As of 2026-12-03. Work orders 004 (layers and time) and 006 (the opening page) a
   - The viewer can now walk (D12): coming down onto land puts them on foot, walls stop them, `E` or `Space` takes off, and walking out of their depth becomes swimming.
   - The terrace under it (terrain edit E8) was reshaped into the sourced north–south ridge.
 - **Repository:** <https://github.com/chadjustice25/akrotiri-thera-abyssal-garden>, public, forked from `Noniv/abyssal-garden` (MIT). Remotes are `origin` (the fork) and `upstream` (Noniv).
-- **Published, and one push behind.** GitHub's `main` holds work orders 004 and 006 since 2026-11-21 (at `1e88519`), and the public address serves them: the opening page with its three looks, the Found and Inferred layers, and the movable date.
-  - **Not pushed yet (2026-12-03):** the 3-second wave (D56) and the records of 2 and 3 December. They are commits on `task/004-layers-and-time`, which contains GitHub's `main`, so the push is a plain fast-forward. The one line is under Commands. Until it is run, the public page still shows the 5-second wave.
-  - **`main` on Chad's Mac is behind GitHub** since 2026-11-21, by 21 commits and by the unpushed ones after the push. Nothing was lost: `git pull` in `~/Developer/akrotiri-thera-abyssal-garden` catches it up, and is part of the same line. An untracked folder there, `docs/research/uruk/`, collides with nothing incoming (checked 2026-12-03).
+- **Published.** GitHub's `main` holds work orders 004 and 006 since 2026-11-21, and since Chad's push of 2026-12-03 (to `e26c86b`, read from GitHub with `git ls-remote origin main`) the 3-second wave (D56), the records of 2 and 3 December and work order 007. The public address serves the opening page with its three looks, the Found and Inferred layers, and the movable date.
+  - **One commit of records waits (2026-12-03):** the one that records D58 and this state, on `task/004-layers-and-time`. It changes no part of the page, and can go up with the next push.
+  - **`main` on Chad's Mac is level with GitHub** since his pull of 2026-12-03 (`e26c86b`). The untracked folder there, `docs/research/uruk/`, is untouched.
   - **Three pushes on 2026-11-21 were made by the integrator's session of that day, each at Chad's word** ("I'm remote so please push. You have my permission.", then "Merge it."). The branch `task/006-opening-page` was pushed straight to GitHub's `main`, because `main` is checked out on Chad's Mac and a session elsewhere cannot move it.
   - **The rule in `AGENTS.md` stands:** a push and a merge into `main` are Chad's own actions unless he says otherwise for that one. On 2026-12-02 he asked for the push and said "make certain to follow the rules and create a PR if necessary". Nothing requires a pull request (no branch protection, no ruleset, none ever opened here), so the session prepared the command and did not push.
   - Ask GitHub with `git ls-remote origin main` before believing that anything is published.
@@ -91,14 +91,15 @@ As of 2026-12-03. Work orders 004 (layers and time) and 006 (the opening page) a
   - Their notices are in the page's menu, `README.md`, the two generated data files and the two records, and must travel with the page.
 
 ## Next
-0. **Chad, back at the Mac: one line, then two answers, then the session for work order 007.**
-   - **The line** (under Commands) pushes what waits, brings the Mac's `main` up to GitHub, and rebuilds `dev.html` in the main checkout. Each step was rehearsed without changing anything on 2026-12-03: the push is a fast-forward, the pull has nothing to reconcile, and the build tools are installed there.
-   - **The `dev.html` in the main checkout is from 18 November, with no layers**, until that line rebuilds it. It may be what Chad opened on 2026-11-21 when the keys `9` and `K` seemed to do nothing. The one in `~/Developer/akrotiri-thera-004` is current. Since work order 006 the button that enters the world reads **Enter 1628 BCE**; keys do nothing before it is pressed.
-   - **Work order 007, Pre-Kameni and the ring, is written** (2026-12-03): `docs/tasks/007-pre-kameni-and-the-ring.md`. It passes the harness's lint. Nobody has started it.
+0. **Work order 007 is running; the integrator reviews it when its session reports.**
+   - **Chad ran the one line on 2026-12-03:** the push, the pull in the main checkout, and the rebuild of `dev.html` there. GitHub's `main`, the Mac's `main` and the new worktree all stood at `e26c86b` when the integrator looked.
+   - **The `dev.html` in the main checkout was from 18 November, with no layers**, until that line rebuilt it. It may be what Chad opened on 2026-11-21 when the keys `9` and `K` seemed to do nothing. Since work order 006 the button that enters the world reads **Enter 1628 BCE**; keys do nothing before it is pressed.
+   - **Work order 007, Pre-Kameni and the ring, is written** (2026-12-03): `docs/tasks/007-pre-kameni-and-the-ring.md`. It passes the harness's lint. **Chad started its session on 2026-12-03** ("3. running."), in the worktree `~/Developer/akrotiri-thera-007`, on the branch `task/007-pre-kameni-and-the-ring`.
      - **What it does.** Part A measures, without changing the page, how much more of today's caldera can be land if the ring's shore, the dome's place and the dome's shape may all give way inside the checked claims. Part B builds the best candidate, rebuilds the town on the new ground and takes the views again. It changes edits E4, E5 and E7 only.
      - **Why it may stop early.** Work order 004 won 0.9 km³ from 3.1 km² of bay. By that rate the 2.1 km³ still missing would take about 7 km² more, from a bay of 38 km² in which the dome alone covers 16. The order aims at 17.1 km³ and expects less.
      - **A fact the order turns on.** The paper that gives the ring 17.1 km³ gives Pre-Kameni 3.0 km³ with it (T1b#42); the better-graded figure is 2.2 to 2.5 km³ (T1#13, T1b#40). So the dome may be moved or reshaped, but its volume does not go below 2.2 km³, and a larger ring does not come with a smaller dome.
-     - **Two answers it needs from Chad first (O29):** keep the dome at 2.4 km³ (the leaning), and rebuild the land only if Part A finds room for 15.5 km³ or more (the leaning; it is 14.98 today). "As written" settles both.
+     - **Its two limits are settled (D58, Chad 2026-12-03, "As written."):** the dome keeps 2.4 km³, and the land is rebuilt only if Part A finds room for 15.5 km³ or more (it is 14.98 today). The order's text still marks them **(leaning)** and points to O29, because the worker's copy was cut before the answer; they are the same limits, so the worker loses nothing.
+     - **When its session reports:** if it stopped after Part A, its table goes to Chad, who decides. If it built, the integrator checks the order's Done-when list, says who looked at the views, writes the Review, and prepares the line that publishes it for Chad.
      - **It runs before the plant order (005)**, or the plants are placed twice. Its session starts in a worktree of its own, after the push: the command is under Commands.
    - **Left open from work order 004, and not to be pressed:**
      - **Whether a change of layer ever freezes.** The 004 session timed rare single frames of 250 to 840 ms on 2026-11-21, at view 9, and did not find the cause. The 36 changes timed on 2026-12-02 showed none, which is too few to say they are gone. Chad was asked several times to watch a change and say "smooth" or "it froze", and has not answered. He is deliberately reporting nothing of what he sees ("Who looked", above), so **do not ask again**: look for it in what the testers of the public link send back, and in a reading on an iPad.
@@ -186,7 +187,7 @@ As of 2026-12-03. Work orders 004 (layers and time) and 006 (the opening page) a
 
 ## Commands (Chad runs these)
 ```sh
-# The one line, when back at the Mac. It publishes what waits (the fork is public: a push publishes),
+# Run by Chad on 2026-12-03. Kept as the pattern: it publishes what waits (the fork is public: a push publishes),
 # brings the Mac's main up to GitHub, and rebuilds dev.html in the main checkout.
 cd ~/Developer/akrotiri-thera-004 && git push origin task/004-layers-and-time:main && cd ~/Developer/akrotiri-thera-abyssal-garden && git pull && (cd source && npm run build:dev)
 
@@ -198,7 +199,7 @@ git log --oneline origin/main..HEAD
 # Optional tidying after the push. On 2026-12-03 every local branch but task/004-layers-and-time was contained in
 # GitHub's main, and the 003 worktree had nothing uncommitted. Ask the integrator for the exact commands and check again first.
 
-# To start the session for work order 007 (after the line above, and once O29 is answered). A worktree of its own:
+# How the session for work order 007 was started (Chad, 2026-12-03). A worktree of its own:
 cd ~/Developer/akrotiri-thera-abyssal-garden
 git worktree add ../akrotiri-thera-007 -b task/007-pre-kameni-and-the-ring main
 cd ../akrotiri-thera-007 && (cd source && npm ci)
