@@ -109,6 +109,55 @@ The island in 1628 BCE: 148.0 km² of land (91.0 km² today; 145.4 before work o
 - **The packed data did change elsewhere, by rounding only** (§2): on other land 19,478 cells differ, by 0.35 m rms over all of it and 6.25 m at worst on a cliff; at the Akrotiri terrace 338 of 679 cells differ, by 0.23 m rms and 1.25 m at most. The town is built on the packed ground when the page loads, so its houses stand up to that much higher or lower than before. `source/src/town-data.js` came out byte for byte the same.
 - The new data is deterministic: `node tools/terrain/build.mjs` wrote the same `terrain-data.js` twice (data sha256 `e5334f34…`). With the old parameters the changed build script still writes the old file byte for byte.
 
+**E4, E5 and E7: the room measured by work order 007, Part A (2026-12-03).** D57 asked how much nearer 17.1 km³ the restored land can come if Pre-Kameni, the bay and the ring's shore on the bay are redrawn together. This part changed no file the page is built from. Each candidate is a full copy of `edits.json` kept outside the repository and run with the committed build (`node tools/terrain/build.mjs --edits <file> --dump <grid>`). The measures the build does not yet print (open water, the water round the dome, the vent, today's caldera) were taken by a copy of the build outside the repository, which writes the same grid byte for byte for all five rows; Part B puts them into the build.
+
+*Three things found before any candidate was drawn.*
+- **Today's build is outside the open-water limit.** The narrowest water round the dome is **186 m, off the Skaros headland on the east**, and 302 m to the north-east. The 709 m in the note above is the nearest point of E4's shore only (669 m by the measure used here, which counts from cell edge to cell edge). The order asks for at least 400 m all the way round, so every candidate has to move the dome.
+- **How "the northern half" is read (T1c#26).** Today's caldera is measured by rule: today's water and the Kameni islands, reached from the bay's seed and shut by E4's south-west crest line and E6's saddle line, each carried on to the nearest land. That is 67.69 km², from z −6,180 to z 4,780. Its middle is at **z −700** (36.4113° N, 600 m south of the latitude of Fira). The claim is read two ways, and a candidate must pass both: **no new land north of that middle**, and **the bay, island included, stays at least half of today's caldera by area** (33.85 km²). Today the bay is 38.37 km² (56.7%) and holds 96.0% of the half north of the middle; the rest is E6's low ground at the strait and the corner under Therasia's cape that work order 004 made land (1.3 km² together). The second reading leaves at most 4.5 km² of bay to win.
+- **The dome cannot simply slide north.** The eruption's first vent was on it, 1 to 2 km west of Fira (T1b#39), which pins its south-east end; Skaros pins its east side; and the deepest point of today's northern caldera (found by rule at x −1,980, z −4,580, 395 m below today's sea: the crater of T1b#19) is kept on it. With the ring's shore drawn straight along the middle, the largest ellipse that holds a vent point and keeps 400 m of water is 8.6 km²; 2.4 km³ under a 260 m summit needs 13 to 16. So the shore has to bend round the dome's south end.
+
+*The rule the shore is drawn by.* From work order 004's abutment on Thera's wall (x 2,000, z −300; unchanged, so both margins on the Thera side stay as they are) the shore runs straight to touch the dome's ellipse grown by a set width, follows that curve round the dome's south, turns west along the middle line where the curve passes north of it, and joins work order 004's shore under Therasia's cape. The rim crest is 500 m inland of it, at 260 m, as before. No new land meets a cliff anywhere but at the two abutments work order 004 already made. The island's outline wanders round its ellipse by up to about 200 m, so the water measured is narrower than the width set.
+
+| | 0. Today | 1. Today's dome moved, shore by rule | **2. Same profile, 245 m (recommended)** | 3. Flatter top | 4. Table |
+|---|--:|--:|--:|--:|--:|
+| **E4 adds, km³** | 14.98 | 15.36 | **15.59** | 15.78 | 15.98 |
+| Restored land, km² | 47.12 | 48.71 | 49.63 | 50.45 | 51.48 |
+| Highest restored point, m | 260 | 260 | 260 | 260 | 260 |
+| The bay, island included, km² | 38.37 | 36.78 | 35.86 | 35.03 | 34.00 |
+| Its share of today's caldera | 56.7% | 54.3% | 53.0% | 51.8% | 50.2% |
+| Open water in it, km² | 22.06 | 20.60 | 20.60 | 21.26 | 21.27 |
+| The bay ends south of the latitude of Fira, km | 0.96 | 0.96 | 0.96 | 0.96 | 0.96 |
+| … and north of Athinios, km | 2.44 | 2.44 | 2.44 | 2.44 | 2.44 |
+| **Narrowest water round the dome, m** | **186** (Skaros) | 400 (Therasia's east cape) | 407 (Skaros) | 416 (Skaros) | 426 (Skaros) |
+| Narrowest water to E4's shore, m | 669 | 440 | 520 | 504 | 517 |
+| Dome: volume, km³ | 2.40 | 2.40 | 2.40 | 2.40 | 2.40 |
+| Dome: summit, m | 230.9 | 231.4 | 245.0 | 246.8 | 250.1 |
+| Dome: area, km² | 16.31 | 16.17 | 15.26 | 13.77 | 12.73 |
+| The point 2 km west of Fira, as a share of the dome's radius | 0.79 | 0.93 | 0.91 | 0.91 | 0.89 |
+| The point 1 km west of Fira | 1.24 (lagoon) | 1.38 (lagoon) | 1.38 (lagoon) | 1.41 (lagoon) | 1.33 (lagoon) |
+| Stretch of the 1–2 km line that is on the island, km west of Fira | 1.45–2.0 | 1.85–2.0 | 1.85–2.0 | 1.85–2.0 | 1.65–2.0 |
+| … at most this far inside the island's shore, m | 520 | 160 | 200 | 200 | 360 |
+| Today's crater point, as a share of the dome's radius | 0.86 | 0.76 | 0.67 | 0.70 | 0.68 |
+| Steepest slope at the shore (short axis) | 20° | 21° | 24° | 32° | 42° |
+| Share of the island within a tenth of its summit height | 22% | 22% | 22% | 32% | 40% |
+| *Parameters.* Centre x, z | −1,200, −2,400 | −1,500, −2,600 | −1,400, −2,800 | −1,300, −2,800 | −1,400, −3,000 |
+| Half-axes, m; long axis | 2,730 × 1,900; 150° | 2,800 × 1,853; 150° | 2,900 × 1,690; 150° | 2,800 × 1,569; 150° | 2,900 × 1,394; 140° |
+| Exponent p in h = H(1 − rᵖ) | 3 | 3 | 3 | 4 | 5 |
+| Shore: the ellipse grown by, m | (work order 004's shore) | 650 | 650 | 570 | 650 |
+
+The Thera-side margins are 1.0 km and 2.4 km in the notes above; the build's rule (the southernmost cell of the bay that touches Thera's surviving land) gives 0.96 and 2.44. Athinios is taken at x 2,296, z 2,097 (the harbour, 36.3861° N, 25.4306° E: a map position on today's shore, not a claim from a research lane; it reproduces work order 004's 2.4 km).
+
+- **Moving the dome alone gains nothing**: with row 1's dome and work order 004's shore the volume is 14.98 km³ still, with 400 m of water at the narrowest.
+- **Row 1** keeps today's dome (its profile and its 231 m) and only moves it 360 m to the west-north-west, then draws the shore round it. It stops at 15.36 km³, under the 15.5 km³ at which the land is to be rebuilt (O29).
+- **Row 2, recommended**, keeps today's profile and makes the dome as high as its own parameter has said since work order 001 (245 m; the build had been scaling it down to 231 m because its outline was larger than 2.4 km³ needs). It is 1.05 km² smaller, and its centre moves 450 m to the north-north-west. **15.59 km³.**
+- **Rows 3 and 4** buy more room with a flatter top and steeper sides. Looked at in the page (pictures from the rim, from the sea and from above, taken from a copy outside the repository): row 3 still reads as a low dome, with a shoulder; **row 4 reads as a table** with steep sides, and its outline is long and narrow (5.8 by 2.8 km). That is where "low dome" (T1#15) stops: between exponent 4 and exponent 5. Row 3 adds a liberty for 0.19 km³.
+- **Why it stops near 16 km³ and not 17.1.** The bay may not fall under half of today's caldera, which row 4 has reached (50.2%). And a square kilometre won here is worth only 0.23 to 0.24 km³, less than in work order 004's corners (0.29), because the middle of the south shore faces the Kameni islands and their shallows, where today's surface is already high. The 1.1 km³ still missing would take a bay smaller than half of today's caldera, a dome under the 2.2 km³ of its better-graded source, or water narrower than 400 m.
+- **The first vent is the price.** In every row that keeps 400 m of water, the island reaches only from 1.85 km (1.65 km in row 4) to 2.0 km west of Fira, 160 to 360 m inside its own shore. Today it reaches from 1.45 km, 520 m inside, and pays for that with the 186 m at Skaros. The claim (T1b#39, grade B) is met in every row, narrowly. Moving the shore does not cause this: row 1 has it without any gain in volume to speak of.
+- **Not taken, though it would add land.** Moving the bay's end on the Thera side north to the middle line (about 0.1 km³; the margin south of Fira would fall from 1.0 to 0.6 km, and 400 m more of Thera's wall would be covered). New land along the foot of Therasia's east cliffs, which T1c#24 calls fresh (it lies north of the middle). A steeper inner wall for the ring (E4's `wallWidthMetres`; the order names the shore, not the wall). A dome of 2.2 km³ (O29).
+- **The source's maps.** Karátson et al. 2020, Fig. 10B, shows the bay and the island of the 17.1 km³ reconstruction. Tracing it by rule would replace two liberties (T-L3 and T-L5) with a grade-C outline, and would show whether that reconstruction keeps half of today's caldera as bay. It is a research task with its own check and a licence to read first; nothing here was taken from it.
+
+**Decided by the order's threshold:** row 2 holds 15.59 km³, more than 15.5, so Part B builds row 2.
+
 **E5.** The bay is found, not drawn: all of today's caldera water (and the Kameni islands) that can be reached from a seed point without crossing E4's land or E6's low ground. The work order's "north part of today's caldera only" is met by where E4's north edge is drawn: on the Thera side the bay ends 1.0 km south of the latitude of Fira and 2.4 km north of Athinios (T1#19, T1#20); until work order 004 enlarged E4 it was 1.7 km and 1.7 km.
 
 **E8.** Work order 001 made the terrace a plain tilted plane (a rise at 24 m, 5.5% towards the sea). Work order 002 reshaped it for the town, as its order allowed, and changed nothing else in the terrain.
