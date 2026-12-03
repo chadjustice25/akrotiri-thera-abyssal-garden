@@ -1,6 +1,6 @@
 # Handoff
 
-As of 2026-12-03. Work orders 004 (layers and time) and 006 (the opening page) are merged and on the public address since 2026-11-21. On 2026-12-02 Chad answered the three choices of the layers (D56), and the wave was changed to 3 seconds; that commit and the records of 2 and 3 December are **not pushed yet**. Pre-Kameni is to be redrawn (D57), as an order still to be written. Only the integrator's session edits this file.
+As of 2026-12-03. Work orders 004 (layers and time) and 006 (the opening page) are merged and on the public address since 2026-11-21. On 2026-12-02 Chad answered the three choices of the layers (D56), and the wave was changed to 3 seconds; that commit and the records of 2 and 3 December are **not pushed yet**. Pre-Kameni is to be redrawn (D57): its order, 007, is written and not started. Only the integrator's session edits this file.
 
 **Who the integrator is.** A power cut on 2026-12-02 ended the open sessions, and the integrator's session of November (named "Akrotiri work order 002") could not be recovered. On 2026-12-03 Chad made the session in the worktree `~/Developer/akrotiri-thera-004` the integrator ("please act as the integrator because it will not be able to be recovered currently, and I think you're the closest to it"). It is a new session, begun after the power cut, that rebuilt its picture from these records and from the log of the session that built work order 004. It wrote this version, on the branch `task/004-layers-and-time`, which contains GitHub's `main`.
 
@@ -91,10 +91,15 @@ As of 2026-12-03. Work orders 004 (layers and time) and 006 (the opening page) a
   - Their notices are in the page's menu, `README.md`, the two generated data files and the two records, and must travel with the page.
 
 ## Next
-0. **Chad, back at the Mac: one line, then the integrator writes the Pre-Kameni order.**
+0. **Chad, back at the Mac: one line, then two answers, then the session for work order 007.**
    - **The line** (under Commands) pushes what waits, brings the Mac's `main` up to GitHub, and rebuilds `dev.html` in the main checkout. Each step was rehearsed without changing anything on 2026-12-03: the push is a fast-forward, the pull has nothing to reconcile, and the build tools are installed there.
    - **The `dev.html` in the main checkout is from 18 November, with no layers**, until that line rebuilds it. It may be what Chad opened on 2026-11-21 when the keys `9` and `K` seemed to do nothing. The one in `~/Developer/akrotiri-thera-004` is current. Since work order 006 the button that enters the world reads **Enter 1628 BCE**; keys do nothing before it is pressed.
-   - **The integrator's next piece of work: write the order for Pre-Kameni (D57)**, to be numbered 007. It changes terrain edits E7 and E4, so the town and every view are rebuilt and checked after it, and it runs before the plant order (005), or the plants are placed twice. Read `docs/terrain/README.md` (E4, E7, liberties T-L2 and T-L3), `tools/terrain/edits.json` and the checks of lanes T1 and T1c first. Work order 004's Part A found that E4 stops at 14.98 km³ because E7 fills the middle of the bay. Nothing is written yet.
+   - **Work order 007, Pre-Kameni and the ring, is written** (2026-12-03): `docs/tasks/007-pre-kameni-and-the-ring.md`. It passes the harness's lint. Nobody has started it.
+     - **What it does.** Part A measures, without changing the page, how much more of today's caldera can be land if the ring's shore, the dome's place and the dome's shape may all give way inside the checked claims. Part B builds the best candidate, rebuilds the town on the new ground and takes the views again. It changes edits E4, E5 and E7 only.
+     - **Why it may stop early.** Work order 004 won 0.9 km³ from 3.1 km² of bay. By that rate the 2.1 km³ still missing would take about 7 km² more, from a bay of 38 km² in which the dome alone covers 16. The order aims at 17.1 km³ and expects less.
+     - **A fact the order turns on.** The paper that gives the ring 17.1 km³ gives Pre-Kameni 3.0 km³ with it (T1b#42); the better-graded figure is 2.2 to 2.5 km³ (T1#13, T1b#40). So the dome may be moved or reshaped, but its volume does not go below 2.2 km³, and a larger ring does not come with a smaller dome.
+     - **Two answers it needs from Chad first (O29):** keep the dome at 2.4 km³ (the leaning), and rebuild the land only if Part A finds room for 15.5 km³ or more (the leaning; it is 14.98 today). "As written" settles both.
+     - **It runs before the plant order (005)**, or the plants are placed twice. Its session starts in a worktree of its own, after the push: the command is under Commands.
    - **Left open from work order 004, and not to be pressed:**
      - **Whether a change of layer ever freezes.** The 004 session timed rare single frames of 250 to 840 ms on 2026-11-21, at view 9, and did not find the cause. The 36 changes timed on 2026-12-02 showed none, which is too few to say they are gone. Chad was asked several times to watch a change and say "smooth" or "it froze", and has not answered. He is deliberately reporting nothing of what he sees ("Who looked", above), so **do not ask again**: look for it in what the testers of the public link send back, and in a reading on an iPad.
      - **A reading on an iPad or a phone.** Every time on record is one Mac's. The page has a **Stats** button in its menu on touch devices.
@@ -115,7 +120,7 @@ As of 2026-12-03. Work orders 004 (layers and time) and 006 (the opening page) a
        - **Almost every size, colour and month is grade C**: a living plant in today's climate, with its region named. Only a crop calendar from Akrotiri village in 1982–83 and one flowering record come from Thera. No source gives the spread of any tree or shrub, and nothing from the Bronze Age gives a straw height or the size of an olive, fig or grape. So the plants will be modern stand-ins with their gaps recorded as liberties.
        - Some cells in the report's month tables are guesses with no mark (the check's §8). They must be marked before a builder reads the tables.
      - **The three plant lanes are all in and checked, and the plant order is drafted:** `docs/tasks/005-plants-and-ground.md` (2026-11-21). It passes the harness's lint. Parts: the ground with its yearly greening and drying; the fields and the trees; the scrub; and, offered, the four painted plants for the Imagined layer. It builds only what the check of T3c passed, and it asks for a chooser page, Thera Plants 005.
-     - **Before its session starts:** Chad says yes or no to its leanings (O27). Pre-Kameni is decided (D57), and its order, not yet written, runs first, because it changes the land. The order must be on `main` in a worktree of its own: after `git pull` in the main checkout, `git worktree add ../akrotiri-thera-005 -b task/005-plants-and-ground main`, then start the session there as for 004 (Claude Fable 5.2, effort high).
+     - **Before its session starts:** Chad says yes or no to its leanings (O27). Pre-Kameni is decided (D57), and its order (007) runs first, because it changes the land. The order must be on `main` in a worktree of its own: after `git pull` in the main checkout, `git worktree add ../akrotiri-thera-005 -b task/005-plants-and-ground main`, then start the session there as for 004 (Claude Fable 5.2, effort high).
      - The research agent reported that the Write tool refused the report file and that it copied the file into place with a shell command. The file is where it was asked for and reads as a report; the integrator did not otherwise look into the refusal.
    - A second X1 report, from Neon, is also in (`docs/research/neon/X1_Neon.md`). It was compared with the adopted world clock (`docs/research/verification/X1_Neon.md`). They agree on what matters and the clock stays decided, but two points weaken the reason given for 1615 BCE (O15).
    - Art never places a plant on the island by itself: Theran art is grade B for Thera, and art from elsewhere is grade C (D26).
@@ -193,11 +198,14 @@ git log --oneline origin/main..HEAD
 # Optional tidying after the push. On 2026-12-03 every local branch but task/004-layers-and-time was contained in
 # GitHub's main, and the 003 worktree had nothing uncommitted. Ask the integrator for the exact commands and check again first.
 
-# To start the session for a work order, in a worktree of its own (here 005, once Pre-Kameni is done and O27 is answered):
+# To start the session for work order 007 (after the line above, and once O29 is answered). A worktree of its own:
 cd ~/Developer/akrotiri-thera-abyssal-garden
-git worktree add ../akrotiri-thera-005 -b task/005-plants-and-ground main
-cd ../akrotiri-thera-005
-claude --model claude-fable-5-2 --effort high -n "Thera 005 plants and ground" "You are the worker for work order 005. Read HANDOFF.md, LESSONS.md and AGENTS.md, then docs/tasks/005-plants-and-ground.md, and carry it out on this branch."
+git worktree add ../akrotiri-thera-007 -b task/007-pre-kameni-and-the-ring main
+cd ../akrotiri-thera-007 && (cd source && npm ci)
+claude --model claude-fable-5-2 --effort high -n "Thera 007 Pre-Kameni and the ring" "You are the worker for work order 007. Read HANDOFF.md, LESSONS.md and AGENTS.md, then docs/tasks/007-pre-kameni-and-the-ring.md, and carry it out on this branch."
+
+# Work order 005 (plants) starts the same way once 007 is merged and O27 is answered:
+#   git worktree add ../akrotiri-thera-005 -b task/005-plants-and-ground main
 ```
 
 ## Notes
