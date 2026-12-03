@@ -62,19 +62,19 @@
       "highestPointRemovedMetres": 120.6
     },
     "E4": {
-      "volumeAddedKm3": 14.98,
-      "volumeAddedAboveSeaKm3": 6.05,
-      "restoredLandKm2": 47.12,
+      "volumeAddedKm3": 15.59,
+      "volumeAddedAboveSeaKm3": 6.43,
+      "restoredLandKm2": 49.63,
       "highestRestoredPointMetres": 260,
       "allowedRangeKm3": [
         9.1,
         17.1
       ],
-      "rimCrestHighestMetres": 258.6,
+      "rimCrestHighestMetres": 256.7,
       "rimMaxMetres": 260,
-      "cellsHeldAtTheRimHeight": 495,
-      "wonFromTheBayKm2": 3.11,
-      "volumeOfThatKm3": 0.9
+      "cellsHeldAtTheRimHeight": 571,
+      "wonFromTheBayKm2": 5.62,
+      "volumeOfThatKm3": 1.6
     },
     "E6": {
       "channelWidthMetres": 280,
@@ -82,18 +82,78 @@
       "channelFloorKm2": 0.44
     },
     "E5": {
-      "bayKm2": 38.37,
+      "bayKm2": 35.86,
       "depthMetres": 5,
-      "volumeBetweenTodaysFloorAndBayFloorKm3": 9.28
+      "volumeBetweenTodaysFloorAndBayFloorKm3": 9.1,
+      "openWaterKm2": 20.6,
+      "onTheTheraSide": {
+        "bayEndsAt": [
+          1980,
+          -340
+        ],
+        "southOfTheLatitudeOfFiraKm": 0.96,
+        "northOfAthiniosKm": 2.44
+      },
+      "todaysCaldera": {
+        "km2": 67.69,
+        "northEdgeZ": -6180,
+        "southEdgeZ": 4780,
+        "middleZ": -700,
+        "middleLatitude": 36.4113,
+        "bayShareOfItsArea": 0.53,
+        "leastShareAllowed": 0.5,
+        "northOfTheMiddleKm2": 33.16,
+        "bayShareNorthOfTheMiddle": 0.96
+      }
     },
     "E7": {
       "volumeAboveBayFloorKm3": 2.4,
-      "formulaVolumeKm3": 2.395,
-      "summitMetres": 230.9,
-      "islandKm2": 16.31,
+      "formulaVolumeKm3": 2.263,
+      "summitMetres": 245,
+      "islandKm2": 15.26,
       "ventPositionsAsFractionOfTheDomeRadius": {
-        "1 km west of Fira": 1.24,
-        "2 km west of Fira": 0.79
+        "1 km west of Fira": 1.38,
+        "2 km west of Fira": 0.91
+      },
+      "shareOfTheBay": 0.426,
+      "firstVent": {
+        "stretchOnTheIslandMetresWestOfFira": [
+          1850,
+          2000
+        ],
+        "atMostThisFarInsideTheShoreMetres": 200
+      },
+      "todaysCrater": {
+        "deepestPointAt": [
+          -1980,
+          -4580
+        ],
+        "metresBelowTodaysSea": 395,
+        "onTheIsland": true,
+        "asFractionOfTheDomeRadius": 0.67
+      },
+      "narrowestWaterMetres": 407,
+      "waterAtLeastMetres": 400,
+      "narrowestWaterAt": {
+        "island": [
+          380,
+          -2660
+        ],
+        "shore": [
+          820,
+          -2740
+        ]
+      },
+      "narrowestWaterToE4sShoreMetres": 520,
+      "narrowestWaterByDirectionMetres": {
+        "N": 498,
+        "NE": 808,
+        "E": 407,
+        "SE": 606,
+        "S": 520,
+        "SW": 668,
+        "W": 707,
+        "NW": 469
       }
     },
     "E8": {
@@ -122,26 +182,26 @@
     }
   },
   "rockClassLandKm2": {
-    "0 undivided volcanic": 106.12,
+    "0 undivided volcanic": 108.62,
     "1 light-grey andesite": 7.8,
     "2 dark-grey andesite": 11.28,
-    "3 black glassy andesite": 16.31,
+    "3 black glassy andesite": 15.26,
     "4 phyllite and schist": 3.01,
     "5 marble": 3.45
   },
   "island": {
-    "landKm2In1628": 147.97,
+    "landKm2In1628": 149.43,
     "landKm2Today": 90.96,
     "highestPointMetres": 568.2
   },
   "data": {
-    "bytes": 55313,
-    "sha256": "e5334f34b80c91923727e62d49a5ed77baafdc0635d2f73a256651c33be9cd55",
+    "bytes": 55010,
+    "sha256": "e1929754ad13bfd6648d568ebdef9e6ff0fb9d24d798ffb73ff35e2ad166ba82",
     "heightUnitMetres": 0.25,
-    "fineCellsStored": 138240,
-    "maxErrorMetresOnLand": 3.88,
+    "fineCellsStored": 138256,
+    "maxErrorMetresOnLand": 3.45,
     "rmsErrorMetresOnLand": 0.35,
-    "maxErrorMetresUnderwater": 36.44,
+    "maxErrorMetresUnderwater": 32.63,
     "pageDecoderAgrees": true
   }
 }
