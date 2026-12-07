@@ -17,7 +17,7 @@ One file per task: `docs/tasks/NNN-slug.md`, numbered from 001. A work order is 
 
 | # | Order | Status |
 |---|---|---|
-| 007 | `007-pre-kameni-and-the-ring.md`: redraw the island in the bay with the ring's shore, so that the restored land comes nearer 17.1 km³ (Fable 5.2, effort high, D14, D57) | open, written 2026-12-03; its session started 2026-12-03. Its two limits are settled (D58). Runs before 005 |
+| 007 | `007-pre-kameni-and-the-ring.md`: redraw the island in the bay with the ring's shore, so that the restored land comes nearer 17.1 km³ (Fable 5.2, effort high, D14, D57) | carried out 2026-12-03 on its branch (15.59 km³); waits for the integrator's review and Chad's word to merge. Its two limits are settled (D58). Runs before 005 |
 | 006 | `006-opening-page.md`: the opening page as the entrance to a heritage site, in three looks (built by the integrator's session, an exception to D14; D53, D55) | merged and published 2026-11-21 |
 | 005 | `005-plants-and-ground.md`: what grew on Thera, through the year (Fable 5.2, effort high, D14, D39) | open, written 2026-11-21; not started. O27 is Chad's to settle first; waits for 007 |
 | 004 | `004-layers-and-time.md`: the three layers with their fade, a date the viewer can move, and more land in the ring (Fable 5.2, effort high, D14, D39, D41) | merged and published 2026-11-21, with 006; its choices decided 2026-12-02 (D56) |
