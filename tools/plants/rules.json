@@ -147,7 +147,7 @@
    "maquisFrom": 0.52
   },
   "wet": {
-   "claims": ["T3b correction 6"],
+   "claims": ["T3b#24a", "T3b correction 5"],
    "grade": "B",
    "liberty": "V-L13",
    "note": "Wet ground: a hollow at least 'hollowMetres' below the ground about it and under 'maxHeight' above the sea. Today's torrents and springs are carried back (B); the Potamos torrent is modern and is not built.",
@@ -293,7 +293,7 @@
    "plant": "pine",
    "level": 3,
    "form": "crown",
-   "claims": ["T3c_Claude#64", "T3c_Claude#65", "T3c_Claude#66", "T3c_Claude correction 3"],
+   "claims": ["T3c_Claude#64", "T3c_Claude#65", "T3c_Claude#66", "T3c_Claude correction 3", "T3b correction 6"],
    "liberties": ["V-L1", "V-L5"],
    "note": "Aleppo or Turkish pine (the charcoal fits the Turkish pine better): a conical to domed crown. Not the umbrella pine.",
    "height": [8, 16],
@@ -389,8 +389,8 @@
    "level": 2,
    "form": "tuft",
    "claims": ["T3c_Claude#212", "T3c_Claude#213", "T3c_Claude#215", "T3c_Claude#216", "T3c_Claude#217", "T3c_Claude correction 4"],
-   "liberties": ["V-L1", "V-L2", "V-L5"],
-   "height": [2.5, 5],
+   "liberties": ["V-L1", "V-L2", "V-L5", "V-L6"],
+   "height": [2, 3],
    "widthToHeight": 0.45,
    "lean": 0.12,
    "blades": 12,
@@ -404,7 +404,8 @@
     "grow": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     "tone": [1, 1, 0.85, 0.6, 0.35, 0.15, 0, 0, 0, 0, 0.25, 0.6],
     "accent": [0, 0, 0, 0, 0, 0, 0, 0.6, 1, 1, 0, 0]
-   }
+   },
+   "note": "The canes are drawn 2-3 m: the cell allows 2-8 m, but the one measured stand (Pisa, 286 cm at the season's end, with three times Thera's rain) is an upper bound for Thera (correction 4). Leaf colour and plume colour rest on weak cells (V-L6)."
   },
   "six-row-barley": {
    "plant": "six-row-barley",

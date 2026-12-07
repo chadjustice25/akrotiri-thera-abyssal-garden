@@ -130,7 +130,7 @@ const pShadow = device.createRenderPipeline({ layout: pl0, vertex: { module: mTe
 // the count the GPU kept itself. IND0 is the five draws with nothing in them, written afresh before every frame.
 // Like the town, each list has an opaque pipeline for when nothing is fading and one that may discard for a fade.
 const IND0 = new Uint32Array(28); PVERT.forEach((v, i) => { IND0[i * 4] = v; }); IND0[20] = IND0[24] = 6;
-const indPl = device.createBuffer({ size: 112, usage: BU.STORAGE | BU.INDIRECT | BU.COPY_DST | BU.COPY_SRC }), instPl = device.createBuffer({ size: (PBASE[4] + PCAP[4]) * 32, usage: BU.STORAGE });
+const indPl = device.createBuffer({ size: 112, usage: BU.STORAGE | BU.INDIRECT | BU.COPY_DST | BU.COPY_SRC }), instPl = device.createBuffer({ size: (PBASE[4] + PCAP[4]) * 32, usage: BU.STORAGE | BU.COPY_SRC });
 const bglPC = device.createBindGroupLayout({ entries: [0, 1].map((binding) => ({ binding, visibility: SS.COMPUTE, buffer: { type: 'storage' } })) });
 const bglPI = device.createBindGroupLayout({ entries: [{ binding: 0, visibility: SS.VERTEX, buffer: { type: 'read-only-storage' } }] });
 const bgPC = device.createBindGroup({ layout: bglPC, entries: [indPl, instPl].map((buffer, binding) => ({ binding, resource: { buffer } })) });
