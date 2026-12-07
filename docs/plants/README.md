@@ -133,11 +133,13 @@ The order says the documents win where they differ. They did here:
 
 A small panel in `dev.html` names each choice and the option in force (keys G, N and J). The chooser page, **Thera Plants 005**, has each choice defined, its options side by side with pictures, cost and drawback, a pick button and a note box: <https://claude.ai/artifact/2hvBcg1KaX7AXigdCRenvc> (private to Chad; artifact slug `0dcfaa27-1d54-4f69-aa17-34b9170c2e21`). Its source is `docs/plants/chooser.html`. Chad's picks and notes are stored with the page (collection `answers`, documents `cover`, `lean` and `trunks`); a session reads them with the artifact server's `db_list`.
 
-| Choice | Options | Built into the released page |
-|---|---|---|
-| 1. How thick the wild cover is | thin (about 12% under shrubs), open (30%), thick (60%) | open |
-| 2. How the ground looks in late May | as lowland Crete; two weeks ahead of Crete; four weeks ahead | two weeks ahead |
-| 3. A walker and a tree | walks through it; is stopped by its trunk | walks through it |
+| Choice | Options | Built into the released page | Chad picked (2026-12-07, UTC) |
+|---|---|---|---|
+| 1. How thick the wild cover is | thin (about 12% under shrubs), open (30%), thick (60%) | open | **open**, at 21:49 |
+| 2. How the ground looks in late May | as lowland Crete; two weeks ahead of Crete; four weeks ahead | two weeks ahead | **two weeks ahead of Crete**, at 21:49 |
+| 3. A walker and a tree | walks through it; is stopped by its trunk | walks through it | **walks through it**, at 21:50 |
+
+**Chad answered all three in the chooser on 2026-12-07 and left no note on any.** Each pick is the option already built into the released page, so the answers change nothing in the page: `index.html` is as it was at commit `6cd8342`. The session read the answers with `db_list` on the collection `answers`.
 
 "Is stopped by its trunk" works in `dev.html` only: the nearest trees are read back from the graphics card eight times a second, which allocates memory and so may not go into the released page (engine law 3). To release it the placing rule would have to be written a second time in JavaScript.
 
@@ -301,9 +303,9 @@ The heap after a forced collection, at view 9 on High, in bytes.
   - the development page's pictures taken while building: late May, January, February, April, August and September; on foot in a grove, a vineyard and the scrub; from the air over the fields, the scrub and Fira; a layer part-way through its fade; Found;
   - of the final views check (the released page as committed, 2026-12-07 20:48 UTC), views 1, 2, 4, 6 and 9. Views 5, 7 and 8 (the sea and the town's streets, where nothing is planted) it looked at in the check after Part B, and view 3 (the whole island) in the development page;
   - the ten pictures of the chooser, and one screenshot of the chooser page opened from a file.
-- **Chad has not seen any of it.** A views PASS proves the page rendered; it does not prove the picture is right.
+- **Chad answered the three choices in the chooser page**, which shows its ten pictures beside the options. Nothing records that he has looked at the released page or at the nine views. A views PASS proves the page rendered; it does not prove the picture is right.
 - **Not looked at by anyone:** the notice's new words as the menu shows them (the menu's first screen was looked at in a picture; the notice is below it, and its text was read in the source only); an iPad or a phone; the trunk stop in `dev.html` while walking (it was switched on and logged no error, and nobody walked into a tree).
-- **Not tried by anyone:** saving a pick in the chooser. The page's script ran without error when opened from a file, where it cannot save, and the artifact server's `db_list` read back the empty collection; the first pick Chad makes is the test of the saving.
+- **The chooser's saving works:** Chad's three picks were stored from his browser and read back by the session. The note box was left empty each time, so a note with text in it has not been saved by anyone.
 - The nine views of the released page are in the **Thera Views** artifact (<https://claude.ai/artifact/EAM2iAgZHr4toJ39qt9C9L>), and the choices in **Thera Plants 005**.
 
 ## 11. Known limits
