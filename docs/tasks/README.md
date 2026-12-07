@@ -17,9 +17,10 @@ One file per task: `docs/tasks/NNN-slug.md`, numbered from 001. A work order is 
 
 | # | Order | Status |
 |---|---|---|
+| 008 | `008-plant-data.md`: every plant's form and months in one file, copied from the checked tables (Gemini 4 Neon, high, by `agy`; D61) | open, written 2026-12-07. Then an independent check by a Claude agent. Runs before 005 |
 | 007 | `007-pre-kameni-and-the-ring.md`: redraw the island in the bay with the ring's shore, so that the restored land comes nearer 17.1 km³ (Fable 5.2, effort high, D14, D57) | carried out 2026-12-03: 15.59 km³, rounded dome (D58, D59). Checked by the integrator on 2026-12-06; **merged**, on `main` and on GitHub since Chad's push (reported 2026-12-07) |
 | 006 | `006-opening-page.md`: the opening page as the entrance to a heritage site, in three looks (built by the integrator's session, an exception to D14; D53, D55) | merged and published 2026-11-21 |
-| 005 | `005-plants-and-ground.md`: what grew on Thera, through the year (Fable 5.2, effort high, D14, D39) | open, written 2026-11-21; not started. Its leanings are settled (D60) and 007 is merged, so it can start. Which model does which part is with Chad (O30) |
+| 005 | `005-plants-and-ground.md`: what grew on Thera, through the year (Fable 5.2, effort high, D14, D39) | open, written 2026-11-21; not started. Its leanings are settled (D60). **Waits for 008 and its independent check** (D61) |
 | 004 | `004-layers-and-time.md`: the three layers with their fade, a date the viewer can move, and more land in the ring (Fable 5.2, effort high, D14, D39, D41) | merged and published 2026-11-21, with 006; its choices decided 2026-12-02 (D56) |
 | 003 | `003-measuring-spike.md`: measure the design for layers and time before it is built (Fable 5.2, effort high, D14, D39) | merged into `main` 2026-11-20 (`ea8cb18`) |
 | 002 | `002-town-of-akrotiri.md`: the town at Akrotiri from outside, and walking (Fable 5.2, D14) | merged into `main` 2026-11-18 (`54755e1`) |
