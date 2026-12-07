@@ -282,7 +282,7 @@ In every row the dome holds 2.40 km³, and the bay ends 0.96 km south of Fira's 
 - Not re-checked by the integrator: the development build's two prototypes (key `P`).
 
 ## Review
-Written by the integrator on 2026-12-06, before the land is published. To be completed when Chad has pushed it.
+Written by the integrator on 2026-12-06, before the land was published, and completed on 2026-12-07.
 
 - **Chad's choice:** A, the rounded dome that is built (D59). He answered the chooser on 2026-12-03 with "Yes, I did not realize it was such an easy answer"; the worker took that as A and said so to him, and he did not correct it.
 - **What Chad looked at:** the chooser's six pictures. Nobody is on record as having told him the nine views were on Thera Views, or as having heard that he looked at them. No reading on an iPad or a phone.
@@ -290,4 +290,4 @@ Written by the integrator on 2026-12-06, before the land is published. To be com
 - **Two things in the land rest on the worker's reading, not on a checked claim,** and are written down as liberties: how "at least the northern half" (T1c#26) is drawn, and the 400 m of water (D58).
 - **The chooser could not take an answer.** Chad had to come back to the terminal, and asked that future choosers take his answer in the page (`HANDOFF.md`, "Choosers").
 - **The integrator did not know the order had finished.** The worker reported to Chad in its own session on 2026-12-03, and on 2026-12-06 Chad and the integrator both took it to be still running (`LESSONS.md`).
-- **Merged into the integrator's branch on 2026-12-06** (`task/004-layers-and-time`); the push that publishes it is Chad's.
+- **Merged into the integrator's branch on 2026-12-06** (`task/004-layers-and-time`). **Published by Chad's push:** he reported it on 2026-12-07 ("Step 1 completed"), and GitHub's `main` read `9ca015d` that day, as did the Mac's `main`.

@@ -1,7 +1,7 @@
 # 005-plants-and-ground: what grew on Thera, through the year
 **Status:** open · **Branch:** `task/005-plants-and-ground`
 
-Written on 2026-11-21 by the integrator, when the last of the three plant lanes had been checked. Three questions about it are still open (O27): the order is written to their leanings, which are marked **(leaning)** below, and Chad may change them before he starts the session.
+Written on 2026-11-21 by the integrator, when the last of the three plant lanes had been checked. Three questions about it were open (O27), and the order is written to their leanings, marked **(leaning)** below. **Chad accepted all three as written on 2026-12-07 (D60)**, so each leaning below is a decision.
 
 ```harness-spec
 {
@@ -106,7 +106,7 @@ A fourth part is offered and may be left out: **Part D, the painted plants**, wh
 | D33 | What grows is built with its yearly cycle, and the date the viewer moves drives it |
 | D36 | The world opens in late May of 1628 BCE |
 | D42, D43, D46 | The work is for people at the real site, in a headset later, and is to be shown to the excavation's archaeologists. Everything a viewer sees must be fit for them to read |
-| O27 | **(leaning)** Which plants are built first, how thick the cover is, and whether the painted plants come now: "Choices for Chad" below |
+| D60 (was O27) | Which plants are built, the vines as low bushes, and the painted plants last: settled as written (Chad, 2026-12-07). How thick the cover is, how dry late May looks and whether a tree stops a walker: "Choices for Chad" below |
 
 ## Read first
 - `AGENTS.md`: the rulebook. Engine law 3 (no per-frame JavaScript allocations) is tested here.
