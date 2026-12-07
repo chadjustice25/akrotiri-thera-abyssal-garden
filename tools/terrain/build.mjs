@@ -10,6 +10,9 @@
 //                                                 It changes nothing about the island of 1628 BCE or its data.
 //   node tools/terrain/build.mjs --edits FILE --dump OUT   for tools/terrain/compare.mjs: builds from another edits file and
 //                                                 writes only OUT, the grid before and after packing. Nothing else is written.
+//                                                 With --measures it also prints what it measured for E4, E5 and E7.
+//   node tools/terrain/shore.mjs [--check]        prints the ring's shore on the bay and its rim crest, drawn by rule round
+//                                                 Pre-Kameni (E4.shoreRule, E7), for edits.json; --check compares them with it
 // The output is deterministic: the same inputs give the same bytes. --preview also writes shaded-relief PNGs to look at.
 // The record of every edit, its claims and its liberties is docs/terrain/README.md.
 import { createHash } from 'node:crypto';
@@ -239,6 +242,52 @@ const dome = new Uint8Array(N * N);
   report.edits.E7 = { volumeAboveBayFloorKm3: r3(vol * A / 1e9), formulaVolumeKm3: r3(Math.PI * a * b * p.heightMetres * p.exponent / (p.exponent + 2) / 1e9), summitMetres: r1(top), islandKm2: r2(area * A / 1e6),
     ventPositionsAsFractionOfTheDomeRadius: { '1 km west of Fira': vent[0], '2 km west of Fira': vent[1] } };
   if (top >= 260) { console.error('E7: the summit must stay below the 260 m rim (T1b correction 1)'); process.exit(1); }
+  const [vlo, vhi] = p.volumeRangeKm3 || [0, Infinity]; if (vol * A / 1e9 < vlo - 1e-6 || vol * A / 1e9 > vhi + 1e-6) { console.error(`E7: Pre-Kameni holds ${(vol * A / 1e9).toFixed(2)} km3, outside ${vlo}-${vhi} km3 (T1#13, T1b#40, T1b#42)`); process.exit(1); }
+}
+
+// ---------------------------------------------------------------- the bay and the island in it, measured (work order 007)
+// Open water all the way round the island; the island on the eruption's first vent and on today's crater; a bay that ends
+// where its sources put it on the Thera side and is still at least half of today's caldera. Each is printed, and the build
+// fails where edits.json sets a limit (an edits file from before work order 007 sets none of them, and still builds).
+// Water is measured from cell edge to cell edge.
+{
+  const edge = (m, next) => { const o = []; for (let k = 0; k < N * N; k++) if (m[k] && (next[k - 1] || next[k + 1] || next[k - N] || next[k + N])) o.push(k); return o; };
+  const notBay = Uint8Array.from(bay, (v) => (v ? 0 : 1)), notDome = Uint8Array.from(dome, (v) => (v ? 0 : 1)), island = edge(dome, notDome), shores = edge(notBay, bay);
+  // the nearest shore to every cell of the island's own shore, and of those the nearest that is E4's land
+  const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], by = Object.fromEntries(dirs.map((n) => [n, 1e9])); let narrow = 1e9, nd = 0, ns = 0, ring = 1e9;
+  for (const d of island) { const x = X(d), z = Z(d); let m = 1e18, mq = 0, mr = 1e18; for (const q of shores) { const v = (X(q) - x) ** 2 + (Z(q) - z) ** 2; if (v < m) { m = v; mq = q; } if (south[q] && v < mr) mr = v; }
+    const w = Math.sqrt(m) - CELL, n = dirs[Math.round(((Math.atan2(x - E.E7.centre[0], E.E7.centre[1] - z) * 180 / Math.PI + 360) % 360) / 45) % 8];
+    if (w < by[n]) by[n] = w; if (w < narrow) { narrow = w; nd = d; ns = mq; } ring = Math.min(ring, Math.sqrt(mr) - CELL); }
+  let open = 0; for (let k = 0; k < N * N; k++) if (bay[k] && h.d[k] <= 0) open++;
+  // the bay on the Thera side: its southernmost cell that touches Thera's surviving land (T1#19, T1#20)
+  let zEnd = -1e9, xEnd = 0; for (let k = 0; k < N * N; k++) if (bay[k] && X(k) > 0) for (const o of [-1, 1, -N, N]) { const q = k + o; if (!bay[q] && !M[q] && T.d[q] > 0.5 && Z(k) > zEnd) { zEnd = Z(k); xEnd = X(k); } }
+  // today's caldera (T1c#26): today's water and the Kameni islands, reached from the bay's seed and shut by the rim lines of
+  // E4 and E6, each carried on from both its ends to the nearest land of today so that it closes the gap it stands in
+  const toLand = (p) => { let b = 1e18, q = p; for (let k = 0; k < N * N; k++) if (T.d[k] > 0.5 && !inKameni[k]) { const v = (X(k) - p[0]) ** 2 + (Z(k) - p[1]) ** 2; if (v < b) { b = v; q = [X(k), Z(k)]; } } return q; };
+  const lines = [E.E4.southWestCrest, E.E6.saddle].map((l) => { const f = l.map((q) => [q[0], q[1]]); return [toLand(f[0]), ...f, toLand(f[f.length - 1])]; }), shut = new Uint8Array(N * N), cal = new Uint8Array(N * N);
+  for (let k = 0; k < N * N; k++) for (const l of lines) if (distPolyline(l, X(k), Z(k))[0] < CELL * 1.1) shut[k] = 1;
+  const seed = Math.round(g0.fi(E.E5.seed[1])) * N + Math.round(g0.fi(E.E5.seed[0])), stack = [seed]; cal[seed] = 1;
+  while (stack.length) { const k = stack.pop(), i = k % N, j = (k / N) | 0; if (i < 2 || j < 2 || i > N - 3 || j > N - 3) { console.error('today\'s caldera leaks to the open sea: E4 southWestCrest or E6 saddle does not close it'); process.exit(1); }
+    for (const o of [-1, 1, -N, N]) { const q = k + o; if (cal[q] || shut[q] || !(T.d[q] <= 0.5 || inKameni[q])) continue; cal[q] = 1; stack.push(q); } }
+  let ca = 0, zN = 1e9, zS = -1e9; for (let k = 0; k < N * N; k++) if (cal[k]) { ca++; zN = Math.min(zN, Z(k)); zS = Math.max(zS, Z(k)); }
+  const zMid = (zN + zS) / 2; let nh = 0, nhBay = 0, bayIn = 0, deep = -1;
+  for (let k = 0; k < N * N; k++) if (cal[k]) { if (bay[k]) bayIn++; if (Z(k) < zMid) { nh++; if (bay[k]) nhBay++; if (deep < 0 || T.d[k] < T.d[deep]) deep = k; } }
+  // the eruption's first vent, 1 to 2 km west of Fira (T1b#39): how much of that stretch is on the island, and how far inside its shore
+  const cellAt = (x, z) => Math.round(g0.fi(z)) * N + Math.round(g0.fi(x)), dIn = near(notDome), [w0, w1] = E.E7.ventWestOfFiraMetres, on = []; let inside = 0;
+  for (let w = w0; w <= w1; w += 50) { const k = cellAt(E.E7.fira[0] - w, E.E7.fira[1]); if (dome[k]) { on.push(w); inside = Math.max(inside, dIn[k] * CELL); } }
+  // the deepest point of today's caldera north of its middle: the eruption's crater, where Pre-Kameni "must have stood" (T1b#19)
+  const p = E.E7, az = p.longAxisAzimuthDegrees * Math.PI / 180, ax = Math.sin(az), az_ = -Math.cos(az), dx = X(deep) - p.centre[0], dz = Z(deep) - p.centre[1];
+  Object.assign(report.edits.E5, { openWaterKm2: r2(open * A / 1e6),
+    onTheTheraSide: { bayEndsAt: [xEnd, zEnd], southOfTheLatitudeOfFiraKm: r2((zEnd - p.fira[1]) / 1000), northOfAthiniosKm: E.E5.athinios ? r2((E.E5.athinios[1] - zEnd) / 1000) : null },
+    todaysCaldera: { km2: r2(ca * A / 1e6), northEdgeZ: zN, southEdgeZ: zS, middleZ: zMid, middleLatitude: r3(toLat(zMid) * 10) / 10, bayShareOfItsArea: r3(bayIn / ca), leastShareAllowed: E.E5.leastShareOfTodaysCaldera, northOfTheMiddleKm2: r2(nh * A / 1e6), bayShareNorthOfTheMiddle: r3(nhBay / nh) } });
+  Object.assign(report.edits.E7, { shareOfTheBay: r3(report.edits.E7.islandKm2 / report.edits.E5.bayKm2),
+    firstVent: { stretchOnTheIslandMetresWestOfFira: on.length ? [on[0], on[on.length - 1]] : null, atMostThisFarInsideTheShoreMetres: Math.round(inside) },
+    todaysCrater: { deepestPointAt: [X(deep), Z(deep)], metresBelowTodaysSea: Math.round(E.E1.seaLevelBelowPresent - T.d[deep]), onTheIsland: !!dome[deep], asFractionOfTheDomeRadius: r2(Math.hypot((dx * ax + dz * az_) / p.semiAxesMetres[0], (dx * -az_ + dz * ax) / p.semiAxesMetres[1])) },
+    narrowestWaterMetres: Math.round(narrow), waterAtLeastMetres: p.waterAtLeastMetres, narrowestWaterAt: { island: [X(nd), Z(nd)], shore: [X(ns), Z(ns)] }, narrowestWaterToE4sShoreMetres: Math.round(ring), narrowestWaterByDirectionMetres: Object.fromEntries(dirs.map((n) => [n, Math.round(by[n])])) });
+  if (narrow < p.waterAtLeastMetres) { console.error(`E7: only ${Math.round(narrow)} m of water between Pre-Kameni (${X(nd)}, ${Z(nd)}) and the shore at (${X(ns)}, ${Z(ns)}); at least ${p.waterAtLeastMetres} m is asked for`); process.exit(1); }
+  if (!on.length) { console.error('E7: no point 1 to 2 km west of Fira is on Pre-Kameni (T1b#39)'); process.exit(1); }
+  if (bayIn / ca < E.E5.leastShareOfTodaysCaldera) { console.error(`E5: the bay is ${(100 * bayIn / ca).toFixed(1)}% of today's caldera, under the ${100 * E.E5.leastShareOfTodaysCaldera}% that T1c#26 is read as asking for`); process.exit(1); }
+  if (E.E4.shoreRule && E.E4.shoreRule.northLimitZ < zMid - CELL / 2) { console.error(`E4: the shore rule lets land reach z ${E.E4.shoreRule.northLimitZ}, north of the middle of today's caldera (z ${zMid}; T1c#26)`); process.exit(1); }
 }
 
 // ---------------------------------------------------------------- E8: the terrace at Akrotiri
@@ -303,6 +352,7 @@ report.data = { bytes: enc.bytes.length, sha256: createHash('sha256').update(enc
 }
 if (DUMP) { // the model's heights (float32), the heights as packed (int32, in UNITs) and the rock classes, for compare.mjs
   writeFileSync(path.resolve(DUMP), Buffer.concat([Buffer.from(h.d.buffer), Buffer.from(enc.q.buffer), Buffer.from(rock.buffer)]));
+  if (process.argv.includes('--measures')) console.log(JSON.stringify({ E4: report.edits.E4, E5: report.edits.E5, E7: report.edits.E7 }, null, 1));
   console.log(`${DUMP}: E4 adds ${report.edits.E4.volumeAddedKm3} km3; ${enc.bytes.length} bytes of data`); process.exit(0);
 }
 const b64 = Buffer.from(enc.bytes).toString('base64');

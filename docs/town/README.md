@@ -236,6 +236,10 @@ The town's plan, its rules and its look in the layer the world opens in are as t
 
 One more thing moved, from Part A of the same order: the terrain was repacked, so the stored ground under the town differs from before by rounding (0.23 m rms over the terrace, 1.25 m at most on its slopes; `docs/terrain/README.md`, E4). `groundMetres` in the build report moved by 0.1 m for some masses. The houses are built on the stored ground when the page loads, so each stands that much higher or lower.
 
+## 7b. What work order 007 changed under the town (2026-12-03)
+
+Nothing in the town. Work order 007 redrew Pre-Kameni and the ring's shore on the bay, 6 km to the north (`docs/terrain/README.md`, E4, E5, E7). The model of the ground is the same at the Akrotiri terrace to the last digit. The terrain was repacked, so the stored ground there differs by rounding: 340 of the terrace's 679 cells, by 0.23 m rms and 1.25 m at most. `node tools/town/build.mjs` was run again on the new terrain and **wrote `source/src/town-data.js` byte for byte the same** (11,210 bytes, sha256 `da331cfa…`). In `docs/town/build-report.json` the ground under 33 masses is reported 0.1 or 0.2 m higher or lower, and the ground under Xeste 3 as 23.2 m (23.4 before; sourced: 23.1). The houses are built on the stored ground when the page loads, so each stands that much higher or lower than before.
+
 ## 8. Walking, and how it was tested
 
 The viewer swims, flies and walks (D12). Flying down onto land on purpose (`Q` or `X`, or flying forwards and downwards) puts the viewer on foot: the camera follows the ground, the terraces and the roofs at eye height, and anything higher than a step stops it. `E` or `Space` takes off. Walking out of one's depth becomes swimming, and a swimmer who touches bottom in the shallows walks out. In the air the houses are solid from every side: a wall stops the camera and a roof carries it. On a touch screen: fly down onto the ground to walk, and look well up while moving to take off.
