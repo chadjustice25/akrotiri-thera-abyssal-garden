@@ -151,7 +151,7 @@ Answer one question with numbers: **how much more of today's caldera can be land
   - The bay on the Thera side still reaches south of the latitude of Fira harbour, and still ends north of Athinios. Today the margins are 1.0 km and 2.4 km. State both for every candidate.
   - No new land covers a cliff that T1c#24 calls older than the eruption (the north, north-east and east walls).
   - T1c#26, as you read it.
-  - **Open water all the way round Pre-Kameni.** It was an island in a bay. State the narrowest water between the dome and any shore for every candidate (it is 709 m today, on the south). Do not let it fall below 400 m **(leaning)**: less than that and the bay reads as a moat.
+  - **Open water all the way round Pre-Kameni.** It was an island in a bay. State the narrowest water between the dome and any shore for every candidate (it is 709 m today, on the south: **wrong**, see the Result; the worker measured 186 m, off Skaros). Do not let it fall below 400 m **(leaning)**: less than that and the bay reads as a moat.
   - Edits E0 to E3, E6, E8 and E9 are not touched. The channel to the sea (E6) keeps its course.
   - The bay's depth stays 5 m.
 - **Take no outline from a picture.** The source's own maps of its two reconstructions (Karátson et al. 2020, Fig. 10) would settle the shore, but a coordinate read by eye off a figure is not data (`LESSONS.md`, work order 002), and the figure's licence has not been checked. Do not trace it and do not type numbers off it. If you think tracing it by rule is what this needs, say so in the Result: it would be a research task with its own check.
@@ -231,7 +231,63 @@ If a part cannot be done inside its limits, **stop and report** instead of worki
 - A cliff form for the restored southern wall (noted by work order 001; its own order).
 
 ## Result
-(To be filled in by the worker's report and the integrator.)
+Carried out on 2026-12-03 by the worker's session (Claude Fable 5.2, effort high) in `~/Developer/akrotiri-thera-007`, on `task/007-pre-kameni-and-the-ring`. What follows is the worker's report, then what the integrator checked on 2026-12-06.
+
+**Part A** is commit `5469699` (`docs/terrain/README.md` only). It measured five candidates:
+
+| | 0. Before | 1. Dome moved, shore by rule | **2. Same profile, 245 m (built)** | 3. Flatter top | 4. Table |
+|---|--:|--:|--:|--:|--:|
+| E4 adds, km³ | 14.98 | 15.36 | **15.59** | 15.78 | 15.98 |
+| Restored land, km² | 47.12 | 48.71 | 49.63 | 50.45 | 51.48 |
+| Highest restored point, m | 260 | 260 | 260 | 260 | 260 |
+| Bay with island, km² | 38.37 | 36.78 | 35.86 | 35.03 | 34.00 |
+| Bay as share of today's caldera | 56.7% | 54.3% | 53.0% | 51.8% | 50.2% |
+| Open water, km² | 22.06 | 20.60 | 20.60 | 21.26 | 21.27 |
+| Narrowest water round the dome, m | 186 | 400 | 407 | 416 | 426 |
+| Dome summit, m | 230.9 | 231.4 | 245.0 | 246.8 | 250.1 |
+| Dome area, km² | 16.31 | 16.17 | 15.26 | 13.77 | 12.73 |
+
+In every row the dome holds 2.40 km³, and the bay ends 0.96 km south of Fira's latitude and 2.44 km north of Athinios.
+
+**Part B** is commit `fde7b9b`. It builds row 2:
+- **Pre-Kameni:** moved 450 m north-north-west, 1 km² smaller, 245 m high (231 before), same profile and volume.
+- **Shore:** drawn by rule round the dome's south end, no further north than the middle of today's caldera. A new tool, `tools/terrain/shore.mjs`, draws it and checks that `tools/terrain/edits.json` holds what the rule draws.
+- **Guards added:** the build fails on a dome outside 2.2–3.0 km³ or on water under 400 m, as ordered. The worker added two the order did not ask for: no point 1–2 km west of Fira on the island, and a bay under half of today's caldera.
+- **Nothing else moved:** `compare.mjs` exits 0, and the build writes the same `terrain-data.js` twice.
+- **Town:** `source/src/town-data.js` is byte-identical. Its report shows ground heights moved by 0.2 m at most, from repacking.
+- **Page:** 404 bytes smaller than before, by the worker's count.
+- **Checks:** the gate passes. The views check passes with all nine views at 60 fps and 100% resolution, the same as before.
+- **Development build:** it builds, and work order 003's two prototypes run with key `P`.
+- **Viewpoint 2** was left looking at bare ground behind the new rim, so the worker moved it onto the new rim under the order's rule (same subject and name). Viewpoints 3, 4 and 5 are unchanged.
+- **Liberties whose wording changed** (`docs/terrain/README.md`): T-L2 (the rule that draws the shore round Pre-Kameni), T-L3 (the shore's middle moved north, and how T1c#26 is read), T-L5 (the island's place, its height of 245 m, and the 400 m of water as a choice).
+- **Who looked (the worker's words):** Claude (Fable 5.2) looked at views 2–5 before and after, at view 3 in Found, and at the candidate pictures. The nine views are on Thera Views.
+
+**What the worker found that the order did not expect:**
+- **The order's "709 m" was wrong.** The old land had only 186 m of water, off the Skaros headland, so it already broke the 400 m limit, and every candidate had to move the dome. How the order's writer (the integrator) got 709 m is not recorded.
+- **17.1 km³ is not reachable inside the order's limits.** The land stops near 16.0 km³. The worker read T1c#26 as "no new land north of the middle of today's caldera, and the bay stays at least half of it". That reading is the worker's, and it is written down as part of liberty T-L3.
+- **The first vent is met only narrowly.** The island now covers just the stretch from 1.85 to 2.0 km west of Fira (from 1.45 km before). That is the price of the 400 m of water at Skaros.
+- **The build does not run the shore check itself.** After a change to the dome or the rule, run `node tools/terrain/shore.mjs --check`.
+
+**The one choice, the dome's profile.** The worker published a chooser, Thera Pre-Kameni 007 (<https://claude.ai/artifact/GfojK5BgCb2DU8miDAHPWQ>): A, rounded as before (built, 15.59 km³); B, a flatter top with a shoulder (15.78 km³, with a new liberty about the shape); C, a table (15.98 km³, which the worker judged no longer a "low dome"). Chad chose A (D59).
+
+**What the integrator checked on 2026-12-06**, in the worker's folder at `fde7b9b`, on this Mac:
+- Part A's commit lists `docs/terrain/README.md` and nothing else.
+- `node tools/terrain/build.mjs --dump` twice gave the same grid; the full build left `terrain-data.js` and `build-report.json` as committed. It reports 15.59 km³ added, a dome of 2.40 km³ with its summit at 245 m, 407 m of water at the narrowest, and a bay of 35.86 km².
+- `node tools/terrain/compare.mjs` against the land of `main` exits 0. Outside E4's land, the island and the bay floor beside the shore, the model is the same in every cell; as packed, other land differs by 0.45 m (rms) and 6.25 m at most, and the terrace under the town by 0.23 m (rms) and 1.25 m at most, which is the packing re-rounding.
+- `node tools/terrain/shore.mjs --check` passes. `node tools/town/build.mjs` changes nothing.
+- `checks/build.sh` passes. The page is 180,717 bytes by `wc -c` (181,122 before: 405 fewer).
+- `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` passes: nine views at 60 fps and 100% resolution, GPU time 4.3 to 12.3 ms.
+- **Looked at, by the integrator (Claude Fable 5.2):** views 2 and 3 of that run. The dark dome stands in pale water with land all round the bay; from high in the south (view 3) the dome fills most of the bay, and the water on its far side is hidden behind it.
+- **Brought up to date by the integrator:** `docs/spike/island-report.json`, which the order kept the worker out of (regenerated with `node tools/terrain/build.mjs --second`; the stand-in island's file was already current), and the three liberties in `docs/HISTORICAL_STANDARD.md` §6.
+- Not re-checked by the integrator: the development build's two prototypes (key `P`).
 
 ## Review
-(To be filled in after Chad has looked.)
+Written by the integrator on 2026-12-06, before the land is published. To be completed when Chad has pushed it.
+
+- **Chad's choice:** A, the rounded dome that is built (D59). He answered the chooser on 2026-12-03 with "Yes, I did not realize it was such an easy answer"; the worker took that as A and said so to him, and he did not correct it.
+- **What Chad looked at:** the chooser's six pictures. Nobody is on record as having told him the nine views were on Thera Views, or as having heard that he looked at them. No reading on an iPad or a phone.
+- **The order's aim was not reached and cannot be inside its limits:** 15.59 km³ of a preferred 17.1. The record says so (`docs/terrain/README.md`), and names what would change it: tracing the source's own map (Karátson et al. 2020, Fig. 10B), a research task with its own check.
+- **Two things in the land rest on the worker's reading, not on a checked claim,** and are written down as liberties: how "at least the northern half" (T1c#26) is drawn, and the 400 m of water (D58).
+- **The chooser could not take an answer.** Chad had to come back to the terminal, and asked that future choosers take his answer in the page (`HANDOFF.md`, "Choosers").
+- **The integrator did not know the order had finished.** The worker reported to Chad in its own session on 2026-12-03, and on 2026-12-06 Chad and the integrator both took it to be still running (`LESSONS.md`).
+- **Merged into the integrator's branch on 2026-12-06** (`task/004-layers-and-time`); the push that publishes it is Chad's.

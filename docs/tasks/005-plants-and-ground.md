@@ -198,6 +198,8 @@ As in work order 004: one camera, read by every pass; flat-screen effects named 
 ### Choices for Chad: one small chooser, not a gallery
 In `dev.html`, a small panel names each choice and the option in force. Publish one page to a new private artifact named **Thera Plants 005**: each choice defined in one sentence, its options side by side, the cost and the drawback beside each, and your recommendation. Twelve pictures at most. Build your recommendation into the released page.
 
+**The page takes Chad's answer** (his words of 2026-12-03, after work order 007's chooser: "it needs to be able to interact with you for my answers"). Give each option a pick button and each choice a box for a note, keep what he picks with the page so that a session can read it back (the artifact server's stored data: read its `describe_capabilities` for `db` before writing the page), and show on the page what he picked and when. A session on the Mac is not woken by the page: say in your report that he tells the session "I answered", and then read his answer from the page, not from the terminal.
+
 1. **How thick the cover is.** No source gives a density. The analogues range from under 15% shrub cover (Marathon) to 60–100% total cover (Antikythera). Offer three.
 2. **How the ground looks in late May**, the opening day: how dry and how gold.
 3. **A viewer and a tree:** walk through it, or be stopped by its trunk.
