@@ -58,8 +58,8 @@ const tSky = tex(SKYW, SKYH, HDR, RT);
 const TMM = log2(TMAPN) + 1, tTownSh = tex(TSH, TSH, 'depth16unorm', RT), tTown = tex(TMAPN, TMAPN, 'rgba8unorm', RT | TU.COPY_DST, TMM), tTown2 = tex(TMAPN, TMAPN, 'rgba8unorm', RT | TU.COPY_DST, TMM);
 
 // the per-frame block (struct G in shaders.js): one for the scene, one each for drawing the island's and the town's shadow map
-const UB = new Float32Array(92), UBS = new Float32Array(92), UBT = new Float32Array(92);
-const ubo = device.createBuffer({ size: 368, usage: BU.UNIFORM | BU.COPY_DST }), uboS = device.createBuffer({ size: 368, usage: BU.UNIFORM | BU.COPY_DST }), uboT = device.createBuffer({ size: 368, usage: BU.UNIFORM | BU.COPY_DST });
+const UB = new Float32Array(96), UBS = new Float32Array(96), UBT = new Float32Array(96);
+const ubo = device.createBuffer({ size: 384, usage: BU.UNIFORM | BU.COPY_DST }), uboS = device.createBuffer({ size: 384, usage: BU.UNIFORM | BU.COPY_DST }), uboT = device.createBuffer({ size: 384, usage: BU.UNIFORM | BU.COPY_DST });
 // the table of the town's buildings (struct TB): a row each, its layer, its turn in the wave, the first and last year it stands for
 const TBU = new Float32Array(2048), uboTab = device.createBuffer({ size: 8192, usage: BU.UNIFORM | BU.COPY_DST });
 const WT = new Float32Array(4), uboW = device.createBuffer({ size: 16, usage: BU.UNIFORM | BU.COPY_DST });
@@ -415,6 +415,21 @@ function rings(out, n, sea) {
   for (let l = l0, k = 0; l < n; l++, k += 4) { const s = 2 ** l; out[k] = floor(F[CX] / (2 * s)) * 2 * s; out[k + 1] = floor(F[CZ] / (2 * s)) * 2 * s; out[k + 2] = s; out[k + 3] = l; }
   return n - l0;
 }
+// ---------------------------------------------------------------- the year of the ground
+// What the grasses and annual herbs look like on day d of the year (counted from the spring equinox), into UB[92..95]:
+// how green, how much of the soil they hide, how much is in flower, how grey the dry ones have gone. The keys are the
+// phases of the lowland Cretan year (PLANT.gk, five numbers a key; tools/plants/rules.json has the claim behind each).
+// LEAN is how far that curve is leaned drier for Thera (a liberty, V-L3): the dry season comes that many days sooner
+// and its cover is thinner. It is one of Chad's three choices (docs/plants/README.md).
+let LEAN = PLANT.leanAt;
+function season(d) {
+  const k = PLANT.gk, n = k.length, l = PLANT.gl, o = PLANT.lean[LEAN], dd = d > 290 ? d - 365 : d;
+  const w = sstep(l[0] - 365, l[1], dd) * (1 - sstep(l[2], l[3], dd)), ds = (d + o[0] * w) % 365;
+  let i = n - 5; for (let j = 0; j < n; j += 5) if (k[j] <= ds) i = j;
+  const j = (i + 5) % n, span = (k[j] - k[i] + 365) % 365, t = sstep(0, 1, ((ds - k[i] + 365) % 365) / span);
+  for (let c = 1; c < 5; c++) UB[91 + c] = mix(k[i + c], k[j + c], t);
+  UB[93] *= 1 - (1 - o[1]) * (1 - UB[92]) * w;
+}
 function render() {
   // camera basis (right vector is horizontal)
   const cx = F[CX], cy = F[CY], cz = F[CZ], pitch = F[PIT], yaw = F[YAW];
@@ -432,6 +447,7 @@ function render() {
   m[44] = fx; m[45] = fy; m[46] = fz; m[47] = NEAR;
   m[57] = RAYS; m[58] = show; m[59] = F[HSEA];
   m[80] = F[LAY]; m[81] = F[YEAR]; m[82] = F[DAY]; m[83] = WAVE; m[84] = TONE[0]; m[85] = TONE[1]; m[86] = TONE[2]; m[87] = fading; m[88] = TONEB[0]; m[89] = TONEB[1]; m[90] = TONEB[2];
+  season(F[DAY]);
   const moved = shadowAt !== F[HOUR] || shDay !== F[DAY];
   if (moved) { setSun(); Q.writeBuffer(uboS, 0, UBS); shadowAt = F[HOUR]; shDay = F[DAY]; }
   // the town's shadow map is drawn again while its owners change: when the sun moves, and on every frame of a fade

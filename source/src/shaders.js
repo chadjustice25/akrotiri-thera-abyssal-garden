@@ -131,8 +131,10 @@ const WK = array<vec3f, 10>(vec3f(1., 2., 1.), vec3f(-2., 1., .9), vec3f(3., 1.,
 // SHOWN BY (docs/layers/README.md): the layer (0 Found, 1 Inferred, 2 Imagined, moving smoothly during a change), the
 // year BCE, the day of the year counted from the spring equinox, and w: how sharply a change of layer spreads as a wave;
 // pt = the plain tone of the land where its colour has no source (w: 1 for the frames of a fade); pb = the plain tone of buildings.
+// a colour from the data, as WGSL
+const v3 = (c) => `vec3f(${c})`;
 const S_G = /*wgsl*/`
-struct G { vp: mat4x4f, sm: mat4x4f, cam: vec4f, right: vec4f, up: vec4f, fwd: vec4f, sun: vec4f, res: vec4f, mis: vec4f, sunc: vec4f, tm: mat4x4f, ly: vec4f, pt: vec4f, pb: vec4f };
+struct G { vp: mat4x4f, sm: mat4x4f, cam: vec4f, right: vec4f, up: vec4f, fwd: vec4f, sun: vec4f, res: vec4f, mis: vec4f, sunc: vec4f, tm: mat4x4f, ly: vec4f, pt: vec4f, pb: vec4f, se: vec4f };
 const TAU = 6.2831853;
 const LOW = ${LV > 1};
 const DOM = ${DOM}.;
@@ -503,12 +505,26 @@ fn tri(p: vec3f, n: vec3f, s: f32) -> TP {
   rk = mix(rk, mix(vec3f(.21, .23, .20), vec3f(.33, .28, .21), big) * fol, gw.a * (1. - nt.a));
   rk = mix(rk, vec3f(.47, .46, .43) * (.85 + .3 * B.c), gw.a * nt.a);
   rk *= .68 + .62 * hd;
-  // loose ground on gentle slopes; bare, because plants come in a later work order
-  var earth = mix(vec3f(.19, .145, .095), vec3f(.265, .215, .15), big2);
-  earth = mix(earth, vec3f(.24, .12, .075), ss(.52, .7, big) * .6);         // rusty scoria soil
-  earth = mix(earth, vec3f(.095, .088, .085), ss(.56, .74, big3) * .6);     // dark cinder and lava rubble
+  // Loose ground on gentle slopes: thin, sandy and dark over dark lava, red where the older tuff shows through it
+  // (T3b#14a, T3b#44c; the texture is sourced, every colour is a liberty, T-L8 and V-L1)
+  var earth = mix(${v3(PLANT.soil[0])}, ${v3(PLANT.soil[1])}, big2);
+  earth = mix(earth, ${v3(PLANT.soil[2])}, ss(.52, .7, big) * ${PLANT.soilMix[0]});
+  earth = mix(earth, ${v3(PLANT.soil[3])}, ss(.56, .74, big3) * ${PLANT.soilMix[1]});
   earth = mix(earth, rk, .3 * gw.a * nt.a + .25 * gw.r) * (.76 + .48 * B.h);
-  var alb = mix(rk, earth, ss(.42, .2, slope + (C.h - .5) * .1 * fk) * (1. - .92 * gw.b));
+  // steep ground is bare rock, and high ground sooner (T3b#14a, grade B: "bare rock faces or poorly developed soils")
+  let stp = mix(${PLANT.bare[0]}, ${PLANT.bare[1]}, ss(${PLANT.bare[2]}., ${PLANT.bare[3]}., y));
+  let soil = ss(stp + .11, stp - .11, slope + (C.h - .5) * .1 * fk) * (1. - .92 * gw.b);
+  // Grasses and annual herbs, the ground's own year (g.se: how green, how much of the soil they hide, how much is in
+  // flower, how grey the dry ones have gone). The curve is lowland Crete's, leaned drier (T3c_Claude#222-228, grade C; V-L2, V-L3).
+  let tuf = sat((B.h * .5 + C.h * .5 - .5) * 2.6 + .5);
+  // (the cover is never whole: thin soil shows between the tufts, more where the soil is poorer and towards the bare rock)
+  let cov = g.se.y * sat(.2 + .8 * A.h + .6 * big2 - .6 * ss(stp - .22, stp, slope));
+  let hm = mix(cov * .9, sat((cov - tuf) * 3. + .5), fk * .8) * ss(1.5, 5., y);
+  var herb = mix(mix(${v3(PLANT.gc[1])}, ${v3(PLANT.gc[2])}, sat(g.se.w + (big - .5) * .7)), ${v3(PLANT.gc[0])}, ss(0., 1., g.se.x * 1.6 - .6 * big3)) * (.62 + .76 * tuf);
+  // (in flower: the annuals' share only, faint, because the yellow of a Cretan April is a broom that Thera has not got: V-L4)
+  herb = mix(herb, ${v3(PLANT.gc[3])}, g.se.z * ${PLANT.gb} * (.4 + 1.6 * ss(.56, .74, C.h) * fk));
+  earth = mix(earth, herb, hm);
+  var alb = mix(rk, earth, soil);
   // the shore: dark sand and shingle, wet at the water's edge
   alb = mix(alb, mix(vec3f(.15, .145, .135), rk, gw.b) * (.6 + .8 * C.h), ss(3.4, .9, y + (B.h - .5) * 2.4) * ss(.5, .2, slope));
   let wet = ss(.8, -.1, y);

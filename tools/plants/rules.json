@@ -1,0 +1,57 @@
+{
+  "about": "Every rule and every dial by which the ground and the plants of Thera in 1628 BCE are drawn (work order 005). tools/plants/plants.json holds what is known of each plant, cell by cell, and is never changed here; this file says what is made of it. Each entry carries its claim (lane#row, as corrected in docs/research/verification/) or the number of the liberty it takes (V-L…, listed with their reasons in docs/plants/README.md). node tools/plants/build.mjs reads both files, refuses a number that rests on an empty cell of plants.json or on an unmarked weak one, and writes source/src/plants-data.js. A later research result changes a number here, not the engine. Days are days of the year; 'on' is month-day; a height is metres above the sea of 1628 BCE; a colour is linear red, green, blue from 0 to 1.",
+  "liberties": {
+    "V-L1": "The colours of the soil, of dry and green herbs and of every plant: no source gives a colour as a number (the ground's colours also stand under T-L8).",
+    "V-L2": "How a described phase of the year becomes a number (how green, how much cover, how much in flower) and the day on which it stands.",
+    "V-L3": "The Cretan curve of the ground is leaned drier for Thera: its dry season starts earlier and its dry cover is thinner, by the dial 'lean'.",
+    "V-L4": "The strength of the spring yellow: the annuals' share only, drawn faint."
+  },
+  "choices": {
+    "about": "The three choices that are Chad's (docs/plants/README.md, and the chooser page). 'built' is the option the released page uses; the development page can show the others.",
+    "lean": { "name": "How dry the ground is in late May", "liberty": "V-L3", "built": 1, "options": [
+      { "name": "As lowland Crete", "leadDays": 0, "dryCover": 1 },
+      { "name": "Two weeks ahead of Crete", "leadDays": 14, "dryCover": 0.78 },
+      { "name": "Four weeks ahead of Crete", "leadDays": 28, "dryCover": 0.55 } ] }
+  },
+  "ground": {
+    "soil": {
+      "claims": ["T3b#14a", "T3b#44c", "T3b correction 2"],
+      "liberty": "V-L1",
+      "note": "Thin, sandy and dark over dark lava, with the red Cape Riva ignimbrite showing beneath (texture and thinness are sourced; no colour is). Three tones mixed by soft noise: the dark sand, a paler sand, and red where the tuff shows.",
+      "dark": [0.108, 0.088, 0.07], "pale": [0.19, 0.158, 0.118], "red": [0.2, 0.108, 0.07], "redShare": 0.4, "cinder": [0.066, 0.062, 0.06], "cinderShare": 0.5
+    },
+    "bareRock": {
+      "claims": ["T3b#14a", "T3b correction 2"],
+      "grade": "B",
+      "note": "Steep high slopes were bare rock or poorly developed soils (Davidson 1978, through Sarpaki 1987). The soil ends at a steepness (1 - the upward part of the ground's normal) that falls with height: from 'steepLow' at 'lowMetres' to 'steepHigh' at 'highMetres'. The numbers are dials, not measurements.",
+      "steepLow": 0.31, "steepHigh": 0.15, "lowMetres": 180, "highMetres": 520
+    },
+    "herbs": {
+      "claims": ["T3c_Claude#222", "T3c_Claude#223", "T3c_Claude#224", "T3c_Claude#225", "T3c_Claude#226", "T3c_Claude#227", "T3c_Claude#228", "T3c_Claude correction 8"],
+      "grade": "C",
+      "region": "lowland south-west Crete (Bergmeier and Matthäs); Thera is drier",
+      "liberties": ["V-L1", "V-L2", "V-L3", "V-L4"],
+      "note": "Grasses and annual herbs, drawn as the ground's own colour. Each key is one phase of the Cretan curve: 'cell' names the month of plants.json 'ground' that it rests on. green: how much of the herb layer is green; cover: how much of the soil it hides; bloom: how much is in flower; grey: how far the dry herbs have gone from yellow-brown to grey-brown. The April yellow of Crete is mainly a broom that is not attested on Thera (correction 8), so the bloom is drawn faint ('bloomStrength') and never as a yellow hillside.",
+      "green": [0.085, 0.135, 0.05], "straw": [0.3, 0.235, 0.125], "greyBrown": [0.19, 0.17, 0.14], "bloom": [0.5, 0.42, 0.1], "bloomStrength": 0.22,
+      "leanFrom": "03-15", "leanFull": "04-20", "leanHold": "09-15", "leanTo": "10-20",
+      "keys": [
+        { "on": "01-15", "cell": "jan", "green": 1, "cover": 1, "bloom": 0, "grey": 0 },
+        { "on": "02-15", "cell": "feb", "green": 1, "cover": 1, "bloom": 0.25, "grey": 0 },
+        { "on": "03-15", "cell": "mar", "green": 1, "cover": 1, "bloom": 0.55, "grey": 0 },
+        { "on": "04-05", "cell": "apr", "green": 0.95, "cover": 1, "bloom": 1, "grey": 0 },
+        { "on": "04-20", "cell": "apr", "green": 0.88, "cover": 1, "bloom": 1, "grey": 0 },
+        { "on": "04-30", "cell": "apr", "green": 0.68, "cover": 0.96, "bloom": 0.4, "grey": 0 },
+        { "on": "05-08", "cell": "may", "green": 0.4, "cover": 0.92, "bloom": 0.12, "grey": 0 },
+        { "on": "05-18", "cell": "may", "green": 0.08, "cover": 0.88, "bloom": 0, "grey": 0 },
+        { "on": "06-15", "cell": "jun", "green": 0, "cover": 0.82, "bloom": 0, "grey": 0.15 },
+        { "on": "07-15", "cell": "jul", "green": 0, "cover": 0.74, "bloom": 0, "grey": 0.55 },
+        { "on": "08-15", "cell": "aug", "green": 0, "cover": 0.66, "bloom": 0, "grey": 1 },
+        { "on": "09-15", "cell": "sep", "green": 0, "cover": 0.6, "bloom": 0, "grey": 1 },
+        { "on": "10-20", "cell": "oct", "green": 0, "cover": 0.55, "bloom": 0, "grey": 1 },
+        { "on": "11-08", "cell": "nov", "green": 0.4, "cover": 0.6, "bloom": 0, "grey": 0.8 },
+        { "on": "11-25", "cell": "nov", "green": 0.75, "cover": 0.8, "bloom": 0, "grey": 0.4 },
+        { "on": "12-15", "cell": "dec", "green": 1, "cover": 1, "bloom": 0, "grey": 0 }
+      ]
+    }
+  }
+}
