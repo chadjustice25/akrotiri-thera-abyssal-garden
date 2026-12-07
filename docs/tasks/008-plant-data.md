@@ -191,7 +191,34 @@ If a part cannot be done inside these rules, **stop and say so in your notes** i
 - Checking the report against its sources again: that is done (`docs/research/verification/T3c_Claude.md`).
 
 ## Result
-(To be filled in by the integrator from the worker's notes.)
+Carried out on 2026-12-07.
+
+- **Who wrote the file:** Gemini 4 Neon at high effort, started by the integrator with Google's `agy` tool (`--mode accept-edits`: it could write files and run no command), from 08:57 to 09:20 UTC. It read the order, the check, the report's Sections 1 to 5 and the checking tool, and wrote `tools/plants/plants.json` and `tools/plants/NOTES.md`. The integrator committed them (`0009c13`).
+- **What it wrote:** 41 plants of 41, the ground, 11 things that must not appear and 5 rows left out. 732 cells: 479 sourced, 82 inferred, 21 weak, 150 empty. Its notes list every choice between two readings, five disagreements the check leaves open, and six places where this order was unclear.
+- **The shape check:** `node tools/plants/check.mjs` passed on the file as written.
+- **The page did not change:** the branch differs from the integrator's by the two files only, and `checks/build.sh` passes on the integrator's branch. (The gate could not run in the worker's folder, where the build tools were not installed.)
+- **What it cost:** 9 points of the week's Gemini limit and 36 points of the five-hour limit on Chad's account.
+- **The independent check** (`docs/research/verification/008-plant-data.md`, a Claude agent on Opus, about nine minutes): all 744 cells compared (the 732 and the ground's 12). 736 agreed. 3 errors touching 6 cells, 4 minor findings, 8 questions. No cell held a fact from outside the two documents. All 23 corrections of the T3c check were applied and sat under the right plant.
+  - **The errors:** the vine's height took the 35 m of a wild stem climbing over trees as the plant's size (it is 1–3 m, pruned); four of einkorn's months were marked sourced though they are an analogy with wheat; the lentil had a lower bound its source does not give.
+- **After the check:** the integrator applied its 18 corrections and settled its questions (the check's §7), committed on this branch (`e7da598`), and merged the branch into the integrator's. The file now holds 470 sourced cells, 90 inferred, 21 weak and 151 empty.
 
 ## Review
-(To be filled in after the independent check.)
+Written by the integrator on 2026-12-07.
+
+- **The trial worked.** A model from another maker, given a tight order and a tool that checks the shape, copied 744 cells in 23 minutes with 8 that needed a fix, added nothing of its own, and wrote notes that made the check quick. The one error that would have shown in the world is the vine at 35 m.
+- **The check was needed, as law 6 says.** The file passed its shape check with those errors in it.
+- **This order was unclear in six places**, by the worker's own list, and the check found a seventh. Settled for any later data order:
+  - **Q1, a main range with a larger "up to" beside it:** `min` and `max` hold the main range, and the larger figure stays in the text. Chickpea is 20–60 cm (it was 20–100); white lily already followed this.
+  - **Q2, the pea's height:** marked `weak`. The 2 m is a UK horticultural record, which the report grades "wrong climate" and the check did not open.
+  - **Q3, the almond's March bloom:** marked `inferred`. After correction 9 nothing checked dates it.
+  - **Q4, bitter vetch's flower:** left empty (`none`). The check gives it class (c), and nothing is built from a class (c) cell (D60).
+  - **Q5, two-row barley's borrowed cells** (height, straw, leaf): the six-row numbers stay, marked `inferred`, because the report itself says there is no separate figure.
+  - **Q6, the pine's lower bound:** stays empty, as the check recommends. A `min` is a lower bound stated for everything the cell covers; the olive's 8 m is one (the forest atlas gives 8–15 m for the same tree), the pine's 20 m is not (it is the lower bound of one of two species).
+  - **Q7, the wild olive's months:** class (b) and the cultivated olive's months, as the check's "as cultivated" says.
+  - **Q8, citrus:** added to what must not appear, from the earlier check (`T3c.md`, claim 30), which the check of the Claude report agreed with.
+  - **Observation 3, the white lily's flower:** the numbers are the tepals, 55–70 mm, which the check quotes; the report's 8–12 cm for the trumpet cannot hold beside them and is not checked.
+  - **Fixes from the check's §2 and §8 that have no correction number** go into the cells and the notes; `corrections` lists the numbered ones only, and `changed` names only cells that changed.
+  - **Claim numbers stay** when a form or a year is left out.
+- **The checker's list was incomplete in one place:** the T3c check's §8 does not list einkorn's months, though its §2 calls them an analogy. A worker who goes by §8 alone misses it.
+- **Who looked:** no person has read the file. Chad has not seen it. Its cells reach the world only through work order 005, whose pictures he will see.
+- **Merged into the integrator's branch on 2026-12-07** (`task/004-layers-and-time`); the push that puts it on `main` is Chad's.

@@ -210,3 +210,21 @@ These are not faults of the file.
 3. **White lily: #261 gives "trumpet flowers 8–12 cm long, tepals 55–70 mm".** A trumpet made of tepals cannot be longer than its tepals, so the source contradicts itself. The check quotes only the tepals (§2, "tepals 55–70 mm"). The file takes 8–12 cm, the cell's first length (rule 6). Work order 005 may want the checked 55–70 mm.
 4. **The check's §2 sets out einkorn's analogy, but §8 does not list einkorn's months.** That is how E2 slipped through: §8 is the list the author worked from.
 5. **Correction 9 says "strike … or mark them 'modern bred cultivar'"** for April and August, but leaves March's "bloom" untouched. March rests on the same spread of modern cultivars (Q3).
+
+## 7. What was done with this check (the integrator, 2026-12-07)
+
+This section is the integrator's, added after the check above was written. The checking agent did not write it.
+
+- **All 18 corrections of §5 are applied** to `tools/plants/plants.json`, each only after its "from" value was found in the file as written.
+- **The eight questions and one observation are settled as follows.** Each settlement makes a cell weaker or leaves it out; none adds a fact.
+- **Q1, a main range with a larger "up to" beside it:** `min` and `max` hold the main range, and the larger figure stays in the text. Chickpea is 20–60 cm (it was 20–100); white lily already followed this.
+- **Q2, the pea's height:** marked `weak`. The 2 m is a UK horticultural record, which the report grades "wrong climate" and the check did not open.
+- **Q3, the almond's March bloom:** marked `inferred`. After correction 9 nothing checked dates it.
+- **Q4, bitter vetch's flower:** left empty (`none`). The check gives it class (c), and nothing is built from a class (c) cell (D60).
+- **Q5, two-row barley's borrowed cells** (height, straw, leaf): the six-row numbers stay, marked `inferred`, because the report itself says there is no separate figure.
+- **Q6, the pine's lower bound:** stays empty, as the check recommends. A `min` is a lower bound stated for everything the cell covers; the olive's 8 m is one (the forest atlas gives 8–15 m for the same tree), the pine's 20 m is not (it is the lower bound of one of two species).
+- **Q7, the wild olive's months:** class (b) and the cultivated olive's months, as the check's "as cultivated" says.
+- **Q8, citrus:** added to what must not appear, from the earlier check (`T3c.md`, claim 30), which the check of the Claude report agreed with.
+- **Observation 3, the white lily's flower:** the numbers are the tepals, 55–70 mm, which the check quotes; the report's 8–12 cm for the trumpet cannot hold beside them and is not checked.
+- **After that the file holds 732 cells:** 470 sourced, 90 inferred, 21 weak, 151 empty. `node tools/plants/check.mjs` passes.
+- **Not done:** nobody has compared the corrected cells a second time, and no source behind the report was opened in this check (its §2).

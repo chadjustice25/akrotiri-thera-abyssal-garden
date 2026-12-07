@@ -1,5 +1,5 @@
 # 007-pre-kameni-and-the-ring: redraw the island in the bay, so that the ring can hold more land
-**Status:** open · **Branch:** `task/007-pre-kameni-and-the-ring`
+**Status:** merged · **Branch:** `task/007-pre-kameni-and-the-ring`
 
 Written on 2026-12-03 by the integrator, after Chad decided that Pre-Kameni is to be redrawn together with the restored ring (D57). It needs no new research. Two questions about it are open (O29): the order is written to their leanings, which are marked **(leaning)** below, and Chad may change them before he starts the session.
 
@@ -9,7 +9,7 @@ Written on 2026-12-03 by the integrator, after Chad decided that Pre-Kameni is t
  "id": "007-pre-kameni-and-the-ring",
  "family": "code",
  "task_type": "procedural-world",
- "status": "open",
+ "status": "merged",
  "assignee": {"person": "Chad", "agent": "claude-code", "model": "claude-fable-5-2"},
  "branch": "task/007-pre-kameni-and-the-ring",
  "owns": [

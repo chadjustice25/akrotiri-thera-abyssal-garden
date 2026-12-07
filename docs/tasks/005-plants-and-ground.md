@@ -64,6 +64,9 @@ Written on 2026-11-21 by the integrator, when the last of the three plant lanes 
   "docs/research/verification/T3c.md",
   "docs/research/verification/T3d.md",
   "docs/research/claude/T3c_Claude.md",
+  "tools/plants/plants.json",
+  "tools/plants/NOTES.md",
+  "docs/research/verification/008-plant-data.md",
   "source/build.mjs",
   "source/template.html",
   "source/src/world.js",
@@ -99,7 +102,7 @@ A fourth part is offered and may be left out: **Part D, the painted plants**, wh
 
 | | |
 |---|---|
-| D11, D17, D48 | One self-contained page, nothing loaded at run time, 256 kB. The page is 181,122 bytes today |
+| D11, D17, D48 | One self-contained page, nothing loaded at run time, 256 kB. The page is 180,717 bytes since work order 007 (`wc -c index.html`, 2026-12-07) |
 | D14, D39 | Build work runs on Claude Fable 5.2, effort high, in its own session and worktree. This is the plant order D39 names |
 | D26 | Art never places a plant on the island by itself: Theran art is grade B for Thera, and art from elsewhere is grade C |
 | D31, D38 | The three layers. A thing's layer follows from the grade or liberty it carries (`docs/HISTORICAL_STANDARD.md` §7) |
@@ -119,6 +122,7 @@ A fourth part is offered and may be left out: **Part D, the painted plants**, wh
 - `docs/opening-page/README.md`: the opening page and its notice, as work order 006 left them.
 - **The five checks, which are the evidence:** `docs/research/verification/T3.md`, `docs/research/verification/T3b.md`, `docs/research/verification/T3c.md`, `docs/research/verification/T3c_Claude.md` and `docs/research/verification/T3d.md`.
 - `docs/research/claude/T3c_Claude.md`, Section 3: the tables of each plant's form and months, to be read only through its check.
+- **`tools/plants/plants.json`: each plant's form and months, cell by cell, already copied from those tables and checked** (work order 008). With it read `tools/plants/NOTES.md` (the choices its writer made) and `docs/research/verification/008-plant-data.md` (its check, and in §7 what was settled). `node tools/plants/check.mjs` checks its shape.
 - `source/build.mjs`, `source/template.html`, `source/src/world.js`, `source/src/shaders.js`, `source/src/main.js`: the engine.
 - `source/src/spike-place.js`: the prototype of placing things on the GPU. **Lift its ideas; do not merge its code.**
 - `tools/town/shot.mjs`: it drives `dev.html`, takes pictures and presses keys.
@@ -142,7 +146,7 @@ Everything else belongs to the integrator. If this work shows that one of those 
 Use the checks, not the reports. Where a check corrects a report, the check wins.
 
 - **Which plants, and at what grade:** `docs/research/verification/T3.md`, `T3b.md`, `T3c.md`, `T3d.md`.
-- **Each plant's form and months, cell by cell: `tools/plants/plants.json`** (work order 008, D61). It is copied from the two documents named next, with every cell marked `sourced`, `inferred`, `weak` or `none`. **Read it only once `docs/research/verification/008-plant-data.md` exists and says the file passed its check; apply what that check corrects.** Build nothing from a cell marked `none`, and a cell marked `inferred` or `weak` only as a recorded liberty. Do not change that file: if a cell is wrong, say so in the Result. Your own rules and dials go in another file beside it. If the file is not there or did not pass, build from the documents, as follows.
+- **Each plant's form and months, cell by cell: `tools/plants/plants.json`** (work order 008, D61). It is copied from the two documents named next, with every cell marked `sourced`, `inferred`, `weak` or `none`. **It passed its check on 2026-12-07 (`docs/research/verification/008-plant-data.md`), and the check's corrections are already in it.** Build nothing from a cell marked `none`, and a cell marked `inferred` or `weak` only as a recorded liberty. Do not change that file: if a cell is wrong, say so in the Result. Your own rules and dials go in another file beside it. Where the file and the documents below differ, the documents win, and you say so in the Result.
 - **The documents behind that file: `docs/research/verification/T3c_Claude.md` §2, "Usable for building, plant by plant".** Apply its 23 corrections (§3) first. Its classes: (a) usable, (b) usable with the corrections named, (c) not usable yet. **Build nothing from a class (c) cell.** The report's own tables (`docs/research/claude/T3c_Claude.md`, Section 3) hold the numbers; some of their cells are guesses with no mark (the check's §8), and a guess is built only as a recorded liberty.
 - **Where cover stood:** `docs/research/verification/T3b.md`, "Where cover stood and how thick" and "Corrections to apply before building".
 
@@ -181,7 +185,7 @@ Crocus, white lily, sea daffodil and myrtle have checked forms and months, and a
 
 ### How it is built
 - **Rules, not data** (`docs/ARCHITECTURE.md` §4.2 and §7). Where a thing grows is a rule over the land the page already holds: slope, height, the lie of the ground, distance from the shore and from the town. Store no map of plants.
-- **One file holds every rule and every plant's numbers**, in `tools/plants/`, each with its claim (`T3c_Claude#…`, as corrected) or its liberty number, as `tools/terrain/edits.json` and `tools/town/town.json` do. A later research result changes a number there, not the code.
+- **`tools/plants/plants.json` holds what is known of each plant, and you do not change it. One more file of yours holds every rule and every dial**, in `tools/plants/`, each with its claim (`T3c_Claude#…`, as corrected) or its liberty number, as `tools/terrain/edits.json` and `tools/town/town.json` do. A later research result changes a number there, not the code.
 - **The GPU places everything numerous.** The spike measured it (`docs/spike/003-measurements.md`; `source/src/spike-place.js`, which runs in the development build with key `P`). Lift its ideas, not its code. Placing is nearly free and drawing is the cost: 50,000 drawn things cost 0.1 to 2.2 ms, 200,000 cost 1 to 6 ms.
 - **Each plant is a recipe with a few dials** (height, spread, habit, leaf, the colour of each state), not a stored model.
 - **The year:** the same day of the year that moves the sun moves every plant and the ground. It glides, as the hour does. Nothing is rebuilt or paused when the date changes.
@@ -223,7 +227,7 @@ Every time is this Mac's. Take the baseline in the same run, run each set twice,
 - `checks/build.sh` prints PASS after each part, and each part is its own commit.
 - `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` prints PASS on the released page, and its pictures are published to Thera Views.
 - `cd source && npm run size` shows the page under 256 kB, with what each part added. **If Parts A to C together add more than 30 kB, stop and report before going on.**
-- `tools/plants/` holds the one file of rules and numbers, and a build that writes the same output twice.
+- `tools/plants/` holds your one file of rules and dials beside `plants.json` (unchanged: `git diff --stat main -- tools/plants/plants.json` prints nothing), and a build that writes the same output twice.
 - `docs/plants/README.md` is complete: every plant built, with its grade on Thera, the claim behind each number, and the region it comes from; every rule of where things grow, with its claim or liberty; every new liberty, with its reason; the measurements; and who looked at what.
 - The chooser page is published to a private artifact named **Thera Plants 005**, and its link is in `docs/plants/README.md`.
 - Everything is committed on `task/005-plants-and-ground`. Nothing is pushed or merged.

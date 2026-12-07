@@ -9,6 +9,16 @@ Durable lessons for this project, newest first. Only Chad's session edits this f
 - **From Uruk: grade evidence by its distance in time, not only by whether it exists.** State how far each piece of evidence is from the target moment. A text or image made centuries later is grade C, even when it is famous.
 - **From Uruk and unghost: reports carry errors that only a check against the sources catches.** Nothing from a report is adopted until its claim is checked (`docs/research/verification/`).
 
+## Work order 008: the first work by another maker's model (2026-12-07)
+- **What made it work:** copying work, two named documents, "add nothing from your own knowledge", a tool that checks the shape (`tools/plants/check.mjs`), a list of the ids wanted, and notes asked for on every choice. Gemini 4 Neon wrote 744 cells in 23 minutes; an independent check found 8 to fix and nothing invented.
+- **A shape check is not a check.** The file passed it with a vine 35 m high. Law 6 holds for a model's copying: nothing from the file was used before a second model had compared every cell with the documents.
+- **Ask the checker for its corrections as data** (path, from, to, why). They were applied by a script that refused any correction whose "from" did not match the file.
+- **Write the rule for every kind of number before the work starts:** "up to", a main range with a larger figure beside it, a single figure, a figure borrowed from another plant, a cell the check grades unusable. Six of these were missing from the order; the worker had to choose, and chose two of them two ways.
+- **A worker told that an example is cut short and unchecked still copies its pattern.** Make the example agree with the rules, or give none.
+- **Starting one:** `agy models` and `agy usage` first (Chad runs the five-hour Gemini limit to zero); then `agy --model gemini-4-neon-high --mode accept-edits --print-timeout 50m -p "…"` from the worktree. In that mode it writes files and runs nothing, so the integrator runs the checks and commits. A one-word test prompt first shows that the model answers.
+- **Keep a rewritten data file in its writer's layout**, or the record of what changed drowns: 34 changed values first showed as 2,200 changed lines.
+- **A new worktree has no build tools** until `(cd source && npm ci)`, and `checks/build.sh | tail -1 && …` goes on after an ERROR, because the pipe hides the gate's exit code. Run the gate on its own line.
+
 ## Work order 007 (2026-12-06)
 - **A worker reports to Chad in its own session, and the integrator is not told.** Work order 007 finished on 2026-12-03; three days later Chad and the integrator both took it to be running. Before saying anything about an order that is under way, look: `git worktree list`, `git log --oneline main..task/NNN-slug`, and the end of that session's log under `~/.claude/projects/`.
 - **A present value written into an order must be measured, all the way round.** The order said the narrowest water round the dome was 709 m; it was 186 m, on another side, so the order's own limit was already broken and every candidate had to move the dome. Put the command that measured a figure beside it, or leave the figure out and ask the worker to measure.
