@@ -990,7 +990,7 @@ fn put(l: u32, it: I) {
   if (H < .03) { return; }
   var it: I; it.p = vec4f(p, H); it.q = vec4f(f32(k) + d4 * .999, v, shadow(p + vec3f(0., H * .6, 0.)), f32(1u - ((kd >> 2u) & 1u)));
   let ps = H / max(distance(p, g.cam.xyz), .5);
-  if ((kd & 4u) == 0u) { put(select(select(2u, 1u, ps > .012), 0u, ps > .12), it); } else { put(select(4u, 3u, ps > .05), it); }
+  if ((kd & 4u) == 0u) { put(select(select(2u, 1u, ps > .03), 0u, ps > .12), it); } else { put(select(4u, 3u, ps > .05), it); }
 }
 `;
 // Drawing: no vertex buffer. A corner's place comes from its number, the plant from the list. Every plant is one of two
@@ -1046,7 +1046,7 @@ fn tuft(vi: u32, ii: u32, S: u32, MB: f32) -> VO {
   let per = S * 6u; let j = f32(vi / per); let c = CN[vi % 6u]; let s = f32((vi % per) / 6u + (c >> 1u)) / f32(S);
   let nb = min(R[1].y, MB); let h1 = hs(j * 7.1 + sd * 91.); let h2 = hs(j * 3.3 + sd * 47.);
   let az = j * 2.4 + sd * TAU; let d = vec2f(cos(az), sin(az)); let one = R[1].w > 1.5; let st = one && j < .5;
-  let hh = H * select(.72 + .28 * h1, select(.32, 1., st), one);
+  let hh = H * select(.72 + .28 * h1, select(.32, mix(.32, 1., sat(R[3].w * 4.)), st), one);
   let ou = H * R[0].w * .5 * sqrt(h2) * select(1., 0., st) + (s * R[1].x * (.3 + 1.4 * h2) * select(1., select(2.2, .1, st), one) + s * s * R[1].z) * hh;
   let hd = R[3].w * step(.5, R[1].w) * select(1., f32(st), one);
   let wd = (.012 + H * .02) * pow(R[1].y / nb, .7) * (1. - s * (1. - .6 * hd));
@@ -1071,7 +1071,7 @@ fn lit(i: VO) -> vec4f {
   let m = mix(.5, n3(i, 4.), ss(.25, .06, p)) * .5 + mix(.5, n3(i, 19.), ss(.05, .013, p)) * .5;
   var alb = i.c.rgb * (.3 + 1.4 * m);
   // flowers are flecks of their own colour (V-L16)
-  alb = mix(alb, i.f.rgb, i.f.w * mix(.35, step(.6, n3(i, 9.)), ss(.1, .03, p)));
+  alb = mix(alb, i.f.rgb, mix(i.f.w * .25, step(.76 - .2 * i.f.w, n3(i, 24.)) * step(.001, i.f.w), ss(.05, .015, p)));
   let am = i.zen * (.3 + .7 * (N.y * .5 + .5)) + g.sunc.rgb * max(L.y, 0.) * vec3f(.3, .25, .19) * (.45 - .35 * N.y) * .5;
   let c = alb * (g.sunc.rgb * i.v.y * (sat(dot(N, L) * .65 + .35) * (.5 + .5 * i.c.a) + .3 * pow(sat(dot(V, L) * -1.), 3.)) + (am + vec3f(.0016, .0022, .004) * g.sunc.w) * i.c.a);
   return fin(medium(c, i.wp));

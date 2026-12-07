@@ -87,8 +87,8 @@ function build() {
       });
       if (mo.includes(null)) {
         if (!libs(P).includes('V-L7')) fail(`${where}: has empty months, and V-L7 is not named`);
-        // an empty month glides from the last known month to the next known one
-        mo = mo.map((v, i) => { if (v) return v; let a = 1, b = 1; while (!mo[(i - a + 12) % 12]) a++; while (!mo[(i + b) % 12]) b++; const p = mo[(i - a + 12) % 12], q = mo[(i + b) % 12]; return p.map((x, c) => x + (q[c] - x) * a / (a + b)); });
+        // an empty month glides from the last known month to the next known one in its leaf; no flower is drawn in it
+        mo = mo.map((v, i) => { if (v) return v; let a = 1, b = 1; while (!mo[(i - a + 12) % 12]) a++; while (!mo[(i + b) % 12]) b++; const p = mo[(i - a + 12) % 12], q = mo[(i + b) % 12]; return p.map((x, c) => (c === 2 ? 0 : x + (q[c] - x) * a / (a + b))); });
       }
     }
     const crown = P.form === 'crown', hw = HAB.map((h) => (P.where && P.where[h]) || 0);
