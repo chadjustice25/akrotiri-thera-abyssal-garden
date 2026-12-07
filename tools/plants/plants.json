@@ -3,7 +3,8 @@
   "about": "Checked form and month-by-month plant data for Late Bronze Age Thera (1628 BCE), copied cell by cell from the lane T3c report with all verification classes, 23 corrections, and unmarked-inference/snippet markings applied.",
   "sources": {
     "check": "docs/research/verification/T3c_Claude.md",
-    "report": "docs/research/claude/T3c_Claude.md"
+    "report": "docs/research/claude/T3c_Claude.md",
+    "earlierCheck": "docs/research/verification/T3c.md"
   },
   "plants": [
     {
@@ -99,17 +100,17 @@
       "corrections": [
         {
           "n": 10,
-          "changed": ["notes"],
+          "changed": [],
           "what": "Buried trees' 'alive' interpretation is regraded to B (contested); standing position, branch moulds 1–3 m up, leaves, 172 m asl and 9 m spacing remain A."
         },
         {
           "n": 11,
-          "changed": ["notes"],
+          "changed": [],
           "what": "Fouqué's 2 m olive trunk is confirmed on the thesis page image, while 'under the pumice' is inferred from the Balos findspot (keep B)."
         },
         {
           "n": 13,
-          "changed": ["notes"],
+          "changed": [],
           "what": "Mavromati's MBA management conclusion (#18) covers Akrotiri and Heraion (Samos) together."
         },
         {
@@ -325,7 +326,7 @@
         "height": {
           "text": "1–3 m when pruned; up to 35 m climbing trees when not",
           "min": 1,
-          "max": 35,
+          "max": 3,
           "unit": "m",
           "mark": "sourced"
         },
@@ -405,12 +406,12 @@
       "corrections": [
         {
           "n": 14,
-          "changed": ["notes"],
+          "changed": [],
           "what": "Cultivated berry figures are confirmed, but come from the FE subsp. vinifera treatment rather than the subsp. sylvestris page cited in #47."
         },
         {
           "n": 23,
-          "changed": ["notes"],
+          "changed": [],
           "what": "Sarpaki 1987 p. 129 lists vine among identified charcoal, against Bottema 2004; vine growing on Thera stays grade B."
         }
       ],
@@ -494,7 +495,7 @@
       "months": {
         "jan": {"text": null, "mark": "none"},
         "feb": {"text": "pink-white bloom (traditional early cultivar Desmayo Largueta, Spain)", "mark": "sourced"},
-        "mar": {"text": "bloom", "mark": "sourced"},
+        "mar": {"text": "bloom", "mark": "inferred"},
         "apr": {"text": "young fruit", "mark": "inferred"},
         "may": {"text": "green downy fruit", "mark": "inferred"},
         "jun": {"text": "grey-green fruit", "mark": "inferred"},
@@ -509,12 +510,12 @@
       "corrections": [
         {
           "n": 9,
-          "changed": ["months.apr", "months.aug", "notes"],
+          "changed": ["months.feb", "months.mar", "months.apr", "months.aug", "months.sep", "notes"],
           "what": "Struck April bloom and August ripening of Tardona, a modern bred drip-irrigated cultivar in Spain; retained traditional Desmayo Largueta (bloom c. 1 Feb, ripe first week of Sep)."
         },
         {
           "n": 13,
-          "changed": ["notes"],
+          "changed": [],
           "what": "Mavromati's MBA management conclusion (#18) covers Akrotiri and Heraion (Samos) together."
         },
         {
@@ -809,7 +810,7 @@
         },
         {
           "n": 12,
-          "changed": ["notes"],
+          "changed": [],
           "what": "Mavromati 2021 (#56) calls pine 'scarcely present' in general, not specifically in the emergency repairs."
         }
       ],
@@ -1443,7 +1444,7 @@
         },
         {
           "n": 17,
-          "changed": ["notes"],
+          "changed": [],
           "what": "Modern Theran sickles were bought to speed up harvesting (#117), not threshing."
         },
         {
@@ -1469,7 +1470,7 @@
           "min": 30,
           "max": 120,
           "unit": "cm",
-          "mark": "sourced"
+          "mark": "inferred"
         },
         "spread": {
           "text": null,
@@ -1490,14 +1491,14 @@
           "min": null,
           "max": null,
           "unit": null,
-          "mark": "sourced"
+          "mark": "inferred"
         },
         "leaf": {
           "text": "as six-row barley (linear, up to 25 cm)",
           "min": null,
           "max": 25,
           "unit": "cm",
-          "mark": "sourced"
+          "mark": "inferred"
         },
         "leafColour": {
           "text": null,
@@ -1636,15 +1637,15 @@
       "months": {
         "jan": {"text": "green", "mark": "inferred"},
         "feb": {"text": "green, tillering", "mark": "inferred"},
-        "mar": {"text": "ears emerging (Attica)", "mark": "sourced"},
-        "apr": {"text": "ears emerging to flowering", "mark": "sourced"},
+        "mar": {"text": "ears emerging (Attica)", "mark": "inferred"},
+        "apr": {"text": "ears emerging to flowering", "mark": "inferred"},
         "may": {"text": "ripening", "mark": "inferred"},
         "jun": {"text": "ripe; cut after barley", "mark": "weak"},
         "jul": {"text": "stubble", "mark": "inferred"},
         "aug": {"text": "stubble", "mark": "inferred"},
         "sep": {"text": "bare", "mark": "inferred"},
-        "oct": {"text": "ploughed", "mark": "sourced"},
-        "nov": {"text": "sown (Hesiod 20 Oct–25 Nov)", "mark": "sourced"},
+        "oct": {"text": "ploughed", "mark": "inferred"},
+        "nov": {"text": "sown (Hesiod 20 Oct–25 Nov)", "mark": "inferred"},
         "dec": {"text": "first green", "mark": "inferred"}
       },
       "monthClaims": [127, 129, 132, 135, 140, 142, 145, 170],
@@ -1960,7 +1961,7 @@
           "min": null,
           "max": 2,
           "unit": "m",
-          "mark": "sourced"
+          "mark": "weak"
         },
         "spread": {
           "text": null,
@@ -2147,7 +2148,7 @@
       "form": {
         "height": {
           "text": "species up to 60–75 cm; Theran plants likely lower (no figure)",
-          "min": 60,
+          "min": null,
           "max": 75,
           "unit": "cm",
           "mark": "sourced"
@@ -2234,7 +2235,7 @@
         "height": {
           "text": "20–60 cm, up to 1 m",
           "min": 20,
-          "max": 100,
+          "max": 60,
           "unit": "cm",
           "mark": "sourced"
         },
@@ -2434,11 +2435,11 @@
           "mark": "none"
         },
         "flower": {
-          "text": "white with purple or red tinges, 6–9 mm (snippet only)",
-          "min": 6,
-          "max": 9,
-          "unit": "mm",
-          "mark": "weak"
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
         },
         "fruit": {
           "text": null,
@@ -2465,7 +2466,7 @@
           "what": "Named the region of the bitter-vetch trial sowings (#154): Córdoba, Spain (11 Nov 2016 and 22 Dec 2017; months class c)."
         }
       ],
-      "notes": "Height 20–90 cm checks (form class a); check §2 grades flower class c because flower colour/size rests on an unchecked snippet (#155, marked weak here). Trial sowing dates are from Córdoba, Spain (corr. 18; months class c)."
+      "notes": "Height 20–90 cm checks (form class a); check §2 grades flower class c because flower colour/size rests on an unchecked snippet (#155), so the flower cell is left empty here. Trial sowing dates are from Córdoba, Spain (corr. 18; months class c)."
     },
     {
       "id": "lupin",
@@ -2965,7 +2966,7 @@
       "corrections": [
         {
           "n": 20,
-          "changed": ["notes"],
+          "changed": [],
           "what": "Ramets 12–17 years old often dominated stand cover (separating after 7 years); struck '9–11 mean' from Section 3."
         }
       ],
@@ -3408,7 +3409,7 @@
           "mark": "sourced"
         },
         "flower": {
-          "text": "real: lilac-purple, dark-veined (cartwrightianus); white/lilac, purple-striped, yellow throat (laevigatus); styles red or yellow-orange. Painted: purple/red (white, blue), red/orange stigmas",
+          "text": "pale to deep lilac-purple, dark-veined (cartwrightianus); white/lilac, purple-striped, yellow throat (laevigatus); styles deep red/yellow-orange. Painted: purple/red (white, blue), red/orange stigmas",
           "min": null,
           "max": null,
           "unit": null,
@@ -3501,10 +3502,10 @@
           "mark": "sourced"
         },
         "flower": {
-          "text": "real: white trumpets 8–12 cm, golden-yellow anthers, fragrant; painted (Delta 2): red, upright stems; on pots white on brown",
-          "min": 8,
-          "max": 12,
-          "unit": "cm",
+          "text": "real: white trumpets, tepals 55–70 mm (the report's 8–12 cm for the trumpet is not checked), golden-yellow anthers, fragrant; painted (Delta 2): red, upright stems; on pots white on brown",
+          "min": 55,
+          "max": 70,
+          "unit": "mm",
           "mark": "sourced"
         },
         "fruit": {
@@ -3827,7 +3828,7 @@
       "jan": {"text": "greenest, full cover", "mark": "sourced"},
       "feb": {"text": "green; early annuals flower", "mark": "sourced"},
       "mar": {"text": "green; flowering rises", "mark": "sourced"},
-      "apr": {"text": "peak bloom (annuals, late Mar–20 Apr); withering late Apr (Cretan yellow mainly from absent broom)", "mark": "sourced"},
+      "apr": {"text": "peak bloom, late Mar–20 Apr; yellow from annuals only (the Cretan yellow is mainly a broom absent from Thera; its strength is a liberty); withering late Apr", "mark": "sourced"},
       "may": {"text": "drying; summer-dry aspect prevails by 2nd–3rd week May", "mark": "sourced"},
       "jun": {"text": "dry, yellow-brown", "mark": "sourced"},
       "jul": {"text": "dry, summer rest", "mark": "sourced"},
@@ -3901,6 +3902,11 @@
     {
       "name": "Date palm, dwarf fan palm",
       "why": "Date palm is non-established in Greece, dwarf fan palm is W Mediterranean (not native to Greece), and P. theophrasti is doubtful in the Cyclades; do not build outdoors.",
+      "checked": true
+    },
+    {
+      "name": "Citrus (citron, lemon, orange and the rest)",
+      "why": "No citrus is a Bronze Age Aegean crop: the earliest citron growing known is in a garden near Jerusalem of the 5th to 4th century BC, and the others came later (sour orange, lime and pummelo in the 10th century AD, sweet orange in the late 15th, mandarin in the early 19th). From the earlier check, claim 30, which the check of this report agreed with and did not reopen (its §5, T3c-5). Must not appear.",
       "checked": true
     }
   ],
