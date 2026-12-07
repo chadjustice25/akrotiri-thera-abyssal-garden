@@ -1,5 +1,5 @@
 # 008-plant-data: every plant's numbers in one file, from the checked tables
-**Status:** open · **Branch:** `task/008-plant-data`
+**Status:** merged · **Branch:** `task/008-plant-data`
 
 Written on 2026-12-07 by the integrator, when Chad split the plant order in two (D61). This order writes the plants' data file. Work order 005 then builds the plants from it. It is also the first work in this repository by a model that is not Claude, so say plainly in your notes what was unclear.
 
@@ -9,7 +9,7 @@ Written on 2026-12-07 by the integrator, when Chad split the plant order in two 
  "id": "008-plant-data",
  "family": "code",
  "task_type": "data-from-checked-research",
- "status": "open",
+ "status": "merged",
  "assignee": {"person": "Chad", "agent": "antigravity-cli", "model": "gemini-4-neon-high"},
  "branch": "task/008-plant-data",
  "owns": [
@@ -221,4 +221,4 @@ Written by the integrator on 2026-12-07.
   - **Claim numbers stay** when a form or a year is left out.
 - **The checker's list was incomplete in one place:** the T3c check's §8 does not list einkorn's months, though its §2 calls them an analogy. A worker who goes by §8 alone misses it.
 - **Who looked:** no person has read the file. Chad has not seen it. Its cells reach the world only through work order 005, whose pictures he will see.
-- **Merged into the integrator's branch on 2026-12-07** (`task/004-layers-and-time`); the push that puts it on `main` is Chad's.
+- **Merged into the integrator's branch on 2026-12-07** (`task/004-layers-and-time`), and on `main` since Chad's push of the same day (GitHub's `main` at `1add481`).
