@@ -1,0 +1,3929 @@
+{
+  "version": 1,
+  "about": "Checked form and month-by-month plant data for Late Bronze Age Thera (1628 BCE), copied cell by cell from the lane T3c report with all verification classes, 23 corrections, and unmarked-inference/snippet markings applied.",
+  "sources": {
+    "check": "docs/research/verification/T3c_Claude.md",
+    "report": "docs/research/claude/T3c_Claude.md"
+  },
+  "plants": [
+    {
+      "id": "olive",
+      "name": "Olive (cultivated)",
+      "latin": "Olea europaea var. europaea",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A",
+      "formClass": "b",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "up to 15 m (FE); 8–15 m (JRC); buried Theran tree branch moulds 1–3 m above base",
+          "min": 8,
+          "max": 15,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A short, thick trunk splitting into many branches with drooping twigs under a broad crown; on Thera probably kept low by pruning, coppicing or pollarding.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "grey, finely fissured; gnarled, whorled wood from cutting",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "(10–)20–80 × (3–)5–15(–20) mm, opposite",
+          "min": 20,
+          "max": 80,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "dark greyish-green / light grey, scaly (silvery)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "small, white to yellow-white, 15–30 per cluster",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "drupe 10–35 × 6–20 mm (2–2.5 cm typical): green, then red, dark purple to black",
+          "min": 10,
+          "max": 35,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "yes (leaves live 2–3 years)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [8, 10, 14, 15, 19, 20, 21, 23],
+      "months": {
+        "jan": {"text": "grey-green", "mark": "sourced"},
+        "feb": {"text": "grey-green", "mark": "sourced"},
+        "mar": {"text": "grey-green", "mark": "sourced"},
+        "apr": {"text": "flowers white, late April (Crete, Koroneiki, 45 m)", "mark": "sourced"},
+        "may": {"text": "flowering ends; fruit sets", "mark": "inferred"},
+        "jun": {"text": "tiny green fruit", "mark": "inferred"},
+        "jul": {"text": "fruit green", "mark": "inferred"},
+        "aug": {"text": "fruit green", "mark": "inferred"},
+        "sep": {"text": "fruit green", "mark": "inferred"},
+        "oct": {"text": "fruit green", "mark": "inferred"},
+        "nov": {"text": "green turning red-purple (Athens sampling 5 Nov–22 Dec)", "mark": "sourced"},
+        "dec": {"text": "dark purple-black (Athens sampling 5 Nov–22 Dec, not farm harvest)", "mark": "sourced"}
+      },
+      "monthClaims": [20, 21, 24, 26],
+      "corrections": [
+        {
+          "n": 10,
+          "changed": ["notes"],
+          "what": "Buried trees' 'alive' interpretation is regraded to B (contested); standing position, branch moulds 1–3 m up, leaves, 172 m asl and 9 m spacing remain A."
+        },
+        {
+          "n": 11,
+          "changed": ["notes"],
+          "what": "Fouqué's 2 m olive trunk is confirmed on the thesis page image, while 'under the pumice' is inferred from the Balos findspot (keep B)."
+        },
+        {
+          "n": 13,
+          "changed": ["notes"],
+          "what": "Mavromati's MBA management conclusion (#18) covers Akrotiri and Heraion (Samos) together."
+        },
+        {
+          "n": 19,
+          "changed": ["months.may", "months.jun", "months.jul", "months.aug", "months.sep", "months.oct"],
+          "what": "May to October cells were unmarked inference from late April flowering and November–December sampling."
+        }
+      ],
+      "notes": "Check §2 drops 'lance-shaped' from form.leaf (neither FE nor JRC gives a shape). Crete flowering (cv. Koroneiki) median is 28 April at 45 m (9 May at 315 m, 20 May at 340 m, 25 May at 624 m). November–December colour is from an experimental sampling schedule near Athens (5 Nov–22 Dec), not a farm harvest."
+    },
+    {
+      "id": "olive-wild",
+      "name": "Olive (wild form / Therasia shrub)",
+      "latin": "Olea europaea var. sylvestris",
+      "part": null,
+      "layer": "inferred",
+      "gradeOnThera": "A as a shrub",
+      "formClass": "b",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "Therasia plant was a shrub with stems ≤2.5 cm (no height for a wild tree)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A shrubby olive with spiny lower branches, smaller leaves and smaller fruit than the cultivated tree.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "thin bark (2–3 mm on a 2.5 cm stem)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "smaller than cultivated (no figure)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "as cultivated (dark greyish-green / light grey, scaly)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "as cultivated (small, white to yellow-white)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "small drupes (no figure)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "yes",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [12, 13, 22],
+      "months": {
+        "jan": {"text": "grey-green", "mark": "sourced"},
+        "feb": {"text": "grey-green", "mark": "sourced"},
+        "mar": {"text": "grey-green", "mark": "sourced"},
+        "apr": {"text": "flowers white, late April (Crete, Koroneiki, 45 m)", "mark": "sourced"},
+        "may": {"text": "flowering ends; fruit sets", "mark": "inferred"},
+        "jun": {"text": "tiny green fruit", "mark": "inferred"},
+        "jul": {"text": "fruit green", "mark": "inferred"},
+        "aug": {"text": "fruit green", "mark": "inferred"},
+        "sep": {"text": "fruit green", "mark": "inferred"},
+        "oct": {"text": "fruit green", "mark": "inferred"},
+        "nov": {"text": "green turning red-purple (Athens sampling 5 Nov–22 Dec)", "mark": "sourced"},
+        "dec": {"text": "dark purple-black (Athens sampling 5 Nov–22 Dec, not farm harvest)", "mark": "sourced"}
+      },
+      "monthClaims": [20, 21, 24, 26],
+      "corrections": [
+        {
+          "n": 19,
+          "changed": ["months.may", "months.jun", "months.jul", "months.aug", "months.sep", "months.oct"],
+          "what": "Months follow Olive (cultivated) per check §2, where May to October were unmarked inference."
+        }
+      ],
+      "notes": "Only the Therasia find's stems (≤2.5 cm, 2–3 mm bark) and the FE note (spiny lower branches, small leaves and drupes) are checked; no height for a wild tree. Check §2 sets months 'as cultivated' (copied from Olive (cultivated), since §3.2 has no separate wild-olive row)."
+    },
+    {
+      "id": "fig",
+      "name": "Fig",
+      "latin": "Ficus carica",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A (wood, seeds)",
+      "formClass": "a",
+      "monthsClass": "a",
+      "form": {
+        "height": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A spreading, low-branched deciduous shrub or small tree with big palmate leaves.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leaf": {
+          "text": "10–20 cm long and wide, usually palmately lobed, heart-shaped base, rough",
+          "min": 10,
+          "max": 20,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "bristly beneath (colour not stated)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "hidden inside the fig (no visible flowers)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "5–8 cm, pear-shaped, greenish- or brownish-violet",
+          "min": 5,
+          "max": 8,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [34, 35, 37],
+      "months": {
+        "jan": {"text": "bare branches", "mark": "sourced"},
+        "feb": {"text": "bare branches", "mark": "sourced"},
+        "mar": {"text": "buds swell; tiny brebas", "mark": "sourced"},
+        "apr": {"text": "first leaves; brebas green", "mark": "sourced"},
+        "may": {"text": "full leaf; main figs appear", "mark": "sourced"},
+        "jun": {"text": "brebas ripen; main figs green", "mark": "sourced"},
+        "jul": {"text": "main figs ripen late July", "mark": "sourced"},
+        "aug": {"text": "figs ripe, drying on tree", "mark": "sourced"},
+        "sep": {"text": "last dried figs", "mark": "sourced"},
+        "oct": {"text": null, "mark": "none"},
+        "nov": {"text": "leaves yellow", "mark": "sourced"},
+        "dec": {"text": "leaves fall; bare", "mark": "sourced"}
+      },
+      "monthClaims": [38, 39, 40, 41, 42],
+      "corrections": [],
+      "notes": "Months check against Aydın orchard table (Aegean Turkey, 60 m, cv. Sarılop) and Apulia (breba May–June). Height and spread not given (gap); October ('in leaf ?') has no dated observation."
+    },
+    {
+      "id": "vine",
+      "name": "Grape vine",
+      "latin": "Vitis vinifera subsp. vinifera",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A (pips); vine B",
+      "formClass": "a",
+      "monthsClass": "a",
+      "form": {
+        "height": {
+          "text": "1–3 m when pruned; up to 35 m climbing trees when not",
+          "min": 1,
+          "max": 35,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A woody climber; pruned to a low stock 1–3 m in cultivation, or climbing over trees when left.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leaf": {
+          "text": "5–15 cm, round, heart-shaped, 5–7-lobed, toothed",
+          "min": 5,
+          "max": 15,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "felted beneath (colour not stated)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "tiny, pale green, in dense clusters",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "6–22 mm, green, yellow, red or purplish-black; wild c. 6 mm bluish-black",
+          "min": 6,
+          "max": 22,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [44, 45, 46, 47],
+      "months": {
+        "jan": {"text": "dormant, leafless", "mark": "inferred"},
+        "feb": {"text": "dormant, leafless", "mark": "inferred"},
+        "mar": {"text": "budburst from late March", "mark": "sourced"},
+        "apr": {"text": "young shoots and leaves", "mark": "sourced"},
+        "may": {"text": "pale green flowers from mid-May", "mark": "sourced"},
+        "jun": {"text": "flowering ends; green berries", "mark": "sourced"},
+        "jul": {"text": "berries green, ripening begins", "mark": "sourced"},
+        "aug": {"text": "ripening; modern harvest", "mark": "sourced"},
+        "sep": {"text": "harvest (village memory)", "mark": "sourced"},
+        "oct": {"text": null, "mark": "none"},
+        "nov": {"text": null, "mark": "none"},
+        "dec": {"text": null, "mark": "none"}
+      },
+      "monthClaims": [48, 49, 50, 51],
+      "corrections": [
+        {
+          "n": 14,
+          "changed": ["notes"],
+          "what": "Cultivated berry figures are confirmed, but come from the FE subsp. vinifera treatment rather than the subsp. sylvestris page cited in #47."
+        },
+        {
+          "n": 23,
+          "changed": ["notes"],
+          "what": "Sarpaki 1987 p. 129 lists vine among identified charcoal, against Bottema 2004; vine growing on Thera stays grade B."
+        }
+      ],
+      "notes": "Check §2 rates months class a for January–September only (Crete Sultana; Santorini modern harvest 10 August; village memory September); October–December and leaf fall have no source (gap)."
+    },
+    {
+      "id": "almond",
+      "name": "Almond",
+      "latin": "Prunus dulcis",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A",
+      "formClass": "a",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "up to 8 m",
+          "min": null,
+          "max": 8,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A small tree, spiny and tangled when wild, with straight spineless branches when cultivated.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leaf": {
+          "text": "4–12 × 1.2–3 cm, oblong-lance-shaped, finely toothed",
+          "min": 4,
+          "max": 12,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": "petals c. 20 mm, bright pink in bud fading to pale pink or white",
+          "min": 20,
+          "max": 20,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "35–60 mm, flattened, downy, grey-green; husk splits",
+          "min": 35,
+          "max": 60,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [52, 54],
+      "months": {
+        "jan": {"text": null, "mark": "none"},
+        "feb": {"text": "pink-white bloom (traditional early cultivar Desmayo Largueta, Spain)", "mark": "sourced"},
+        "mar": {"text": "bloom", "mark": "sourced"},
+        "apr": {"text": "young fruit", "mark": "inferred"},
+        "may": {"text": "green downy fruit", "mark": "inferred"},
+        "jun": {"text": "grey-green fruit", "mark": "inferred"},
+        "jul": {"text": "grey-green fruit", "mark": "inferred"},
+        "aug": {"text": "husks split", "mark": "inferred"},
+        "sep": {"text": "traditional early type ripe (first week of Sep, Spain)", "mark": "sourced"},
+        "oct": {"text": null, "mark": "none"},
+        "nov": {"text": null, "mark": "none"},
+        "dec": {"text": null, "mark": "none"}
+      },
+      "monthClaims": [54, 55],
+      "corrections": [
+        {
+          "n": 9,
+          "changed": ["months.apr", "months.aug", "notes"],
+          "what": "Struck April bloom and August ripening of Tardona, a modern bred drip-irrigated cultivar in Spain; retained traditional Desmayo Largueta (bloom c. 1 Feb, ripe first week of Sep)."
+        },
+        {
+          "n": 13,
+          "changed": ["notes"],
+          "what": "Mavromati's MBA management conclusion (#18) covers Akrotiri and Heraion (Samos) together."
+        },
+        {
+          "n": 19,
+          "changed": ["months.may", "months.jun", "months.jul"],
+          "what": "May to July fruit cells were unmarked inference from FE's fruit description."
+        }
+      ],
+      "notes": "Bloom and ripening dates are from Murcia, Spain (traditional cultivar Desmayo Largueta). After striking Tardona in April and August (corr. 9), 'young fruit' (Apr) and 'husks split' (Aug) lack dated sources and are marked inferred."
+    },
+    {
+      "id": "deciduous-oak",
+      "name": "Deciduous oak (as Q. pubescens)",
+      "latin": "Quercus pubescens",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A as wood; species unknown",
+      "formClass": "b",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "Q. pubescens 15–20 (–25) m",
+          "min": 15,
+          "max": 25,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A middle-sized tree (or shrub) with a broad crown; Valonia oak semi-evergreen.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "deeply furrowed in thick plates (Q. pubescens)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "Q. pubescens 4–12 cm, wavy-lobed; Q. macrolepis 6–10 cm with 3–7 pairs of bristle-tipped lobes",
+          "min": 4,
+          "max": 12,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "young grey-green and hairy, then dark green / felted beneath",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "catkins with the new leaves",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "acorns 2–3.5 cm (Q. pubescens); Valonia: big woody cup",
+          "min": 2,
+          "max": 3.5,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "deciduous or semi-deciduous",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [56, 57, 61, 62, 63],
+      "months": {
+        "jan": {"text": null, "mark": "none"},
+        "feb": {"text": null, "mark": "none"},
+        "mar": {"text": "catkins; grey-green new leaves", "mark": "inferred"},
+        "apr": {"text": "flowering; young leaves", "mark": "sourced"},
+        "may": {"text": "flowering ends; leaves dark", "mark": "sourced"},
+        "jun": {"text": "dark green", "mark": "sourced"},
+        "jul": {"text": "dark green", "mark": "sourced"},
+        "aug": {"text": "dark green", "mark": "sourced"},
+        "sep": {"text": "acorns ripening", "mark": "sourced"},
+        "oct": {"text": "acorns ripe", "mark": "sourced"},
+        "nov": {"text": "acorns ripe", "mark": "sourced"},
+        "dec": {"text": null, "mark": "none"}
+      },
+      "monthClaims": [62],
+      "corrections": [],
+      "notes": "Theran species unknown (Q. pubescens or Q. macrolepis are candidates); usable only as a named stand-in (Q. pubescens; Europe-wide flowering Mar–May and acorns Sep–Nov). March leaf-out is inferred from 'catkins which grow up along with new leaves' (check §2). Leaf fall undated."
+    },
+    {
+      "id": "kermes-oak",
+      "name": "Kermes oak",
+      "latin": "Quercus coccifera",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A as evergreen-oak wood; grows on Santorini today",
+      "formClass": "a",
+      "monthsClass": "a",
+      "form": {
+        "height": {
+          "text": "up to 2 m (rarely a small tree)",
+          "min": null,
+          "max": 2,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A dense, prickly evergreen bush, rarely a small tree.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leaf": {
+          "text": "1.5–4 cm, rigid, ovate, spiny-toothed and wavy",
+          "min": 1.5,
+          "max": 4,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "dark green / pale green",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "fruit": {
+          "text": "acorn ripening in the 2nd year, in a prickly cup",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "yes",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [32, 56, 58],
+      "months": {
+        "jan": {"text": "evergreen dark green", "mark": "sourced"},
+        "feb": {"text": "evergreen", "mark": "sourced"},
+        "mar": {"text": "evergreen", "mark": "sourced"},
+        "apr": {"text": "evergreen", "mark": "sourced"},
+        "may": {"text": "evergreen", "mark": "sourced"},
+        "jun": {"text": "evergreen", "mark": "sourced"},
+        "jul": {"text": "evergreen", "mark": "sourced"},
+        "aug": {"text": "evergreen", "mark": "sourced"},
+        "sep": {"text": "evergreen", "mark": "sourced"},
+        "oct": {"text": "evergreen", "mark": "sourced"},
+        "nov": {"text": "evergreen", "mark": "sourced"},
+        "dec": {"text": "evergreen", "mark": "sourced"}
+      },
+      "monthClaims": [58],
+      "corrections": [],
+      "notes": "Check §2 rates months class a for evergreen state only; flowering and acorn months have no source (gap)."
+    },
+    {
+      "id": "pine",
+      "name": "Pine (P. brutia or P. halepensis)",
+      "latin": "Pinus brutia / Pinus halepensis",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A as wood; growing B",
+      "formClass": "b",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "up to 20 m (P. halepensis), 20–35 m (P. brutia)",
+          "min": null,
+          "max": 35,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A conical to dome-shaped crown that flattens and opens with age; Aleppo pine crooked, Turkish pine straight.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "silvery-grey, becoming reddish-brown and deeply fissured; trunk to 80–150 cm",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "needles in pairs, 6–12 cm (P. halepensis) or 10–18 cm (P. brutia)",
+          "min": 6,
+          "max": 18,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "clear light green (P. halepensis) / dark green (P. brutia)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "pollen cones, spring",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "cones 5–12 cm, grey to reddish-brown, staying on the tree",
+          "min": 5,
+          "max": 12,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "yes",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [56, 64, 65, 66, 67],
+      "months": {
+        "jan": {"text": "evergreen; old cones", "mark": "sourced"},
+        "feb": {"text": "evergreen", "mark": "sourced"},
+        "mar": {"text": "pollen cones (P. brutia, N Cyprus student report)", "mark": "weak"},
+        "apr": {"text": "pollen cones (N Cyprus student report)", "mark": "weak"},
+        "may": {"text": "pollen cones end (N Cyprus student report)", "mark": "weak"},
+        "jun": {"text": "evergreen", "mark": "sourced"},
+        "jul": {"text": "evergreen", "mark": "sourced"},
+        "aug": {"text": "evergreen", "mark": "sourced"},
+        "sep": {"text": "evergreen", "mark": "sourced"},
+        "oct": {"text": "evergreen", "mark": "sourced"},
+        "nov": {"text": "evergreen", "mark": "sourced"},
+        "dec": {"text": "evergreen", "mark": "sourced"}
+      },
+      "monthClaims": [67, 68],
+      "corrections": [
+        {
+          "n": 3,
+          "changed": ["notes"],
+          "what": "Both of Bottema's pine samples answer better to P. brutia than P. halepensis; compression wood is in sample 2 from the square near the West House, not the sewer sample."
+        },
+        {
+          "n": 12,
+          "changed": ["notes"],
+          "what": "Mavromati 2021 (#56) calls pine 'scarcely present' in general, not specifically in the emergency repairs."
+        }
+      ],
+      "notes": "Both Bottema pine charcoal samples fit P. brutia better than P. halepensis (corr. 3). Pollen months (March–May) rest on a student field-course report from northern Cyprus (marked weak per check §2)."
+    },
+    {
+      "id": "phoenician-juniper",
+      "name": "Phoenician juniper",
+      "latin": "Juniperus phoenicea",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A as charcoal; growing B",
+      "formClass": "a",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "5–8 m; flat on sea cliffs",
+          "min": 5,
+          "max": 8,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A dense conical small tree or bush, low and wind-shaped on exposed coasts.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "dark greyish-brown, peeling in narrow strips",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "scales 0.7–1 mm, pressed to twigs",
+          "min": 0.7,
+          "max": 1,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "green to blue-green",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "small pollen cones",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "cones 8–14 mm, green or yellowish, then dark red (FE) or ochre-brown in subsp. turbinata (JRC) (2nd year)",
+          "min": 8,
+          "max": 14,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "yes",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [69, 70, 71, 72],
+      "months": {
+        "jan": {"text": "evergreen", "mark": "sourced"},
+        "feb": {"text": "evergreen", "mark": "sourced"},
+        "mar": {"text": "evergreen", "mark": "sourced"},
+        "apr": {"text": "evergreen (spring pollen is W Med subsp. phoenicea; subsp. turbinata likelier in Aegean)", "mark": "sourced"},
+        "may": {"text": "evergreen", "mark": "sourced"},
+        "jun": {"text": "evergreen", "mark": "sourced"},
+        "jul": {"text": "evergreen", "mark": "sourced"},
+        "aug": {"text": "evergreen", "mark": "sourced"},
+        "sep": {"text": "evergreen", "mark": "sourced"},
+        "oct": {"text": "pollen (subsp. turbinata, autumn; likelier in Aegean)", "mark": "sourced"},
+        "nov": {"text": "evergreen", "mark": "sourced"},
+        "dec": {"text": "evergreen", "mark": "sourced"}
+      },
+      "monthClaims": [71, 72],
+      "corrections": [
+        {
+          "n": 15,
+          "changed": ["notes"],
+          "what": "Added two modern Thera records: Sarpaki 1987 p. 53 ('vides', 1982) and Bottema n. 6 (cliff tree not found again in 1996)."
+        },
+        {
+          "n": 16,
+          "changed": ["form.fruit", "months.apr", "months.oct", "notes"],
+          "what": "Subsp. turbinata (autumn pollen, ochre-brown cones in JRC) is likelier in the Aegean than subsp. phoenicea (spring pollen, W Mediterranean); recorded cone-colour conflict with FE ('dark red')."
+        }
+      ],
+      "notes": "Subsp. turbinata (autumn pollen) is likelier in the Aegean than subsp. phoenicea (corr. 16); cone colour conflicts between FE (dark red) and JRC (ochre-brown for turbinata). Modern Thera records include stands at 'vides' (1982) and a cliff tree not found again in 1996 (corr. 15)."
+    },
+    {
+      "id": "prickly-juniper",
+      "name": "Prickly juniper",
+      "latin": "Juniperus oxycedrus",
+      "part": null,
+      "layer": "inferred",
+      "gradeOnThera": "A as charcoal type",
+      "formClass": "a",
+      "monthsClass": "c",
+      "form": {
+        "height": {
+          "text": "up to 10–15 m; prostrate to small tree",
+          "min": null,
+          "max": 15,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A spiky, needle-leaved shrub or small tree, conical when young.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "grey to brown-red, peeling in long strips",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "needles 1–2.5 cm in threes, two white bands above",
+          "min": 1,
+          "max": 2.5,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "green with white bands",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "small yellow pollen cones",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "cones 7–15 mm, brown-red when ripe (2nd year)",
+          "min": 7,
+          "max": 15,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "yes",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [69, 73, 74],
+      "months": null,
+      "monthClaims": [],
+      "corrections": [],
+      "notes": "FE and forest atlas check; no months row in §3.2 (months class c)."
+    },
+    {
+      "id": "tamarisk",
+      "name": "Tamarisk",
+      "latin": "Tamarix sp.",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A",
+      "formClass": "a",
+      "monthsClass": "c",
+      "form": {
+        "height": {
+          "text": "4–15 m",
+          "min": 4,
+          "max": 15,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A broad bushy shrub or small tree with many large stems from the base and feathery twigs.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "brown to purple (T. parviflora)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "scale leaves 1.5–3.5 mm",
+          "min": 1.5,
+          "max": 3.5,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": "tiny pink or white flowers in long sprays",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "tiny capsules",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "deciduous",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [75, 76, 77, 78, 79],
+      "months": null,
+      "monthClaims": [76, 79],
+      "corrections": [],
+      "notes": "Form checks at genus level (species unknown: T. smyrnensis, T. parviflora, T. hampeana, T. tetrandra are Aegean). Months class c: February–April and August–October rest on one unchecked snippet (#79)."
+    },
+    {
+      "id": "pear",
+      "name": "Pear (P. amygdaliformis)",
+      "latin": "Pyrus amygdaliformis",
+      "part": null,
+      "layer": "inferred",
+      "gradeOnThera": "A as charcoal",
+      "formClass": "b",
+      "monthsClass": "c",
+      "form": {
+        "height": {
+          "text": "up to 6 m",
+          "min": null,
+          "max": 6,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A prickly shrub or small tree.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leaf": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "fruit": {
+          "text": "little pears 2–3 cm",
+          "min": 2,
+          "max": 3,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [80, 81],
+      "months": null,
+      "monthClaims": [80, 81],
+      "corrections": [],
+      "notes": "Only Davis via Bottema checks ('up to 6 m', 'little pears (2–3 cm)'); no leaf, flower or month (months class c)."
+    },
+    {
+      "id": "terebinth",
+      "name": "Terebinth",
+      "latin": "Pistacia terebinthus",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A as Pistacia charcoal",
+      "formClass": "a",
+      "monthsClass": "a",
+      "form": {
+        "height": {
+          "text": "up to 5–6 m",
+          "min": null,
+          "max": 6,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A deciduous shrub or small tree with large pinnate leaves.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "grey-brown",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "10–20(–25) cm pinnate, 2–4(–6) pairs of leaflets 20–60 mm",
+          "min": 10,
+          "max": 20,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "shiny green / paler",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "brownish-green, before or with leaves",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "drupe 5–7 mm, red at first, then blue-green or brown",
+          "min": 5,
+          "max": 7,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [82, 83, 84],
+      "months": {
+        "jan": {"text": null, "mark": "none"},
+        "feb": {"text": null, "mark": "none"},
+        "mar": {"text": "brownish-green flowers", "mark": "sourced"},
+        "apr": {"text": "flowers", "mark": "sourced"},
+        "may": {"text": "shiny green", "mark": "sourced"},
+        "jun": {"text": "green; red fruit", "mark": "inferred"},
+        "jul": {"text": "green; red fruit", "mark": "inferred"},
+        "aug": {"text": "green; red fruit", "mark": "inferred"},
+        "sep": {"text": "fruit ripening blue-green", "mark": "sourced"},
+        "oct": {"text": "fruit ripening", "mark": "sourced"},
+        "nov": {"text": "fruit ripening", "mark": "sourced"},
+        "dec": {"text": "last fruit", "mark": "sourced"}
+      },
+      "monthClaims": [83],
+      "corrections": [],
+      "notes": "FE and Cyprus Department of Forests leaflet check (region: Cyprus; flowers Mar–Apr, fruit red at first then blue-green when ripe, ripening Sep–Dec). Leaf fall undated; Jan–Feb were queried ('bare ?')."
+    },
+    {
+      "id": "mastic",
+      "name": "Mastic",
+      "latin": "Pistacia lentiscus",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A as Pistacia charcoal; fossil native",
+      "formClass": "a",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "1–8 m (4–5 m typical)",
+          "min": 1,
+          "max": 8,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A dense, scented evergreen shrub or low tree.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leaf": {
+          "text": "(4–)8–12 leaflets 1–5 cm, winged rachis",
+          "min": 1,
+          "max": 5,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": "tiny, yellow-green (female) or red (male)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "drupe c. 4 mm, red becoming black",
+          "min": 4,
+          "max": 4,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "yes",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [82, 85, 86],
+      "months": {
+        "jan": {"text": "evergreen", "mark": "sourced"},
+        "feb": {"text": "flowering (red, yellow-green; Iberia)", "mark": "sourced"},
+        "mar": {"text": "flowering (Iberia)", "mark": "sourced"},
+        "apr": {"text": "flowering (Iberia)", "mark": "sourced"},
+        "may": {"text": "flowering (Iberia)", "mark": "sourced"},
+        "jun": {"text": "flowering ends (Iberia)", "mark": "sourced"},
+        "jul": {"text": "evergreen", "mark": "sourced"},
+        "aug": {"text": "evergreen", "mark": "sourced"},
+        "sep": {"text": "evergreen", "mark": "sourced"},
+        "oct": {"text": "evergreen", "mark": "sourced"},
+        "nov": {"text": "evergreen", "mark": "sourced"},
+        "dec": {"text": "evergreen", "mark": "sourced"}
+      },
+      "monthClaims": [85, 86],
+      "corrections": [],
+      "notes": "Flowering February–June is Iberian (Valencia project page, #86); fruit months have no source."
+    },
+    {
+      "id": "six-row-barley",
+      "name": "Six-row barley",
+      "latin": "Hordeum vulgare",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A",
+      "formClass": "b",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "Theran dryland today 30–40 cm; Greek landraces 66.3–80.6 cm (Attic trial); species 50–120 cm",
+          "min": 30,
+          "max": 120,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": "Modern Theran sowing c. 40 kg seed per 0.3 ha (c. 133 kg/ha, converted)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "habit": {
+          "text": "Erect, tufted grass in a dense, low stand with bristling awned ears.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "hollow straw; short on Thera",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "linear, up to 25 cm",
+          "min": null,
+          "max": 25,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": "not showy (flowering hidden at heading)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "spike 11.1–12.8 cm (11.09–12.82 cm) without awns, long awns; grain 7–9 mm; green, then loses all green when ripe",
+          "min": 11.09,
+          "max": 12.82,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no (annual winter crop)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [92, 93, 109, 122, 138, 139, 146, 147],
+      "months": {
+        "jan": {"text": "green, low", "mark": "inferred"},
+        "feb": {"text": "green, tillering", "mark": "inferred"},
+        "mar": {"text": "green; ears emerging", "mark": "inferred"},
+        "apr": {"text": "green ears filling", "mark": "inferred"},
+        "may": {"text": "yellowing to ripe; cut late May (Attica)", "mark": "sourced"},
+        "jun": {"text": "ripe; pulled or cut (Thera)", "mark": "sourced"},
+        "jul": {"text": "stubble, grazed", "mark": "sourced"},
+        "aug": {"text": "stubble; manured late Aug (15–30 Aug)", "mark": "sourced"},
+        "sep": {"text": "stubble or bare, brown", "mark": "inferred"},
+        "oct": {"text": "ploughed once, sown", "mark": "sourced"},
+        "nov": {"text": "first green", "mark": "inferred"},
+        "dec": {"text": "green, low", "mark": "inferred"}
+      },
+      "monthClaims": [111, 116, 128, 134, 135, 137, 142, 147],
+      "corrections": [
+        {
+          "n": 6,
+          "changed": ["form.fruit"],
+          "what": "Greek barley landrace spikes run 11.09–12.82 cm (11.1–12.8 cm) excluding awns; 10.46 and 13.77 cm were modern cultivars."
+        },
+        {
+          "n": 17,
+          "changed": ["notes"],
+          "what": "Modern Theran sickles were bought to speed up harvesting (#117), not threshing."
+        },
+        {
+          "n": 19,
+          "changed": ["months.apr", "months.sep"],
+          "what": "April ('green ears filling') and September ('stubble or bare, brown') were unmarked inference in Section 3.2."
+        }
+      ],
+      "notes": "Thera 1982–83 calendar: manured 15–30 August, sown October, harvested June (Attica: end of May). Note: #147 (Minnesota barley colour loss at ripening) was not attempted in the check."
+    },
+    {
+      "id": "two-row-barley",
+      "name": "Two-row barley",
+      "latin": "Hordeum distichum",
+      "part": null,
+      "layer": "inferred",
+      "gradeOnThera": "A (minor)",
+      "formClass": "b",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "as six-row (no separate figure)",
+          "min": 30,
+          "max": 120,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "As six-row barley, but a flatter two-rowed ear.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "as six-row barley (hollow straw; short on Thera)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "as six-row barley (linear, up to 25 cm)",
+          "min": null,
+          "max": 25,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "fruit": {
+          "text": "two rows of grain",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no (annual)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [92, 137],
+      "months": {
+        "jan": {"text": "green, low", "mark": "inferred"},
+        "feb": {"text": "green, tillering", "mark": "inferred"},
+        "mar": {"text": "green; ears emerging", "mark": "inferred"},
+        "apr": {"text": "green ears filling", "mark": "inferred"},
+        "may": {"text": "yellowing to ripe; cut late May (Attica)", "mark": "sourced"},
+        "jun": {"text": "ripe; pulled or cut (Thera)", "mark": "sourced"},
+        "jul": {"text": "stubble, grazed", "mark": "sourced"},
+        "aug": {"text": "stubble; manured late Aug (15–30 Aug)", "mark": "sourced"},
+        "sep": {"text": "stubble or bare, brown", "mark": "inferred"},
+        "oct": {"text": "ploughed once, sown", "mark": "sourced"},
+        "nov": {"text": "first green", "mark": "inferred"},
+        "dec": {"text": "green, low", "mark": "inferred"}
+      },
+      "monthClaims": [111, 116, 128, 134, 135, 137, 142, 147],
+      "corrections": [
+        {
+          "n": 19,
+          "changed": ["months.apr", "months.sep"],
+          "what": "April and September in the shared barley-field row were unmarked inference in Section 3.2."
+        },
+        {
+          "n": 21,
+          "changed": ["notes"],
+          "what": "Chaff evidence for two-row barley (sample 24) is MBA; LC I samples 2 and 71 add grains, so grade A stands."
+        }
+      ],
+      "notes": "Form and months follow six-row barley (shared 'Barley field' row in §3.2; no separate height figure). Chaff evidence is partly MBA, but LC I grains sustain grade A (corr. 21)."
+    },
+    {
+      "id": "einkorn",
+      "name": "Einkorn",
+      "latin": "Triticum monococcum",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A",
+      "formClass": "b",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "68–100 cm (mean 85 cm, Prague); 64.1–120.0 cm (mean 106.7 cm, Hohenheim); no Aegean figure",
+          "min": 64.1,
+          "max": 120,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "Slender, long-strawed wheat prone to lodging, later to flower than bread wheat.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "long, thin straw",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "fruit": {
+          "text": "short flat spike, c. 5.5 cm; awned",
+          "min": 5.5,
+          "max": 5.5,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no (annual, autumn-sown in Theophrastus)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [94, 132, 144, 145],
+      "months": {
+        "jan": {"text": "green", "mark": "inferred"},
+        "feb": {"text": "green, tillering", "mark": "inferred"},
+        "mar": {"text": "ears emerging (Attica)", "mark": "sourced"},
+        "apr": {"text": "ears emerging to flowering", "mark": "sourced"},
+        "may": {"text": "ripening", "mark": "inferred"},
+        "jun": {"text": "ripe; cut after barley", "mark": "weak"},
+        "jul": {"text": "stubble", "mark": "inferred"},
+        "aug": {"text": "stubble", "mark": "inferred"},
+        "sep": {"text": "bare", "mark": "inferred"},
+        "oct": {"text": "ploughed", "mark": "sourced"},
+        "nov": {"text": "sown (Hesiod 20 Oct–25 Nov)", "mark": "sourced"},
+        "dec": {"text": "first green", "mark": "inferred"}
+      },
+      "monthClaims": [127, 129, 132, 135, 140, 142, 145, 170],
+      "corrections": [
+        {
+          "n": 5,
+          "changed": ["form.height"],
+          "what": "Prague einkorn mean is 85 cm (68–100 cm), not 73 cm (71–88 cm, a slip in the source's text); Hohenheim is 106.7 cm (64.1–120.0 cm)."
+        },
+        {
+          "n": 19,
+          "changed": ["months.jul", "months.aug", "months.sep"],
+          "what": "July to September in the shared wheat-field row were unmarked inference; June ('cut after barley') rests partly on snippet #170."
+        }
+      ],
+      "notes": "Heights are from central European trials only (no Aegean figure). Months come from the shared wheat-field row by analogy with wheat (check §2); June rests partly on snippet #170 alongside Theophrastus (#135)."
+    },
+    {
+      "id": "free-threshing-wheat",
+      "name": "Free-threshing wheat",
+      "latin": "Triticum cf. aestivo-compactum",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A (one grain)",
+      "formClass": "b",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "Greek landraces 118–159 cm (Attic trial); modern cultivars 84–104 cm",
+          "min": 118,
+          "max": 159,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "Tall landrace wheat; the compact type has a short dense ear.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "landrace stem (base to ear) 102–137 cm",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "fruit": {
+          "text": "landrace ears 7.6–12.3 cm without awns, 12.7–29.2 cm with awns",
+          "min": 7.6,
+          "max": 12.3,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no (annual)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [96, 140, 141, 143],
+      "months": {
+        "jan": {"text": "green", "mark": "inferred"},
+        "feb": {"text": "green, tillering", "mark": "inferred"},
+        "mar": {"text": "ears emerging (Attica)", "mark": "sourced"},
+        "apr": {"text": "ears emerging to flowering", "mark": "sourced"},
+        "may": {"text": "ripening", "mark": "inferred"},
+        "jun": {"text": "ripe; cut after barley", "mark": "weak"},
+        "jul": {"text": "stubble", "mark": "inferred"},
+        "aug": {"text": "stubble", "mark": "inferred"},
+        "sep": {"text": "bare", "mark": "inferred"},
+        "oct": {"text": "ploughed", "mark": "sourced"},
+        "nov": {"text": "sown (Hesiod 20 Oct–25 Nov)", "mark": "sourced"},
+        "dec": {"text": "first green", "mark": "inferred"}
+      },
+      "monthClaims": [127, 129, 132, 135, 140, 142, 145, 170],
+      "corrections": [
+        {
+          "n": 19,
+          "changed": ["months.jul", "months.aug", "months.sep"],
+          "what": "July to September in the wheat-field row were unmarked inference; June ('cut after barley') rests partly on snippet #170."
+        }
+      ],
+      "notes": "Attic landraces (118–159 cm) are bread, durum, emmer and Polish wheat, not the compact Akrotiri type (one grain of T. cf. aestivo-compactum). Ear emergence 107–138 days after November sowing; harvest after barley is from Theophrastus (#135) and snippet #170."
+    },
+    {
+      "id": "emmer",
+      "name": "Emmer",
+      "latin": "Triticum dicoccum",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A (traces)",
+      "formClass": "a",
+      "monthsClass": null,
+      "form": {
+        "height": {
+          "text": "Prague trial mean 107 cm (88–135 cm)",
+          "min": 88,
+          "max": 135,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "trunk": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leaf": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "fruit": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "evergreen": {
+          "text": "no (annual)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [95, 144],
+      "months": null,
+      "monthClaims": [],
+      "corrections": [],
+      "notes": "Traces only at Akrotiri (crop status unknown). Prague trial mean 107 cm (88–135 cm); no months row in §3.2."
+    },
+    {
+      "id": "lathyrus-clymenum",
+      "name": "Lathyrus clymenum",
+      "latin": "Lathyrus clymenum",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A",
+      "formClass": "a",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "30–80 cm (Crete, wild)",
+          "min": 30,
+          "max": 80,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": "sown c. 10–15 kg seed per 0.3 ha (modern Thera)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "habit": {
+          "text": "Twining, scrambling annual that clings to its neighbours (grown among vines).",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "broadly winged",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "lowest leaves leaflet-less; upper with 2–4 pairs, 15–60 (–80) mm long",
+          "min": 15,
+          "max": 60,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": "crimson or purplish-red standard, violet or lilac-blue wings, 15–20 mm",
+          "min": 15,
+          "max": 20,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "pod 30–70 (–80) × 5–12 mm, brown when ripe; split seed yellow",
+          "min": 30,
+          "max": 80,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no (annual)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [97, 112, 122, 156, 157, 159, 160],
+      "months": {
+        "jan": {"text": "sowing ends (Oct–Jan)", "mark": "sourced"},
+        "feb": {"text": "green, twining", "mark": "inferred"},
+        "mar": {"text": "shoot tips picked c. 15 Mar; flowers begin", "mark": "sourced"},
+        "apr": {"text": "crimson and lilac flowers", "mark": "sourced"},
+        "may": {"text": "pods brown; pulled up (harvest May–June)", "mark": "sourced"},
+        "jun": {"text": "pulled (harvest May–June); threshed first", "mark": "sourced"},
+        "jul": {"text": "bare or stubble", "mark": "inferred"},
+        "aug": {"text": "bare", "mark": "inferred"},
+        "sep": {"text": "bare", "mark": "inferred"},
+        "oct": {"text": "sowing begins (Oct–Jan)", "mark": "sourced"},
+        "nov": {"text": "sown", "mark": "sourced"},
+        "dec": {"text": "ploughed (Dec); sown, 21 Dec", "mark": "sourced"}
+      },
+      "monthClaims": [112, 113, 118, 156, 157, 159],
+      "corrections": [
+        {
+          "n": 1,
+          "changed": ["months.may", "months.jun", "notes"],
+          "what": "Table 1.24 gives sowing Oct–Jan, ploughing Dec, and harvest May–June; struck March sowing and May-only harvest (those belonged to the millet row above it)."
+        },
+        {
+          "n": 19,
+          "changed": ["months.jul", "months.aug", "months.sep"],
+          "what": "July to September ('bare or stubble' / 'bare') were unmarked inference in Section 3.2."
+        }
+      ],
+      "notes": "Thera 1982–83 calendar (Table 1.24): no manure, ploughed December, sown Oct–Jan, tips picked c. 15 March, harvested May–June, grown in fields and among vines (one year at a time)."
+    },
+    {
+      "id": "pea",
+      "name": "Pea",
+      "latin": "Pisum sativum",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A",
+      "formClass": "b",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "up to 2 m (climbing forms, UK horticultural record)",
+          "min": null,
+          "max": 2,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "Scrambling climber holding on by tendrils.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "angular, hollow, waxy bloom",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "1–3 pairs of leaflets, large leafy stipules",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "waxy bloom (bluish cast)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "inferred"
+        },
+        "flower": {
+          "text": "white, pink or purple",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "pod with several seeds",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no (annual)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [97, 149, 150],
+      "months": {
+        "jan": {"text": null, "mark": "none"},
+        "feb": {"text": null, "mark": "none"},
+        "mar": {"text": null, "mark": "none"},
+        "apr": {"text": "dry pods, harvested (Thera, one informant)", "mark": "sourced"},
+        "may": {"text": "bare", "mark": "inferred"},
+        "jun": {"text": "bare", "mark": "inferred"},
+        "jul": {"text": "bare", "mark": "inferred"},
+        "aug": {"text": "bare", "mark": "inferred"},
+        "sep": {"text": "bare", "mark": "inferred"},
+        "oct": {"text": null, "mark": "none"},
+        "nov": {"text": null, "mark": "none"},
+        "dec": {"text": null, "mark": "none"}
+      },
+      "monthClaims": [114, 133],
+      "corrections": [
+        {
+          "n": 2,
+          "changed": ["months.apr", "notes"],
+          "what": "Confirmed that Table 1.24's April harvest belongs to pea only (one informant), not L. cicera."
+        },
+        {
+          "n": 19,
+          "changed": ["months.may", "months.jun", "months.jul", "months.aug", "months.sep"],
+          "what": "May to September ('bare') were unmarked inference in Section 3.2."
+        }
+      ],
+      "notes": "Feedipedia gives no height; 2 m is an unchecked UK horticultural record (#150). In form.leafColour, 'waxy bloom' is sourced (#149) and 'bluish cast' is inference. Only April harvest on Thera (one informant) is dated; other months have no source."
+    },
+    {
+      "id": "grass-pea",
+      "name": "L. cicera / grass pea",
+      "latin": "Lathyrus cicera / Lathyrus sativus",
+      "part": null,
+      "layer": "inferred",
+      "gradeOnThera": "A (crop status B)",
+      "formClass": "a",
+      "monthsClass": "c",
+      "form": {
+        "height": {
+          "text": "grass pea up to 60 cm",
+          "min": null,
+          "max": 60,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "Trailing or climbing slender annual.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "slender",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "2 leaflets 5–7.5 × 1 cm and a tendril",
+          "min": 5,
+          "max": 7.5,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": "blue, reddish purple, red, pink or white",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "flat pod 2.5–4.5 × 0.6–1.0 cm",
+          "min": 2.5,
+          "max": 4.5,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no (annual)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [97, 114, 161],
+      "months": null,
+      "monthClaims": [114, 133],
+      "corrections": [
+        {
+          "n": 2,
+          "changed": ["notes"],
+          "what": "Table 1.24's L. cicera row is blank; struck its April harvest (months class c)."
+        }
+      ],
+      "notes": "Form checks for grass pea (L. sativus, Feedipedia). No harvest month on Thera: Table 1.24 row for L. cicera is blank (corr. 2; months class c)."
+    },
+    {
+      "id": "lentil",
+      "name": "Lentil",
+      "latin": "Lens culinaris",
+      "part": null,
+      "layer": "inferred",
+      "gradeOnThera": "A",
+      "formClass": "a",
+      "monthsClass": "c",
+      "form": {
+        "height": {
+          "text": "species up to 60–75 cm; Theran plants likely lower (no figure)",
+          "min": 60,
+          "max": 75,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "Low, bushy, many-branched annual with fine pinnate leaves.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "slender, hairy",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "5–16 leaflets, 3–20 × 2–8 mm",
+          "min": 3,
+          "max": 20,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": "white to purple",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "small flat pods, 2–3 seeds; pods turn yellow when ripe",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no (annual)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [94, 97, 148],
+      "months": null,
+      "monthClaims": [100, 124, 133, 148],
+      "corrections": [
+        {
+          "n": 19,
+          "changed": ["notes"],
+          "what": "May harvest in §3.2 was Sarpaki's expectation (#124), not a dated record, and June–September were unmarked inference (months class c)."
+        }
+      ],
+      "notes": "Form checks (Feedipedia). Months class c: May harvest is Sarpaki's expectation ('lentils to ripen first', #124), not a dated month."
+    },
+    {
+      "id": "chickpea",
+      "name": "Chickpea",
+      "latin": "Cicer arietinum",
+      "part": null,
+      "layer": "inferred",
+      "gradeOnThera": "A (one seed)",
+      "formClass": "a",
+      "monthsClass": "c",
+      "form": {
+        "height": {
+          "text": "20–60 cm, up to 1 m",
+          "min": 20,
+          "max": 100,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "Small branched bush, erect or spreading.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leaf": {
+          "text": "leaf c. 5 cm, 10–20 small leaflets",
+          "min": 5,
+          "max": 5,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": "white, pink-purplish or blue",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "inflated hairy pod, 2–3 seeds; yellow when ripe",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no (annual)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [97, 151],
+      "months": null,
+      "monthClaims": [133, 134, 151],
+      "corrections": [],
+      "notes": "Form checks (Feedipedia). Kabuli types of the Mediterranean have white flowers. No months (months class c)."
+    },
+    {
+      "id": "faba-bean",
+      "name": "Faba bean",
+      "latin": "Vicia faba",
+      "part": null,
+      "layer": "inferred",
+      "gradeOnThera": "A (cf., one seed)",
+      "formClass": "a",
+      "monthsClass": "c",
+      "form": {
+        "height": {
+          "text": "species 1.5–2 m (modern); ancient small-seeded form not measured",
+          "min": 1.5,
+          "max": 2,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "Stiff upright plant with coarse, unbranched hollow stems and side shoots from the base.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "coarse, hollow, unbranched",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "up to 8 cm, 2–6 leaflets",
+          "min": null,
+          "max": 8,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": "up to 3–4 cm, white with black or dark purple spots",
+          "min": null,
+          "max": 4,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "pod up to 10 cm, green then dark brown or black",
+          "min": null,
+          "max": 10,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no (annual)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [97, 152],
+      "months": null,
+      "monthClaims": [132, 152],
+      "corrections": [],
+      "notes": "Form checks for modern large plant (Feedipedia); ancient small-seeded form not measured. No months (months class c)."
+    },
+    {
+      "id": "bitter-vetch",
+      "name": "Bitter vetch",
+      "latin": "Vicia ervilia",
+      "part": null,
+      "layer": "inferred",
+      "gradeOnThera": "A (one seed)",
+      "formClass": "a",
+      "monthsClass": "c",
+      "form": {
+        "height": {
+          "text": "20–90 cm",
+          "min": 20,
+          "max": 90,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "Small, erect to trailing branched annual.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leaf": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": "white with purple or red tinges, 6–9 mm (snippet only)",
+          "min": 6,
+          "max": 9,
+          "unit": "mm",
+          "mark": "weak"
+        },
+        "fruit": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "evergreen": {
+          "text": "no (annual)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [97, 153, 154, 155],
+      "months": null,
+      "monthClaims": [133, 153, 154],
+      "corrections": [
+        {
+          "n": 18,
+          "changed": ["notes"],
+          "what": "Named the region of the bitter-vetch trial sowings (#154): Córdoba, Spain (11 Nov 2016 and 22 Dec 2017; months class c)."
+        }
+      ],
+      "notes": "Height 20–90 cm checks (form class a); check §2 grades flower class c because flower colour/size rests on an unchecked snippet (#155, marked weak here). Trial sowing dates are from Córdoba, Spain (corr. 18; months class c)."
+    },
+    {
+      "id": "lupin",
+      "name": "Lupin",
+      "latin": "Lupinus cf. albus",
+      "part": null,
+      "layer": "inferred",
+      "gradeOnThera": "A (one sample, possibly MBA)",
+      "formClass": "a",
+      "monthsClass": "c",
+      "form": {
+        "height": {
+          "text": "up to 1.2 m",
+          "min": null,
+          "max": 1.2,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "Erect bushy annual with hand-shaped leaves.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leaf": {
+          "text": "5–9 obovate leaflets, digitate",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": "white to violet",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "yellow pod (6–)9–15 × 1–2 cm",
+          "min": 9,
+          "max": 15,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no (annual, autumn-sown)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [106, 162, 163],
+      "months": null,
+      "monthClaims": [132, 163],
+      "corrections": [],
+      "notes": "Form checks (Feedipedia: 1.2 m high); autumn sowing in Mediterranean. No months on Thera (months class c)."
+    },
+    {
+      "id": "flax",
+      "name": "Flax",
+      "latin": "Linum usitatissimum",
+      "part": null,
+      "layer": "inferred",
+      "gradeOnThera": "A (seeds; phase B)",
+      "formClass": "c",
+      "monthsClass": "b",
+      "form": null,
+      "formClaims": [103, 104, 164, 165, 168],
+      "months": {
+        "jan": {"text": "green", "mark": "inferred"},
+        "feb": {"text": "green", "mark": "inferred"},
+        "mar": {"text": null, "mark": "none"},
+        "apr": {"text": null, "mark": "none"},
+        "may": {"text": "pulled before summer heat", "mark": "inferred"},
+        "jun": {"text": null, "mark": "none"},
+        "jul": {"text": null, "mark": "none"},
+        "aug": {"text": null, "mark": "none"},
+        "sep": {"text": null, "mark": "none"},
+        "oct": {"text": "sown late Oct", "mark": "sourced"},
+        "nov": {"text": null, "mark": "none"},
+        "dec": {"text": null, "mark": "none"}
+      },
+      "monthClaims": [125, 126],
+      "corrections": [
+        {
+          "n": 19,
+          "changed": ["months.may"],
+          "what": "May ('pulled before summer heat') was unmarked inference in Section 3.2."
+        },
+        {
+          "n": 22,
+          "changed": ["notes"],
+          "what": "Sarpaki's thesis contradicts itself on sample 40's phase (M.B.A. twice in text vs L.B.A. in Table 5.22), supporting grade B for the phase."
+        }
+      ],
+      "notes": "Form class c: plant form rows (#164–#168) were not checked; charred seed sizes (3.2 × 1.7 and 3.6 × 2.0 mm, +12–15% for shrinkage) check on Table 5.22 page image. Phase is grade B (corr. 22). Late October sowing is general agronomy; May is inference (corr. 19)."
+    },
+    {
+      "id": "thyme",
+      "name": "Thyme (Thymbra capitata)",
+      "latin": "Thymbra capitata",
+      "part": "C",
+      "layer": "inferred",
+      "gradeOnThera": "taxon A; species C",
+      "formClass": "a",
+      "monthsClass": "a",
+      "form": {
+        "height": {
+          "text": "20–50 cm (rarely to 150 cm)",
+          "min": 20,
+          "max": 50,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A compact dwarf shrub of ascending to erect woody branches that, in the dry season, carries only small leaf clusters in the leaf axils.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "woody, ascending to erect branches",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "long-shoot leaves 6–10 × 1–1.2 mm, linear, nearly hairless",
+          "min": 6,
+          "max": 10,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "summer: only axillary clusters; leaves drop mid-Aug to mid-Sep (Crete)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "purplish-pink to rose (rarely white), corolla ≤10 mm, oblong-conical heads with greenish bracts; stands look brown-violet or reddish in June",
+          "min": null,
+          "max": 10,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "evergreen": {
+          "text": "partly: summer leaf loss",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [171, 172, 173, 174, 175, 176],
+      "months": {
+        "jan": {"text": "in leaf", "mark": "inferred"},
+        "feb": {"text": "in leaf", "mark": "inferred"},
+        "mar": {"text": "in leaf", "mark": "inferred"},
+        "apr": {"text": "in leaf", "mark": "inferred"},
+        "may": {"text": "first flowers (Greece)", "mark": "sourced"},
+        "jun": {"text": "peak bloom 10–30 Jun, red-violet", "mark": "sourced"},
+        "jul": {"text": "late flowers, leaf clusters", "mark": "sourced"},
+        "aug": {"text": "leaves fall from mid-Aug", "mark": "sourced"},
+        "sep": {"text": "leaf fall ends mid-Sep", "mark": "sourced"},
+        "oct": {"text": null, "mark": "none"},
+        "nov": {"text": null, "mark": "none"},
+        "dec": {"text": null, "mark": "none"}
+      },
+      "monthClaims": [171, 173, 175, 176],
+      "corrections": [],
+      "notes": "FE checks. Halácsy records T. capitata on Thera ('Maio, Sept', rose corolla). Crete field study: peak 10–30 June (stands look brown-violet or reddish from a distance); leaf fall mid-August to mid-September."
+    },
+    {
+      "id": "savory",
+      "name": "Savory (Satureja thymbra)",
+      "latin": "Satureja thymbra",
+      "part": "C",
+      "layer": "inferred",
+      "gradeOnThera": "taxon A; species C",
+      "formClass": "a",
+      "monthsClass": "a",
+      "form": {
+        "height": {
+          "text": "20–35 cm",
+          "min": 20,
+          "max": 35,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A much-branched, grey-downy dwarf shrub with flowers in dense round whorls spaced along the stems.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "much-branched",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "(5–)7–20 × (1–)2–9 mm, oblong to obovate",
+          "min": 7,
+          "max": 20,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "grey-puberulent (season not stated)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "bright pink to reddish purple, 8–12 mm; calyx with long white hairs",
+          "min": 8,
+          "max": 12,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "evergreen": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        }
+      },
+      "formClaims": [178, 179],
+      "months": {
+        "jan": {"text": null, "mark": "none"},
+        "feb": {"text": null, "mark": "none"},
+        "mar": {"text": null, "mark": "none"},
+        "apr": {"text": null, "mark": "none"},
+        "may": {"text": "flowering starts, pink", "mark": "sourced"},
+        "jun": {"text": "flowering, pink", "mark": "sourced"},
+        "jul": {"text": "last flowers", "mark": "sourced"},
+        "aug": {"text": null, "mark": "none"},
+        "sep": {"text": null, "mark": "none"},
+        "oct": {"text": null, "mark": "none"},
+        "nov": {"text": null, "mark": "none"},
+        "dec": {"text": null, "mark": "none"}
+      },
+      "monthClaims": [179],
+      "corrections": [],
+      "notes": "FE checks (20–35 cm). Check §2 rates months class a for May–July only (Halácsy, Thera, Heldreich); other months have no source."
+    },
+    {
+      "id": "lavender",
+      "name": "Lavender",
+      "latin": "Lavandula stoechas / Lavandula spica",
+      "part": "C",
+      "layer": "inferred",
+      "gradeOnThera": "taxon A; species open",
+      "formClass": "b",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "up to 100 cm (L. stoechas)",
+          "min": null,
+          "max": 100,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "An upright, woolly grey shrub topped in spring by short dense spikes crowned with a tuft of purple sterile bracts (L. stoechas).",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leaf": {
+          "text": "10–40 mm, linear to oblong-lanceolate (L. stoechas)",
+          "min": 10,
+          "max": 40,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "grey-tomentose (season not stated; L. stoechas)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "corolla 6–8 mm dark purple; spike 2–3 cm; top bracts 10–50 mm, usually purple (L. stoechas)",
+          "min": 6,
+          "max": 8,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "evergreen": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        }
+      },
+      "formClaims": [180, 181],
+      "months": {
+        "jan": {"text": "grey leaves", "mark": "inferred"},
+        "feb": {"text": "grey leaves", "mark": "inferred"},
+        "mar": {"text": "flowering starts, purple tufts (L. stoechas)", "mark": "sourced"},
+        "apr": {"text": "flowering, purple (L. stoechas)", "mark": "sourced"},
+        "may": {"text": "flowering, purple (L. stoechas)", "mark": "sourced"},
+        "jun": {"text": "flowering (L. stoechas)", "mark": "sourced"},
+        "jul": {"text": "last flowers (L. stoechas)", "mark": "sourced"},
+        "aug": {"text": null, "mark": "none"},
+        "sep": {"text": null, "mark": "none"},
+        "oct": {"text": null, "mark": "none"},
+        "nov": {"text": null, "mark": "none"},
+        "dec": {"text": null, "mark": "none"}
+      },
+      "monthClaims": [180, 181],
+      "corrections": [
+        {
+          "n": 7,
+          "changed": ["latin", "notes"],
+          "what": "L. stoechas is not the only lowland lavender in Halácsy, which also lists L. spica (Cyclades, blue corolla, June–August); species stays open between the two."
+        }
+      ],
+      "notes": "Form and months cells are for L. stoechas (FE; Halácsy March–July), but species stays open between L. stoechas and L. spica (corr. 7). Neither species was recorded on Thera. January–February 'grey leaves' lack a seasonal source and are marked inferred."
+    },
+    {
+      "id": "thorny-burnet",
+      "name": "Thorny burnet",
+      "latin": "Sarcopoterium spinosum",
+      "part": "C",
+      "layer": "inferred",
+      "gradeOnThera": "taxon A; species C",
+      "formClass": "a",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "up to 60 cm",
+          "min": null,
+          "max": 60,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": "clonal clusters of ramets",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "habit": {
+          "text": "A dense, tangled, hemispherical cushion of grey-woolly twigs whose side branches end in forked leafless spines.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "densely tomentose shoots ending in spines",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "leaves of 9–15 small ovate hairy leaflets; small xeromorphic summer leaves from mid-May",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "larger winter leaves, small summer leaves (colour not stated)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "small heads ≤3 cm, female above (feathery purple styles, weak source), male below",
+          "min": null,
+          "max": 3,
+          "unit": "cm",
+          "mark": "weak"
+        },
+        "fruit": {
+          "text": "fruiting cup red and fleshy (weak source); ripe late May–June, some kept to next spring",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "weak"
+        },
+        "evergreen": {
+          "text": "yes, but seasonally dimorphic",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [182, 183, 184, 185, 186, 187, 189, 190],
+      "months": {
+        "jan": {"text": "winter leaves", "mark": "inferred"},
+        "feb": {"text": "peak flowering (Crete)", "mark": "sourced"},
+        "mar": {"text": "flowering ends (Crete)", "mark": "sourced"},
+        "apr": {"text": "in flower (Halácsy, Thera Apr–Jun)", "mark": "sourced"},
+        "may": {"text": "summer leaves from mid-May", "mark": "sourced"},
+        "jun": {"text": "fruits ripen, red (red colour from weak web flora)", "mark": "weak"},
+        "jul": {"text": "small summer leaves", "mark": "sourced"},
+        "aug": {"text": "small summer leaves", "mark": "sourced"},
+        "sep": {"text": "driest; water stress maximal", "mark": "sourced"},
+        "oct": {"text": "fruits shed (autumn)", "mark": "sourced"},
+        "nov": {"text": "fruits shed", "mark": "sourced"},
+        "dec": {"text": null, "mark": "none"}
+      },
+      "monthClaims": [183, 184, 185, 186, 187, 188],
+      "corrections": [
+        {
+          "n": 20,
+          "changed": ["notes"],
+          "what": "Ramets 12–17 years old often dominated stand cover (separating after 7 years); struck '9–11 mean' from Section 3."
+        }
+      ],
+      "notes": "FE, Crete phases (peak mid-Feb to early Mar, summer leaves 2nd–3rd week May, fruits ripen late May–Jun, often shed in autumn) and Halácsy (Thera, Apr–Jun) check. In form.flower, heads ≤3 cm are FE-sourced while feathery purple styles rest on weak web flora #189; red fruit in form.fruit and months.jun also rests on #189 (marked weak per check §2 and §8)."
+    },
+    {
+      "id": "thymelaea",
+      "name": "Thymelaea hirsuta",
+      "latin": "Thymelaea hirsuta",
+      "part": "C",
+      "layer": "inferred",
+      "gradeOnThera": "A (leaves)",
+      "formClass": "a",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "T. hirsuta 40–100 cm; T. tartonraira 20–50 cm",
+          "min": 40,
+          "max": 100,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "T. hirsuta: a much-branched shrub of whippy, upright to sprawling stems scaled all over with tiny overlapping fleshy leaves.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "young shoots white-woolly",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "T. hirsuta 3–8 × 1.5–4 mm, ovate, fleshy, overlapping; T. tartonraira 10–18 × 2–7 mm, silky",
+          "min": 3,
+          "max": 8,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "T. hirsuta: outer face shining, inner face white-woolly; T. tartonraira: silvery-silky (persistent)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "yellowish (T. hirsuta) or yellow (T. tartonraira), small, in clusters of 2–5",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "evergreen": {
+          "text": "T. tartonraira leaves persistent (T. hirsuta not stated)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [192, 193, 194, 195, 196],
+      "months": {
+        "jan": {"text": "flowering, yellowish", "mark": "sourced"},
+        "feb": {"text": "flowering", "mark": "sourced"},
+        "mar": {"text": "flowering", "mark": "sourced"},
+        "apr": {"text": "flowering", "mark": "sourced"},
+        "may": {"text": "last flowers", "mark": "sourced"},
+        "jun": {"text": "leafy, no flowers", "mark": "inferred"},
+        "jul": {"text": "leafy", "mark": "inferred"},
+        "aug": {"text": "leafy", "mark": "inferred"},
+        "sep": {"text": "leafy", "mark": "inferred"},
+        "oct": {"text": "flowering starts", "mark": "sourced"},
+        "nov": {"text": "flowering", "mark": "sourced"},
+        "dec": {"text": "flowering", "mark": "sourced"}
+      },
+      "monthClaims": [192, 193],
+      "corrections": [
+        {
+          "n": 19,
+          "changed": ["months.jun", "months.jul", "months.aug", "months.sep"],
+          "what": "June to September ('leafy, no flowers' / 'leafy') were unmarked inference in Section 3.2."
+        }
+      ],
+      "notes": "FE and Halácsy (Thera, Weiss and Heldreich, yellowish perigon, Oct–May) check. Numeric ranges in form.height and form.leaf are for T. hirsuta (T. tartonraira is not recorded on Thera)."
+    },
+    {
+      "id": "asphodel",
+      "name": "Asphodel (A. aestivus)",
+      "latin": "Asphodelus aestivus",
+      "part": "C",
+      "layer": "inferred",
+      "gradeOnThera": "taxon A; species C",
+      "formClass": "a",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "flowering stem 100–200 cm (A. aestivus)",
+          "min": 100,
+          "max": 200,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A clump of long, flat, keeled basal leaves from which a tall, branched candelabra of white star-flowers rises in late winter.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "tuberous roots; stem solid",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "25–45 × 1–2(–4) cm, linear, flat",
+          "min": 25,
+          "max": 45,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "leaves present autumn to spring (colour not stated; snippet only)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "weak"
+        },
+        "flower": {
+          "text": "white (genus: white or pale pink), tepals 10–14 mm",
+          "min": 10,
+          "max": 14,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "capsule 5–7 × 4–5 mm",
+          "min": 5,
+          "max": 7,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no: above ground autumn to late spring, dormant in summer (snippet only)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "weak"
+        }
+      },
+      "formClaims": [199, 200, 202, 203, 204],
+      "months": {
+        "jan": {"text": "flowering starts, white", "mark": "sourced"},
+        "feb": {"text": "flowering, white", "mark": "sourced"},
+        "mar": {"text": "flowering, white", "mark": "sourced"},
+        "apr": {"text": "last flowers, capsules", "mark": "sourced"},
+        "may": {"text": "senescing", "mark": "weak"},
+        "jun": {"text": "above ground dies", "mark": "weak"},
+        "jul": {"text": "dormant tuber", "mark": "weak"},
+        "aug": {"text": "dormant", "mark": "weak"},
+        "sep": {"text": "leaves emerge (early autumn)", "mark": "weak"},
+        "oct": {"text": "leaf clump", "mark": "weak"},
+        "nov": {"text": "leaf clump", "mark": "weak"},
+        "dec": {"text": "leaf clump", "mark": "weak"}
+      },
+      "monthClaims": [202, 204],
+      "corrections": [],
+      "notes": "FE (scape 100–200 cm) and Halácsy (Thera, Heldreich, white, Jan–Apr) check. May–December and the leaf cycle in form.leafColour/form.evergreen rest on unchecked snippet #204 (marked weak; November and December lacked the mark in the report, check §2 and §8)."
+    },
+    {
+      "id": "sharp-rush",
+      "name": "Sharp rush (J. acutus)",
+      "latin": "Juncus acutus",
+      "part": "C",
+      "layer": "inferred",
+      "gradeOnThera": "A (cf.)",
+      "formClass": "a",
+      "monthsClass": "a",
+      "form": {
+        "height": {
+          "text": "stems (15–)50–150 cm",
+          "min": 50,
+          "max": 150,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A dense, spiky tussock of rigid, sharp-pointed round stems with brown sheaths at the base and tight brownish flower heads near the top.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "stems 2–4 mm thick, rigid; basal sheaths shining brown",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "leaves terete, sharp-pointed, few (2–5 per stem)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": "brownish",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "capsule 4–6 mm, rust-coloured",
+          "min": 4,
+          "max": 6,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "stems persist",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "inferred"
+        }
+      },
+      "formClaims": [205, 206, 207, 209],
+      "months": {
+        "jan": {"text": "stems standing", "mark": "inferred"},
+        "feb": {"text": "stems standing", "mark": "inferred"},
+        "mar": {"text": "stems standing", "mark": "inferred"},
+        "apr": {"text": "flowering, brownish", "mark": "sourced"},
+        "may": {"text": "flowering", "mark": "sourced"},
+        "jun": {"text": "flowering", "mark": "sourced"},
+        "jul": {"text": "last flowers; rust capsules", "mark": "sourced"},
+        "aug": {"text": null, "mark": "none"},
+        "sep": {"text": null, "mark": "none"},
+        "oct": {"text": null, "mark": "none"},
+        "nov": {"text": null, "mark": "none"},
+        "dec": {"text": null, "mark": "none"}
+      },
+      "monthClaims": [205, 206],
+      "corrections": [],
+      "notes": "FE checks. Check §2 rates months class a for April–July only (Halácsy, var. heldreichianus on Thera, Apr–Jul, brownish perigon, rust-coloured capsule); other months have no source (Jan–Mar 'stems standing' inferred)."
+    },
+    {
+      "id": "giant-reed",
+      "name": "Giant reed",
+      "latin": "Arundo donax",
+      "part": "B",
+      "layer": "inferred",
+      "gradeOnThera": "A as material; growing B",
+      "formClass": "a",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "2–6 m (GrassBase); 2–8 m (US review)",
+          "min": 2,
+          "max": 8,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": "clonal stands from rhizomes",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "habit": {
+          "text": "Stands of tall, straight, bamboo-like canes with two ranks of long drooping leaves, topped in late summer and autumn by dense silky plumes 30–60 cm.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "hollow culms 1–4 cm thick, internodes 12–30 cm; old leaf bases persist",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "blades 20–80 cm × 1–7 cm, drooping, broad-based",
+          "min": 20,
+          "max": 80,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "glaucous (snippet only); winter: culms fade (California)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "weak"
+        },
+        "flower": {
+          "text": "panicle pale, silky, purplish-tinged (snippet only), Aug–Oct (Greece)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "weak"
+        },
+        "fruit": {
+          "text": "tiny grain, 2 mm",
+          "min": 2,
+          "max": 2,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "culms persist; growth stops early Nov (Italy)",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [212, 213, 214, 215, 216, 217, 218],
+      "months": {
+        "jan": {"text": "old culms, faded (US)", "mark": "sourced"},
+        "feb": {"text": "old culms, faded", "mark": "sourced"},
+        "mar": {"text": "new shoots from late Mar (Pisa, 7th-yr stand)", "mark": "sourced"},
+        "apr": {"text": "shoots rising (Pisa)", "mark": "sourced"},
+        "may": {"text": "new canes c. 1 m (92 cm, Pisa 7th-yr stand, upper bound)", "mark": "sourced"},
+        "jun": {"text": "canes growing (Pisa)", "mark": "sourced"},
+        "jul": {"text": "canes c. 2.4 m (236 cm, Pisa 7th-yr stand, upper bound)", "mark": "sourced"},
+        "aug": {"text": "plumes begin (Greece)", "mark": "sourced"},
+        "sep": {"text": "plumes, pale", "mark": "sourced"},
+        "oct": {"text": "plumes; growth slowing", "mark": "sourced"},
+        "nov": {"text": "growth stops early Nov (Pisa)", "mark": "sourced"},
+        "dec": {"text": "semi-dormant (US)", "mark": "sourced"}
+      },
+      "monthClaims": [215, 216, 217],
+      "corrections": [
+        {
+          "n": 4,
+          "changed": ["months.mar", "months.apr", "months.may", "months.jun", "months.jul", "months.nov", "notes"],
+          "what": "The Pisa 2009 stand (#217) was in its seventh year of growth with 1,032 mm rain (not young); treat its heights (92 cm mid-May to 286 cm mid-Nov) as an upper bound for Thera."
+        }
+      ],
+      "notes": "GrassBase (culms 200–600 cm, blades 20–80 × 1–7 cm, panicle 30–60 cm), FEIS (2–8 m) and Halácsy (Aug–Oct flowering in Greece) check. Pisa growth curve is from a seventh-year stand in a 1,032 mm rain year (corr. 4); treat as an upper bound for Thera. Leaf colour ('glaucous') and purplish plume tinge rest on snippet #218 (marked weak)."
+    },
+    {
+      "id": "crocus",
+      "name": "Crocus (C. laevigatus, C. cartwrightianus)",
+      "latin": "Crocus cartwrightianus / Crocus laevigatus",
+      "part": "D",
+      "layer": "imagined",
+      "gradeOnThera": "B (art); C as plants",
+      "formClass": "a",
+      "monthsClass": "a",
+      "form": {
+        "height": {
+          "text": "leaves to 40 cm; flower at ground level (tepals 14–32 mm)",
+          "min": null,
+          "max": 40,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A tuft of thread-thin leaves from an underground corm, with one to several cup-to-star flowers opening at ground level.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "none above ground; corm 8–15 mm",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "3–11 per corm, 1–2.5 mm wide, grass-like",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "grey-green or dark green with white midstripe",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "real: lilac-purple, dark-veined (cartwrightianus); white/lilac, purple-striped, yellow throat (laevigatus); styles red or yellow-orange. Painted: purple/red (white, blue), red/orange stigmas",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "capsule 1–1.3 cm, reddish-brown seeds (C. laevigatus)",
+          "min": 1,
+          "max": 1.3,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no: leaves autumn–spring, dormant summer",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [241, 244, 245, 247, 248, 250, 251, 252, 253, 255],
+      "months": {
+        "jan": {"text": "leaves; C. laevigatus white-lilac flowers", "mark": "sourced"},
+        "feb": {"text": "leaves; last C. laevigatus flowers", "mark": "sourced"},
+        "mar": {"text": "leaves green", "mark": "sourced"},
+        "apr": {"text": "leaves", "mark": "inferred"},
+        "may": {"text": "leaves wither; corm dormant", "mark": "sourced"},
+        "jun": {"text": "dormant, nothing above ground", "mark": "sourced"},
+        "jul": {"text": "dormant", "mark": "sourced"},
+        "aug": {"text": "dormant", "mark": "sourced"},
+        "sep": {"text": "dormant", "mark": "sourced"},
+        "oct": {"text": "late Oct: lilac flowers, leaves", "mark": "sourced"},
+        "nov": {"text": "flowers lilac-purple, red styles", "mark": "sourced"},
+        "dec": {"text": "flowers; leaves growing", "mark": "sourced"}
+      },
+      "monthClaims": [251, 252, 255],
+      "corrections": [],
+      "notes": "Cretan Flora (corms 8–15 and 10–15 mm; tepals 14–32 mm; C. laevigatus Oct–Feb, C. cartwrightianus late Oct–early Jan) and Englera (both in the Cyclades) check. Summer dormancy (May–Sep) is from cultivated saffron in Iran (#255)."
+    },
+    {
+      "id": "white-lily",
+      "name": "White lily",
+      "latin": "Lilium candidum",
+      "part": "D",
+      "layer": "imagined",
+      "gradeOnThera": "B; C as a plant",
+      "formClass": "a",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "0.9–1.2 m (to 1.8 m)",
+          "min": 0.9,
+          "max": 1.2,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A single unbranched leafy stem from a scaly bulb, topped by 3–6 white trumpets, above a winter rosette of broad basal leaves.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "unbranched, green",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "basal leaves broad, oblanceolate; stem leaves smaller, ovate-lanceolate, glossy",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "green, glossy",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "real: white trumpets 8–12 cm, golden-yellow anthers, fragrant; painted (Delta 2): red, upright stems; on pots white on brown",
+          "min": 8,
+          "max": 12,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "evergreen": {
+          "text": "basal leaves autumn–spring; stem summer only",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [256, 258, 260, 261, 262, 264, 265],
+      "months": {
+        "jan": {"text": "basal leaf rosette", "mark": "sourced"},
+        "feb": {"text": "basal rosette", "mark": "sourced"},
+        "mar": {"text": "basal rosette", "mark": "inferred"},
+        "apr": {"text": "stem rising", "mark": "inferred"},
+        "may": {"text": "white trumpet flowers", "mark": "sourced"},
+        "jun": {"text": "white flowers", "mark": "sourced"},
+        "jul": {"text": null, "mark": "none"},
+        "aug": {"text": null, "mark": "none"},
+        "sep": {"text": null, "mark": "none"},
+        "oct": {"text": "basal leaves appear (autumn)", "mark": "sourced"},
+        "nov": {"text": "basal leaves", "mark": "sourced"},
+        "dec": {"text": "basal rosette", "mark": "sourced"}
+      },
+      "monthClaims": [258, 261],
+      "corrections": [],
+      "notes": "Cretan Flora (stem 90–120 cm, tepals 55–70 mm, May–June) and Nugent ('pure white') check; Kandeler (#258, #260) could not be opened in this check (confirmed in T3). Listed for the Cyclades, mostly escaped from cultivation."
+    },
+    {
+      "id": "red-lily",
+      "name": "Red lily",
+      "latin": "Lilium chalcedonicum",
+      "part": null,
+      "layer": "imagined",
+      "gradeOnThera": "B; not Cycladic",
+      "formClass": "b",
+      "monthsClass": "b",
+      "form": {
+        "height": {
+          "text": "up to 1 m",
+          "min": null,
+          "max": 1,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "A leafy stem with 1–4 nodding scarlet flowers with strongly reflexed petals.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "unbranched",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "leafColour": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "flower": {
+          "text": "scarlet, reflexed; July",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "evergreen": {
+          "text": "no",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [257, 259, 263],
+      "months": {
+        "jan": {"text": null, "mark": "none"},
+        "feb": {"text": null, "mark": "none"},
+        "mar": {"text": null, "mark": "none"},
+        "apr": {"text": null, "mark": "none"},
+        "may": {"text": "late spring flowers (Nugent)", "mark": "sourced"},
+        "jun": {"text": "scarlet flowers (June–July)", "mark": "sourced"},
+        "jul": {"text": "scarlet flowers, generally July", "mark": "sourced"},
+        "aug": {"text": null, "mark": "none"},
+        "sep": {"text": null, "mark": "none"},
+        "oct": {"text": null, "mark": "none"},
+        "nov": {"text": null, "mark": "none"},
+        "dec": {"text": null, "mark": "none"}
+      },
+      "monthClaims": [257, 259, 263],
+      "corrections": [],
+      "notes": "Not in the Cyclades (mainland mountains); check §2 says keep in paintings. Sources disagree on flowering month: 'late spring' (Nugent #257), June–July (Kandeler #259, not opened in this check), or 'generally in July' (Englera #263)."
+    },
+    {
+      "id": "sea-daffodil",
+      "name": "Sea daffodil",
+      "latin": "Pancratium maritimum",
+      "part": "D",
+      "layer": "imagined",
+      "gradeOnThera": "B; C as a plant",
+      "formClass": "a",
+      "monthsClass": "a",
+      "form": {
+        "height": {
+          "text": "40–60 cm (painted 120 cm)",
+          "min": 40,
+          "max": 60,
+          "unit": "cm",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": "clumps of 2–20 stems",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "habit": {
+          "text": "A clump of strap-like twisted leaves from a large bulb in sand, sending up leafless scapes topped by umbels of large white scented flowers in summer.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "scapes from the bulb",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "strap-like, twisted, firm",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "clear green",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "real: several large white scented flowers per umbel, 6 stamens; painted: blue heads, yellow anthers, 7 stamens",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "spherical capsule; black coal-like seeds",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "no: leaves autumn–early summer",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [266, 267, 268, 269, 270, 271, 272, 273],
+      "months": {
+        "jan": {"text": "leaves green", "mark": "sourced"},
+        "feb": {"text": "leaves green", "mark": "sourced"},
+        "mar": {"text": "leaves green", "mark": "sourced"},
+        "apr": {"text": "leaves green", "mark": "sourced"},
+        "may": {"text": "leaves green", "mark": "sourced"},
+        "jun": {"text": "white flowers; leaves still present", "mark": "sourced"},
+        "jul": {"text": "leaves senescent; white flowers", "mark": "sourced"},
+        "aug": {"text": "white flowers; leaves dry", "mark": "sourced"},
+        "sep": {"text": "last flowers; capsules (Jul–Sep)", "mark": "sourced"},
+        "oct": {"text": "new leaves lengthen, clear green", "mark": "sourced"},
+        "nov": {"text": "leaves green, twisted", "mark": "sourced"},
+        "dec": {"text": "leaves expanded", "mark": "sourced"}
+      },
+      "monthClaims": [269, 270, 272],
+      "corrections": [],
+      "notes": "Nugent (40–60 cm, 2–20 stems) and Pouris (Evvia: flowering June–August, leaves expanded December–June, senescent July) check. Balearic details (#272: dry leaves in August, autumn leaf emergence) were not attempted in the check."
+    },
+    {
+      "id": "myrtle",
+      "name": "Myrtle",
+      "latin": "Myrtus communis",
+      "part": "D",
+      "layer": "imagined",
+      "gradeOnThera": "B; C as a plant",
+      "formClass": "a",
+      "monthsClass": "a",
+      "form": {
+        "height": {
+          "text": "1–3 m",
+          "min": 1,
+          "max": 3,
+          "unit": "m",
+          "mark": "sourced"
+        },
+        "spread": {
+          "text": null,
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "none"
+        },
+        "habit": {
+          "text": "An erect, much-branched evergreen shrub with small glossy paired leaves, white starry flowers full of stamens, and blue-black berries.",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "trunk": {
+          "text": "much-branched shrub",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "leaf": {
+          "text": "opposite, 15–40 mm, ovate to lanceolate, pointed",
+          "min": 15,
+          "max": 40,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "leafColour": {
+          "text": "dark shiny green above",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        },
+        "flower": {
+          "text": "white, petals 7–10 mm, many long stamens; painted as branches",
+          "min": 7,
+          "max": 10,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "fruit": {
+          "text": "berry 8–10 mm, blackish-blue (rarely whitish)",
+          "min": 8,
+          "max": 10,
+          "unit": "mm",
+          "mark": "sourced"
+        },
+        "evergreen": {
+          "text": "yes",
+          "min": null,
+          "max": null,
+          "unit": null,
+          "mark": "sourced"
+        }
+      },
+      "formClaims": [294, 295, 296, 297],
+      "months": {
+        "jan": {"text": "evergreen; ripe blue-black berries", "mark": "sourced"},
+        "feb": {"text": "berries (late populations)", "mark": "sourced"},
+        "mar": {"text": "new growth", "mark": "sourced"},
+        "apr": {"text": "buds (Crete: some flowers)", "mark": "sourced"},
+        "may": {"text": "buds", "mark": "sourced"},
+        "jun": {"text": "white flowers (1st flush)", "mark": "sourced"},
+        "jul": {"text": "white flowers (2nd flush)", "mark": "sourced"},
+        "aug": {"text": "green berries; few flowers", "mark": "sourced"},
+        "sep": {"text": "green berries", "mark": "sourced"},
+        "oct": {"text": "berries ripening blue-black", "mark": "sourced"},
+        "nov": {"text": "ripe berries", "mark": "sourced"},
+        "dec": {"text": "ripe berries", "mark": "sourced"}
+      },
+      "monthClaims": [295, 296],
+      "corrections": [],
+      "notes": "Cretan Flora (1–3 m, leaves 15–40 mm, petals 7–10 mm, flowers (Apr–)June–Sept) and Sicilian phenology abstract (berries ripen October–January, or November–February in late populations) check."
+    }
+  ],
+  "ground": {
+    "name": "Grasses and annual herbs (the ground)",
+    "months": {
+      "jan": {"text": "greenest, full cover", "mark": "sourced"},
+      "feb": {"text": "green; early annuals flower", "mark": "sourced"},
+      "mar": {"text": "green; flowering rises", "mark": "sourced"},
+      "apr": {"text": "peak bloom (annuals, late Mar–20 Apr); withering late Apr (Cretan yellow mainly from absent broom)", "mark": "sourced"},
+      "may": {"text": "drying; summer-dry aspect prevails by 2nd–3rd week May", "mark": "sourced"},
+      "jun": {"text": "dry, yellow-brown", "mark": "sourced"},
+      "jul": {"text": "dry, summer rest", "mark": "sourced"},
+      "aug": {"text": "dry, grey-brown", "mark": "sourced"},
+      "sep": {"text": "dry; first geophytes", "mark": "sourced"},
+      "oct": {"text": "dry until rains, late Oct", "mark": "sourced"},
+      "nov": {"text": "germination; green rosettes", "mark": "sourced"},
+      "dec": {"text": "green, maximal cover", "mark": "sourced"}
+    },
+    "monthClaims": [222, 223, 224, 225, 226, 227, 228, 232],
+    "corrections": [
+      {
+        "n": 8,
+        "changed": ["months.apr", "notes"],
+        "what": "The yellow April aspect in Crete comes primarily from the broom Calicotome villosa (and Euphorbia acanthothamnos), neither attested at Akrotiri; on Thera yellow is the annuals' share only."
+      }
+    ],
+    "notes": "Lowland SW Crete phrygana curve (grade C; Thera is drier at 362 mm/yr). Every Cretan phase checks (greenest Dec–Jan; peak end of Mar–20 Apr; summer-dry by 2nd–3rd week May; rest Jul–mid-Sep), except the April yellow comes mainly from absent shrubs (corr. 8). Note: #232 (Thera Jan 1992 flowering) could not be opened directly, though Raus on Thera is cited via Bergmeier and Matthäs (#233)."
+  },
+  "mustNotAppear": [
+    {
+      "name": "Prickly pear, agave",
+      "why": "Introduced into the Mediterranean basin in the 16th century AD from Mexico (aliens in Greece); must not appear.",
+      "checked": true
+    },
+    {
+      "name": "Tomato",
+      "why": "American plant brought to Europe after 1492 AD (no Greek date found); must not appear.",
+      "checked": true
+    },
+    {
+      "name": "Maize",
+      "why": "Mexican crop first documented in Carinthia in 1559 AD and not established in Greece; must not appear.",
+      "checked": true
+    },
+    {
+      "name": "Tobacco",
+      "why": "Introduced to Istanbul 1598–1606 AD and Serres by 1632 AD (not established in Greece); must not appear.",
+      "checked": true
+    },
+    {
+      "name": "Eucalyptus",
+      "why": "Australian alien and recent acquisition on Santorini (no date found); must not appear.",
+      "checked": true
+    },
+    {
+      "name": "Bougainvillea",
+      "why": "South American genus not listed in the Greek flora (no date found); must not appear.",
+      "checked": true
+    },
+    {
+      "name": "Pistachio",
+      "why": "Reported as 19th century AD from an unchecked snippet (#314; host did not resolve), cultivated but not established in S Greece; must not appear.",
+      "checked": false
+    },
+    {
+      "name": "Carob",
+      "why": "Counted native in Greece only as present before 1500 AD (undated Greek spread) and absent from Akrotiri lists; doubt open, do not build.",
+      "checked": true
+    },
+    {
+      "name": "Italian cypress",
+      "why": "Native in Greece only on Crete and some East Aegean islands, otherwise cultivated or naturalized; do not build outdoors on Thera.",
+      "checked": true
+    },
+    {
+      "name": "Pomegranate",
+      "why": "Doubtfully native in Greece (SW Asian alien, probably feral) and Akrotiri wood predates the window; do not build.",
+      "checked": true
+    },
+    {
+      "name": "Date palm, dwarf fan palm",
+      "why": "Date palm is non-established in Greece, dwarf fan palm is W Mediterranean (not native to Greece), and P. theophrasti is doubtful in the Cyclades; do not build outdoors.",
+      "checked": true
+    }
+  ],
+  "notInTheData": [
+    {
+      "name": "Coriander",
+      "why": "Grade A (46 fruits), but form and months are class c: form rows (#166–#167) and Theophrastus sowing (#136) were not checked."
+    },
+    {
+      "name": "Garlic",
+      "why": "Grade A (find confirmed from abstract, #107), but form and months are class c: no form or month data."
+    },
+    {
+      "name": "Henbane",
+      "why": "Grade A (cf. H. niger find confirmed, #211), but form and months are class c: the form and months of H. albus (#210) were not checked."
+    },
+    {
+      "name": "Papyrus; date palm; Cretan palm; dwarf fan palm; ivy; common reed (Phragmites)",
+      "why": "Grade B (art) at most; form and months are class c: form rows (#278, #286–#293, #299, #303–#304) were not attempted and #300 could not be opened. Keep inside paintings."
+    },
+    {
+      "name": "Chestnut, alder",
+      "why": "Grade A as wood, trees B at most; form and months were not checked. Not to be built as growing trees unless decided."
+    }
+  ]
+}
