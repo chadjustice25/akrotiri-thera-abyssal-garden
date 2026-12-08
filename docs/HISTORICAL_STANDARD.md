@@ -152,13 +152,13 @@ How the world shows what is known and what is added (D31, D38), and how it moves
 - **Changing layer, date or year never reloads or pauses the world.** Things fade in and fade out.
 
 ## 8. Where this standard sits in the field
-A note, not a rule (D40). It names the standards that virtual archaeology already has, so that this one can be read against them. The facts below were checked by web search on 2026-11-19, not against the primary texts.
+A note, not a rule (D40). It names the standards that virtual archaeology already has, so that this one can be read against them. The facts below were first checked by web search on 2026-11-19. On 2026-12-07 they were checked against the texts themselves (`docs/STANDARDS_AUDIT.md` §6 and §8), and three were corrected: the Seville Principles' date and ICOMOS's word for what it did, what the Charter's phrase "intellectual transparency" means, and where the word "paradata" comes from.
 
 **Who the work is for (D42):** citizen scientists and scientists. One of the project's top goals is to help them understand what is at the real archaeological sites. So the test of this standard is practical: a viewer, on a screen or standing at the site, must be able to tell what was found from what was added, and to find out how each thing is known.
 
-- **The London Charter** for the computer-based visualisation of cultural heritage (<https://www.londoncharter.org/>) asks for "intellectual transparency": a reconstruction must let its users see how it was arrived at.
-- **The Seville Principles** (the International Principles of Virtual Archaeology; written in 2011, ratified by ICOMOS in 2017) build on the Charter. Their principles include interdisciplinarity, authenticity, historical rigour and scientific transparency.
-- **Paradata** is the field's word for the record of how interpretive choices were made (the term was proposed by Drew Baker).
+- **The London Charter** for the computer-based visualisation of cultural heritage (version 2.1, February 2009; <https://www.londoncharter.org/>) asks that users can understand what a reconstruction claims and how it was made. Its clause 4.4: "It should be made clear to users what a computer-based visualisation seeks to represent", and "the extent and nature of any factual uncertainty". Its Glossary calls the information that lets users "understand the nature and scope" of such a claim "intellectual transparency"; the phrase is in no clause.
+- **The Seville Principles** (the International Principles of Virtual Archaeology; <https://icomos.es/wp-content/uploads/2020/06/Seville-Principles-IN-ES-FR.pdf>) build on the Charter. The International Forum of Virtual Archaeology began drafting them in 2010, and the ICOMOS General Assembly endorsed a revised version in December 2017 (Resolution 19GA 2017/22; "endorses" is ICOMOS's word). There are eight principles: interdisciplinarity, purpose, complementarity, authenticity, historical rigour, efficiency, scientific transparency, and training and evaluation.
+- **Paradata** is the Charter's word for the record of how interpretive choices were made. Its Glossary: "Information about human processes of understanding and interpretation of data objects." The word is older than the Charter and is attributed to Couper (1998), in survey research; the Charter's Glossary credits no one. This note said until 2026-12-07 that Drew Baker proposed the term, which no source opened for the audit supports.
 
 How this project answers them:
 
@@ -168,4 +168,14 @@ How this project answers them:
 | A record of every interpretive choice (paradata) | The liberties table (§6), `docs/DECISIONS.md`, the claim reference kept with every number, and the check of every research report |
 | Historical rigour | Claims are used only after they are checked against their sources (§4.6) |
 
-**Not yet done:** the standard has not been checked against the Charter or the Principles clause by clause. That audit should come before the project is shown as an example of either.
+**Audited on 2026-12-07:** `docs/STANDARDS_AUDIT.md` checks the project against both texts clause by clause. It is a self-assessment by a research agent, with a sample of its quotations and of its statements about the repository checked by the integrator. No archaeologist has read it.
+
+| | Met | Partly | Not met | Not applicable yet |
+|---|--:|--:|--:|--:|
+| London Charter, 28 clauses | 6 | 17 | 4 | 1 |
+| Seville Principles, 29 clauses | 6 | 12 | 9 | 2 |
+
+- **By that audit, none of the three rows above is met in full.** The record of choices exists and is public (Seville 7.1 is met), but it is in the repository and not where a viewer can reach it (Charter 4.4 to 4.6, Seville 7.3). The layers show two levels of certainty and not the three grades (Seville 4.2). The checks were made by AI agents, and no specialist has reviewed them (Charter 3.2, Seville 5.1).
+- **This standard fails its own practical test on one point:** a viewer cannot yet find out, from the page, how a thing is known. Nothing is labelled (D25), and the page does not link to the records.
+- **The integrator's advice, which is not a rule:** do not call the project an example of either text while the audit's first gaps stand (no archaeologist takes part, and nobody outside has reviewed the work). Say that it is checked against both, and show the result, as `README.md` does.
+- **Before the order that gives Found a real finish (D62) is written, read the audit's §5.** It names what that order must settle: a sign in the world of what is found, inferred or invented that survives a photoreal finish; an answer to liberty L-L1 (Found shows restored walls as found); and an evaluation of finishes against the aim of telling found from added, which the Charter's clause 2.3 asks for.

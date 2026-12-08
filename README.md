@@ -27,7 +27,7 @@ It is made by Chad Justice ([@chadjustice25](https://github.com/chadjustice25)),
 | If you are | Start with |
 |---|---|
 | Curious | [Open the world](https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/). Press `K` to change the layer and `L` to see where the excavation stops |
-| An archaeologist or a heritage professional | The evidence rules in [`docs/HISTORICAL_STANDARD.md`](docs/HISTORICAL_STANDARD.md), the dates in [`docs/WORLD_CLOCK.md`](docs/WORLD_CLOCK.md), and one check of a research report: [`docs/research/verification/X1.md`](docs/research/verification/X1.md) |
+| An archaeologist or a heritage professional | The evidence rules in [`docs/HISTORICAL_STANDARD.md`](docs/HISTORICAL_STANDARD.md); the check of the project against the London Charter and the Seville Principles, with its gaps, in [`docs/STANDARDS_AUDIT.md`](docs/STANDARDS_AUDIT.md); and one check of a research report: [`docs/research/verification/X1.md`](docs/research/verification/X1.md) |
 | Hiring for agentic engineering | [How it was built](#how-it-was-built-one-person-and-many-agents) below, then [`LESSONS.md`](LESSONS.md) |
 | An engineer who works with agents | The rulebook [`AGENTS.md`](AGENTS.md); one work order with its result and review, [`docs/tasks/005-plants-and-ground.md`](docs/tasks/005-plants-and-ground.md); the two checks in [`checks/`](checks/); and [`HANDOFF.md`](HANDOFF.md) |
 
@@ -116,9 +116,30 @@ flowchart LR
 
 ### Against the field's standards
 
-Virtual archaeology has two international standards. The **[London Charter](https://www.londoncharter.org/)** for the computer-based visualisation of cultural heritage (2009) asks that a reconstruction let its users see how it was arrived at. The **Seville Principles**, the International Principles of Virtual Archaeology (2011, adopted by ICOMOS in 2017), build on it. The field's word for the record of interpretive choices is **paradata**.
+Virtual archaeology has two international standards.
 
-This project's answer to them is the grades, the layers, the liberties table and the check of every report: evidence told apart from conjecture, a record of each interpretive choice, and claims used only after they are checked against their sources. **It has not yet been checked against either text clause by clause.**
+- The **[London Charter](https://www.londoncharter.org/)** for the computer-based visualisation of cultural heritage (version 2.1, 2009) asks, among much else, that it be "made clear to users what a computer-based visualisation seeks to represent", and "the extent and nature of any factual uncertainty". Its word for the record of how interpretive choices were made is **paradata**.
+- The **[Seville Principles](https://icomos.es/wp-content/uploads/2020/06/Seville-Principles-IN-ES-FR.pdf)**, the International Principles of Virtual Archaeology, apply the Charter to archaeology. The ICOMOS General Assembly endorsed them in 2017. Their test of authenticity: "it should always be possible to distinguish what is real, genuine or authentic from what is not".
+
+The grades, the layers, the liberties table and the check of every report are this project's answer to them. **How well it answers is checked clause by clause in [`docs/STANDARDS_AUDIT.md`](docs/STANDARDS_AUDIT.md).** That audit was made by an AI research agent on 7 December 2026 from the texts themselves, and told to be strict. A second pass then found 24 of its quotations in the texts, word for word. It is a self-assessment: no archaeologist has read it.
+
+| | Met | Partly | Not met | Not applicable yet |
+|---|--:|--:|--:|--:|
+| London Charter, 28 clauses | 6 | 17 | 4 | 1 |
+| Seville Principles, 29 clauses | 6 | 12 | 9 | 2 |
+
+**Where it does well** is its records. Sources are graded and visual sources are treated with care. Every liberty has its reason. The methods are described so that the data can be made again. The whole work process is public.
+
+**Where it falls short,** most serious first:
+
+1. **No archaeologist or historian takes part, and nobody outside has reviewed the work.** The Seville Principles make this their first principle.
+2. **A viewer cannot find out from the page how a thing is known.** Nothing in the world is labelled yet, and the page does not link to these records. Most of what the standards ask to be shown to users exists only in this repository.
+3. **The Found layer shows the excavated buildings whole,** so a viewer cannot tell walls that survive from walls restored above them.
+4. **The photoreal look now aimed for was chosen without being weighed against the aim** of telling found from added, which the Charter asks for. The audit says what the order that builds it must settle first.
+5. **The town is shown in one state:** whole, new and empty.
+6. **Nothing is archived or citable yet,** and no viewer has been tested.
+
+The audit says what would close each gap. Closing them is part of the work ahead.
 
 ### Data and image rights
 
@@ -207,6 +228,7 @@ The lessons file is the most useful thing here for anyone building this way. A f
 | [`checks/`](checks/) | The build gate and the views check |
 | [`AGENTS.md`](AGENTS.md) | The rulebook for every agent |
 | [`docs/HISTORICAL_STANDARD.md`](docs/HISTORICAL_STANDARD.md) | The evidence rules, the grades and the liberties table |
+| [`docs/STANDARDS_AUDIT.md`](docs/STANDARDS_AUDIT.md) | The project checked against the London Charter and the Seville Principles, clause by clause |
 | [`docs/WORLD_CLOCK.md`](docs/WORLD_CLOCK.md) | What year it is, under which chronology, and what every region looked like then |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Numbered decisions and open questions |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | How the engine is built and how it should grow |

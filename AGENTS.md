@@ -26,6 +26,8 @@ A fork of Noniv's [Abyssal Garden](https://github.com/Noniv/abyssal-garden) (MIT
 5. **Every liberty is written down** in the liberties table of the standard, with its reason.
 6. **A research report is not evidence** until its claims are checked against their sources (`docs/research/verification/`).
 
+The field's own standards are the London Charter and the Seville Principles. `docs/STANDARDS_AUDIT.md` checks this project against both, clause by clause, and lists where it falls short. Read its summary, and its §5 on photorealism, before any work that changes what a viewer is shown or told.
+
 ## 5. The engine laws (inherited from upstream; kept unless a decision amends them)
 1. WebGPU, with no game engine or 3D library.
 2. Everything procedural: no image, model or sound files. The deliverable is one self-contained `index.html`, built from `source/`. Since D48 one helper file that holds no part of the world may sit beside it, to keep the page on a device for use without a connection; `index.html` must still run by itself. No such file exists yet, and the gate refuses one until the order that builds it changes the gate.
@@ -60,6 +62,7 @@ This project uses the unghost harness (`~/Developer/agent-lab/unghost/harness/bi
 | `tools/terrain/`, `docs/terrain/` | How the island is rebuilt from elevation data, and its record. |
 | `tools/town/`, `docs/town/` | How the town is traced and laid out, and its record. |
 | `docs/HISTORICAL_STANDARD.md` | Evidence rules for every site. |
+| `docs/STANDARDS_AUDIT.md` | The project checked against the London Charter and the Seville Principles (2026-12-07), with its gaps. |
 | `docs/DECISIONS.md` | Numbered decisions and open questions. |
 | `docs/ARCHITECTURE.md` | How the engine is built and how it should grow: layers, dates, years, size and speed. |
 | `docs/research/` | Research prompts, reports and verifications. |
