@@ -16,6 +16,7 @@ A fork of Noniv's [Abyssal Garden](https://github.com/Noniv/abyssal-garden) (MIT
 - **Chad is the integrator.** His Claude Code session is the only one that edits `HANDOFF.md`, `LESSONS.md` and `docs/DECISIONS.md`, and only Chad merges into `main`.
 - **Pushes and any change of the repository's visibility are Chad's own actions** (unghost D99): a session prepares the exact command and Chad runs it. **The fork is public: anything pushed is published.**
 - `upstream` is `Noniv/abyssal-garden`. Upstream changes come in by merge, never by rewriting history. Keep upstream's `LICENSE` and its copyright line.
+- Since 2026-12-07 the repository stands alone on GitHub (it left the fork network, D65): GitHub shows no parent, and `upstream` is a plain git remote. It is still a fork in the ordinary sense, and "the fork" in these files means this repository.
 - Reference images in `akrotiri-frescoes-sources/` stay out of git (D6).
 
 ## 4. The historical laws (full text: `docs/HISTORICAL_STANDARD.md`)
