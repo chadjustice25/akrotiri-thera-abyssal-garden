@@ -74,8 +74,10 @@ const TMM = log2(TMAPN) + 1, tTownSh = tex(TSH, TSH, 'depth16unorm', RT), tTown 
 // the per-frame block (struct G in shaders.js): one for the scene, one each for drawing the island's and the town's shadow map
 const UB = new Float32Array(96), UBS = new Float32Array(96), UBT = new Float32Array(96);
 const ubo = device.createBuffer({ size: 384, usage: BU.UNIFORM | BU.COPY_DST }), uboS = device.createBuffer({ size: 384, usage: BU.UNIFORM | BU.COPY_DST }), uboT = device.createBuffer({ size: 384, usage: BU.UNIFORM | BU.COPY_DST });
-// the table of the town's buildings (struct TB): a row each, its layer, its turn in the wave, the first and last year it stands for
-const TBU = new Float32Array(2048), uboTab = device.createBuffer({ size: 8192, usage: BU.UNIFORM | BU.COPY_DST });
+// the table of the town's buildings (struct TB): a row each, its layer, its turn in the wave, the first and last year it stands for;
+// then the dig's own numbers (TBU[2048], the step of the excavation shown: work order 009) and each building's window in
+// the dig's steps (two numbers a building from TBU[2052]). Only the dig's 16 bytes are written again when the dig moves.
+const TBU = new Float32Array(2048 + 4 + 1024), uboTab = device.createBuffer({ size: TBU.byteLength, usage: BU.UNIFORM | BU.COPY_DST });
 const WT = new Float32Array(4), uboW = device.createBuffer({ size: 16, usage: BU.UNIFORM | BU.COPY_DST });
 const uboWaves = buf(WAVES, BU.UNIFORM);
 // the plants' table (struct PL in shaders.js): eight kinds of ground, then six rows of four numbers a plant
@@ -223,8 +225,10 @@ const TB = buildTown(hAt), vbTown = buf(TB.v, BU.VERTEX), ibTown = buf(TB.ix, BU
     for (let i = 1; i < TMM; i++) { const r = e.beginRenderPass({ colorAttachments: [colorAtt(mipView(t, i), true)] }); r.setPipeline(pMip8); r.setBindGroup(0, blitBG(mipView(t, i - 1))); r.draw(3); r.end(); }
   }
   Q.submit([e.finish()]);
-  // nothing in the town is dated yet (D34): every row stands for the whole span of years
-  for (let i = 0; i < NTB; i++) { TBU[i * 4] = TROW[i * 4]; TBU[i * 4 + 1] = TROW[i * 4 + 1]; TBU[i * 4 + 2] = 9999; }
+  // nothing in the town is dated in the world's own years (D34): every row stands for the whole span of years. What was found
+  // has a window in the steps of the dig, and the dig starts at today, when everything that was dug is shown
+  for (let i = 0; i < NTB; i++) { TBU[i * 4] = TROW[i * 4]; TBU[i * 4 + 1] = TROW[i * 4 + 1]; TBU[i * 4 + 2] = 9999; TBU[2052 + i * 2] = TB.wins[i * 2]; TBU[2053 + i * 2] = TB.wins[i * 2 + 1]; }
+  TBU[2048] = TOWND.years.length + 2;
   Q.writeBuffer(uboTab, 0, TBU);
 }
 // ---------------------------------------------------------------- the layers, the year and the day (docs/layers/README.md)
@@ -236,12 +240,20 @@ const TB = buildTown(hAt), vbTown = buf(TB.v, BU.VERTEX), ibTown = buf(TB.ix, BU
 // until they have walked out of it.
 let TONE = [0.2, 0.193, 0.176], TONEB = [0.33, 0.32, 0.295], CROSS = 3, LIFT = 1, layTo = 1, yearTo = 1628, dayTo = DAY0, fading = 0, ghost = 0;
 const WAVE = 3, SHOWN = new Float32Array(NTB), LAY = 25, YEAR = 26, DAY = 27;
+// The dig (work order 009, D44, D49): a fourth number, the step of the excavation the Found layer shows. 0 is before the
+// first year, 1 ... DND - 1 the years (TOWND.years), DND what has no year, DTODAY today (everything that was dug). It glides
+// like the others, at digRate steps a second. The two choices put to Chad (O33; docs/layers/README.md), as built: PLAYS,
+// when the dig plays by itself ('every' time Found is chosen, the 'first' time in a visit, or only by the 'control'); PLAY,
+// the seconds a play takes from before the first year to what has no year.
+let PLAYS = TOWND.plays, PLAY = TOWND.play, digTo = TOWND.years.length + 2, digRate = 1, playing = 0, played = 0, playNext = 0;
+const DIG = 28, DHOLD = 29, DND = TOWND.years.length + 1, DTODAY = DND + 1;
 // how far each building is shown, 0 to 1: the same sum as vis() in the shaders, worked out again only when a number has moved
 function showAll() {
-  const l = F[LAY], y = F[YEAR]; fading = l !== round(l) ? 1 : 0;
+  const l = F[LAY], y = F[YEAR], g = F[DIG]; fading = l !== round(l) ? 1 : 0;
   for (let i = 1; i < NTB; i++) {
     let s = (l - TBU[i * 4] + 1) * (1 + WAVE) - TBU[i * 4 + 1] * WAVE, a = (TBU[i * 4 + 2] - y) / 3 + 1, b = (y - TBU[i * 4 + 3]) / 3 + 1;
-    s = (s < 0 ? 0 : s > 1 ? 1 : s) * (a < 0 ? 0 : a > 1 ? 1 : a) * (b < 0 ? 0 : b > 1 ? 1 : b);
+    const w0 = TBU[2052 + i * 2], w1 = TBU[2053 + i * 2], c = w1 > 0 ? (g - w0) / (w1 - w0) : 1; // (the dig: visW in the shaders)
+    s = (s < 0 ? 0 : s > 1 ? 1 : s) * (a < 0 ? 0 : a > 1 ? 1 : a) * (b < 0 ? 0 : b > 1 ? 1 : b) * (c < 0 ? 0 : c > 1 ? 1 : c);
     SHOWN[i] = s; if (s > 0 && s < 1) fading = 1;
   }
 }
@@ -251,7 +263,7 @@ function showAll() {
 function tAt(x, z) {
   const i = floor((x - TGX) / TCELL), j = floor((z - TGZ) / TCELL); if (i < 0 || j < 0 || i >= TGW || j >= TGH) return -1e9;
   const id = TGRID[j * TGW + i], s = SHOWN[id], o = id * 4;
-  return !id || s <= 0 || id === ghost ? -1e9 : s >= 1 ? TROW[o + 3] : LIFT || layTo < F[LAY] ? TROW[o + 2] + (TROW[o + 3] - TROW[o + 2]) * s : -1e9;
+  return !id || s <= 0 || id === ghost ? -1e9 : s >= 1 ? TROW[o + 3] : LIFT || layTo < F[LAY] || digTo < F[DIG] ? TROW[o + 2] + (TROW[o + 3] - TROW[o + 2]) * s : -1e9;
 }
 function sAt(x, z) { const h = hAt(x, z), t = tAt(x, z); return t > h ? t : h; }
 // the same two, for a body 40 cm across (the narrowest street on the plan is about a metre between its walls)
@@ -273,7 +285,7 @@ const NSPECK = 6000 >> LV, ibSpecks = buf(Float32Array.from({ length: NSPECK * 4
 // per-frame float state lives in one preallocated array, so the frame loop allocates no heap numbers
 const F = new Float64Array(40), P6 = new Float64Array(6), V3 = new Float64Array(3);
 const CX = 0, CY = 1, CZ = 2, YAW = 3, PIT = 4, FX = 5, FY = 6, FZ = 7, RX = 8, RZ = 9, UX = 10, UY = 11, UZ = 12, VX = 13, VY = 14, VZ = 15, TIME = 16, FLT = 17, LAST = 18, GPU = 19, HUDT = 20, SPL = 21, HOUR = 22, HSEA = 23, FEET = 24;
-F[LAY] = layTo; F[YEAR] = yearTo; F[DAY] = dayTo; showAll();
+F[LAY] = layTo; F[YEAR] = yearTo; F[DAY] = dayTo; F[DIG] = digTo; showAll();
 // a height given above the ground (or the sea), or a depth below the surface, as an absolute height
 const lift = (p) => { p[1] = p[1] < 0 ? p[1] : max(hAt(p[0], p[2]), 0) + p[1]; };
 for (const p of POSES) lift(p);
@@ -347,7 +359,7 @@ function flyAt() {
 // The hour moves towards hourTo (always forwards, as the sun does), and the day towards dayTo (the short way round the
 // year). While either moves, and whenever the sun has moved since the shadow map was drawn, the map is drawn again from
 // the new direction. Only the sun follows the date: the wind, the haze and the sea do not, and the ground is bare all year.
-let hourTo = TIMES[2][1], tIdx = 2, shadowAt = -1, shDay = -1, shLay = -1, shYear = 0, expo = 1, wet = 0; // wet: 0 in the air to 1 under water, following the camera with a short delay, as eyes do
+let hourTo = TIMES[2][1], tIdx = 2, shadowAt = -1, shDay = -1, shLay = -1, shYear = 0, shDig = -1, expo = 1, wet = 0; // wet: 0 in the air to 1 under water, following the camera with a short delay, as eyes do
 F[HOUR] = hourTo;
 function setSun() {
   const el = sunAt(F[HOUR], declAt(F[DAY]), V3);
@@ -519,8 +531,10 @@ function render() {
   const moved = shadowAt !== F[HOUR] || shDay !== F[DAY];
   if (moved) { setSun(); Q.writeBuffer(uboS, 0, UBS); shadowAt = F[HOUR]; shDay = F[DAY]; }
   // the town's shadow map is drawn again while its owners change: when the sun moves, and on every frame of a fade
-  const townSh = moved || shLay !== m[80] || shYear !== m[81];
-  if (townSh) { shLay = UBT[80] = m[80]; shYear = UBT[81] = m[81]; UBT[83] = WAVE; Q.writeBuffer(uboT, 0, UBT); }
+  // (the dig's step lives in the town's table, which every pass reads: written only when it has moved)
+  if (TBU[2048] !== F[DIG]) { TBU[2048] = F[DIG]; Q.writeBuffer(uboTab, 8192, TBU, 2048, 4); }
+  const townSh = moved || shLay !== m[80] || shYear !== m[81] || shDig !== F[DIG];
+  if (townSh) { shLay = UBT[80] = m[80]; shYear = UBT[81] = m[81]; shDig = F[DIG]; UBT[83] = WAVE; Q.writeBuffer(uboT, 0, UBT); }
   // at rest in the Found layer only what was found is drawn: its triangles come first
   const nDraw = m[80] ? nTown : TB.nF;
   m[56] = expo * (1 + 0.6 * wet);
@@ -597,14 +611,23 @@ function frame(now) {
   wet += ((F[CY] < F[HSEA] ? 1 : 0) - wet) * (1 - exp(-dt * 4));
   // The layer glides to the one chosen, and can be turned round on the way: nothing jumps, because every thing is shown
   // by where the number is. The wave crosses the town in CROSS seconds (the town has the first TOWNR.wave[3] of the turns).
-  // The year glides too (no control in the released page: nothing is dated yet).
-  if (F[LAY] !== layTo || F[YEAR] !== yearTo) {
-    const d = layTo - F[LAY], st = dt * TOWNR.wave[3] * WAVE / (1 + WAVE) / CROSS, e = yearTo - F[YEAR], se = dt * 12;
+  // The year glides too (no control in the released page: nothing is dated in the world's years). So does the dig's step.
+  if (F[LAY] !== layTo || F[YEAR] !== yearTo || F[DIG] !== digTo) {
+    const d = layTo - F[LAY], st = dt * TOWNR.wave[3] * WAVE / (1 + WAVE) / CROSS, e = yearTo - F[YEAR], se = dt * 12, g = digTo - F[DIG], sg = dt * digRate;
     F[LAY] = abs(d) <= st ? layTo : F[LAY] + (d < 0 ? -st : st); F[YEAR] = abs(e) <= se ? yearTo : F[YEAR] + (e < 0 ? -se : se);
+    F[DIG] = abs(g) <= sg ? digTo : F[DIG] + (g < 0 ? -sg : sg);
     showAll();
   }
+  // A play of the dig: down to before the first year, quickly; up through the years at PLAY seconds for the whole; a pause
+  // on what has no year, so that its caption can be read; then back to today, where nothing more changes
+  if (playing && F[DIG] === digTo) {
+    if (playing === 1) { playing = 2; digTo = DND; digRate = DND / PLAY; }
+    else if (playing === 2) { playing = 3; F[DHOLD] = TOWND.hold; }
+    else if ((F[DHOLD] -= dt) <= 0) { setPlaying(0); digTo = DTODAY; digRate = 8; }
+  }
+  digShown();
   // (with LIFT 0: a viewer standing where a house is appearing is inside it, and it is not solid for them until they leave)
-  if (!LIFT) { const i = floor((F[CX] - TGX) / TCELL), j = floor((F[CZ] - TGZ) / TCELL), id = i < 0 || j < 0 || i >= TGW || j >= TGH ? 0 : TGRID[j * TGW + i]; if (id && SHOWN[id] < 1 && layTo > F[LAY]) ghost = id; else if (id !== ghost) ghost = 0; } else ghost = 0;
+  if (!LIFT) { const i = floor((F[CX] - TGX) / TCELL), j = floor((F[CZ] - TGZ) / TCELL), id = i < 0 || j < 0 || i >= TGW || j >= TGH ? 0 : TGRID[j * TGW + i]; if (id && SHOWN[id] < 1 && (layTo > F[LAY] || digTo > F[DIG])) ghost = id; else if (id !== ghost) ghost = 0; } else ghost = 0;
   // The day glides to the one chosen, the short way round the year. A named moment follows the sun: if the hour is at
   // one (or on its way to one), it stays with it as the day moves, so Golden stays golden from midsummer to midwinter.
   if (F[DAY] !== dayTo) {
@@ -688,10 +711,63 @@ setShow(0);
 // The layer: Found, Inferred, Imagined (D38). setLayer() is the one way in, for the menu, the K key and whatever comes
 // later (a link, a headset: ARCHITECTURE 12). Imagined holds nothing yet, so its button waits and K passes it by.
 const bLay = $('r').querySelectorAll('button'), LINES = ['Only what was dug up, where it was found', 'Adds what the evidence points to', 'Adds what brings the place to life'];
-const setLayer = (i) => { layTo = i; bLay.forEach((b, j) => { b.className = i === j ? 'on' : ''; }); $('e').textContent = LINES[i]; };
+// Leaving Found takes the dig back to today, in the time the wave takes to cross the town. Choosing Found plays the dig by
+// itself as PLAYS says, unless quiet (a script, or a year of the dig chosen from another layer); behind the menu the play
+// waits until the viewer is in the world.
+const setLayer = (i, quiet) => {
+  if (i && !layTo) { setPlaying(playNext = 0); digGo(DTODAY, max(DTODAY - F[DIG], 0.01) / CROSS); }
+  else if (!i && layTo && !quiet && (PLAYS === 'every' || (PLAYS === 'first' && !played))) { played = 1; if (menu) playNext = 1; else play(); }
+  layTo = i; bLay.forEach((b, j) => { b.className = i === j ? 'on' : ''; }); $('e').textContent = LINES[i];
+};
 bLay.forEach((b, i) => { b.onclick = () => setLayer(i); });
-setLayer(1);
 const setYear = (y) => { yearTo = y; };
+// ---- the dig (work order 009): the control and the caption. setDig(k) is the one way in to a step (0 before the first year
+// ... DTODAY today), for the menu's row, the , and . keys and whatever comes later; play() plays it; R or the menu's Play
+// button plays it or stops it on the step it has reached. Choosing a step from another layer changes the layer to Found first.
+// Every label, year and mark in the caption comes from the town's data (TOWND, written by tools/town/build.mjs from
+// tools/town/town.json); the page adds only the fixed words of its interface.
+const digGo = (k, rate) => { digTo = k; digRate = rate; };
+const bPlay = $('dg').querySelector('button'), setPlaying = (v) => { playing = v; bPlay.textContent = v ? 'Stop' : 'Play'; };
+const setDig = (k) => {
+  setPlaying(playNext = 0); k = k < 0 ? 0 : k > DTODAY ? DTODAY : k;
+  if (layTo) setLayer(0, 1);
+  digGo(k, max(DND / PLAY, abs(k - F[DIG])));
+};
+const play = () => { played = 1; playNext = 0; if (layTo) setLayer(0, 1); setPlaying(1); digGo(0, max(F[DIG], 0.01) / TOWND.down); };
+const playOrStop = () => { if (playing) setDig(playing === 1 ? 0 : Math.ceil(F[DIG] - 1e-6)); else play(); };
+const stepDig = (d) => setDig((playing ? capAt : digTo) + d);
+const cap = $('dc'), bDig = $('dg'), digB = [], DWORD = ['Not dated', 'Today'];
+let capAt = -1;
+{
+  // the menu's row: Play, a button for each year, what has no year, today
+  const row = bDig.querySelector('i');
+  bPlay.onclick = playOrStop;
+  for (let k = 1; k <= DTODAY; k++) { const b = document.createElement('button'); b.textContent = k < DND ? TOWND.years[k - 1] : DWORD[k - DND]; b.onclick = () => setDig(k); row.append(b); digB[k] = b; }
+  // the caption: one block for each step but today, built once, and shown one at a time
+  const marks = ['not drawn in this layer', '', 'paving drawn with the houses beside it'];
+  for (let k = 0; k < DTODAY; k++) {
+    const d = document.createElement('div'), t = document.createElement('b');
+    t.textContent = k === 0 ? 'Before ' + TOWND.years[0] : k < DND ? 'Begun in ' + TOWND.years[k - 1] : DWORD[0];
+    d.append(t);
+    for (const [s, label, note, drawn, n] of TOWND.rows) if (s === k) {
+      const p = document.createElement('p'), m = [note, marks[drawn]].filter((x) => x).join(' · ');
+      p.textContent = label + (n ? ` (${n})` : '');
+      if (m) { const q = document.createElement('small'); q.textContent = ' · ' + m; p.append(q); }
+      d.append(p);
+    }
+    d.hidden = true; cap.append(d);
+  }
+}
+// what the caption and the menu show: the step being moved to when going down, the step coming in when going up
+function digShown() {
+  const k = Math.ceil((F[DIG] === digTo || digTo < F[DIG] ? digTo : F[DIG]) - 1e-6); // (a step part way, as dev.dig can pin, is named by the step coming in)
+  if (k === capAt) return;
+  if (capAt >= 0 && capAt < DTODAY) cap.children[capAt].hidden = true;
+  if (k < DTODAY) cap.children[k].hidden = false;
+  cap.hidden = k >= DTODAY; capAt = k;
+  for (let j = 1; j <= DTODAY; j++) digB[j].className = j === k ? 'on' : '';
+}
+setLayer(1); digShown();
 // The date: a day of the year, counted from the spring equinox and named as today's calendar names that time of year.
 // These are seasonal dates, not dates in any calendar of the time. setDay() is the one way in, for the menu's slider, its
 // four marks (the equinoxes and the solstices) and the [ and ] keys.
@@ -720,6 +796,9 @@ const key = (e, v) => {
       else if (e.code === 'Escape') ui(true);
       else if (e.code === 'KeyL') setShow(!show);
       else if (e.code === 'KeyK') setLayer(layTo ? 0 : 1);
+      else if (e.code === 'Comma') stepDig(-1);
+      else if (e.code === 'Period') stepDig(1);
+      else if (e.code === 'KeyR') playOrStop();
       else if (e.code >= 'Digit1' && e.code <= 'Digit9') lookAt(...POSES[e.code.charCodeAt(5) - 49]);
     }
   }
@@ -753,7 +832,7 @@ const ui = (m) => {
   if (dead) return;
   menu = m; body.className = m ? 'm' : document.pointerLockElement ? 'g p' : 'g';
   // focus the start button so Enter works (delayed: it can't take focus while still hidden)
-  if (m) { release(); setTimeout(() => menu && bDive.focus(), 100); } else document.activeElement.blur();
+  if (m) { release(); setTimeout(() => menu && bDive.focus(), 100); } else { document.activeElement.blur(); if (playNext) play(); }
 };
 const go = () => {
   sound(); ui(false); bDive.textContent = 'Resume';

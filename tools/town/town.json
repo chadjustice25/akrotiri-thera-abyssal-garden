@@ -582,11 +582,22 @@
     "wave": {
       "about": "Each building's turn in the wave is a number from 0 (first) to 1 (last) that build.mjs writes into the page's data, one byte a building. The page draws what it is given: changing the order is a change to this rule or to the data, not to the page.",
       "rule": "distance",
-      "ruleNote": "By distance from the excavated centre (the centre of the excavated buildings' ground, weighted by area), the same for every part of one building. LIBERTY (L-L2 in docs/layers/README.md): it is a way of showing. It is not the order in which the site was dug, and not a claim about how the town was built. D44 asks for the order of the excavation once research lane T8 has been checked.",
+      "ruleNote": "By distance from the excavated centre (the centre of the excavated buildings' ground, weighted by area), the same for every part of one building. Since work order 009 this rule gives the turns of what is reconstructed (the Inferred layer) and of the land only. LIBERTY (L-L2 in docs/layers/README.md): it is a way of showing, and not a claim about how the town was built. What was found takes its turn from the dig's year instead (\"dig\" below; L-L9).",
       "townShare": 0.8,
       "townShareNote": "The furthest building has this turn. The land beyond the town takes the rest of the wave, the colour reaching the far end of the island as the wave ends.",
       "landScaleMetres": 2500,
       "landScaleNote": "How fast the turn of the land beyond the town approaches 1 with distance."
+    },
+    "dig": {
+      "about": "Work order 009 (D44, D49): in the Found layer the excavated town can be shown as it stood in a year of the excavation. The steps are the years the records above give (in order), then one step for the places that have no year, then today, when everything that was dug is shown. A place appears whole in the year its excavation was begun (liberty L-L5). Found buildings with no year come in the step after the last year, named \"Not dated\" (L-L6); no place is given a neighbour's year. Each step is the same length, whatever the years between; within a year, the places dated to the day come in that order, each in its own share of the step, and the places dated only to the year come in together across the whole step (L-L8). When the layer goes from Found to Inferred, the colours of what was found arrive by the same steps (L-L9). The paving and street shade of the Found layer come with the nearest found building (L-L10). build.mjs writes each found thing's place in the steps into the page's data.",
+      "playSeconds": 8,
+      "playSecondsNote": "How long a play of the dig takes, from before the first year to the step of what has no year. A choice of Chad's (O33): 3 (the wave's time across the town, D56), or about 8, a second for each dated year (the leaning; built).",
+      "plays": "first",
+      "playsNote": "When the dig plays. A choice of Chad's (O33): \"every\" time Found is chosen; the \"first\" time Found is chosen in a visit, and after that only by the control (the leaning; built); or only by the \"control\".",
+      "holdSeconds": 1.5,
+      "holdNote": "At the end of a play the step of what has no year is held this long before the page returns to today, so that its caption can be read.",
+      "downSeconds": 0.6,
+      "downNote": "A play starts by taking the found town away, quickly, to before the first year."
     },
     "years": {
       "about": "Two kinds of year, kept apart (D33). The world's year: every building still stands for the whole span, so nothing in the town is dated in the world's own time (D34, D37), and the page's table gives every building a first year of 9999 and a last of 0 (BCE). The dig's year (D44, D49; work order 009): the year in which the excavation of each place was begun, as the check of research lane T8 gives it (docs/research/verification/T8.md, section 2), in the \"dig\" record of each mass, street, square and terrace, and of the pithos. \"begun\" is the year (a pair for a range, null where T8 has none); \"day\", \"sure\", \"grade\" and \"label\" are T8's cells; \"t8\" is the row of that table (1 to 27). The pithos has no row: it takes the year of the square it stands in (liberty L-L7). tools/town/dig-check.mjs compares every record with the table."
