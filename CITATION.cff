@@ -1,0 +1,49 @@
+# How to cite this work. GitHub reads this file for its "Cite this repository" button.
+# No version of the work is archived yet, so there is no DOI, version or release date below.
+# They are added when the first release is deposited (docs/DECISIONS.md, D64).
+cff-version: 1.2.0
+message: "If you use or refer to this work, please cite it as below."
+title: "Akrotiri–Thera: an evidence-graded, real-time reconstruction of Thera and its Bronze Age town at Akrotiri in 1628 BCE"
+type: software
+authors:
+  - family-names: Justice
+    given-names: Chad
+repository-code: "https://github.com/chadjustice25/akrotiri-thera-abyssal-garden"
+url: "https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/"
+abstract: >-
+  The island of Thera (Santorini) and its Bronze Age town at Akrotiri in 1628 BCE,
+  before the eruption that buried them: a real-time reconstruction that runs in a web
+  browser as one self-contained HTML page, drawn with WebGPU. Under its rules nothing
+  about the past enters the world without a source and a grade, every liberty is
+  written down, and the viewer can switch between what was excavated and what was
+  inferred from it. It was built by one person directing AI agents; the rules,
+  decisions, research reports and checks are kept in the repository. It has been
+  checked against the London Charter and the Seville Principles
+  (docs/STANDARDS_AUDIT.md), with the gaps listed. No archaeologist has reviewed it
+  yet. The code is under the MIT License; the terrain and town data inside the page
+  are under other terms, which the README gives in full.
+keywords:
+  - virtual archaeology
+  - digital heritage
+  - Akrotiri
+  - Thera
+  - Santorini
+  - Aegean Bronze Age
+  - reconstruction
+  - paradata
+  - London Charter
+  - Seville Principles
+  - WebGPU
+  - procedural generation
+  - agentic engineering
+references:
+  - type: software
+    title: "Abyssal Garden"
+    authors:
+      - family-names: Dendura
+        given-names: Maksymilian
+        alias: Noniv
+    repository-code: "https://github.com/Noniv/abyssal-garden"
+    url: "https://noniv.github.io/abyssal-garden/"
+    license: MIT
+    notes: "The engine this work is built on and began as a fork of."

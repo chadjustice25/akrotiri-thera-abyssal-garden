@@ -193,4 +193,6 @@ Also confirmed: the Charter has 28 numbered clauses and the Seville Principles 2
 - `AGENTS.md` names both texts and this file (clause 1.3 of the Charter).
 - Eight pictures of the world are now kept in the repository (`.github/screenshots/`), three of them showing one view in Found, in Inferred, and with the excavated edge shown. That bears on the Charter's 5.3, whose row was written before they were added; it does not make a set of views kept with each release.
 
-**Not done, because each needs Chad's word or his own hand:** an archaeologist's review and the letter to the excavation (O8, D46); a link from the page to these records, which changes the published page; the evaluation of finishes before Found is given a real one (§5); and an archive, a DOI and a citation file.
+- Later that night Chad decided the archive (D64: "Then we'll do the archive with a DOI as described."), and a citation file, `CITATION.cff`, was added. The rows for the Charter's 4.12 and 5.1 stay "Not met" until a release is deposited and has its DOI: a citation file with nothing archived behind it gives a reader no fixed version.
+
+**Not done, because each needs Chad's word or his own hand:** an archaeologist's review and the letter to the excavation (O8, D46); a link from the page to these records, which changes the published page; the evaluation of finishes before Found is given a real one (§5); and the deposit in an archive with its DOI (D64, decided and not made).

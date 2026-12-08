@@ -15,6 +15,8 @@ This repository is two things, and each has its own part of this page:
 
 It is made by Chad Justice ([@chadjustice25](https://github.com/chadjustice25)), a citizen scientist. **No archaeologist has reviewed it yet,** and it is a work in progress: this page describes it as it stood on 7 December 2026, a little over three weeks after its first commit.
 
+It is built on the engine of **[Abyssal Garden](https://github.com/Noniv/abyssal-garden)** by Noniv, a procedural underwater world under the MIT License, and began as a fork of it. → [Credits and licences](#credits-and-licences)
+
 | | |
 |---|---|
 | ![The whole island from the air, with a bay inside the ring and an island in the bay](.github/screenshots/thera-island.jpg) | ![The bay and the island in it, seen over scrub on the slope above the shore](.github/screenshots/thera-bay.jpg) |
@@ -171,7 +173,7 @@ The grades, the layers, the liberties table and the check of every report are th
 3. **The Found layer shows the excavated buildings whole,** so a viewer cannot tell walls that survive from walls restored above them.
 4. **The photoreal look now aimed for was chosen without being weighed against the aim** of telling found from added, which the Charter asks for. The audit says what the order that builds it must settle first.
 5. **The town is shown in one state:** whole, new and empty.
-6. **Nothing is archived or citable yet,** and no viewer has been tested.
+6. **Nothing is archived yet,** so there is no fixed version to cite, and no viewer has been tested. A citation file is in place and an archive with a DOI is decided (D64), not made.
 
 The audit says what would close each gap. Closing them is part of the work ahead.
 
@@ -194,7 +196,7 @@ One person decided what to build, answered the design questions, looked at the r
 | Time so far | A little over three weeks: 15 November to 7 December 2026 |
 | Commits on top of the upstream engine | About 120 |
 | Work orders carried out and merged | 8 |
-| Numbered decisions, each with who decided, when and why | 62 |
+| Numbered decisions, each with who decided, when and why | 64 |
 | Research reports, and written checks | 21, and 18 |
 | Recorded liberties | 53 |
 | Engine source, upstream's and this fork's together | About 3,200 lines of JavaScript and WGSL, with no engine or 3D library |
@@ -265,11 +267,11 @@ The lessons file is the most useful thing here for anyone building this way. A f
 | [`docs/STANDARDS_AUDIT.md`](docs/STANDARDS_AUDIT.md) | The project checked against the London Charter and the Seville Principles, clause by clause |
 | [`docs/WORLD_CLOCK.md`](docs/WORLD_CLOCK.md) | What year it is, under which chronology, and what every region looked like then |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Numbered decisions and open questions |
+| [`CITATION.cff`](CITATION.cff) | How to cite the work |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | How the engine is built and how it should grow |
 | [`docs/research/`](docs/research/) | Prompts, reports and checks |
 | [`docs/tasks/`](docs/tasks/) | Work orders, each with its result and review |
 | [`HANDOFF.md`](HANDOFF.md), [`LESSONS.md`](LESSONS.md) | Where things stand, and what was learned |
-| [`README.upstream.md`](README.upstream.md) | The original Abyssal Garden README, kept as the credit to the engine this world is built on. Its pictures are of that underwater world, not of this one |
 
 ## Make it your own
 
@@ -322,7 +324,9 @@ A procedural, real-time reconstruction in virtual archaeology, built in the demo
 
 ## Credits and licences
 
-**The engine** is a fork of **[Abyssal Garden](https://github.com/Noniv/abyssal-garden)** by Noniv: a procedural underwater world in one HTML file, under the MIT License ([`LICENSE`](LICENSE)). Its renderer, water, light and build are the base this world stands on. Its own README, with pictures of that original world, is kept whole in [`README.upstream.md`](README.upstream.md).
+**To cite this work,** use **Cite this repository** on its GitHub page, which reads [`CITATION.cff`](CITATION.cff). No version is archived with a DOI yet; that is planned (decision D64).
+
+**The engine** is a fork of **[Abyssal Garden](https://github.com/Noniv/abyssal-garden)** by Noniv: a procedural underwater world in one HTML file, under the MIT License ([`LICENSE`](LICENSE)). Its renderer, water, light and build are the base this world stands on. The original world, with its own README and pictures, is at its own repository; you can open it at <https://noniv.github.io/abyssal-garden/>.
 
 **The code** of this fork is under the same MIT License. The data inside the page is not:
 
