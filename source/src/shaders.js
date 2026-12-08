@@ -822,7 +822,7 @@ struct VO { @builtin(position) cp: vec4f, @location(0) rd: vec3f };
 @vertex fn vs(@builtin(vertex_index) i: u32) -> VO {
   var o: VO; let p = vec2f(f32(i & 1u), f32(i >> 1u)) * 4. - 1.;
   o.rd = g.fwd.xyz + g.right.xyz * (p.x * g.right.w) + g.up.xyz * (p.y * g.up.w);
-  o.cp = vec4f(p, 1e-7, 1.);
+  o.cp = vec4f(p, .5, 1.);
   return o;
 }
 @fragment fn fs(i: VO) -> @location(0) vec4f {

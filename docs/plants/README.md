@@ -317,3 +317,12 @@ The heap after a forced collection, at view 9 on High, in bytes.
 - The far colour of a kind of ground is the mean of its plants' colours weighted by how often each is placed, not by the ground each covers.
 - The detail level (High, Medium, Low) does not change how many plants are placed.
 - Every time in section 8 is one Mac's. No iPad or phone has been read.
+
+## 12. After the merge: the first reading on an iPad, and its black sky
+
+On 2026-12-07 Chad opened the merged page from the public link on an iPad Pro of 2018 (third generation, model MTFL2LL/A). In his words: "everything works except the sky is entirely black and remains black regardless of the time of day or the season. It performed decently even on high detail." He gave no figures from the stats line.
+
+- **Not reproduced on the Mac.** Chrome and Safari 27.0.1 on the Mac both draw the sky (Safari was made to send back its own picture of the page, and Chad saw the sky in its tabs).
+- **What was changed.** The sky was drawn last, at the far edge of depth (a depth of 1e-7 against a cleared 0), so that it filled only what nothing else covered. It is now drawn first and takes no part in the depth test (`pSky` in `source/src/main.js`; the sky's vertex shader in `source/src/shaders.js`). This rests on a reading of the symptom, not on a test on the iPad: everything that only reads the sky's colours (haze, the sea's reflection) worked there, so the sky's own draw was the part that did not land.
+- **Whether it cures the iPad is not known until Chad looks again.** It is also not known whether the sky was black on that iPad before work order 005: the line that set the sky's depth is older than this order.
+- **On the Mac the picture is unchanged.** The gate passes, and the nine-view check passed twice at 60 fps and full resolution. The GPU times of those two runs disagreed with each other by a factor of two on the same views (5 and 13 ms), so they say nothing about what the change costs.
