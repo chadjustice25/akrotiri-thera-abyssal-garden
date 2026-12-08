@@ -1,5 +1,5 @@
 # 005-plants-and-ground: what grew on Thera, through the year
-**Status:** open · **Branch:** `task/005-plants-and-ground`
+**Status:** merged · **Branch:** `task/005-plants-and-ground`
 
 Written on 2026-11-21 by the integrator, when the last of the three plant lanes had been checked. Three questions about it were open (O27), and the order is written to their leanings, marked **(leaning)** below. **Chad accepted all three as written on 2026-12-07 (D60)**, so each leaning below is a decision.
 
@@ -9,7 +9,7 @@ Written on 2026-11-21 by the integrator, when the last of the three plant lanes 
  "id": "005-plants-and-ground",
  "family": "code",
  "task_type": "procedural-world",
- "status": "open",
+ "status": "merged",
  "assignee": {"person": "Chad", "agent": "claude-code", "model": "claude-fable-5-2"},
  "branch": "task/005-plants-and-ground",
  "owns": [
@@ -246,7 +246,77 @@ If a part cannot be done inside its limits, **stop and report** instead of worki
 - Any change to the land, the town, the layers' rules or the opening page.
 
 ## Result
-(To be filled in by the worker's report and the integrator.)
+**Carried out on 2026-12-07** by a Claude Fable 5.2 session at effort high, in the worktree `~/Developer/akrotiri-thera-005`. The worker's record, with every plant, rule, liberty and measurement, is `docs/plants/README.md`. This is its outline, and what the integrator checked.
+
+**Built** (the record's §1 to §4):
+- **Part A, the ground:** thin, sandy, dark soil; bare rock on steep high slopes; grass and herbs that follow the year (commit `a3a1aaa`).
+- **Part B, the fields and the trees:** plough-land in strips with barley, the wheats, *Lathyrus clymenum* and vines, and groves of olive, fig and almond; wild trees and tall shrubs; giant reed and tamarisk on wet ground (`535e6d7`).
+- **Part C, the low scrub:** thyme, savory, thorny burnet, *Thymelaea*, asphodel and a lavender; sharp rush on wet ground (`3f8f586`).
+- **22 plants in all.** Each is a row of dials in `tools/plants/rules.json`, beside its claim or liberty. The graphics card places them every frame from eight kinds of ground, so the page stores no map of plants. They stand in the Inferred layer; Found has none.
+- **The year:** the day that moves the sun moves the ground and every plant.
+
+**Left out, with reasons** (§1):
+- **Part D, the four painted plants.** It was offered, not required, and it would give the Imagined layer its first content, which changes the layers' rules.
+- **The pea.** Its checked data has one usable month.
+- **Einkorn and emmer as plants of their own.** They are drawn with free-threshing wheat as "the wheats" (liberty V-L9).
+
+**The three choices** (§7). Chad picked each in the chooser page, **Thera Plants 005** (<https://claude.ai/artifact/2hvBcg1KaX7AXigdCRenvc>), on 2026-12-07 and left no note:
+
+| Choice | Chad picked |
+|---|---|
+| How thick the wild cover is | **open**, about 30% under shrubs |
+| How the ground looks in late May | **two weeks ahead of Crete** |
+| A walker and a tree | **walks through it** |
+
+Each was the option already built in, so the page did not change. The integrator read the three answers back from the page's store the same day.
+
+**Size:** 180,717 bytes before the order and 198,370 after it. Parts A to C added 17,061 of the 30,000 bytes the order allowed. The page is 200,189 bytes after the three later changes below.
+
+**After the merge, the same day** (§12, §13):
+- **The sky was black on Chad's iPad Pro of 2018 and on an iPhone.** The cause was a distance of 100,000 written into a 16-bit float texture by the light-shaft pass, at the sky's pixels only. It is now held to 60,000. A first mend, drawing the sky first, was a wrong guess; it is kept. Chad's two screenshots of the page's own diagnosis showed the cause and the cure on both devices.
+- **`#diag` after the page's address draws that diagnosis:** six bands, each a step of the frame, and what the device says of itself. Nothing of it runs in ordinary use.
+- **The visitor now starts in the air north-east of the town,** 120 m above the ground, looking south-west over the fields to the town and the sea. Chad asked for it as "a more dramatic opening". The nine viewpoints are unchanged.
+
+**Where it left the order:**
+- **One clause of the notice more than the order allowed was changed.** "Only the sun follows it" had become untrue, and now reads "the sun, the ground and the plants follow it".
+- **The order said "Nothing is pushed or merged".** Chad merged the branch into `main` four times that day and pushed each time, which are his own actions. GitHub's `main` is at `1341a18`.
+- **The order's limit of 256 kB no longer exists** (D62).
+
+**Checked by the integrator on 2026-12-07,** on its own branch with `main` (`1341a18`) merged in:
+
+| Done when | Found |
+|---|---|
+| `checks/build.sh` | `PASS build: index.html matches a fresh build of source/, 196 kB (200189 bytes; no size budget, D62), nothing loaded at run time` |
+| `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` | PASS: nine views at 60 fps and full resolution on this Mac, 2.7 to 14.9 ms of GPU time a frame, no late frame |
+| Each part is its own commit | Yes: `a3a1aaa`, `535e6d7`, `3f8f586` |
+| The size, part by part | In the record's §8 |
+| `git diff --stat 1add481 HEAD -- tools/plants/plants.json` | Prints nothing: the data file is unchanged |
+| `node tools/plants/build.mjs --check` | `PASS plants: two builds give the same 4399 bytes, and source/src/plants-data.js holds them` |
+| `node tools/plants/check.mjs` | PASS: 41 plants and 732 cells, as work order 008 left them |
+| `docs/plants/README.md` is complete | Yes. The integrator read all of it |
+| The chooser is published, with its link in the record | Yes, and its three answers were read back |
+| The pictures are in Thera Views | That page was last changed at 20:50 UTC on 2026-12-07, which fits the worker's last check of the order. The integrator did not open it. It is from before the sky's mend and the new start, neither of which changes the nine views on the Mac, by the worker's account |
+| Seven claims of the rules against their checks | They agree: T3b#10a with its correction 1, #24a, #32a, #32c, #35a, #38c and #39a in `docs/research/verification/T3b.md`, and corrections 4 and 8 in `docs/research/verification/T3c_Claude.md` |
+
+**Not checked by the integrator:** the worker's timings (§8) were not run again, and the other claims in `tools/plants/rules.json` were not compared with their checks. The tool refuses a number that rests on an empty cell of the data, but it cannot tell whether a claim says what a rule takes from it.
 
 ## Review
-(To be filled in after Chad has looked.)
+**Merged into `main` by Chad on 2026-12-07** (merges `b28d081`, `bab04a8`, `3c8fa94` and `1341a18`) **and published by his pushes the same day.** The integrator's review came after the merge, that evening, when Chad brought it the worker's list of what was left for the integrator.
+
+**Who looked at what:**
+- **The worker** (a Claude agent): the pictures its record lists in §10, the six bands of the diagnosis on the Mac, and the new start.
+- **Chad:** the ten pictures of the chooser, and the published page on an iPad Pro of 2018 and on an iPhone. He found the black sky there ("everything works except the sky is entirely black and remains black regardless of the time of day or the season. It performed decently even on high detail.") and sent the two screenshots of the diagnosis. Nothing records that he has looked at the nine views or at the new start.
+- **The integrator** (a Claude agent): views 2 and 4 of its own check of 2026-12-07. Cushions of low scrub, a few of them lavender-coloured, some bushes and one conical tree stand on the ground, and the sky is drawn. The plants read as rounded lobes, as the record's §11 says.
+- **Nobody:** the notice's new words as the menu shows them, and the trunk stop in `dev.html` while walking.
+
+**What the integrator did with it** (2026-12-07):
+- **D62** records what Chad decided in the worker's session: the world is to look real in every layer, and the page has no size budget.
+- **The standard's §6** has liberties V-L1 to V-L16. T-L16 (the bare ground) is ended, and A-L13 (the empty town) is amended.
+- **`LESSONS.md`** has the 16-bit float, the diagnosis drawn by the page, and what the day taught about a worker that is merged without the integrator.
+- **The notice's changed clause is accepted** as the worker wrote it.
+
+**Open after it:**
+- **No frame rate or resolution has been read on an iPad or a phone.** The worker found both of Chad's screenshots coarse, which is how the page looks when it has lowered its resolution to hold its pace. The stats line at views 1, 3 and 9 would settle it.
+- **The plants are the part of the island furthest from the look D62 asks for:** rounded lobes and blades, and blob shadows (the record's §11). They need an order of their own.
+- **Part D and the pea are not built.**
+- **`#diag` stays in the page.**
