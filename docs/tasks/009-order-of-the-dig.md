@@ -1,5 +1,5 @@
 # 009-order-of-the-dig: the Found layer appears in the order of the excavation, and the viewer steps through its years
-**Status:** open · **Branch:** `task/009-order-of-the-dig`
+**Status:** in review · **Branch:** `task/009-order-of-the-dig`
 
 Written on 2026-12-07 by the integrator. Chad decided both halves of it in November (D44, D49), the research is in and checked (lane T8), and the two orders it was to follow (007 and 005) are merged. It needs no new research. Two choices are Chad's (O33): the order is written to their leanings, marked **(leaning)**, and they are put to him in one small chooser when the mechanism runs.
 
@@ -11,7 +11,7 @@ It runs as **Lane 009** on Claude Opus 5.5 at effort high, and its branch is rev
  "id": "009-order-of-the-dig",
  "family": "code",
  "task_type": "procedural-world",
- "status": "open",
+ "status": "in review",
  "assignee": {"person": "Chad", "agent": "claude-code", "model": "claude-opus-5-5"},
  "branch": "task/009-order-of-the-dig",
  "owns": [
@@ -302,7 +302,113 @@ If a part cannot be done inside its limits, **stop that part and report** instea
 - Writing to anyone. The letter to the excavation is Chad's.
 
 ## Result
-(To be filled in by the worker's report and the integrator.)
+### The worker's report (Lane 009, Claude Opus 5.5 at effort high, 2026-12-08), word for word
+
+I've carried out work order 009 on `task/009-order-of-the-dig` in four commits: `59fd4b7`, Part A `e6f6f87`, Parts B and C `1d168e5`, and the records `dad2d28`. Nothing is pushed or merged, `git status` is clean, and the gate prints PASS.
+
+
+**Part A: the dig's years as data. Done.** Every mass, street, square and terrace that T8 covers has a `dig` record in `town.json`. `tools/town/dig-check.mjs` reads T8 §2's table directly and checks each record against it. It exits 0: **PASS, 27 rows, for 43 masses, 8 streets and squares and 2 terraces.** I made it fail on purpose twice (a wrong grade, a renamed key) to confirm it catches errors.
+
+**Part B: Found by the dig's year. Done.**
+- The dig's year is a separate value from the world's year. It has 11 steps: before 1967, the eight years, "Not dated", and today. At rest it is today.
+- A place comes in through the same per-pixel dither as a change of layer, and its shadow and collision follow.
+- In 1967, 25 May comes in first and 27 May second; places dated only to 1967 come in across the whole step.
+- The Inferred layer and the land keep the wave by distance. Found things now take their colours in the order of the dig, with no second set of turns.
+- **How the year reaches the shader:** the per-frame block is full, so the year and each building's window go into the town's table. That block grows from 8,192 to 12,304 bytes. The year's 16 bytes are written only on frames when it moves, so nothing is allocated per frame.
+
+**Part C: the control and the caption. Done.**
+- A menu row "Excavation" with Play/Stop, the eight years, "Not dated" and "Today". Comma and full stop step, R plays.
+- Choosing a year from another layer switches to Found first.
+- The caption sits bottom-right, clear of the stats line and the menu button. Every label, year and mark in it comes from `town.json`.
+- `dev.dig`, `dev.play` and the dig's state in `dev.state()` are added.
+
+**Part D: stopped.** `town.json` gives each square as a single point and each street as a rough centre line; only Telchines Street has a width. The page's paving is drawn from the buildings, not from the streets. Giving each street its own year would need real outlines from a published plan with its scale. The paving now follows the year of the nearest found building instead (liberty L-L10).
+
+**The years, step by step** (what Found draws from that step on):
+
+| Step | Drawn in Found | Named but not drawn |
+|---|---|---|
+| 1967 | Complex Delta North house (25 May), Sector Alpha (27 May), Complex Beta, Xeste 2, the pithos | Beta east part |
+| 1968 | nothing | "Porter's Lodge" |
+| 1969 | Building Gamma, Xeste 3 east part | |
+| 1970 | West House, Delta West and East houses | one Delta mass |
+| 1971 | House of the Ladies, Delta South house and Delta 16, both terraces | the "Pylon" |
+| 1972 | Xeste 4 | |
+| 1974 | Xeste 3 west part | |
+| 1995 | nothing (Curetes Street begun) | |
+| Not dated | seven unnamed masses | "Xeste 5" (a 1967–1974 range), House of the Anchor, "South Building", nine unnamed masses |
+
+**Page sentences, verbatim:**
+- **`#pe`:** "The hour and the season can be moved now, and the Found layer can be stepped through the years of the excavation. The years on either side of 1628 BCE, through the eruption, are to come."
+- **`#x`** replaces "A change of layer spreads outward from the excavated centre as a way of showing: it is not the order in which the site was dug." with: "In the Found layer the town can also be stepped through the years of its excavation (the Excavation row above, or the , . and R keys): each place appears whole from the year its excavation was begun, where "begun" means the first trench, shaft, tunnel or clearing that touched the place. The years are those of the excavators' yearly reports, as checked by an AI agent for this project; places with no known year come last, as "Not dated", each year takes an equal step whatever the time between, and a street's paving comes with the houses beside it. A change of layer spreads outward from the excavated centre, for what is inferred and for the land, as a way of showing; what was found takes its colours in the order of the excavation."
+- **Menu row:** "Excavation", "Play" / "Stop", the eight years, "Not dated", "Today".
+- **Key list:** ", ." "Year of the excavation"; "R" "Play the excavation".
+- **Caption's fixed words:** "Before", "Begun in", "Not dated", "not drawn in this layer", "paving drawn with the houses beside it".
+
+**Liberties:**
+- **L-L2 reworded:** the wave by distance now covers only the Inferred layer and the land.
+- **L-L5:** a place appears whole in the year its excavation was begun.
+- **L-L6:** places with no year come in a last step after 1995, named "Not dated".
+- **L-L7:** the pithos takes Cenotaph Square's year.
+- **L-L8:** every year is an equal step, and inside a year only the dated days are put in order.
+- **L-L9:** Found colours arrive in the order of the dig.
+- **L-L10:** a street's paving comes with the nearest found building, not with its own year.
+
+**The chooser: Thera Dig 009**, <https://claude.ai/artifact/7Kb82ogdGbix33FiKtRKJd> (private). It has both O33 choices, each option in a sentence with a pair of stills, pick buttons and a note box. Answers are saved with the page as `answers/o33`, and only Chad can write them. The page is built to the leanings: the dig plays the first time Found is chosen in a visit, and a play takes 8 s.
+
+**Measurements** (this Mac, High; baseline taken on `main` the same day):
+- **Views check** at `--views 9 --min-fps 55 --min-scale 60`: PASS twice on `main` and three times on the branch, every view at 60 fps and 100%. The last run is published to Thera Views.
+- **Same picture at today:** I compared each view's JPEGs pixel by pixel, two `main` runs against two branch runs. Views 3, 4, 7, 8 and 9 are identical. Views 5 and 6 differ as much between two runs of `main`. Views 1 and 2 differ beyond the noise, but every differing pixel is on moving water; land, plants and buildings are unchanged.
+- **Changes of layer**, before and after: 5.3 s each, mean frame 16.67 ms both times, longest frame 17.6–20.2 ms before and 17.6–17.7 ms after, no frame over 33 ms. GPU time during a change is the same within the ±1 ms run-to-run noise.
+- **A play:** 10.6 s, mean frame 16.66 ms, longest 17.8 ms, no frame over 33 ms.
+- **Size:** 200,189 → 206,815 bytes (+6,626).
+- **Heap:** +178,536 bytes over twenty plays, but the same twenty 10.6-second windows with no play grew it by +165,192. Twenty more plays after that added only 8,392 bytes, so the plays don't make it grow.
+- **Determinism:** `build.mjs` wrote the same `town-data.js` twice (sha256 `5ae34efa…`).
+- **Stills:** one per dig step from one place over the town, in `.harness/views/dig-009/`, `00-before-1967.jpg` to `10-today.jpg`.
+
+**Spec conflict:** the order asks to replace the `#pe` line saying the years are to come. The world's own years through the eruption still are to come, so I kept that half, tied it to 1628 BCE, and said the excavation's years are here now. Whether that's acceptable is Chad's question.
+
+**Harness note:**
+- Parts B and C change the same lines of `main.js`, so they went in one commit.
+- `layers.mjs` couldn't time a play, so I extended it.
+- The dev page's own line in the bottom-right corner sat on top of the caption, so in the dev page only, the caption now sits one line higher.
+- Moving sea in views 1, 2, 5 and 6 makes a "same picture" comparison noisy.
+- The session ran out of context once and resumed from a summary.
+
+**Who looked:** only me (Claude, an AI agent), and only at stills: every dig step, views 7–9 in several years, a street at noon for the paving, the caption, the view sheets and the difference images.
+- The paving's coming and going is very faint in the plain tone.
+- Nobody has watched a play in motion.
+- Nobody has tried the caption or the menu row on a phone, upright or lying, or with a finger.
+- Chad hasn't seen any of it yet.
+
+### The integrator's check (2026-12-08; Claude Fable 5.2, an AI agent)
+
+One correction to the report's first line: `59fd4b7` is the integrator's commit of this order. The lane made three commits: `e6f6f87`, `1d168e5` and `dad2d28`.
+
+**What was checked, and how.**
+- **Scope.** The branch changes 14 files, all inside this order's list. Nothing under `checks/`, `docs/tasks/` or the integrator's files changed (`git diff --stat main...HEAD`).
+- **The data, by a script of the integrator's own** (not the lane's). It reads §2 of the T8 check by itself and compares all 53 records in `tools/town/town.json`: the year, the day, the sureness, the grade, the label and the row. No difference. One note: the label "unnamed masses" is the head of T8's cell, which goes on to list the ids.
+- **What the page really draws.** The same script decodes the packed town in `source/src/town-data.js`. The 27 found masses each have the window of their own year's step; the two terraces are in 1971's step and the pithos in 1967's; none of the 436 reconstructed masses has a window; the 28 caption entries each sit on their row's step under T8's label.
+- **The script was wrong before the data was.** Its first run raised 22 differences, all its own: a note stored beside the masses, the label's head, and the two half-step windows of May 1967. It was corrected and run again.
+- **The lane's checks, run again.** `node tools/town/dig-check.mjs` exits 0 on 27 rows. `node tools/town/build.mjs`, run twice, wrote the same `town-data.js` (sha256 `5ae34efa…`) and changed no committed file.
+- **The gate and the views check**, in the lane's folder: `checks/build.sh` PASS at 206,815 bytes; `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` PASS. After the merge the gate PASSes on the integrator's branch.
+- **The code, read whole:** every changed line of `main.js`, `shaders.js`, `world.js`, `dev.js` and `tools/town/build.mjs`. Nothing is allocated in a frame: the caption's blocks are built once at load, `digShown()` returns at once unless the step changed, and the dig's 16 bytes go to the graphics card from the one preallocated array only on a frame when the step moved. The table's sizes agree (3,076 floats, 12,304 bytes, `struct TB`). The three new keys were free.
+- **The chooser** Thera Dig 009 was read: both choices, each option in a sentence with a pair of stills, a pick button and a note box. No answer is saved in it yet (read 2026-12-08).
+- **Pictures.** The integrator looked at four of the lane's stills: before 1967, 1967, 1971 and "Not dated". They show what the table says, and the caption reads as described.
+
+**Not checked by the integrator:** a play in motion; the caption or the menu row on a phone; the timings and the heap, which are the lane's own measurements and were not taken again. Chad has not looked.
+
+**Four things for Chad to settle before this is published.**
+1. **One sentence of the About text.** "The years are those of the excavators' yearly reports, as checked by an AI agent for this project". Every dated row of T8 does cite the excavators' yearly reports (ΠΑΕ and Έργον), so it is true as far as it goes. It leaves out that no archaeologist has checked the years. The integrator's proposal: "The years were read from the excavators' yearly reports by AI agents for this project, and no archaeologist has checked them".
+2. **"unnamed masses (7)" in the caption.** It is T8's label, copied as this order asked. "Masses" is this project's word for a building's block, and a viewer will not know it.
+3. **The paving (liberty L-L10).** This order said to stop Part D if the data could not place the streets, and did not say what the paving should then do. The lane's answer: in Found a street's paving comes with the nearest found building. So Telchines Street's paving is drawn in 1967 beside Complex Beta, and T8 dates the street's own excavation to 1969. The caption says "paving drawn with the houses beside it" beside every street and square, and the About text says it once. The lane reports that the paving is faint in the plain tone.
+4. **The line under the date (`#pe`).** This order asked to replace the line that says the years are to come. That was the integrator's mistake: the line is about the world's own years, which are still to come. The lane kept that half and added the excavation's years. The integrator would keep the lane's sentence.
+
+**The two choices of O33** are built to their leanings and wait for Chad in the chooser.
 
 ## Review
-(To be filled in after the review by another maker's model, the integrator's check, and Chad's look.)
+**Review by another maker's model (D68): not in yet.** The first review line the integrator gave failed: `codex exec review` does not take `--base` and a prompt together. A corrected line, whose arguments were tested, was given to Chad on 2026-12-08. Its report is to land in `.harness/notes/review-009-astra.md` in the lane's folder.
+
+**Chad's own look (P0): not yet.**
+
+(To be completed when both are in.)

@@ -73,7 +73,7 @@ If loading crashes the tab, or the graphics device runs out of memory or gives u
 | **The island:** the ring with its southern part restored, the bay, the island in the bay, and Profitis Ilias, from Copernicus and EMODnet elevation data reshaped by recorded edits | [`docs/terrain/README.md`](docs/terrain/README.md) |
 | **The town, from outside:** 19 excavated buildings redrawn from a public map of the excavation, 13 more reconstructed inside the excavated area, and 420 houses built by rule beyond its edge, to about 10 ha in all. Every building and street has a modern excavation label, because no ancient name is known | [`docs/town/README.md`](docs/town/README.md) |
 | **Plants and ground:** 22 plants placed by rule on eight kinds of ground (fields, groves, scrub and others), changing through the year | [`docs/plants/README.md`](docs/plants/README.md) |
-| **Layers and time:** two of the three layers, a date that moves, and a sun that follows the date | [`docs/layers/README.md`](docs/layers/README.md) |
+| **Layers and time:** two of the three layers, a date that moves, and a sun that follows the date. In the Found layer the excavated town can be stepped through the years of its excavation, 1967 to 1995, with a caption that names what was begun in each | [`docs/layers/README.md`](docs/layers/README.md) |
 | **The opening page** | [`docs/opening-page/README.md`](docs/opening-page/README.md) |
 
 **Not built yet:** people, animals, boats, the insides of buildings, the wall paintings, labels on what was found, the third layer (Imagined), and the years of the eruption. The Found layer is drawn in plain tones for now. Each of these waits for its own research and its own work order.
@@ -86,7 +86,7 @@ Nothing in the page is a picture or a model. It holds numbers and rules, and bui
 - **The town** is 463 building outlines and the numbers its houses are built from. A generator raises every house from its outline when the page loads. No house is stored as a model.
 - **The plants** are not stored at all. Every frame, the graphics card looks at each small patch of ground round the viewer, works out what kind of ground it is from the land itself, decides which plant stands there, and draws it. Nothing is kept from one frame to the next, and no JavaScript runs for any one plant.
 - **The sun** is placed from the date and the hour, with the Earth's tilt of that time (23.89°). The same day of the year moves the ground and every plant through its months.
-- **A change of layer, date or time never reloads or pauses the world.** Things fade in and out, and a change of layer spreads outward from the excavated centre over three seconds.
+- **A change of layer, date or time never reloads or pauses the world.** Things fade in and out, and a change of layer spreads outward from the excavated centre over three seconds. What was found comes in by the year its excavation began.
 - **The drawing** is done with WebGPU directly. No game engine or 3D library is used. The water, the light shafts and the look under the sea are the original engine's.
 - **The sound** is made live with the Web Audio API, and so far only under the sea. There is none above the water yet.
 - **Speed.** The page aims for 60 frames a second, and once a second it changes how many pixels it draws to hold that. On the Mac that runs the project's checks, all nine viewpoints hold 60 frames a second at full resolution on High. No frame rate has been measured on a phone or a tablet.
@@ -193,12 +193,12 @@ One person decided what to build, answered the design questions, looked at the r
 
 | | |
 |---|---|
-| Time so far | A little over three weeks: 15 November to 7 December 2026 |
-| Commits on top of the upstream engine | About 120 |
-| Work orders carried out and merged | 8 |
+| Time so far | A little over three weeks: 15 November to 8 December 2026 |
+| Commits on top of the upstream engine | About 130 |
+| Work orders carried out and merged | 9 |
 | Numbered decisions, each with who decided, when and why | 68 |
 | Research reports, and written checks | 21, and 18 |
-| Recorded liberties | 53 |
+| Recorded liberties | 59 |
 | Engine source, upstream's and this fork's together | About 3,200 lines of JavaScript and WGSL, with no engine or 3D library |
 
 ```mermaid
@@ -251,7 +251,7 @@ The lessons file is the most useful thing here for anyone building this way. A f
 - **A shape check is not a check.** A data file written by one model passed its format check with a vine 35 m high. Nothing from it was used until a second model had compared every cell with the sources.
 - **A research run can hand back your own prompt.** One Deep Research "report" was the prompt itself under a line of preamble. Reports are now tested for links and numbered rows before they are saved.
 - **A worker finished and nobody told the integrator.** For three days the person and the integrator both took a finished order to be running. Now the integrator looks at the worktrees and the branch before it says anything about an order under way.
-- **A good-looking effect is read as a claim about the past.** A layer change spreads outward from the centre of the dig. The person took it to show the order of the excavation, which it does not. Each such effect is now recorded as a liberty.
+- **A good-looking effect is read as a claim about the past.** A layer change spreads outward from the centre of the dig. The person took it to show the order of the excavation, which it did not. Each such effect is now recorded as a liberty, and since work order 009 the Found layer does follow that order, from the years in the excavators' reports.
 - **A summary of a search is not the maker's page.** A plan for headsets was first built on a search summary that was eleven months out of date. Facts about what a product can do now come only from the maker's own page, with the date it was read.
 
 ## Repository map
