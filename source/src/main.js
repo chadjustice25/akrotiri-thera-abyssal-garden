@@ -136,8 +136,9 @@ const townSh = (fragment) => device.createRenderPipeline({ layout: pl0, vertex: 
   depthStencil: { format: 'depth16unorm', depthWriteEnabled: true, depthCompare: 'less', depthBias: 3, depthBiasSlopeScale: 2.5 } });
 const pTownSh = townSh(), pTownShF = townSh({ module: mTown, entryPoint: 'fsS', targets: [] });
 const pSea = scenePipe(mSea, 'vs', 'fs', [vbGrid, ibLevel], { blend: BLEND, dw: 1 });
-// The sky is drawn first, behind everything, and takes no part in the depth test: drawn last at the far edge of depth
-// (1e-7 against a cleared 0) it did not land at all on an iPad Pro of 2018 (A12X), and the sky stayed black.
+// The sky is drawn first, behind everything, and takes no part in the depth test. (It used to be drawn last, at the far
+// edge of depth: 1e-7 against a cleared 0. That was changed on a wrong guess at why an iPad's sky was black; the cause was
+// ZFAR's, in shaders.js. It is kept because this order is the one seen to work on an iPad and an iPhone.)
 const pSky = scenePipe(mSky, 'vs', 'fs', [], { back: true });
 const pSpeck = scenePipe(mSky, 'vsP', 'fsP', [ibSpeck], { strip: true, blend: ADD });
 const pShadow = device.createRenderPipeline({ layout: pl0, vertex: { module: mTerr, entryPoint: 'vsS' }, primitive: { cullMode: 'none' },
