@@ -1,5 +1,5 @@
 # 009-order-of-the-dig: the Found layer appears in the order of the excavation, and the viewer steps through its years
-**Status:** in review · **Branch:** `task/009-order-of-the-dig`
+**Status:** merged · **Branch:** `task/009-order-of-the-dig`
 
 Written on 2026-12-07 by the integrator. Chad decided both halves of it in November (D44, D49), the research is in and checked (lane T8), and the two orders it was to follow (007 and 005) are merged. It needs no new research. Two choices are Chad's (O33): the order is written to their leanings, marked **(leaning)**, and they are put to him in one small chooser when the mechanism runs.
 
@@ -11,7 +11,7 @@ It runs as **Lane 009** on Claude Opus 5.5 at effort high, and its branch is rev
  "id": "009-order-of-the-dig",
  "family": "code",
  "task_type": "procedural-world",
- "status": "in review",
+ "status": "merged",
  "assignee": {"person": "Chad", "agent": "claude-code", "model": "claude-opus-5-5"},
  "branch": "task/009-order-of-the-dig",
  "owns": [
@@ -406,9 +406,62 @@ One correction to the report's first line: `59fd4b7` is the integrator's commit 
 
 **The two choices of O33** are built to their leanings and wait for Chad in the chooser.
 
+**All of these were settled on 2026-12-08:** see "Chad's rulings" in the Review below.
+
 ## Review
-**Review by another maker's model (D68): not in yet.** The first review line the integrator gave failed: `codex exec review` does not take `--base` and a prompt together. A corrected line, whose arguments were tested, was given to Chad on 2026-12-08. Its report is to land in `.harness/notes/review-009-astra.md` in the lane's folder.
+### Review by another maker's model (D68): Astra 6.2 at effort high, 2026-12-08
 
-**Chad's own look (P0): not yet.**
+Chad ran the corrected review line in the lane's folder. Astra changed nothing. Its report is kept, as it wrote it, in `.harness/notes/review-009-astra.md` of the integrator's worktree (ignored by git). Its summary, word for word:
 
-(To be completed when both are in.)
+> All 53 dated, ranged or unknown records agree cell by cell with T8 §2's 27 rows, including both days and Cenotaph Square's compound grade; all 14 changed files are within scope, and the generated town data, build report and released page matched in-memory rebuilds byte for byte. The main blockers are the unsupported paving dates and excavation playback beginning while Inferred buildings are still visible. I changed nothing and inspected two saved stills; I did not rerun the scratch-file gate, GPU views, timing or heap tests, watch a live play, test a phone, or verify the published artifacts.
+
+It raised eleven findings. The integrator (Claude Fable 5.2, an AI agent) checked each against the code before acting on it. Two were also confirmed by a run of the lane's page, as the lane built it, in headless Chrome on this Mac.
+
+| # | Astra's finding, with its grade | Real? | What was done |
+|---|---|---|---|
+| 1 | P1. The paving takes a year from the nearest found building, which the evidence does not give it. Part D said to stop. | True as a description. It is liberty L-L10, which the lane disclosed. This order said to stop Part D and did not say what the paving should then do. | **Kept, by Chad's ruling** (below), which he gave before the review was read. The reviewer's objection was put to him the same day, with the other course: the paving left out of the dig's steps until "Today". |
+| 2 | P1. A play or a year chosen from Inferred starts while the layer is still changing, so years are named over inferred houses. | **Real.** Run: on the lane's page, `R` pressed in Inferred named 1967 to 1971 while the layer went from 0.98 to 0. At 3 seconds nearly the whole play would overlap. | **Mended.** The dig moves only in the Found layer: a year or a play asked for from another layer waits until the layer has reached Found (about 5 s from Inferred). |
+| 3 | P2. Play pressed in the menu runs behind the menu. | **Real**, read in the code: only the play that Found starts by itself waited. | **Mended.** Any play asked for behind the menu waits until the menu is closed. The button reads "Stop" while it waits, and a second press drops it. |
+| 4 | P2. Going down to an earlier year, the caption names the year chosen while later places are still fading out. | **Real**, read in the code. | **Mended.** The caption is hidden while the town goes down, and while the layer is not yet Found. The menu still marks the year chosen. |
+| 5 | P2. A walker standing where a house comes in fast is left inside it. | **Real.** Run: on the lane's page a walker's feet stayed at 23.8 m with the roof at 33.47 m when "Today" was chosen from "Before 1967". A play at 3 seconds would do the same. | **Mended.** A walker is carried to the roof however fast the house comes (D56's lift). Nothing higher than a step can be walked onto, so ground that is higher than a step under the feet has risen there. |
+| 6 | P2. The About text says the years "are those of the excavators' yearly reports", and T8 grades the cobbled side street's year C: an inference that also rests on the 1971 plan and on Doumas 2016. | **Real.** It holds for Chad's approved sentence too. | **Mended.** His sentence stands, with one clause added: "for some places the year is an inference from those reports and from later plans". The clause is the integrator's and is not in what he approved (below). |
+| 7 | P2. `tools/town/layers.mjs` skipped a missing measurement and could then say every play held 55 frames a second. | **Real.** | **Mended.** A page with no dig says "not applicable"; any other missing measurement is marked MISSING, the last line then claims nothing, and the tool exits 1. |
+| 8 | P2. `tools/town/dig-check.mjs` passed a second street or square with a label already seen. | **Real.** | **Mended.** It refuses two with one label and remembers what it compared as the record itself. Fed the reviewer's wrong input on a copy: FAIL, 3 differences. |
+| 9 | P2. The same check did not verify which square the pithos takes its year from. | **Real.** | **Mended.** The square must be the one nearest the pithos on the plan and named in the pithos's own note. Fed the reviewer's wrong input on a copy: FAIL. |
+| 10 | P3. At the end of a play, inside a frame, the Play button's text node was replaced. | **Real**, once a play. | **Mended.** The button keeps its one text node and its words are changed. |
+| 11 | P3. In the development page the timing report made a filtered array inside a frame. | **Real**, in the development page only. That report made arrays at the end of a timed run before this order too, and still does. | The two counts are now made in the scan that was already there. |
+
+**What the integrator's own check had missed.** All eleven. It compared the data and read the code line by line, and it did not ask what a viewer sees when each control is used from each state (another layer shown, the menu open, the town going down, a walker in a footprint). The reviewer did.
+
+### Chad's rulings (2026-12-08)
+
+To the four things, in his words: "1. Approved / 2. agreed / 3. OK / 4. OK" (D70).
+1. **The About sentence** becomes the integrator's: "The years were read from the excavators' yearly reports by AI agents for this project, and no archaeologist has checked them". After the review the integrator added the clause of finding 6.
+2. **"unnamed masses"** is shown as "unnamed buildings". The records keep T8's label, so that the check can still compare them cell by cell; the caption's words come from a new field, `layers.dig.shownAs`.
+3. **The paving (L-L10) is accepted.**
+4. **The line under the date** stays as the lane wrote it.
+
+To the chooser, in his words: "I selected b then a", and the page's storage held `when: first`, `length: 3` (D69, which closes O33). **The dig plays by itself the first time Found is chosen in a visit, and a play takes 3 seconds.** The leaning had been 8.
+
+**The page's sentence about the years, after the mends, word for word** (`#x`): "In the Found layer the town can also be stepped through the years of its excavation (the Excavation row above, or the , . and R keys): each place appears whole from the year its excavation was begun, where "begun" means the first trench, shaft, tunnel or clearing that touched the place. The years were read from the excavators' yearly reports by AI agents for this project, and no archaeologist has checked them; for some places the year is an inference from those reports and from later plans. Places with no known year come last, as "Not dated", each year takes an equal step whatever the time between, and a street's paving comes with the houses beside it. A change of layer spreads outward from the excavated centre, for what is inferred and for the land, as a way of showing; what was found takes its colours in the order of the excavation."
+
+### The mends, checked (2026-12-08, by the integrator)
+
+- **The gate** PASSes at 207,074 bytes (206,815 as the lane built it). **The views check** PASSes at `--views 9 --min-fps 55 --min-scale 60`.
+- **`node tools/town/dig-check.mjs`** PASSes on the data, and fails on each of the reviewer's two wrong inputs. **The integrator's own script** finds no difference; it now reads `shownAs` back before it compares a caption's label.
+- **A scripted run of the mended page** in headless Chrome on this Mac (`tools/town/shot.mjs`, reading the page's own state every half second):
+  - `R` pressed in Inferred: the dig stayed at today, with no caption and the button on "Stop", until the layer reached Found; then the town went down, the years came in with their captions, "Not dated" was held, and the page returned to today with the button on "Play".
+  - 1971 chosen in Inferred: the menu marked 1971 at once; the dig and the caption waited for Found.
+  - From 1971 down to 1967: no caption until the town had arrived. From 1967 up to 1970: the caption named each year as it came in.
+  - Play pressed behind the menu: nothing moved for two seconds; the play began when the menu was closed. Pressed twice: nothing played.
+  - A walker in the footprint of a house 9.69 m high: carried from 23.8 m to the roof at 33.47 m, both when "Today" was chosen from "Before 1967" and during a play at 3 seconds.
+- **Timing**, with the mended `layers.mjs` (`--quick`, views 7 and 9, High and Low): both changes of layer and a play held 60 frames a second, lowest half second 59.7, no frame over 33 ms. A play from Inferred takes 10.6 s whole: 5.3 for the layer, then the dig.
+- **Pictures.** The integrator, an AI agent, looked at two stills of the mended page ("Not dated" and 1967): the caption reads "unnamed buildings (7)" and "unnamed buildings (9) · not drawn in this layer".
+
+**Not checked.** Nobody has watched a play in motion: the scripted run read numbers, not pictures. Nobody has tried the caption or the menu row on a phone. The heap was not measured again, and the timing was run at two detail levels and two views, not the lane's full table. **The mends were written by the integrator, a Claude model, and no other maker's model has reviewed them.** At 3 seconds a play shows each year's caption for a third of a second; the years can be read by stepping with the comma and full stop keys.
+
+**Still open from this order:** Part D, the streets by their own years, which needs the streets' outlines from a published plan with its scale (O8). The caption does not show a year's grade.
+
+### Chad's own look (P0)
+
+The integrator gave Chad the line that opens the mended page on 2026-12-08. By his own choice he reports nothing of what he sees. His push is his word.

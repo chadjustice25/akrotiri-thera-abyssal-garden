@@ -196,7 +196,7 @@ One person decided what to build, answered the design questions, looked at the r
 | Time so far | A little over three weeks: 15 November to 8 December 2026 |
 | Commits on top of the upstream engine | About 130 |
 | Work orders carried out and merged | 9 |
-| Numbered decisions, each with who decided, when and why | 68 |
+| Numbered decisions, each with who decided, when and why | 70 |
 | Research reports, and written checks | 21, and 18 |
 | Recorded liberties | 59 |
 | Engine source, upstream's and this fork's together | About 3,200 lines of JavaScript and WGSL, with no engine or 3D library |

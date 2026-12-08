@@ -62,7 +62,7 @@ cd source && npm run build     # then rebuild index.html (also: npm run town)
 - The town depends on the terrain: `build.mjs` reads the ground from `source/src/terrain-data.js`. Rebuild the town after any change to the terrain.
 - `tools/town/shot.mjs` drives `dev.html` in headless Chrome: development pictures, and the scripted moves that test walking (§8). It is not a check.
 - `tools/town/layers.mjs` measures the layers with it: each layer at rest and each change of layer and (since work order 009) each play of the dig, on High, Medium and Low (`docs/layers/README.md`). It is not a check either
-- `tools/town/dig-check.mjs` checks the years of the excavation in `town.json` against research lane T8's table (§7c). It is a check: exit 0 PASS, 1 FAIL.
+- `tools/town/dig-check.mjs` checks the years of the excavation in `town.json` against research lane T8's table (§7c). It is a check: exit 0 PASS, 1 FAIL. Since the review of work order 009 it also refuses two streets, squares or terraces with one label, and requires the pithos to take the year of the square it stands in (the nearest on the plan, named in its note).
 
 **What is automatic and what is by hand.**
 - *Automatic:* `trace.mjs` finds the plan's yellow wall shapes (the exact colour 245, 211, 103, with its black outline; the legend's own yellow box is left out), separates the thick strokes (building walls) from the thin double lines (terrace edges and drains), turns them into outlines, and derives the edge of the excavated walls (§3).
