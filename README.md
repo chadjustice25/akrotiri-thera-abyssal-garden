@@ -71,7 +71,7 @@ If loading crashes the tab, or the graphics device runs out of memory or gives u
 | Built | Where its record is |
 |---|---|
 | **The island:** the ring with its southern part restored, the bay, the island in the bay, and Profitis Ilias, from Copernicus and EMODnet elevation data reshaped by recorded edits | [`docs/terrain/README.md`](docs/terrain/README.md) |
-| **The town, from outside:** 19 excavated buildings on their published plan, 13 more reconstructed inside the excavated area, and 420 houses built by rule beyond its edge, to about 10 ha in all. Every building and street has a modern excavation label, because no ancient name is known | [`docs/town/README.md`](docs/town/README.md) |
+| **The town, from outside:** 19 excavated buildings redrawn from a public map of the excavation, 13 more reconstructed inside the excavated area, and 420 houses built by rule beyond its edge, to about 10 ha in all. Every building and street has a modern excavation label, because no ancient name is known | [`docs/town/README.md`](docs/town/README.md) |
 | **Plants and ground:** 22 plants placed by rule on eight kinds of ground (fields, groves, scrub and others), changing through the year | [`docs/plants/README.md`](docs/plants/README.md) |
 | **Layers and time:** two of the three layers, a date that moves, and a sun that follows the date | [`docs/layers/README.md`](docs/layers/README.md) |
 | **The opening page** | [`docs/opening-page/README.md`](docs/opening-page/README.md) |
@@ -196,7 +196,7 @@ One person decided what to build, answered the design questions, looked at the r
 | Time so far | A little over three weeks: 15 November to 7 December 2026 |
 | Commits on top of the upstream engine | About 120 |
 | Work orders carried out and merged | 8 |
-| Numbered decisions, each with who decided, when and why | 65 |
+| Numbered decisions, each with who decided, when and why | 67 |
 | Research reports, and written checks | 21, and 18 |
 | Recorded liberties | 53 |
 | Engine source, upstream's and this fork's together | About 3,200 lines of JavaScript and WGSL, with no engine or 3D library |

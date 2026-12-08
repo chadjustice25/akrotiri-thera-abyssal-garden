@@ -18,6 +18,7 @@ A fork of Noniv's [Abyssal Garden](https://github.com/Noniv/abyssal-garden) (MIT
 - `upstream` is `Noniv/abyssal-garden`. Upstream changes come in by merge, never by rewriting history. Keep upstream's `LICENSE` and its copyright line.
 - Since 2026-12-07 the repository stands alone on GitHub (it left the fork network, D65): GitHub shows no parent, and `upstream` is a plain git remote. It is still a fork in the ordinary sense, and "the fork" in these files means this repository.
 - Reference images in `akrotiri-frescoes-sources/` stay out of git (D6).
+- Letters in Chad's name stay out of git (D67): drafts, the text as sent, answers and their notes live in `correspondence/` in the main folder (`~/Developer/akrotiri-thera-abyssal-garden`), which git ignores. Never write one into a tracked file. Chad sends them himself.
 
 ## 4. The historical laws (full text: `docs/HISTORICAL_STANDARD.md`)
 1. **Evidence first.** Nothing about the past goes into the world, its data or its text without a verified source and a grade (A, B or C).
@@ -70,3 +71,4 @@ This project uses the unghost harness (`~/Developer/agent-lab/unghost/harness/bi
 | `docs/tasks/` | Work orders. |
 | `.harness/` | Harness config and evidence logs. |
 | `akrotiri-frescoes-sources/` | Local reference images, ignored by git. |
+| `correspondence/` | Letters in Chad's name and their notes, in the main folder only, ignored by git (D67). |

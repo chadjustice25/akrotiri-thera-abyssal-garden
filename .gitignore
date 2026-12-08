@@ -7,6 +7,10 @@ dev-*.html
 # public, and the reproduction rights are not settled (docs/DECISIONS.md D6; research lane T6).
 akrotiri-frescoes-sources/
 
+# Letters in Chad's name, their notes and their answers stay local: this repository is public, and a
+# letter is his to send and to show (docs/DECISIONS.md D67).
+correspondence/
+
 # Harness: gate exports and personal notes stay local (unghost CONTRACTS.md section 2)
 .harness/exports/
 .harness/notes/
