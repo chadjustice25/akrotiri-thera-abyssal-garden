@@ -27,8 +27,22 @@ const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-perf
 if (!adapter) fail('No WebGPU adapter found.');
 $('w').hidden = !!navigator.userAgentData; // only Chromium-based browsers have it
 const hasTS = adapter.features.has('timestamp-query');
+// DIAGNOSIS: the page opened with #diag cuts the screen into six bands, each drawn another way (band() in shaders.js), names
+// them along the top, and writes what the device says of itself and any GPU error along the bottom. For a fault that shows
+// on one device and not on the Mac: one screenshot from that device answers it. Nothing of it runs in ordinary use.
+const DG = location.hash === '#diag';
+let dgNote;
+if (DG) {
+  const st = 'position:fixed;left:0;right:0;z-index:9;pointer-events:none;font:11px/1.3 monospace;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;';
+  const top = body.appendChild(document.createElement('div')); top.style = st + 'top:0;display:flex;text-align:center';
+  ['1 as it was', '2 as it is now', '3 scene alone', '4 sky painted pink', '5 sky colours only', '6 faults: red scene, green shafts, blue glow']
+    .forEach((t) => { top.appendChild(document.createElement('div')).textContent = t; top.lastChild.style = 'flex:1;padding:3em 2px 0' });
+  dgNote = body.appendChild(document.createElement('div')); dgNote.style = st + 'bottom:0;padding:4px;white-space:pre-wrap;background:#0009';
+  const ai = adapter.info || {};
+  dgNote.textContent = navigator.userAgent + '\n' + [ai.vendor, ai.architecture, ai.device, ai.description].join(' | ') + ' | detail ' + LV + ' | canvas ' + navigator.gpu.getPreferredCanvasFormat() + ' | pixel ratio ' + devicePixelRatio + '\n' + [...adapter.features].join(' ');
+}
 const device = await adapter.requestDevice({ requiredFeatures: hasTS ? ['timestamp-query'] : [] });
-device.addEventListener('uncapturederror', (e) => console.error('GPU: ' + e.error.message));
+device.addEventListener('uncapturederror', (e) => { console.error('GPU: ' + e.error.message); if (DG) dgNote.textContent += '\nGPU: ' + e.error.message; });
 // out of memory or a GPU timeout: reload a level lower, or on Low say what happened
 device.lost.then((l) => {
   if (l.reason === 'destroyed') return; // the page is closing
@@ -498,7 +512,7 @@ function render() {
   m[40] = ux; m[41] = uy; m[42] = uz; m[43] = TANH;
   m[44] = fx; m[45] = fy; m[46] = fz; m[47] = NEAR;
   m[57] = RAYS; m[58] = show; m[59] = F[HSEA];
-  m[80] = F[LAY]; m[81] = F[YEAR]; m[82] = F[DAY]; m[83] = WAVE; m[84] = TONE[0]; m[85] = TONE[1]; m[86] = TONE[2]; m[87] = fading; m[88] = TONEB[0]; m[89] = TONEB[1]; m[90] = TONEB[2];
+  m[80] = F[LAY]; m[81] = F[YEAR]; m[82] = F[DAY]; m[83] = WAVE; m[84] = TONE[0]; m[85] = TONE[1]; m[86] = TONE[2]; m[87] = fading; m[88] = TONEB[0]; m[89] = TONEB[1]; m[90] = TONEB[2]; m[91] = +DG;
   season(F[DAY]); plantsAt(F[DAY]);
   const moved = shadowAt !== F[HOUR] || shDay !== F[DAY];
   if (moved) { setSun(); Q.writeBuffer(uboS, 0, UBS); shadowAt = F[HOUR]; shDay = F[DAY]; }

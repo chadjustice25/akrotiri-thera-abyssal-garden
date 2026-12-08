@@ -136,6 +136,7 @@ const v3 = (c) => `vec3f(${c})`;
 const S_G = /*wgsl*/`
 struct G { vp: mat4x4f, sm: mat4x4f, cam: vec4f, right: vec4f, up: vec4f, fwd: vec4f, sun: vec4f, res: vec4f, mis: vec4f, sunc: vec4f, tm: mat4x4f, ly: vec4f, pt: vec4f, pb: vec4f, se: vec4f };
 const TAU = 6.2831853;
+const ZFAR = 6e4;
 const LOW = ${LV > 1};
 const DOM = ${DOM}.;
 const RE = ${RE}.;
@@ -289,6 +290,9 @@ fn tsh(p: vec3f) -> f32 {
 // where a point of the ground is on the town's plan (0-1 inside the square the plan covers)
 fn tnuv(p: vec2f) -> vec2f { return (p - vec2f(${TNX}., ${TNZ}.)) / ${TNS}. + .5; }
 // ---- air
+// DIAGNOSIS (the page opened with #diag, see main.js): the screen is cut into six upright bands, each drawn another way,
+// to find on a device what cannot be seen from the Mac. In ordinary use band() is 0 everywhere and changes nothing.
+fn band(x: f32) -> i32 { return i32(g.pb.w) * (1 + i32(clamp(x, 0., .999) * 6.)); }
 fn skyUV(d: vec3f) -> vec2f {
   let el = asin(clamp(d.y, -1., 1.));
   return vec2f((atan2(d.z, d.x) - atan2(g.sun.z, g.sun.x)) / TAU, clamp(.5 + .5 * sign(el) * sqrt(abs(el) / 1.5708), .006, .994));
@@ -827,6 +831,9 @@ struct VO { @builtin(position) cp: vec4f, @location(0) rd: vec3f };
 }
 @fragment fn fs(i: VO) -> @location(0) vec4f {
   let rd = normalize(i.rd);
+  let bd = band(i.cp.x * g.res.z);
+  if (bd == 4) { return vec4f(1., 0., 1., 1.); } // diagnosis: does this draw land at all
+  if (bd == 5) { return fin(skyL(rd)); } // diagnosis: the sky's colours alone, no sun and no stars
   // under water with nothing in the way: just the water
   if (g.cam.y < g.mis.w) { return fin(fogIn(g.cam.xyz, rd, 1e5)); }
   var c = skyL(rd);
@@ -864,9 +871,15 @@ const W_RAYS = S_G + W_FS + /*wgsl*/`
 @group(0) @binding(3) var tSh: texture_depth_2d;
 @group(0) @binding(4) var tW: texture_2d<f32>;
 @group(0) @binding(5) var tDp: texture_depth${AA > 1 ? '_multisampled' : ''}_2d;
+// DIAGNOSIS (the page opened with #diag, see main.js): the screen is cut into six upright bands, each drawn another way,
+// to find on a device what cannot be seen from the Mac. In ordinary use band() is 0 everywhere and changes nothing.
+fn band(x: f32) -> i32 { return i32(g.pb.w) * (1 + i32(clamp(x, 0., .999) * 6.)); }
 @fragment fn fs(@builtin(position) fc: vec4f) -> @location(0) vec4f {
   let dp = textureLoad(tDp, vec2i(fc.xy) * 2, 0);
-  let zl = g.fwd.w / max(dp, 1e-6);
+  // The distance goes into a 16-bit float, which holds nothing above 65504: where nothing was drawn (the sky) it came to
+  // 100000, and a device that stores that as infinity blackens the sky two passes later. ZFAR keeps it in range.
+  // (Band 1 of the diagnosis leaves it as it was.)
+  let zl = min(g.fwd.w / max(dp, 1e-6), select(ZFAR, 1e9, band(fc.x * 2. * g.res.z) == 1));
   if (g.cam.y >= g.mis.w) { return vec4f(0., 0., 0., zl); }
   let uv = fc.xy * 2. * g.res.zw;
   let nd = vec2f(uv.x * 2. - 1., 1. - uv.y * 2.);
@@ -915,10 +928,17 @@ const W_POST = S_G + W_FS + /*wgsl*/`
 @group(0) @binding(5) var tDp: texture_depth${AA > 1 ? '_multisampled' : ''}_2d;
 fn tmap(x: vec3f) -> vec3f { return sat3((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14)); }
 fn sat3(x: vec3f) -> vec3f { return clamp(x, vec3f(0.), vec3f(1.)); }
+// DIAGNOSIS (the page opened with #diag, see main.js): the screen is cut into six upright bands, each drawn another way,
+// to find on a device what cannot be seen from the Mac. In ordinary use band() is 0 everywhere and changes nothing.
+fn band(x: f32) -> i32 { return i32(g.pb.w) * (1 + i32(clamp(x, 0., .999) * 6.)); }
+// 1 where a number is infinite or not a number (read from its bits: a comparison may be optimised away)
+fn bad(x: f32) -> f32 { return f32((bitcast<u32>(x) & 0x7f800000u) == 0x7f800000u); }
+fn bad3(v: vec3f) -> f32 { return max(bad(v.x), max(bad(v.y), bad(v.z))); }
 @fragment fn fs(@builtin(position) fc: vec4f) -> @location(0) vec4f {
   let px = vec2i(fc.xy);
   let uv = fc.xy * g.res.zw;
-  let zf = g.fwd.w / max(textureLoad(tDp, px, 0), 1e-6);
+  let bd = band(uv.x);
+  let zf = min(g.fwd.w / max(textureLoad(tDp, px, 0), 1e-6), select(ZFAR, 1e9, bd == 1));
   // depth-aware upsample of the half-res shafts
   let h = fc.xy * .5 - .5; let b = floor(h); let f = h - b; let bi = vec2i(b);
   let mx = vec2i(textureDimensions(tR)) - 1;
@@ -930,9 +950,13 @@ fn sat3(x: vec3f) -> vec3f { return clamp(x, vec3f(0.), vec3f(1.)); }
     let w = (bw + .02) / (.02 + abs(r.a - zf) / zf);
     acc += r.rgb * w; ws += w;
   }
-  var c = textureLoad(tS, px, 0).rgb + acc / ws;
+  var c = textureLoad(tS, px, 0).rgb;
   let bl = textureSampleLevel(tB, sC, uv, 0.).rgb;
-  c = mix(c, bl, .05) + bl * .02;
+  // diagnosis: band 6 maps the faults (red: the scene; green: the light shafts; blue: the glow), and a white line parts the bands
+  if (bd == 6) { let r = textureLoad(tR, clamp(bi, vec2i(0), mx), 0); return vec4f(vec3f(.12) + .88 * vec3f(bad3(c), max(bad3(r.rgb), max(bad(r.a), bad3(acc / ws))), bad3(bl)), 1.); }
+  if (bd > 0 && fract(uv.x * 6.) < .004) { return vec4f(1.); }
+  // (bands 3 to 5 of the diagnosis show the scene alone, with no light shafts and no glow)
+  if (bd < 3) { c += acc / ws; c = mix(c, bl, .05) + bl * .02; }
   c *= g.mis.x;
   let q = uv - .5;
   c *= 1. - dot(q, q) * .4;
