@@ -27,8 +27,22 @@ const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-perf
 if (!adapter) fail('No WebGPU adapter found.');
 $('w').hidden = !!navigator.userAgentData; // only Chromium-based browsers have it
 const hasTS = adapter.features.has('timestamp-query');
+// DIAGNOSIS: the page opened with #diag cuts the screen into six bands, each drawn another way (band() in shaders.js), names
+// them along the top, and writes what the device says of itself and any GPU error along the bottom. For a fault that shows
+// on one device and not on the Mac: one screenshot from that device answers it. Nothing of it runs in ordinary use.
+const DG = location.hash === '#diag';
+let dgNote;
+if (DG) {
+  const st = 'position:fixed;left:0;right:0;z-index:9;pointer-events:none;font:11px/1.3 monospace;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;';
+  const top = body.appendChild(document.createElement('div')); top.style = st + 'top:0;display:flex;text-align:center';
+  ['1 as it was', '2 as it is now', '3 scene alone', '4 sky painted pink', '5 sky colours only', '6 faults: red scene, green shafts, blue glow']
+    .forEach((t) => { top.appendChild(document.createElement('div')).textContent = t; top.lastChild.style = 'flex:1;padding:3em 2px 0' });
+  dgNote = body.appendChild(document.createElement('div')); dgNote.style = st + 'bottom:0;padding:4px;white-space:pre-wrap;background:#0009';
+  const ai = adapter.info || {};
+  dgNote.textContent = navigator.userAgent + '\n' + [ai.vendor, ai.architecture, ai.device, ai.description].join(' | ') + ' | detail ' + LV + ' | canvas ' + navigator.gpu.getPreferredCanvasFormat() + ' | pixel ratio ' + devicePixelRatio + '\n' + [...adapter.features].join(' ');
+}
 const device = await adapter.requestDevice({ requiredFeatures: hasTS ? ['timestamp-query'] : [] });
-device.addEventListener('uncapturederror', (e) => console.error('GPU: ' + e.error.message));
+device.addEventListener('uncapturederror', (e) => { console.error('GPU: ' + e.error.message); if (DG) dgNote.textContent += '\nGPU: ' + e.error.message; });
 // out of memory or a GPU timeout: reload a level lower, or on Low say what happened
 device.lost.then((l) => {
   if (l.reason === 'destroyed') return; // the page is closing
@@ -58,22 +72,24 @@ const tSky = tex(SKYW, SKYH, HDR, RT);
 const TMM = log2(TMAPN) + 1, tTownSh = tex(TSH, TSH, 'depth16unorm', RT), tTown = tex(TMAPN, TMAPN, 'rgba8unorm', RT | TU.COPY_DST, TMM), tTown2 = tex(TMAPN, TMAPN, 'rgba8unorm', RT | TU.COPY_DST, TMM);
 
 // the per-frame block (struct G in shaders.js): one for the scene, one each for drawing the island's and the town's shadow map
-const UB = new Float32Array(92), UBS = new Float32Array(92), UBT = new Float32Array(92);
-const ubo = device.createBuffer({ size: 368, usage: BU.UNIFORM | BU.COPY_DST }), uboS = device.createBuffer({ size: 368, usage: BU.UNIFORM | BU.COPY_DST }), uboT = device.createBuffer({ size: 368, usage: BU.UNIFORM | BU.COPY_DST });
+const UB = new Float32Array(96), UBS = new Float32Array(96), UBT = new Float32Array(96);
+const ubo = device.createBuffer({ size: 384, usage: BU.UNIFORM | BU.COPY_DST }), uboS = device.createBuffer({ size: 384, usage: BU.UNIFORM | BU.COPY_DST }), uboT = device.createBuffer({ size: 384, usage: BU.UNIFORM | BU.COPY_DST });
 // the table of the town's buildings (struct TB): a row each, its layer, its turn in the wave, the first and last year it stands for
 const TBU = new Float32Array(2048), uboTab = device.createBuffer({ size: 8192, usage: BU.UNIFORM | BU.COPY_DST });
 const WT = new Float32Array(4), uboW = device.createBuffer({ size: 16, usage: BU.UNIFORM | BU.COPY_DST });
 const uboWaves = buf(WAVES, BU.UNIFORM);
+// the plants' table (struct PL in shaders.js): eight kinds of ground, then six rows of four numbers a plant
+const NR = PLANT.r.length, PLB = new Float32Array(32 + NR * 24), uboPl = device.createBuffer({ size: PLB.byteLength, usage: BU.UNIFORM | BU.COPY_DST });
 
-const VF = SS.VERTEX | SS.FRAGMENT, T2 = { binding: 0, visibility: VF, texture: {} };
+const VF = SS.VERTEX | SS.FRAGMENT | SS.COMPUTE, T2 = { binding: 0, visibility: VF, texture: {} };
 const bgl0 = device.createBindGroupLayout({ entries: [
   { binding: 0, visibility: VF, buffer: {} },
   { binding: 1, visibility: VF, sampler: {} }, { binding: 2, visibility: VF, sampler: {} }, { binding: 3, visibility: VF, sampler: { type: 'comparison' } },
   { binding: 4, visibility: VF, texture: { sampleType: 'depth' } },
   ...[5, 6, 7, 8, 9, 10].map((binding) => ({ ...T2, binding })),
   { binding: 11, visibility: VF, buffer: {} }, { binding: 12, visibility: VF, sampler: {} },
-  { binding: 13, visibility: VF, texture: { sampleType: 'depth' } }, { ...T2, binding: 14 }, { ...T2, binding: 15 }, { binding: 16, visibility: VF, buffer: {} }] });
-const mkBG0 = (u, sh, ts) => device.createBindGroup({ layout: bgl0, entries: [u, sRep, sClamp, sCmp, sh, tWater, tDetail, tH, tNrm, tGeo, tSky, uboWaves, sAniso, ts, tTown, tTown2, uboTab]
+  { binding: 13, visibility: VF, texture: { sampleType: 'depth' } }, { ...T2, binding: 14 }, { ...T2, binding: 15 }, { binding: 16, visibility: VF, buffer: {} }, { binding: 17, visibility: VF, buffer: {} }] });
+const mkBG0 = (u, sh, ts) => device.createBindGroup({ layout: bgl0, entries: [u, sRep, sClamp, sCmp, sh, tWater, tDetail, tH, tNrm, tGeo, tSky, uboWaves, sAniso, ts, tTown, tTown2, uboTab, uboPl]
   .map((r, binding) => ({ binding, resource: r.createView ? r.createView() : r.size ? { buffer: r } : r })) });
 const bg0 = mkBG0(ubo, tShadow, tTownSh), bg0s = mkBG0(uboS, tDummy, tDummy), bg0t = mkBG0(uboT, tDummy, tDummy);
 const pl0 = device.createPipelineLayout({ bindGroupLayouts: [bgl0] });
@@ -104,11 +120,11 @@ const A = (shaderLocation, offset, format) => ({ shaderLocation, offset, format 
 const vbGrid = { arrayStride: 4, attributes: [A(0, 0, 'sint16x2')] }, ibLevel = { arrayStride: 16, stepMode: 'instance', attributes: [A(1, 0, 'float32x4')] };
 const vbTownL = { arrayStride: 32, attributes: [A(0, 0, 'float32x3'), A(1, 12, 'float32x2'), A(2, 20, 'snorm8x4'), A(3, 24, 'uint8x4'), A(4, 28, 'uint16x2')] };
 const ibSpeck = { arrayStride: 16, stepMode: 'instance', attributes: [A(0, 0, 'float32x4')] };
-const scenePipe = (m, vsE, fsE, buffers, o = {}) => device.createRenderPipeline({ layout: pl0,
+const scenePipe = (m, vsE, fsE, buffers, o = {}) => device.createRenderPipeline({ layout: o.layout || pl0,
   vertex: { module: m, entryPoint: vsE, buffers },
   fragment: { module: m, entryPoint: fsE, targets: [{ format: HDR, blend: o.blend }] },
   primitive: { topology: o.strip ? 'triangle-strip' : 'triangle-list', cullMode: o.cull || 'none' },
-  depthStencil: { format: DEPTH, depthWriteEnabled: !o.blend || !!o.dw, depthCompare: 'greater' }, multisample: { count: AA } });
+  depthStencil: { format: DEPTH, depthWriteEnabled: !o.blend && !o.back || !!o.dw, depthCompare: o.back ? 'always' : 'greater', depthBias: o.bias ? 40 : 0, depthBiasSlopeScale: o.bias ? 3 : 0 }, multisample: { count: AA } });
 
 await say('Compiling shaders…', 0.08, 300);
 const mTerr = mod(W_TERR), mSea = mod(W_SEA), mSky = mod(W_SKY), mTown = mod(W_TOWN);
@@ -120,10 +136,29 @@ const townSh = (fragment) => device.createRenderPipeline({ layout: pl0, vertex: 
   depthStencil: { format: 'depth16unorm', depthWriteEnabled: true, depthCompare: 'less', depthBias: 3, depthBiasSlopeScale: 2.5 } });
 const pTownSh = townSh(), pTownShF = townSh({ module: mTown, entryPoint: 'fsS', targets: [] });
 const pSea = scenePipe(mSea, 'vs', 'fs', [vbGrid, ibLevel], { blend: BLEND, dw: 1 });
-const pSky = scenePipe(mSky, 'vs', 'fs', []);
+// The sky is drawn first, behind everything, and takes no part in the depth test. (It used to be drawn last, at the far
+// edge of depth: 1e-7 against a cleared 0. That was changed on a wrong guess at why an iPad's sky was black; the cause was
+// ZFAR's, in shaders.js. It is kept because this order is the one seen to work on an iPad and an iPhone.)
+const pSky = scenePipe(mSky, 'vs', 'fs', [], { back: true });
 const pSpeck = scenePipe(mSky, 'vsP', 'fsP', [ibSpeck], { strip: true, blend: ADD });
 const pShadow = device.createRenderPipeline({ layout: pl0, vertex: { module: mTerr, entryPoint: 'vsS' }, primitive: { cullMode: 'none' },
   depthStencil: { format: DEPTH, depthWriteEnabled: true, depthCompare: 'less', depthBias: 2, depthBiasSlopeScale: 2 } });
+// The plants: one pass that places them, and five lists it fills (three sizes of crown, two of tuft), each drawn from
+// the count the GPU kept itself. IND0 is the five draws with nothing in them, written afresh before every frame.
+// Like the town, each list has an opaque pipeline for when nothing is fading and one that may discard for a fade.
+const IND0 = new Uint32Array(28); PVERT.forEach((v, i) => { IND0[i * 4] = v; }); IND0[20] = IND0[24] = 6;
+const indPl = device.createBuffer({ size: 112, usage: BU.STORAGE | BU.INDIRECT | BU.COPY_DST | BU.COPY_SRC }), instPl = device.createBuffer({ size: (PBASE[4] + PCAP[4]) * 32, usage: BU.STORAGE | BU.COPY_SRC });
+const bglPC = device.createBindGroupLayout({ entries: [0, 1].map((binding) => ({ binding, visibility: SS.COMPUTE, buffer: { type: 'storage' } })) });
+const bglPI = device.createBindGroupLayout({ entries: [{ binding: 0, visibility: SS.VERTEX, buffer: { type: 'read-only-storage' } }] });
+const bgPC = device.createBindGroup({ layout: bglPC, entries: [indPl, instPl].map((buffer, binding) => ({ binding, resource: { buffer } })) });
+const bgPI = PCAP.map((n, i) => device.createBindGroup({ layout: bglPI, entries: [{ binding: 0, resource: { buffer: instPl, offset: PBASE[i] * 32, size: n * 32 } }] }));
+const mPlace = mod(W_PLACE), plPC = device.createPipelineLayout({ bindGroupLayouts: [bgl0, bglPC] }), pPlace = device.createComputePipeline({ layout: plPC, compute: { module: mPlace, entryPoint: 'place' } }), pAfter = device.createComputePipeline({ layout: plPC, compute: { module: mPlace, entryPoint: 'after' } });
+const mPlant = mod(W_PLANT), plPl = device.createPipelineLayout({ bindGroupLayouts: [bgl0, bglPI] });
+const plantPipes = (f) => ['vA', 'vB', 'vC', 'vD', 'vE'].map((v, i) => scenePipe(mPlant, v, f, [], { layout: plPl, cull: i < 3 ? 'back' : 'none' }));
+const pPl = plantPipes('fs'), pPlF = plantPipes('fsF'); pPl[0] = plantPipes('fsK')[0]; pPl[1] = scenePipe(mPlant, 'vB', 'fsK', [], { layout: plPl, cull: 'back' });
+// (the crowns' shadows darken what is already drawn: nothing is added, and the depth is left as it is)
+const pPlS = scenePipe(mPlant, 'vS', 'fsS', [], { layout: plPl, blend: { color: { srcFactor: 'zero', dstFactor: 'one-minus-src-alpha' }, alpha: { srcFactor: 'zero', dstFactor: 'one' } }, bias: 1 });
+
 const pWater = fsPipe(W_WATER, HDR), bgWater = fsBG(pWater, [uboW]);
 const waterViews = [0, 1, 2, 3, 4].map((m) => mipView(tWater, m)), waterBG = waterViews.map((v) => blitBG(v)), waterPass = waterViews.map((v) => ({ colorAttachments: [colorAtt(v, true)] }));
 const pSkyLut = fsPipe(W_SKYLUT, HDR), bgSkyLut = fsBG(pSkyLut, [ubo]), passSky = { colorAttachments: [colorAtt(tSky.createView(), true)] };
@@ -242,6 +277,7 @@ F[LAY] = layTo; F[YEAR] = yearTo; F[DAY] = dayTo; showAll();
 // a height given above the ground (or the sea), or a depth below the surface, as an absolute height
 const lift = (p) => { p[1] = p[1] < 0 ? p[1] : max(hAt(p[0], p[2]), 0) + p[1]; };
 for (const p of POSES) lift(p);
+lift(START);
 // The viewer swims, flies or walks (D12). walk: on foot, with FEET the height of the ground underfoot. Eye height and pace
 // are liberties (A-L9): TOWNR.eye is the one figure a source gives, an architect's reading of one room's paintings (T2#35, grade B).
 let walk = 0, show = 0; // show: the edge of the excavated walls is drawn
@@ -415,6 +451,53 @@ function rings(out, n, sea) {
   for (let l = l0, k = 0; l < n; l++, k += 4) { const s = 2 ** l; out[k] = floor(F[CX] / (2 * s)) * 2 * s; out[k + 1] = floor(F[CZ] / (2 * s)) * 2 * s; out[k + 2] = s; out[k + 3] = l; }
   return n - l0;
 }
+// ---------------------------------------------------------------- the year of the ground
+// What the grasses and annual herbs look like on day d of the year (counted from the spring equinox), into UB[92..95]:
+// how green, how much of the soil they hide, how much is in flower, how grey the dry ones have gone. The keys are the
+// phases of the lowland Cretan year (PLANT.gk, five numbers a key; tools/plants/rules.json has the claim behind each).
+// LEAN is how far that curve is leaned drier for Thera (a liberty, V-L3): the dry season comes that many days sooner
+// and its cover is thinner. It is one of Chad's three choices (docs/plants/README.md).
+let LEAN = PLANT.leanAt;
+function season(d) {
+  const k = PLANT.gk, n = k.length, l = PLANT.gl, o = PLANT.lean[LEAN], dd = d > 290 ? d - 365 : d;
+  const w = sstep(l[0] - 365, l[1], dd) * (1 - sstep(l[2], l[3], dd)), ds = (d + o[0] * w) % 365;
+  let i = n - 5; for (let j = 0; j < n; j += 5) if (k[j] <= ds) i = j;
+  const j = (i + 5) % n, span = (k[j] - k[i] + 365) % 365, t = sstep(0, 1, ((ds - k[i] + 365) % 365) / span);
+  for (let c = 1; c < 5; c++) UB[91 + c] = mix(k[i + c], k[j + c], t);
+  UB[93] *= 1 - (1 - o[1]) * (1 - UB[92]) * w;
+}
+// ---------------------------------------------------------------- the year of the plants
+// Fills the plants' table for day d (PLB; nothing is allocated): each plant's months are in PLANT.r[i][25], three
+// characters a month, January first (how grown or leafy, how far its leaves have turned, how much flower or ear),
+// and the day glides between the middles of two months. Then the eight kinds of ground get the colour of what grows on
+// them. COVER is how thick the wild cover is: one of Chad's three choices (docs/plants/README.md).
+let COVER = PLANT.covAt, plDay = -1, plCov = -1;
+const mo = (s, i) => { const c = s.charCodeAt(i); return (c < 58 ? c - 48 : c - 87) / 35; }, HSUM = new Float32Array(8);
+// how much of the ground a kind's plants hide, seen from far (the two kinds of wild scrub take the choice's share instead)
+const FARC = [0.92, 0.92, 0.85, 0.4, 0.3, 0, 0, 0.7];
+function plantsAt(d) {
+  if (d === plDay && COVER === plCov) return;
+  plDay = d; plCov = COVER;
+  const mf = ((d + 78.5) / 365 * 12 + 11.5) % 12, m0 = floor(mf), t = mf - m0, a = m0 * 3, b = (m0 + 1) % 12 * 3, cv = PLANT.cov[COVER];
+  PLB.fill(0, 0, 32); HSUM.fill(0);
+  for (let i = 0; i < NR; i++) {
+    const r = PLANT.r[i], s = r[25], o = 32 + i * 24, gr = mix(mo(s, a), mo(s, b), t), tn = mix(mo(s, a + 1), mo(s, b + 1), t), ann = r[0] >= 8;
+    for (let c = 0; c < 8; c++) PLB[o + c] = r[c];
+    for (let c = 0; c < 3; c++) { PLB[o + 8 + c] = mix(r[8 + c], r[11 + c], tn); PLB[o + 12 + c] = r[14 + c]; }
+    PLB[o + 11] = gr; PLB[o + 15] = mix(mo(s, a + 2), mo(s, b + 2), t);
+    for (let k = 0; k < 8; k++) {
+      const w = PLB[o + 16 + k] = r[17 + k] * (k === 5 || k === 6 ? cv[1] : 1), g2 = w * (ann ? gr : 1);
+      HSUM[k] += w; PLB[k * 4 + 3] += g2;
+      for (let c = 0; c < 3; c++) PLB[k * 4 + c] += g2 * PLB[o + 8 + c] * (ann ? 1 : 0.45 + 0.55 * gr);
+    }
+  }
+  for (let k = 0; k < 8; k++) {
+    const g2 = PLB[k * 4 + 3]; if (!g2) continue;
+    for (let c = 0; c < 3; c++) PLB[k * 4 + c] /= g2;
+    PLB[k * 4 + 3] = (k === 5 ? cv[0] : k === 6 ? min(1, cv[0] * 1.6) : FARC[k]) * (g2 / HSUM[k]);
+  }
+  Q.writeBuffer(uboPl, 0, PLB);
+}
 function render() {
   // camera basis (right vector is horizontal)
   const cx = F[CX], cy = F[CY], cz = F[CZ], pitch = F[PIT], yaw = F[YAW];
@@ -431,7 +514,8 @@ function render() {
   m[40] = ux; m[41] = uy; m[42] = uz; m[43] = TANH;
   m[44] = fx; m[45] = fy; m[46] = fz; m[47] = NEAR;
   m[57] = RAYS; m[58] = show; m[59] = F[HSEA];
-  m[80] = F[LAY]; m[81] = F[YEAR]; m[82] = F[DAY]; m[83] = WAVE; m[84] = TONE[0]; m[85] = TONE[1]; m[86] = TONE[2]; m[87] = fading; m[88] = TONEB[0]; m[89] = TONEB[1]; m[90] = TONEB[2];
+  m[80] = F[LAY]; m[81] = F[YEAR]; m[82] = F[DAY]; m[83] = WAVE; m[84] = TONE[0]; m[85] = TONE[1]; m[86] = TONE[2]; m[87] = fading; m[88] = TONEB[0]; m[89] = TONEB[1]; m[90] = TONEB[2]; m[91] = +DG;
+  season(F[DAY]); plantsAt(F[DAY]);
   const moved = shadowAt !== F[HOUR] || shDay !== F[DAY];
   if (moved) { setSun(); Q.writeBuffer(uboS, 0, UBS); shadowAt = F[HOUR]; shDay = F[DAY]; }
   // the town's shadow map is drawn again while its owners change: when the sun moves, and on every frame of a fade
@@ -457,15 +541,22 @@ function render() {
   r = e.beginRenderPass(passSky); r.setPipeline(pSkyLut); r.setBindGroup(0, bgSkyLut); r.draw(3); r.end();
   if (moved) { r = e.beginRenderPass(passShadow); r.setPipeline(pShadow); r.setBindGroup(0, bg0s); r.setIndexBuffer(ibShadowGrid, 'uint32'); r.drawIndexed(SG * SG * 6); r.end(); }
   if (townSh) { r = e.beginRenderPass(passTownSh); r.setPipeline(fading ? pTownShF : pTownSh); r.setBindGroup(0, bg0t); r.setVertexBuffer(0, vbTown); r.setIndexBuffer(ibTown, 'uint32'); r.drawIndexed(nDraw); r.end(); }
-  // scene: land, sea, sky, and specks in the water when the camera is in it
+  // the plants are placed for this frame (none in the Found layer at rest: they belong to Inferred)
+  Q.writeBuffer(indPl, 0, IND0);
+  if (m[80] > 0) { const c = e.beginComputePass(); c.setPipeline(pPlace); c.setBindGroup(0, bg0); c.setBindGroup(1, bgPC); c.dispatchWorkgroups(GP / 8, GP / 8, 4); c.setPipeline(pAfter); c.dispatchWorkgroups(1); c.end(); }
+  // scene: sky, land, sea, and specks in the water when the camera is in it
   r = e.beginRenderPass(passScene);
-  r.setBindGroup(0, bg0); r.setVertexBuffer(0, vbMesh); r.setIndexBuffer(ibMesh, 'uint16');
+  r.setBindGroup(0, bg0); r.setPipeline(pSky); r.draw(3);
+  r.setVertexBuffer(0, vbMesh); r.setIndexBuffer(ibMesh, 'uint16');
   r.setPipeline(pTerrain); r.setVertexBuffer(1, ibTerr);
   r.drawIndexed(GM.nFull, 1, 0, 0, 0); if (nT > 1) r.drawIndexed(GM.nRing, nT - 1, GM.nFull, 0, 1);
   r.setPipeline(fading ? pTownF : pTown); r.setVertexBuffer(0, vbTown); r.setIndexBuffer(ibTown, 'uint32'); r.drawIndexed(nDraw);
+  if (m[80] > 0) {
+    for (let i = 0; i < 5; i++) { r.setPipeline((fading ? pPlF : pPl)[i]); r.setBindGroup(1, bgPI[i]); r.drawIndirect(indPl, i * 16); }
+    r.setPipeline(pPlS); for (let i = 0; i < 2; i++) { r.setBindGroup(1, bgPI[i]); r.drawIndirect(indPl, 80 + i * 16); }
+  }
   r.setPipeline(pSea); r.setVertexBuffer(0, vbMesh); r.setIndexBuffer(ibMesh, 'uint16'); r.setVertexBuffer(1, ibSea);
   r.drawIndexed(GM.nFull, 1, 0, 0, 0); if (nS > 1) r.drawIndexed(GM.nRing, nS - 1, GM.nFull, 0, 1);
-  r.setPipeline(pSky); r.draw(3);
   if (cy < F[HSEA]) { r.setPipeline(pSpeck); r.setVertexBuffer(0, ibSpecks); r.draw(4, NSPECK); }
   r.end();
   // light shafts
@@ -676,7 +767,7 @@ $('q').querySelectorAll('button').forEach((b, i) => { if (i === 2 - LV) b.classN
 document.addEventListener('pointerlockchange', () => ui(!document.pointerLockElement));
 
 // draw the first frame and wait for the GPU to finish it (pipelines get compiled on first use) before the reveal
-lookAt(...POSES[0]);
+lookAt(...START);
 await say('Letting the light in…', 1, 400);
 render(); await Q.onSubmittedWorkDone();
 setTimeout(keep, 15e3, 'abyssalLoad', ''); // the load counts as survived after 15 s of frames
