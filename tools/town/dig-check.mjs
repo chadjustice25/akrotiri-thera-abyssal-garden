@@ -7,8 +7,9 @@
 // and compares every id and every street and square that the table names with its row, cell by cell: the year (and the
 // day where the table gives one), how sure, the grade, the label and the row's number. It prints the table it compared,
 // then which ids the page draws in the Found layer and which in Inferred.
-// Exit 0 only when every cell agrees, no id or open space of the table is missing from the data, and no record in the
-// data points at a row that does not name it. Exit 1 otherwise; the last line is the result.
+// Exit 0 only when every cell agrees, no id or open space of the table is missing from the data, no record in the
+// data points at a row that does not name it, no two streets, squares or terraces share a label, and the pithos takes the
+// year of the square it stands in. Exit 1 otherwise; the last line is the result.
 // It parses the table on its own and shares no code with whatever wrote the records.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -56,7 +57,10 @@ const open = [...T.open.squares.map((o) => ({ kind: 'square', o })), ...T.open.s
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b, Object.keys(a));
 const keys = (o) => Object.keys(o).sort().join(',');
 const agree = (rec, want) => rec && keys(rec) === keys(want) && same(want, rec);
+// (what was compared is remembered as the record itself, not by its label: a second street or square with a label already
+// seen would otherwise pass unread. Found by the review of work order 009.)
 const out = [], seen = new Set();
+for (const [what, list] of [['street or square', open.map((q) => q.o)], ['terrace', T.open.terraces]]) for (const o of list) if (list.filter((p) => p.label === o.label).length > 1 && list.find((p) => p.label === o.label) === o) say(`more than one ${what} in town.json is labelled "${o.label}"`);
 for (const r of rows) {
   const things = [];
   for (const id of r.ids) {
@@ -67,17 +71,18 @@ for (const r of rows) {
   }
   if (!r.ids.length) {
     // an open space: the street or square whose label is the row's, or with which the row's label begins ("... (and its two terraces)")
-    const o = open.find((q) => r.label === q.o.label || r.label.startsWith(q.o.label + ' ('));
+    const os = open.filter((q) => r.label === q.o.label || r.label.startsWith(q.o.label + ' (')), o = os[0];
+    if (os.length > 1) say(`row ${r.n}: ${os.length} streets or squares in town.json match "${r.label}"`);
     if (!o) { say(`row ${r.n}: no street or square in town.json is "${r.label}"`); things.push('(missing)'); }
     else {
-      seen.add('open:' + o.o.label);
+      seen.add(o.o);
       const ok = agree(o.o.dig, r.want); if (!ok) say(`row ${r.n}: ${o.o.label} has ${JSON.stringify(o.o.dig)}, the table gives ${JSON.stringify(r.want)}`);
       things.push(`${o.kind} "${o.o.label}" (paving)${ok ? '' : ' DIFFERS'}`);
       // the terraces the row names stand in that square
       if (/\(and its two terraces\)$/.test(r.label)) {
         const ts = T.open.terraces.filter((t) => t.label.startsWith(o.o.label + ', '));
         if (ts.length !== 2) say(`row ${r.n}: names two terraces; town.json has ${ts.length} in ${o.o.label}`);
-        for (const t of ts) { seen.add('terrace:' + t.label); const k = agree(t.dig, r.want); if (!k) say(`row ${r.n}: the terrace "${t.label}" has ${JSON.stringify(t.dig)}`); things.push(`terrace ${T.open.terraces.indexOf(t) + 1} Found${k ? '' : ' DIFFERS'}`); }
+        for (const t of ts) { seen.add(t); const k = agree(t.dig, r.want); if (!k) say(`row ${r.n}: the terrace "${t.label}" has ${JSON.stringify(t.dig)}`); things.push(`terrace ${T.open.terraces.indexOf(t) + 1} Found${k ? '' : ' DIFFERS'}`); }
       }
     }
   }
@@ -85,11 +90,14 @@ for (const r of rows) {
 }
 // ---- the reverse: every record in the data is accounted for
 for (const [id, m] of Object.entries(masses)) if (!seen.has('mass:' + id)) say(`${id} has ${m.dig ? 'a record' : 'no record'} but no row of the table names it`);
-for (const q of open) if (!seen.has('open:' + q.o.label)) say(`the ${q.kind} "${q.o.label}" is named by no row of the table`);
-for (const t of T.open.terraces) if (!seen.has('terrace:' + t.label)) say(`the terrace "${t.label}" is named by no row of the table`);
-// the pithos has no row: it must say so, and take the year of a square that has one
+for (const q of open) if (!seen.has(q.o)) say(`the ${q.kind} "${q.o.label}" is named by no row of the table`);
+for (const t of T.open.terraces) if (!seen.has(t)) say(`the terrace "${t.label}" is named by no row of the table`);
+// the pithos has no row: it must say so, and take the year of a square that has one. That square must be the one it stands
+// in: the square nearest to it on the plan, which its own note names (liberty L-L7)
 const pd = T.open.pithos.dig, sq = pd && T.open.squares.find((s) => s.label === pd.takes);
 if (!pd || pd.t8 !== null || !sq || !sq.dig || !/^L-L\d+$/.test(pd.liberty || '') || keys(pd) !== 'liberty,t8,takes') say(`the pithos's record should be { t8: null, takes: <a square with a record>, liberty: L-Ln }: ${JSON.stringify(pd)}`);
+const far = (s) => Math.hypot(s.atPx[0] - T.open.pithos.atPx[0], s.atPx[1] - T.open.pithos.atPx[1]), near = T.open.squares.slice().sort((a, b) => far(a) - far(b))[0];
+if (sq && (sq !== near || !T.open.pithos.note.includes(sq.label))) say(`the pithos takes the year of "${pd.takes}", but the square it stands in is "${near.label}" (the nearest on the plan, and the one its note names)`);
 
 // ---- print
 const pad = (s, n) => String(s).padEnd(n);

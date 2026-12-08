@@ -1,6 +1,6 @@
 {
  "inputs": {
-  "townJson": "7d9ce826f7241c2b8afa8a01eb31b96ebb2d77d5b897a13d7ca7500b308b5a95",
+  "townJson": "e6978d643e47c036ee2399d0782243056cbaa3a84b3b7e058d9674674ab0f67c",
   "tracedJson": "942840db89e6a048d9aaaff2e27481cf59ddda68f17b861b89c4f6b000eac896",
   "plan": {
    "file": "Map_Akrotiri_1600_BC-en.png",
@@ -689,7 +689,7 @@
    }
   ],
   "caption": 28,
-  "play": 8,
+  "play": 3,
   "plays": "first",
   "bytesAdded": 932
  },

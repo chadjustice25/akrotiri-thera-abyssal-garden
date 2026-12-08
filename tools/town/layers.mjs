@@ -45,14 +45,20 @@ console.log('| view | ' + LEVELS.flatMap((l) => LAYERS.map((n) => `${l[0].toUppe
 for (const v of VIEWS) console.log(`| ${v} | ` + LEVELS.flatMap((l) => LAYERS.map((n) => { const m = all[l][`rest v${v} ${n}`]; return f(m.gpuMs) + (m.fps < 59.5 ? ` (${f(m.fps, 0)} fps)` : ''); })).join(' | ') + ' |');
 console.log('\nDuring a change of layer, and a play of the dig (every frame from its start to its end): GPU ms added to the mean of the two layers at rest; the frame rate; the lowest over any half second; the slowest frame; the mean frame; frames over 33 ms.\n');
 console.log('| view and change | ' + LEVELS.map((l) => `${l}: seconds | added GPU ms | highest GPU ms | fps | lowest fps | slowest frame ms | mean frame ms | frames over 33 ms`).join(' | ') + ' |\n|---|' + LEVELS.map(() => '--:|--:|--:|--:|--:|--:|--:|--:').join('|') + '|');
-let held = true;
+// A page with no dig has no play to time: that row says so. Any other measurement that did not come back is marked MISSING
+// and counted, and then the last line claims nothing (the review of work order 009: a skipped row had read as a success).
+let held = true, missing = 0;
+const BLANK = ' | – | – | – | – | – | – | –';
 for (const v of VIEWS.filter((x) => x >= 7)) for (const dir of ['down', 'up', 'play']) {
   const id = dir === 'play' ? `play v${v}` : `change v${v} ${dir}`;
-  if (LEVELS.some((l) => !all[l][id])) continue; // (a page with no dig has no play)
+  if (dir === 'play' && LEVELS.every((l) => !all[l][id])) { console.log(`| view ${v}, a play of the dig | ` + LEVELS.map(() => 'not applicable: this page has no dig' + BLANK).join(' | ') + ' |'); continue; }
   console.log(`| view ${v}, ${dir === 'down' ? 'Inferred to Found' : dir === 'up' ? 'Found to Inferred' : 'a play of the dig'} | ` + LEVELS.map((l) => {
-    const m = all[l][id], rest = (all[l][`rest v${v} Found`].gpuMs + all[l][`rest v${v} Inferred`].gpuMs) / 2;
+    const m = all[l][id], a = all[l][`rest v${v} Found`], b = all[l][`rest v${v} Inferred`];
+    if (!m || !a || !b) { missing++; return 'MISSING' + BLANK; }
+    const rest = (a.gpuMs + b.gpuMs) / 2;
     if (m.fps < 55 || (m.fpsLowestHalfSecond !== null && m.fpsLowestHalfSecond < 55)) held = false;
     return `${f(m.seconds, 1)} | ${sg(m.gpuMs - rest)} | ${f(m.gpuMaxMs)} | ${f(m.fps, 1)} | ${f(m.fpsLowestHalfSecond, 1)} | ${f(m.slowestFrameMs, 1)} | ${f(m.meanFrameMs)} | ${m.framesOver33Ms ?? '–'}`;
   }).join(' | ') + ' |');
 }
-console.log(`\n${held ? 'Every change of layer and play held 55 frames a second or more' : 'NOT every change of layer or play held 55 frames a second'}, on this Mac. Data: ${OUT}/layers-<level>.json`);
+console.log(missing ? `\nNOT COMPLETE: ${missing} measurement(s) that were asked for did not come back (marked MISSING above), so nothing is claimed about the frame rate. Data: ${OUT}/layers-<level>.json` : `\n${held ? 'Every change of layer and play held 55 frames a second or more' : 'NOT every change of layer or play held 55 frames a second'}, on this Mac. Data: ${OUT}/layers-<level>.json`);
+process.exit(missing ? 1 : 0);

@@ -245,7 +245,10 @@ const WAVE = 3, SHOWN = new Float32Array(NTB), LAY = 25, YEAR = 26, DAY = 27;
 // like the others, at digRate steps a second. The two choices put to Chad (O33; docs/layers/README.md), as built: PLAYS,
 // when the dig plays by itself ('every' time Found is chosen, the 'first' time in a visit, or only by the 'control'); PLAY,
 // the seconds a play takes from before the first year to what has no year.
-let PLAYS = TOWND.plays, PLAY = TOWND.play, digTo = TOWND.years.length + 2, digRate = 1, playing = 0, played = 0, playNext = 0;
+// The dig moves only in the Found layer, and a play only in front of the viewer (the review of work order 009): a step or
+// a play asked for while another layer is shown, and a play asked for behind the menu, wait in digWait (-1 nothing, -2 a
+// play, 0 ... DTODAY a step) until the layer has reached Found and, for a play, the menu is closed. frame() starts it.
+let PLAYS = TOWND.plays, PLAY = TOWND.play, digTo = TOWND.years.length + 2, digRate = 1, playing = 0, played = 0, digWait = -1;
 const DIG = 28, DHOLD = 29, DND = TOWND.years.length + 1, DTODAY = DND + 1;
 // how far each building is shown, 0 to 1: the same sum as vis() in the shaders, worked out again only when a number has moved
 function showAll() {
@@ -620,6 +623,9 @@ function frame(now) {
   }
   // A play of the dig: down to before the first year, quickly; up through the years at PLAY seconds for the whole; a pause
   // on what has no year, so that its caption can be read; then back to today, where nothing more changes
+  if (digWait !== -1 && !F[LAY] && (digWait > -2 || !menu)) {
+    if (digWait > -2) setDig(digWait); else { digWait = -1; setPlaying(1); digGo(0, max(F[DIG], 0.01) / TOWND.down); }
+  }
   if (playing && F[DIG] === digTo) {
     if (playing === 1) { playing = 2; digTo = DND; digRate = DND / PLAY; }
     else if (playing === 2) { playing = 3; F[DHOLD] = TOWND.hold; }
@@ -664,7 +670,9 @@ function frame(now) {
       if (solid(x, nz) - ft <= TOWNR.step) z = nz; else vz = 0;
       const gr = solid(x, z);
       if (ft > gr + 0.02) { vy -= 9.8 * dt; ft += vy * dt; if (ft <= gr) { ft = gr; vy = 0; } } // down a step, or off a roof
-      else { vy = 0; if (gr - ft <= TOWNR.step) ft += (gr - ft) * (1 - exp(-dt * 14)); }         // up a step
+      // up a step. Nothing higher than a step is walked onto (the two lines above), so ground that is higher than that
+      // under the feet has risen there: a house coming in, which carries the walker to its roof however fast it comes (D56)
+      else { vy = 0; ft += (gr - ft) * (1 - exp(-dt * 14)); }
       F[FEET] = ft; y += (ft + TOWNR.eye - y) * (1 - exp(-dt * 12));
       // up and away (on a touch screen: look well up and keep going); or out of one's depth, and swimming
       if (ku || (tId >= 0 && pitch > 0.6)) { walk = 0; vy = 5; } else if (hAt(x, z) < 0.3 - TOWNR.eye) { walk = 0; vy = -2.5; }
@@ -711,33 +719,36 @@ setShow(0);
 // The layer: Found, Inferred, Imagined (D38). setLayer() is the one way in, for the menu, the K key and whatever comes
 // later (a link, a headset: ARCHITECTURE 12). Imagined holds nothing yet, so its button waits and K passes it by.
 const bLay = $('r').querySelectorAll('button'), LINES = ['Only what was dug up, where it was found', 'Adds what the evidence points to', 'Adds what brings the place to life'];
-// Leaving Found takes the dig back to today, in the time the wave takes to cross the town. Choosing Found plays the dig by
-// itself as PLAYS says, unless quiet (a script, or a year of the dig chosen from another layer); behind the menu the play
-// waits until the viewer is in the world.
+// Leaving Found takes the dig back to today, in the time the wave takes to cross the town, and drops whatever waited.
+// Choosing Found plays the dig by itself as PLAYS says, unless quiet (a script, or a year of the dig chosen from another
+// layer): the play waits until the layer has reached Found and the viewer is in the world.
 const setLayer = (i, quiet) => {
-  if (i && !layTo) { setPlaying(playNext = 0); digGo(DTODAY, max(DTODAY - F[DIG], 0.01) / CROSS); }
-  else if (!i && layTo && !quiet && (PLAYS === 'every' || (PLAYS === 'first' && !played))) { played = 1; if (menu) playNext = 1; else play(); }
+  if (i && !layTo) { digWait = -1; setPlaying(0); digGo(DTODAY, max(DTODAY - F[DIG], 0.01) / CROSS); }
+  else if (!i && layTo && !quiet && (PLAYS === 'every' || (PLAYS === 'first' && !played))) { played = 1; digWait = -2; setPlaying(0); }
   layTo = i; bLay.forEach((b, j) => { b.className = i === j ? 'on' : ''; }); $('e').textContent = LINES[i];
 };
 bLay.forEach((b, i) => { b.onclick = () => setLayer(i); });
 const setYear = (y) => { yearTo = y; };
 // ---- the dig (work order 009): the control and the caption. setDig(k) is the one way in to a step (0 before the first year
 // ... DTODAY today), for the menu's row, the , and . keys and whatever comes later; play() plays it; R or the menu's Play
-// button plays it or stops it on the step it has reached. Choosing a step from another layer changes the layer to Found first.
+// button plays it or stops it on the step it has reached. Choosing a step or a play from another layer changes the layer to
+// Found first, and the dig waits until it is there (digWait); a play asked for behind the menu waits for the viewer too.
 // Every label, year and mark in the caption comes from the town's data (TOWND, written by tools/town/build.mjs from
 // tools/town/town.json); the page adds only the fixed words of its interface.
 const digGo = (k, rate) => { digTo = k; digRate = rate; };
-const bPlay = $('dg').querySelector('button'), setPlaying = (v) => { playing = v; bPlay.textContent = v ? 'Stop' : 'Play'; };
+// (the button's one text node is kept and its words changed: the end of a play, inside a frame, makes nothing new)
+const bPlay = $('dg').querySelector('button'), bPlayT = bPlay.firstChild, setPlaying = (v) => { playing = v; bPlayT.data = v || digWait === -2 ? 'Stop' : 'Play'; };
 const setDig = (k) => {
-  setPlaying(playNext = 0); k = k < 0 ? 0 : k > DTODAY ? DTODAY : k;
+  k = k < 0 ? 0 : k > DTODAY ? DTODAY : k;
   if (layTo) setLayer(0, 1);
-  digGo(k, max(DND / PLAY, abs(k - F[DIG])));
+  digWait = F[LAY] ? k : -1; setPlaying(0);
+  if (!F[LAY]) digGo(k, max(DND / PLAY, abs(k - F[DIG])));
 };
-const play = () => { played = 1; playNext = 0; if (layTo) setLayer(0, 1); setPlaying(1); digGo(0, max(F[DIG], 0.01) / TOWND.down); };
-const playOrStop = () => { if (playing) setDig(playing === 1 ? 0 : Math.ceil(F[DIG] - 1e-6)); else play(); };
-const stepDig = (d) => setDig((playing ? capAt : digTo) + d);
+const play = () => { played = 1; if (layTo) setLayer(0, 1); digWait = -2; setPlaying(0); };
+const playOrStop = () => { if (digWait === -2) { digWait = -1; setPlaying(0); } else if (playing) setDig(playing === 1 ? 0 : Math.ceil(F[DIG] - 1e-6)); else play(); };
+const stepDig = (d) => setDig((digWait >= 0 ? digWait : playing ? capAt : digTo) + d);
 const cap = $('dc'), bDig = $('dg'), digB = [], DWORD = ['Not dated', 'Today'];
-let capAt = -1;
+let capAt = -1, capOn = -1;
 {
   // the menu's row: Play, a button for each year, what has no year, today
   const row = bDig.querySelector('i');
@@ -758,14 +769,13 @@ let capAt = -1;
     d.hidden = true; cap.append(d);
   }
 }
-// what the caption and the menu show: the step being moved to when going down, the step coming in when going up
+// What the menu marks (capAt): the step chosen, also while it waits or the town is going down to it; going up, the step
+// coming in. What the caption names (capOn, -1 for nothing): the same step, but only while the picture agrees with it. It
+// is hidden while the layer is not yet Found, and while the dig goes down, when later places are still fading out.
 function digShown() {
-  const k = Math.ceil((F[DIG] === digTo || digTo < F[DIG] ? digTo : F[DIG]) - 1e-6); // (a step part way, as dev.dig can pin, is named by the step coming in)
-  if (k === capAt) return;
-  if (capAt >= 0 && capAt < DTODAY) cap.children[capAt].hidden = true;
-  if (k < DTODAY) cap.children[k].hidden = false;
-  cap.hidden = k >= DTODAY; capAt = k;
-  for (let j = 1; j <= DTODAY; j++) digB[j].className = j === k ? 'on' : '';
+  const dn = digTo < F[DIG], at = Math.ceil((dn ? digTo : F[DIG]) - 1e-6), k = digWait >= 0 ? digWait : at, c = F[LAY] || dn || at >= DTODAY ? -1 : at; // (a step part way, as dev.dig can pin, is named by the step coming in)
+  if (c !== capOn) { if (capOn >= 0) cap.children[capOn].hidden = true; if (c >= 0) cap.children[c].hidden = false; cap.hidden = c < 0; capOn = c; }
+  if (k !== capAt) { capAt = k; for (let j = 1; j <= DTODAY; j++) digB[j].className = j === k ? 'on' : ''; }
 }
 setLayer(1); digShown();
 // The date: a day of the year, counted from the spring equinox and named as today's calendar names that time of year.
@@ -832,7 +842,7 @@ const ui = (m) => {
   if (dead) return;
   menu = m; body.className = m ? 'm' : document.pointerLockElement ? 'g p' : 'g';
   // focus the start button so Enter works (delayed: it can't take focus while still hidden)
-  if (m) { release(); setTimeout(() => menu && bDive.focus(), 100); } else { document.activeElement.blur(); if (playNext) play(); }
+  if (m) { release(); setTimeout(() => menu && bDive.focus(), 100); } else document.activeElement.blur();
 };
 const go = () => {
   sound(); ui(false); bDive.textContent = 'Resume';

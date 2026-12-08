@@ -241,10 +241,12 @@ for (const m of masses) if (m.status === 'excavated') { m.win = windowOf(m.dig);
 for (const t of terraces) { t.win = windowOf(t.dig); t.turn = digTurn(t.dig); }
 wave.pithosWin = windowOf(pithosDig); wave.pithosTurn = digTurn(pithosDig);
 // The caption (docs/layers/README.md): one entry for each row of T8's table, in the table's order, with the step it belongs
-// to, T8's label, how sure where it is not "to the year" (with the day or the range), and whether the Found layer draws it:
+// to, T8's label (or the words layers.dig.shownAs gives for it), how sure where it is not "to the year" (with the day or
+// the range), and whether the Found layer draws it:
 // 1 drawn, 0 not drawn, 2 a street or square (its paving comes with the houses beside it, L-L10). A row that names
 // several separate buildings is given once for each layer, with how many.
-const caption = [];
+const caption = [], shownAs = DG.shownAs || {}, shown = (l) => shownAs[l] || l;
+for (const l of Object.keys(shownAs)) if (!allRecs.some((r) => r.label === l)) fail(`layers.dig.shownAs names "${l}", which is no record's label`);
 {
   const items = [...masses.map((m) => ({ r: m.dig, found: m.status === 'excavated', building: !m.partOf })), ...openRecs.map((r) => ({ r, open: true })), ...terraces.map((t) => ({ r: t.dig, found: true }))];
   const byRow = new Map(); for (const it of items) { const a = byRow.get(it.r.t8) || []; a.push(it); byRow.set(it.r.t8, a); }
@@ -253,8 +255,8 @@ const caption = [];
     for (const it of its) if (JSON.stringify(it.r) !== JSON.stringify(r)) fail(`row ${n} of T8 has two different records`);
     const note = r.sure === 'to the year' || r.sure === 'unknown' ? '' : `${r.day || (Array.isArray(r.begun) ? r.begun.join('–') : r.begun)} (${r.sure})`;
     const bs = its.filter((it) => it.building);
-    if (bs.length > 1) { for (const f of [1, 0]) { const c = bs.filter((it) => +it.found === f).length; if (c) caption.push([k, r.label, note, f, c]); } }
-    else caption.push([k, r.label, note, its.some((it) => it.found) ? 1 : its.some((it) => it.open) ? 2 : 0, 0]);
+    if (bs.length > 1) { for (const f of [1, 0]) { const c = bs.filter((it) => +it.found === f).length; if (c) caption.push([k, shown(r.label), note, f, c]); } }
+    else caption.push([k, shown(r.label), note, its.some((it) => it.found) ? 1 : its.some((it) => it.open) ? 2 : 0, 0]);
   }
 }
 const play = { years, play: DG.playSeconds, plays: DG.plays, hold: DG.holdSeconds, down: DG.downSeconds, rows: caption };
