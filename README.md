@@ -6,6 +6,8 @@
 
 ![The reconstructed town at Akrotiri from above its flat roofs, with fields, trees and the sea beyond](.github/screenshots/thera-town.jpg)
 
+*Over the roofs from the town's north edge, looking across it to the sea. Every picture on this page is of this world, taken with the project's own tools on a Mac on 7 December 2026.*
+
 This repository is two things, and each has its own part of this page:
 
 1. **A work of virtual archaeology with written evidence rules.** Claims about the past are checked against their sources and graded before they are used, every departure from the evidence is written down, and the viewer can switch between what was excavated and what was added to it. → [How it keeps to the evidence](#how-it-keeps-to-the-evidence)
@@ -16,11 +18,9 @@ It is made by Chad Justice ([@chadjustice25](https://github.com/chadjustice25)),
 | | |
 |---|---|
 | ![The whole island from the air, with a bay inside the ring and an island in the bay](.github/screenshots/thera-island.jpg) | ![The bay and the island in it, seen over scrub on the slope above the shore](.github/screenshots/thera-bay.jpg) |
-| The island before the eruption: a ring of land round a shallow bay, with an island in the bay. It is a model, built from present-day elevation data reshaped to undo the eruption. | The bay and the island in it, from the slope above the shore. |
+| **The whole island, looking north** (key `3`). Before the eruption it was a ring of land round a shallow bay, with an island in the bay. This is a model, built from present-day elevation data reshaped to undo the eruption. | **The north bay and the island in it, from the ring's rim** (key `2`). The island is called Pre-Kameni, a modern label. |
 | ![The town on its shore, seen from the sea, with fields and a hill beside it](.github/screenshots/thera-from-the-sea.jpg) | ![A paved square in the town, between stone and plastered house fronts](.github/screenshots/thera-square.jpg) |
-| The town from the sea. | A square in the town. Only the outsides of the buildings are built so far. |
-
-*The pictures come from the project's own views check: a Mac, 7 December 2026, the Inferred layer.*
+| **The terrace at Akrotiri from the sea to its south** (key `1`), with the town on it. | **On foot in Double Horns Square, facing the north front of Xeste 2** (key `8`). Both names are modern excavation labels. Only the outsides of the buildings are built so far. |
 
 ## Where to look first
 
@@ -50,6 +50,20 @@ It is made by Chad Justice ([@chadjustice25](https://github.com/chadjustice25)),
 | `Esc` | The menu, which holds every option and the data credits |
 | `M`, `H` | Sound on or off; frame rate and resolution |
 
+**On a touchscreen:** hold one finger down to move forward and slide it to steer. A second finger goes faster. Fly down onto the ground to walk, and look well up to take off. The `≡` button in the corner opens the menu, which has a **Stats** button in place of the `H` key. Touch control is experimental.
+
+### Detail levels
+
+**Low**, **Medium** and **High** in the menu are the same world, drawn with less. Changing the level reloads the page.
+
+| Level | What it is | Picked on a first visit for |
+|---|---|---|
+| **High** | The full world | Computers |
+| **Medium** | The land's height and shading maps at half the resolution, and a smaller shadow map | Phones and tablets that report more than 7 GB of memory |
+| **Low** | Medium, and also no anti-aliasing, a coarser mesh for the land and the sea, cheaper filtering and fewer steps in the light shafts | Other phones and tablets, and computers with 4 GB of memory or less |
+
+If loading crashes the tab, or the graphics device runs out of memory or gives up, the page starts again one level lower. Your browser remembers the level and the resolution the page settled on.
+
 ## What is in the world today
 
 | Built | Where its record is |
@@ -61,6 +75,19 @@ It is made by Chad Justice ([@chadjustice25](https://github.com/chadjustice25)),
 | **The opening page** | [`docs/opening-page/README.md`](docs/opening-page/README.md) |
 
 **Not built yet:** people, animals, boats, the insides of buildings, the wall paintings, labels on what was found, the third layer (Imagined), and the years of the eruption. The Found layer is drawn in plain tones for now. Each of these waits for its own research and its own work order.
+
+## How it works
+
+Nothing in the page is a picture or a model. It holds numbers and rules, and builds the world from them each time it opens.
+
+- **The land** is a grid of 640 by 640 cells of 40 m, a square of 25.6 km, with a height and a kind of rock for each cell. [`tools/terrain/`](tools/terrain/) builds it from two public elevation datasets and a list of recorded edits that undo the eruption, and packs it into 55 kB. When the page opens, the grid is baked into height and shading maps, and the land and the sea are drawn as nested rings of mesh.
+- **The town** is 463 building outlines and the numbers its houses are built from. A generator raises every house from its outline when the page loads. No house is stored as a model.
+- **The plants** are not stored at all. Every frame, the graphics card looks at each small patch of ground round the viewer, works out what kind of ground it is from the land itself, decides which plant stands there, and draws it. Nothing is kept from one frame to the next, and no JavaScript runs for any one plant.
+- **The sun** is placed from the date and the hour, with the Earth's tilt of that time (23.89°). The same day of the year moves the ground and every plant through its months.
+- **A change of layer, date or time never reloads or pauses the world.** Things fade in and out, and a change of layer spreads outward from the excavated centre over three seconds.
+- **The drawing** is done with WebGPU directly. No game engine or 3D library is used. The water, the light shafts and the look under the sea are the original engine's.
+- **The sound** is made live with the Web Audio API, and so far only under the sea. There is none above the water yet.
+- **Speed.** The page aims for 60 frames a second, and once a second it changes how many pixels it draws to hold that. On the Mac that runs the project's checks, all nine viewpoints hold 60 frames a second at full resolution on High. No frame rate has been measured on a phone or a tablet.
 
 ## How it keeps to the evidence
 
@@ -94,6 +121,13 @@ The layers are how a viewer sees the grades without reading a table.
 | **Found** | Only what was dug up, where it was found | Built, in plain tones. The excavated buildings stand whole in it, with roofs, which is itself a recorded liberty (L-L1) |
 | **Inferred** | Adds what the evidence points to | Built; the world opens here |
 | **Imagined** | Adds what brings the place to life, and things known only from paintings | Defined, nothing built in it yet |
+
+The same view of the town in each state, from the air to its north-east:
+
+| Found | Inferred | Inferred, with the excavated edge shown (key `L`) |
+|---|---|---|
+| ![The Found layer: a small cluster of excavated buildings on bare, plain land beside the sea](.github/screenshots/thera-layer-found.jpg) | ![The Inferred layer: the whole town, with fields, groves and scrub round it](.github/screenshots/thera-layer-inferred.jpg) | ![The Inferred layer with the excavated edge shown: the rule-built town is pale and the excavated buildings keep their colour](.github/screenshots/thera-layer-edge.jpg) |
+| Only the excavated buildings, on land in a plain tone. They stand whole, which is a recorded liberty. | The town built by rule beyond the excavation, and the fields, groves and scrub. | Everything built by rule turns pale, so the excavated buildings stand out in colour at the far end. |
 
 ### From a question to the world
 
@@ -223,7 +257,7 @@ The lessons file is the most useful thing here for anyone building this way. A f
 | Path | What |
 |---|---|
 | [`index.html`](index.html) | The built page. Never edited by hand |
-| [`source/`](source/) | The engine source. `world.js` holds the terrain decoder, the sun, the waves, the town's house generator and the viewpoints; `shaders.js` the WGSL; `main.js` the renderer, camera and controls. The three `*-data.js` files are generated by the tools below |
+| [`source/`](source/) | The source of the page, file by file in [Make it your own](#make-it-your-own) below |
 | [`tools/terrain/`](tools/terrain/), [`tools/town/`](tools/town/), [`tools/plants/`](tools/plants/) | How the island, the town plan and the plants' data are built from their sources, each with a record of every edit |
 | [`checks/`](checks/) | The build gate and the views check |
 | [`AGENTS.md`](AGENTS.md) | The rulebook for every agent |
@@ -235,19 +269,42 @@ The lessons file is the most useful thing here for anyone building this way. A f
 | [`docs/research/`](docs/research/) | Prompts, reports and checks |
 | [`docs/tasks/`](docs/tasks/) | Work orders, each with its result and review |
 | [`HANDOFF.md`](HANDOFF.md), [`LESSONS.md`](LESSONS.md) | Where things stand, and what was learned |
-| [`README.upstream.md`](README.upstream.md) | The original Abyssal Garden README, which is also the guide to the engine's source |
+| [`README.upstream.md`](README.upstream.md) | The original Abyssal Garden README, kept as the credit to the engine this world is built on. Its pictures are of that underwater world, not of this one |
 
-## Build and check
+## Make it your own
 
-You need [Node.js](https://nodejs.org) 18 or newer.
+The readable source is in [`source/`](source/). To change something and rebuild `index.html` you need [Node.js](https://nodejs.org) 22.
 
 ```bash
 cd source
 npm install
-npm run build    # writes index.html from source/
-npm run check    # the gate: the committed page must match a fresh build, byte for byte
-npm run views    # Mac only: opens the page in headless Chrome and saves a picture of each of the nine views
+npm run build            # writes index.html from source/
+npm run build:readable   # the same page, not minified, for the browser's developer tools
+npm run build:dev        # writes dev.html, with a scripted flight (F), a benchmark (B) and hooks for scripts
+npm run check            # the gate: the committed page must match a fresh build, byte for byte
+npm run views            # Mac only: opens the page in headless Chrome and saves a picture of each of the nine views
 ```
+
+| File | What is inside |
+|---|---|
+| [`source/src/world.js`](source/src/world.js) | The world: the terrain decoder, the sun, the sea's waves, the town's house generator, the nine viewpoints and where the visitor starts. **A good place to begin** |
+| [`source/src/shaders.js`](source/src/shaders.js) | The look, in WGSL: the land, the sea, the sky, the light, the town's walls and the plants |
+| [`source/src/main.js`](source/src/main.js) | The renderer, the camera, the controls, the layers and the date |
+| [`source/src/quality.js`](source/src/quality.js) | The detail levels: which one a device starts on, and what is remembered between visits |
+| [`source/src/audio.js`](source/src/audio.js) | The sound under the sea |
+| [`source/src/math.js`](source/src/math.js) | Maths helpers |
+| `source/src/terrain-data.js`, `town-data.js`, `plants-data.js` | Generated: never edited by hand. Change the rules and rebuild them, as below |
+| [`source/src/dev.js`](source/src/dev.js), `spike*.js` | Development and measuring tools. They are only in `dev.html`, never in `index.html` |
+| [`source/template.html`](source/template.html) | The page round the world: the opening page, the menu, the notice with the credits, and their styles |
+
+Some first changes to try:
+
+- **Where you start:** `START` at the end of `world.js` is six numbers, in metres: where you stand (east, height above the ground, south) and the point you look at.
+- **The times of day:** `TIMES` in `world.js` is each button's name and its hour.
+- **The sea level:** `seaLevelBelowPresent` in [`tools/terrain/edits.json`](tools/terrain/edits.json) is 3.6 m, a recorded liberty. Change it and run `npm run terrain`. The build stops with an error if an edit takes the island outside what its sources allow.
+- **A plant:** each plant is a row of dials in [`tools/plants/rules.json`](tools/plants/rules.json): height, width, shape, three colours and where it grows. Run `node tools/plants/build.mjs` from the repository's root. The build refuses a number that rests on a part of the evidence marked as unusable.
+
+If you change what the world claims about the past, the rules in [How it keeps to the evidence](#how-it-keeps-to-the-evidence) apply to your version as much as to this one: a source and a grade, or a row in the liberties table. And the [data credits](#credits-and-licences) must go with any copy of the page you pass on.
 
 ## Where it is going
 
@@ -265,7 +322,7 @@ A procedural, real-time reconstruction in virtual archaeology, built in the demo
 
 ## Credits and licences
 
-**The engine** is a fork of **[Abyssal Garden](https://github.com/Noniv/abyssal-garden)** by Noniv: a procedural underwater world in one HTML file, under the MIT License ([`LICENSE`](LICENSE)). Its renderer, water, light and build are the base this world stands on. Its own README is kept whole in [`README.upstream.md`](README.upstream.md).
+**The engine** is a fork of **[Abyssal Garden](https://github.com/Noniv/abyssal-garden)** by Noniv: a procedural underwater world in one HTML file, under the MIT License ([`LICENSE`](LICENSE)). Its renderer, water, light and build are the base this world stands on. Its own README, with pictures of that original world, is kept whole in [`README.upstream.md`](README.upstream.md).
 
 **The code** of this fork is under the same MIT License. The data inside the page is not:
 

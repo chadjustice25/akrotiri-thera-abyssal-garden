@@ -1,6 +1,6 @@
-> **This is the README of [Abyssal Garden](https://github.com/Noniv/abyssal-garden) by Noniv,** kept word for word as it stood at upstream commit `a596354` (14 November 2026), the last one merged into this fork. It is here as the credit to the original and as the guide to the engine's source ("Make it your own", below).
+> **This is the README of [Abyssal Garden](https://github.com/Noniv/abyssal-garden) by Noniv,** kept word for word as it stood at upstream commit `a596354` (14 November 2026), the last one merged into this fork. It is kept as the credit to the original, the engine this project is built on.
 >
-> It describes upstream's underwater world, which you can open at <https://noniv.github.io/abyssal-garden/>. In this repository `index.html` is Akrotiri–Thera: what it shows, its keys and where its code went since are in [`README.md`](README.md).
+> **Everything below, and every picture, is of upstream's underwater world,** which you can open at <https://noniv.github.io/abyssal-garden/>. None of it describes this repository's page. In this repository `index.html` is Akrotiri–Thera: what it shows, its keys, how it works and how to change it are in [`README.md`](README.md).
 
 # Abyssal Garden
 

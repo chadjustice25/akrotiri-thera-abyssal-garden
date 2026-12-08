@@ -10,7 +10,7 @@ A fork of Noniv's [Abyssal Garden](https://github.com/Noniv/abyssal-garden) (MIT
 2. Read `docs/HISTORICAL_STANDARD.md` before writing anything a viewer will see, or any data about the past.
 3. Read `docs/DECISIONS.md`. Do not re-open a decision; propose a new one that amends it.
 4. If you were given a work order (`docs/tasks/NNN-*.md`), read it next. It says which paths you may change and when you are done.
-5. Before changing engine code, read the upstream guide to the source (`README.upstream.md`, "Make it your own") and the files you will change.
+5. Before changing engine code, read the guide to the source (`README.md`, "How it works" and "Make it your own"; upstream's original guide is in `README.upstream.md`) and the files you will change.
 
 ## 3. Ownership and git
 - **Chad is the integrator.** His Claude Code session is the only one that edits `HANDOFF.md`, `LESSONS.md` and `docs/DECISIONS.md`, and only Chad merges into `main`.
@@ -56,8 +56,8 @@ This project uses the unghost harness (`~/Developer/agent-lab/unghost/harness/bi
 |---|---|
 | `index.html` | The built page. Never edit by hand. |
 | `README.md` | The public front page: what the world shows today, the evidence rules in short, and how the work is done. It carries the credits the data licences require. The integrator brings it up to date when an order is merged; every figure in it comes from a record. |
-| `README.upstream.md` | Upstream's README, word for word: the credit to the original and the guide to the engine's source. |
-| `source/` | The engine source, in upstream's layout (`README.upstream.md`, "Make it your own"). |
+| `README.upstream.md` | Upstream's README, word for word: the credit to the original, with its own guide to the engine as it was. Its pictures are of upstream's world; no picture of upstream's goes in `README.md`. |
+| `source/` | The source, in upstream's layout (`README.md`, "Make it your own"). |
 | `checks/` | Gates. |
 | `tools/terrain/`, `docs/terrain/` | How the island is rebuilt from elevation data, and its record. |
 | `tools/town/`, `docs/town/` | How the town is traced and laid out, and its record. |

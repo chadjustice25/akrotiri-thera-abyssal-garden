@@ -191,6 +191,6 @@ Also confirmed: the Charter has 28 numbered clauses and the Seville Principles 2
 - `README.md` was rewritten. It no longer says the ground is bare, it links the Seville Principles to the copy opened here, and it gives this file's counts and its gaps in plain words. So the two things "found in passing" at the end of §6 are mended.
 - `docs/HISTORICAL_STANDARD.md` §8 has the corrections of §6, and `docs/ARCHITECTURE.md` §10 has the working link.
 - `AGENTS.md` names both texts and this file (clause 1.3 of the Charter).
-- Five pictures of the world are now kept in the repository (`.github/screenshots/`). That bears on the Charter's 5.3, whose row was written before they were added; it does not make a set of views kept with each release.
+- Eight pictures of the world are now kept in the repository (`.github/screenshots/`), three of them showing one view in Found, in Inferred, and with the excavated edge shown. That bears on the Charter's 5.3, whose row was written before they were added; it does not make a set of views kept with each release.
 
 **Not done, because each needs Chad's word or his own hand:** an archaeologist's review and the letter to the excavation (O8, D46); a link from the page to these records, which changes the published page; the evaluation of finishes before Found is given a real one (§5); and an archive, a DOI and a citation file.
