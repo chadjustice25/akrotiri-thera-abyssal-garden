@@ -2,7 +2,7 @@
 
 How the world shows what is known and what is added, and how its date moves. Written for work order 004 (`docs/tasks/004-layers-and-time.md`) on 2026-11-21. The decisions behind it are D31, D38 and D41 (the layers and their fade), D33, D34 and D36 (the date and the year), and D42 and D43 (who it is for, and the door kept open for use at the site and in a headset).
 
-**What this is not.** The layers sort what the world already holds; they add no evidence. The Found layer is not a picture of the excavation as it stands today: it draws the excavated buildings whole (liberty L-L1). The wave a change spreads as is a way of showing, not history (L-L2).
+**What this is not.** The layers sort what the world already holds; they add no evidence. The Found layer is not a picture of the excavation as it stands today: it draws the excavated buildings whole (liberty L-L1). The wave a change spreads as is a way of showing, not history (L-L2). The years of the excavation (§10, work order 009) are the excavators' own, from research lane T8; how they are shown has liberties of its own (L-L5 to L-L10).
 
 ## 1. What each layer shows
 
@@ -52,7 +52,7 @@ In the page a building's layer is one bit of its data (`exc`), and the table bel
 **The fade is a per-pixel dither** (D41): a thing shown by the share *v* is drawn in the pixels where a fixed pattern over the screen is below *v*, and leaves holes elsewhere. Nothing is sorted or blended. It is the same on High, Medium and Low. The pattern is fixed to the screen, not to the surface.
 
 **The wave.** Each thing has a turn, 0 first to 1 last. While the layer moves from 0 to 1, a thing with turn *t* is shown by the share `clamp(4 × layer − 3 × t)`: each thing takes a quarter of the change, and the later its turn, the later it starts. Going down a layer is the same movement backwards, and a change can be turned round at any point with no jump, because every thing is shown by where the one number is.
-- **A building's turn is data**: one byte a building in the town's data, written by `tools/town/build.mjs` from the rule in `tools/town/town.json` (`layers.wave`). Today the rule is distance from the excavated centre (x −131.9, z 5935, the centre of the excavated buildings' ground), the same for every part of one building; the furthest building, 462 m off, has turn 0.8. When the order of the excavation is known (D44, research lane T8), the turns change and the page does not.
+- **A building's turn is data**: one byte a building in the town's data, written by `tools/town/build.mjs` from the rule in `tools/town/town.json` (`layers.wave`). For what is reconstructed (the Inferred layer) the rule is distance from the excavated centre (x −131.9, z 5935, the centre of the excavated buildings' ground), the same for every part of one building; the furthest building, 462 m off, has turn 0.8. Since work order 009 what was found takes its turn from the year its excavation was begun instead (§10): its colours arrive in the order of the dig.
 - **The land's turn** is worked out in the shader from the same distance. Beyond the town it runs from 0.8 towards 1, so the colours reach the far end of the island as the change ends.
 - **The colours** of the land, the sea floor and the excavated buildings come with the wave, each place by its turn. They are mixed in smoothly, not dithered: nothing appears or disappears there, so there is nothing to draw holes in.
 - **The paving and the shade of a street arrive with its houses.** The town's plan is two maps now. The second holds where the found buildings stand, how far their nearest wall is, and for every place the turn of the nearest building; the ground's shader mixes the found-only plan into the whole one by that turn.
@@ -85,8 +85,14 @@ New with this order. The integrator enters them in `docs/HISTORICAL_STANDARD.md`
 | # | Liberty | Why | Where |
 |---|---|---|---|
 | L-L1 | **The excavated buildings stand whole in the Found layer**: full height, with roofs, parapets and every opening the town's rules give them. | The height each wall survives to is not published (O8), so what was found cannot be told from what was restored above it. Found is "what was dug up, where it was found" in plan, not in elevation. | every excavated building |
-| L-L2 | **The wave.** A change of layer spreads outward from the excavated centre by distance, the town first and then the land. | A way of showing, chosen by Chad (D41). It is not the order in which the site was dug (D44 will replace it with that order, once lane T8 is checked) and not a claim about how the town was built. | `tools/town/town.json` (`layers.wave`); `turn()` in `shaders.js` |
+| L-L2 | **The wave.** A change of layer spreads outward from the excavated centre by distance, for what is reconstructed (the Inferred layer) and for the land. Reworded by work order 009: what was found no longer takes part in it, and takes its colours in the order of the dig instead (L-L9). | A way of showing, chosen by Chad (D41), and not a claim about how the town was built. | `tools/town/town.json` (`layers.wave`); `turn()` in `shaders.js` |
 | L-L4 | **The sun goes round its yearly path at an even pace**, counted from the spring equinox. | The true pace is uneven (the Earth's orbit is not a circle), so the true sun is ahead of or behind this one: by today's orbit by up to about four days, at the autumn equinox. The orbit of 1628 BCE differed again. The sky order computes the sun's place for the date and ends this liberty. | `declAt()` in `world.js` |
+| L-L5 | **A place appears whole in the year its excavation was begun** (work order 009). | T8 gives the year a place was first touched by a trench, shaft, tunnel or clearing; how much of it was uncovered in each later season is not in the checked record. Showing it whole in its first year is the one rule that needs no year the record does not give. | `windowOf()` in `tools/town/build.mjs`; `visG()` in `shaders.js` |
+| L-L6 | **What has no year comes in a last step, after 1995, named "Not dated"**: the seven found masses T8 gives no year (all among its "unnamed masses"); and, named in the caption though Found does not draw them, the places T8 dates to a range (Xeste 5, 1967–1974) or not at all. | A place is never given a neighbour's year or a guessed one. The step is named in the caption and the menu so that it is not read as a year. | `stepOf()` in `build.mjs` |
+| L-L7 | **The pithos takes the year of Cenotaph Square** (1967), in which it stands. T8 has no row for it. | The pithos is drawn on the plan (T2#53) and has no excavation date of its own in the checked record; the square's year is the nearest dated thing it belongs to. The two terraces take Double Horns Square's year from T8's own row 18, which names them, and are not a liberty. | `tools/town/town.json` (`open.pithos.dig.takes`) |
+| L-L8 | **Each year of the excavation is an equal step**, 1968 as long as 1974 to 1995, and within a year **the places dated to the day come in by their days, each in its share of the step** (in 1967: 25 May, then 27 May), **while the places dated only to the year come in together across the whole step**. | Equal steps keep every year readable; a step in proportion to time would spend most of a play on 1974 to 1995, when one street was begun. No order is made up inside a year: places with only a year are not put before or after those with a day. | `windowOf()` in `build.mjs`; `layers.dig` in `town.json` |
+| L-L9 | **What was found takes its colours in the order of the dig**: when the layer goes from Found to Inferred, a found building's colours arrive at its year's place in the wave (1967 first, "Not dated" last, each step a tenth of the town's share), not by its distance. | One turn a building is all the wave can hold (work order 009 asked for no second set of turns), so the turn of what was found is given to the dig. | `digTurn()` in `build.mjs` |
+| L-L10 | **In the Found layer the paving and shade of a street come with the nearest found building**, in that building's year, not in the street's own. | `town.json` gives a square as one point and a street as a rough centre line, with no width for most (work order 009, Part D), so a street's own ground cannot be told apart; the page's paving is drawn from the buildings beside it (§1) and so takes their year. The caption marks each street and square "paving drawn with the houses beside it". | `map2.a` in `world.js`; the ground's shader |
 | L-L3 | **The plain tones**: one for buildings, a deeper one for the land and the sea floor, and paved ground a fifth darker than the land. | Tones have to be chosen; none is evidence. Two, because one pale tone over land and sea floor washed out the water (Chad, 2026-11-21). The darker paving keeps a sourced thing (flagstones, T2#11) visible without its unsourced look. | `TONE`, `TONEB` in `main.js` |
 
 ## 5. Flat-screen effects (D43)
@@ -303,5 +309,117 @@ Seen and worth knowing:
 - **The rare stalled frames** (§7) are unexplained.
 - **Found is not the excavation as it stands** (L-L1).
 - **Nothing but the sun changes with the date, and nothing changes with the year.**
-- **The order of the excavation** (D44) is not in the wave: the turns are by distance until research lane T8 is checked.
+- **The order of the excavation** is in the Found layer (§10), by the year each place was begun. How much of a place was uncovered in each season is not (L-L5), and a street's own year does not reach its paving (L-L10).
 - **Imagined is empty.**
+
+## 10. The dig (work order 009)
+
+Written for work order 009 (`docs/tasks/009-order-of-the-dig.md`) on 2026-12-08, by Lane 009 (Claude Opus 5.5). The decisions behind it are D44 and D49, with D68; the choices are O33.
+
+**What it shows.** In the Found layer the excavated town can be shown as it stood in a year of its excavation: a place is drawn from the year its excavation was begun, where "begun" is T8's word for the first trench, shaft, tunnel or clearing that touched it. The years and their sureness are T8 §2's, carried into `tools/town/town.json` one record a place and checked against T8 by `tools/town/dig-check.mjs` (`docs/town/README.md`). The world's own year (1628 BCE) is a different thing and does not move (D33).
+
+### How it works
+
+**The steps.** The dig is one number, the step shown: 0 is before 1967; 1 to 8 are the years the records give, 1967, 1968, 1969, 1970, 1971, 1972, 1974 and 1995; 9 is "Not dated"; 10 is today, when everything that was dug is shown. At rest the dig is at today, and the page looks as it did before (§10, measurements).
+
+**A window a place.** `tools/town/build.mjs` gives each found thing a window on that axis, written into the town's data as two bytes after its turn (the data's format went from 2 to 3): it is not drawn before the window's start and is drawn whole after its end. A place dated only to a year has the whole of its year's step; a place dated to the day has its day's share of the step (in 1967 the North house of Complex Delta, 25 May, the first half; Sector Alpha, 27 May, the second); "Not dated" is the step after 1995 (L-L5, L-L6, L-L8). What is reconstructed has no window, and the dig never hides it. The pithos and the terraces have their squares' windows (L-L7).
+
+**How the second number reaches the shader.** The per-frame block `G` is full (96 floats). The dig's step goes instead into the town's table, the uniform block every pass already reads for the buildings' rows (`struct TB` in `shaders.js`): after the 512 rows come one vec4 for the dig (`tb.dg`) and the windows, two buildings to a vec4 (`tb.dw`, 256 of them). The block grew from 8,192 to 12,304 bytes. The windows are written once at load; the dig's 16 bytes are written again only on a frame when the step has moved (`Q.writeBuffer(uboTab, 8192, TBU, 2048, 4)`, from the one preallocated array: nothing is allocated). A frame at rest writes nothing for it.
+
+**What it cost.** In the shaders, one more lookup and a division in `shown()`, which runs in the town's vertex shaders (once a corner, not once a pixel), and two lines in the ground's shader for the paving. In JavaScript, one more factor in `showAll()`, which runs only on frames when the layer, the year or the dig has moved, and one more comparison for redrawing the town's shadow map. The measurements below find no difference at rest or in a change beyond the noise of two runs of `main`; a play holds 60 frames a second.
+
+**The fade, the shadow and collision follow** as they do for a change of layer: the same per-pixel dither (D41), the town's shadow map drawn again on every frame the dig moves, and `showAll()` giving collision the same share. A viewer standing where a place is coming in is lifted with it (choice 3 of §6).
+
+**Colours** (L-L9). The turn of a found thing, which says when its colours arrive in a change from Found to Inferred, is now its step: 0 for 1967 to 0.8 for "Not dated", in tenths. The paving's colour follows, because the plan's map gives each place the turn of its nearest building. The Inferred layer and the land keep the turn by distance (L-L2). No second set of turns was needed.
+
+**Paving** (L-L10). The plan's second map had a free channel: it now holds, for every place, the step of the nearest found building. In the Found layer the ground's shader multiplies the found paving by how far the dig has reached that step.
+
+### The control and the caption
+
+**The menu's Excavation row**, under the layers: Play (Stop while playing), a button for each year, "Not dated" and "Today", the one shown lit. **Keys**: comma and full stop step back and on, `R` plays or stops (added to the key list). Choosing a year from another layer changes the layer to Found first; leaving Found returns the dig to today in the time the wave takes to cross the town. The functions are `setDig(k)`, `play()` and `playOrStop()` in `main.js`.
+
+**A play** takes the found town away in 0.6 s, brings the steps in at an even pace until "Not dated" (8 s, choice 2), holds there 1.5 s and returns to today. Timed whole, from the start to the last shadow map: 10.6 s. Every setting is in `town.json` (`layers.dig`).
+
+**The caption** is one element over the world at the bottom right (`#dc`), shown while a step other than today is chosen and hidden in the menu. It is built once at load from `TOWND`, which `build.mjs` writes from `town.json`: a block a step, with a title ("Before 1967", "Begun in 1967" ... "Not dated") and an entry for each row of T8's table in its order, under T8's label, with its day or range and its sureness where that is not "to the year", "not drawn in this layer" for a place Found does not draw, and "paving drawn with the houses beside it" for a street or square. A row of T8 that names separate buildings of both layers (the unnamed masses) is given once a layer, with how many. Every label, year and mark is from `town.json`; the page adds only the fixed words above. The caption is at most 32 em wide and 46% of the window, at most the window's height less 5 em, and clips rather than covers: it cannot reach the stats line (top left) or the menu button (top right). In the development page it sits a line higher, above that page's own line.
+
+**Page sentences** added or changed by this order, verbatim:
+- `#pe`: "Centred on 1628 BCE, on the high (radiocarbon) chronology. The hour and the season can be moved now, and the Found layer can be stepped through the years of the excavation. The years on either side of 1628 BCE, through the eruption, are to come." (The order asked to replace the line saying the years are to come. The world's own years through the eruption are still to come, so that half is kept and named as 1628 BCE's, and the years of the excavation are said to be here.)
+- `#x`: "In the Found layer the town can also be stepped through the years of its excavation (the Excavation row above, or the , . and R keys): each place appears whole from the year its excavation was begun, where "begun" means the first trench, shaft, tunnel or clearing that touched the place. The years are those of the excavators' yearly reports, as checked by an AI agent for this project; places with no known year come last, as "Not dated", each year takes an equal step whatever the time between, and a street's paving comes with the houses beside it. A change of layer spreads outward from the excavated centre, for what is inferred and for the land, as a way of showing; what was found takes its colours in the order of the excavation." It replaces "A change of layer spreads outward from the excavated centre as a way of showing: it is not the order in which the site was dug."
+- The menu row: "Excavation", "Play" (and "Stop"), the eight years, "Not dated", "Today".
+- The key list: ", ." "Year of the excavation"; "R" "Play the excavation".
+- The caption's fixed words: "Before", "Begun in", "Not dated", "not drawn in this layer", "paving drawn with the houses beside it".
+
+### The choices put to Chad (O33)
+
+On one page, each option defined in a sentence with a pair of stills, pick buttons and a note box; what Chad saves is stored with the page (`answers/o33`) for a session to read: **Thera Dig 009**, <https://claude.ai/artifact/7Kb82ogdGbix33FiKtRKJd> (private). The page is built to the leanings and does not wait for his answer.
+
+| Choice | Options | Built | Where |
+|---|---|---|---|
+| 1. When the dig plays by itself | (a) every time Found is chosen; (b) the first time Found is chosen in a visit, then only by the control; (c) only by the control | (b), the leaning | `layers.dig.plays` in `town.json`; `PLAYS` in `main.js` |
+| 2. How long a play takes | (a) 3 s; (b) about 8 s | (b), 8 s, the leaning | `layers.dig.playSeconds`; `PLAY` |
+
+In `dev.html` the chooser's panel has both (`O` and `;`). A play chosen in the menu waits until the menu is closed, so that the viewer sees it. `dev.layer` and `dev.change` never start a play, so the measurements are not upset.
+
+### Measurements
+
+The same Mac and method as §7, on 2026-12-08, against the baseline taken on `main` (e6f6f87's parent page) the same day.
+
+**The views check**, `--views 9 --min-fps 55 --min-scale 60`: PASS on `main` twice and on this branch twice; every view at 60 fps and 100% resolution in all four runs. A fifth run on the final page (after a two-byte fix to the caption) also PASSed at 60 fps and 100%; its pictures are in **Thera Views**, <https://claude.ai/artifact/EAM2iAgZHr4toJ39qt9C9L>, version 1796719267-da1d.
+
+**The same picture at today.** Each view of the two branch runs compared with the two `main` runs, as JPEGs in grey levels: the mean difference, and the share of pixels differing by more than 15 levels. The noise is `main` against itself.
+
+| view | main a / main b | main a / branch a | main b / branch b | branch a / branch b |
+|--:|--:|--:|--:|--:|
+| 1 | 1.15, 0.32% | 8.74, 19.88% | 8.80, 20.01% | 1.85, 1.91% |
+| 2 | 0.07, 0.00% | 0.20, 0.01% | 0.21, 0.01% | 0.00, 0.00% |
+| 3, 4, 7, 8 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 5 | 8.17, 19.41% | 8.78, 21.19% | 8.74, 21.26% | 7.15, 17.03% |
+| 6 | 7.23, 13.48% | 7.66, 14.93% | 8.74, 18.34% | 5.04, 7.40% |
+| 9 | 0.01 | 0.01 | 0.01 | 0.01 |
+
+The town's views (7, 8, 9) and views 3 and 4 are the same. Views 5 and 6 differ between two runs of `main` as much as against the branch. **View 1 differs beyond the noise, and view 2 slightly**: an AI agent looked at the difference images, and every differing pixel of both is on moving water (the open sea in view 1, the caldera in view 2), none on land, plants or buildings. The sea moves with time, and the branch's picture is taken at a slightly different moment of it; the two branch runs agree with each other.
+
+**A change of layer and a play**, High, `tools/town/layers.mjs` (which now times a play too, and gives the mean frame and the frames over 33 ms): every frame from the start to the end.
+
+| view, what | main: seconds, mean frame, slowest frame, over 33 ms, GPU ms | branch: the same |
+|---|---|---|
+| 7, Inferred to Found | 5.3, 16.67, 20.2, 0, 6.91 | 5.3, 16.66, 17.6, 0, 6.94 |
+| 7, Found to Inferred | 5.3, 16.67, 19.3, 0, 7.41 | 5.3, 16.67, 17.7, 0, 7.26 |
+| 7, a play | – | 10.6, 16.66, 17.8, 0, 6.54 |
+| 8, Inferred to Found | 5.3, 16.67, 17.7, 0, 6.04 | 5.3, 16.66, 17.7, 0, 5.43 |
+| 8, Found to Inferred | 5.3, 16.67, 17.8, 0, 5.77 | 5.3, 16.67, 17.6, 0, 5.57 |
+| 8, a play | – | 10.6, 16.67, 17.8, 0, 5.77 |
+| 9, Inferred to Found | 5.3, 16.67, 17.8, 0, 10.63 | 5.3, 16.67, 17.7, 0, 11.58 |
+| 9, Found to Inferred | 5.3, 16.67, 17.8, 0, 11.03 | 5.3, 16.67, 17.7, 0, 10.98 |
+| 9, a play | – | 10.6, 16.66, 17.8, 0, 10.82 |
+
+Every change and play held 60 frames a second, the lowest half second 59.9, with no frame over 25 ms. The GPU's time a frame during a change is the same within a millisecond, which is the noise: at rest the same states moved by −1.6 to +1.5 ms between the two runs, in views far from the town as near it. (The script's "added GPU ms" rose at view 7, +0.62 to +1.75, only because that run's rest at view 7 came out 1.1 ms lower.)
+
+**JavaScript's memory**, the heap after a forced collection (the `heap` step of `shot.mjs`), at view 7 on High in the development page:
+
+| | bytes in use | change |
+|---|--:|--:|
+| Run 1: before | 1,361,840 | |
+| Run 1: after twenty plays (3.5 minutes) | 1,540,376 | +178,536 |
+| Run 2, the control: before | 1,361,700 | |
+| Run 2: after twenty windows of the same 10.6 s, timed, with no play | 1,526,892 | +165,192 |
+| Run 2: after twenty plays more | 1,535,284 | +8,392 |
+
+**It does not grow with the plays.** The first minutes add about 0.17 MB once whether the dig plays or not, as §7 found for the layers; twenty plays after that add 8 kB, about what a minute adds at rest. A play allocates nothing in the frame: the dig is one more number in `F`, its 16 bytes go to the GPU from the one preallocated array, and the caption's blocks are built once at load and only shown and hidden.
+
+**The page's size**, `npm run size`: 200,189 bytes before, 206,815 after (+6,626): the town's data +2,424 (the windows, 932 bytes, and the caption's entries), the engine +2,418, the menu and styles +1,492, the shaders +293.
+
+### Who looked
+
+**Claude (Opus 5.5), an AI agent, looked at** stills only, on 2026-12-08: one from each dig step from one place over the town (in `.harness/views/dig-009/`, `00-before-1967.jpg` to `10-today.jpg`, taken from `dev-none.html` with `shot.mjs --nohud`); the dig at view 7 before 1967, in 1969, 1974 and "Not dated", at view 8 in 1970, and at view 9 before 1967, in 1967 and 1971; a street at noon today, in 1967 and before 1967, for the paving; the caption's corner at "Not dated" in the development page; the nine views of both views runs, as sheets; and the difference images of views 1 and 2.
+
+Seen and worth knowing:
+- **The steps are right**: nothing found before 1967; the North house and the rest of 1967's places in 1967; Gamma and Xeste 3's east part in 1969; the West House and Delta's west and east houses in 1970; Xeste 4 in 1972; Xeste 3's west part in 1974; the seven unnamed masses at "Not dated". 1968 and 1995 bring no building into Found, and their captions say what they do bring. The shadows go with the houses.
+- **The paving's coming and going is faint** in the plain tone: a street between houses is only a little darker than open ground.
+- **The caption fits** a desktop window at 1600 × 812 with its longest step (1971: six entries, one wrapping).
+
+**Nobody has watched a play in motion**: the timings say only how long frames took. **Nobody has tried the caption or the menu row on a phone**, upright or lying, or with a finger. Chad has not looked at any of it yet.
+
+### Part D: the paving of each street and square by its own year: stopped
+
+The order allowed it only if `open.streets` and `open.squares` say well enough where each lies. They do not. Every square is one point (`atPx`); only Triangle Square has an extent (8 to 12 m across, from the text), and none an outline. Every street is a rough centre line read from the plan, and only Telchines Street has a width (1.2 to 2.2 m). The page's paving is not drawn from the streets at all: it is the blurred footprint of the buildings (§1). To give a street its own year the page would need each street's and square's outline, from a published plan with its scale, graded and recorded in `town.json` as the buildings' are, and the paving drawn from those outlines. It was not traced from a picture. Until then the paving takes the year of the nearest found building (L-L10).
