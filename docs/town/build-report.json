@@ -1,6 +1,6 @@
 {
  "inputs": {
-  "townJson": "07807b85c3eec53e4e8efee7383805473aea153de1f53aa77f0c70e9e3fc03a5",
+  "townJson": "7d9ce826f7241c2b8afa8a01eb31b96ebb2d77d5b897a13d7ca7500b308b5a95",
   "tracedJson": "942840db89e6a048d9aaaff2e27481cf59ddda68f17b861b89c4f6b000eac896",
   "plan": {
    "file": "Map_Akrotiri_1600_BC-en.png",
@@ -66,7 +66,8 @@
     "shareOfOutlineOnDrawnWalls": 0.87,
     "squareMetres": 146,
     "storeys": 2,
-    "groundMetres": 26.9
+    "groundMetres": 26.9,
+    "digStep": 1
    },
    {
     "id": "eta",
@@ -75,7 +76,8 @@
     "shareOfOutlineOnDrawnWalls": 0.54,
     "squareMetres": 174,
     "storeys": 2,
-    "groundMetres": 26.5
+    "groundMetres": 26.5,
+    "digStep": null
    },
    {
     "id": "nhol",
@@ -84,7 +86,8 @@
     "shareOfOutlineOnDrawnWalls": 0.5,
     "squareMetres": 136,
     "storeys": 2,
-    "groundMetres": 26.9
+    "groundMetres": 26.9,
+    "digStep": null
    },
    {
     "id": "ladies",
@@ -93,7 +96,8 @@
     "shareOfOutlineOnDrawnWalls": 0.86,
     "squareMetres": 226,
     "storeys": 3,
-    "groundMetres": 26.4
+    "groundMetres": 26.4,
+    "digStep": 5
    },
    {
     "id": "de1",
@@ -102,7 +106,8 @@
     "shareOfOutlineOnDrawnWalls": 0.23,
     "squareMetres": 72,
     "storeys": 2,
-    "groundMetres": 26.2
+    "groundMetres": 26.2,
+    "digStep": null
    },
    {
     "id": "de2",
@@ -111,7 +116,8 @@
     "shareOfOutlineOnDrawnWalls": 0.25,
     "squareMetres": 77,
     "storeys": 2,
-    "groundMetres": 25.9
+    "groundMetres": 25.9,
+    "digStep": null
    },
    {
     "id": "de3",
@@ -120,7 +126,8 @@
     "shareOfOutlineOnDrawnWalls": 0.02,
     "squareMetres": 110,
     "storeys": 2,
-    "groundMetres": 25.6
+    "groundMetres": 25.6,
+    "digStep": null
    },
    {
     "id": "w1",
@@ -129,7 +136,8 @@
     "shareOfOutlineOnDrawnWalls": 0.86,
     "squareMetres": 82,
     "storeys": 2,
-    "groundMetres": 26.3
+    "groundMetres": 26.3,
+    "digStep": 9
    },
    {
     "id": "w2",
@@ -138,7 +146,8 @@
     "shareOfOutlineOnDrawnWalls": 0.72,
     "squareMetres": 31,
     "storeys": 2,
-    "groundMetres": 26
+    "groundMetres": 26,
+    "digStep": 9
    },
    {
     "id": "west",
@@ -147,7 +156,8 @@
     "shareOfOutlineOnDrawnWalls": 0.87,
     "squareMetres": 143,
     "storeys": 2,
-    "groundMetres": 25.8
+    "groundMetres": 25.8,
+    "digStep": 4
    },
    {
     "id": "anchor",
@@ -156,7 +166,8 @@
     "shareOfOutlineOnDrawnWalls": 0.34,
     "squareMetres": 89,
     "storeys": 2,
-    "groundMetres": 25.3
+    "groundMetres": 25.3,
+    "digStep": null
    },
    {
     "id": "tw1",
@@ -165,7 +176,8 @@
     "shareOfOutlineOnDrawnWalls": 0,
     "squareMetres": 94,
     "storeys": 2,
-    "groundMetres": 25
+    "groundMetres": 25,
+    "digStep": null
    },
    {
     "id": "tw2",
@@ -174,7 +186,8 @@
     "shareOfOutlineOnDrawnWalls": 0.12,
     "squareMetres": 83,
     "storeys": 2,
-    "groundMetres": 24.8
+    "groundMetres": 24.8,
+    "digStep": null
    },
    {
     "id": "porch",
@@ -183,7 +196,8 @@
     "shareOfOutlineOnDrawnWalls": 0.04,
     "squareMetres": 8,
     "storeys": 2,
-    "groundMetres": 25.3
+    "groundMetres": 25.3,
+    "digStep": null
    },
    {
     "id": "delta_w",
@@ -192,7 +206,8 @@
     "shareOfOutlineOnDrawnWalls": 0.76,
     "squareMetres": 166,
     "storeys": 2,
-    "groundMetres": 25.4
+    "groundMetres": 25.4,
+    "digStep": 4
    },
    {
     "id": "delta_n1",
@@ -201,7 +216,8 @@
     "shareOfOutlineOnDrawnWalls": 0.9,
     "squareMetres": 39,
     "storeys": 2,
-    "groundMetres": 25.5
+    "groundMetres": 25.5,
+    "digStep": 1
    },
    {
     "id": "delta_n2",
@@ -210,7 +226,8 @@
     "shareOfOutlineOnDrawnWalls": 0.84,
     "squareMetres": 38,
     "storeys": 2,
-    "groundMetres": 25.3
+    "groundMetres": 25.3,
+    "digStep": 1
    },
    {
     "id": "delta_c",
@@ -219,7 +236,8 @@
     "shareOfOutlineOnDrawnWalls": 0.65,
     "squareMetres": 46,
     "storeys": 2,
-    "groundMetres": 25
+    "groundMetres": 25,
+    "digStep": 1
    },
    {
     "id": "delta_e_n",
@@ -228,7 +246,8 @@
     "shareOfOutlineOnDrawnWalls": 0.66,
     "squareMetres": 34,
     "storeys": 2,
-    "groundMetres": 25
+    "groundMetres": 25,
+    "digStep": null
    },
    {
     "id": "delta_e",
@@ -237,7 +256,8 @@
     "shareOfOutlineOnDrawnWalls": 0.95,
     "squareMetres": 56,
     "storeys": 2,
-    "groundMetres": 24.9
+    "groundMetres": 24.9,
+    "digStep": 4
    },
    {
     "id": "delta_s16",
@@ -246,7 +266,8 @@
     "shareOfOutlineOnDrawnWalls": 0.97,
     "squareMetres": 72,
     "storeys": 1,
-    "groundMetres": 25.1
+    "groundMetres": 25.1,
+    "digStep": 5
    },
    {
     "id": "delta_s",
@@ -255,7 +276,8 @@
     "shareOfOutlineOnDrawnWalls": 0.93,
     "squareMetres": 89,
     "storeys": 2,
-    "groundMetres": 24.9
+    "groundMetres": 24.9,
+    "digStep": 5
    },
    {
     "id": "xeste5",
@@ -264,7 +286,8 @@
     "shareOfOutlineOnDrawnWalls": 0.29,
     "squareMetres": 178,
     "storeys": 2,
-    "groundMetres": 25
+    "groundMetres": 25,
+    "digStep": null
    },
    {
     "id": "dhe",
@@ -273,7 +296,8 @@
     "shareOfOutlineOnDrawnWalls": 0.41,
     "squareMetres": 97,
     "storeys": 2,
-    "groundMetres": 24.3
+    "groundMetres": 24.3,
+    "digStep": null
    },
    {
     "id": "xeste2",
@@ -282,7 +306,8 @@
     "shareOfOutlineOnDrawnWalls": 0.5,
     "squareMetres": 342,
     "storeys": 3,
-    "groundMetres": 24.2
+    "groundMetres": 24.2,
+    "digStep": 1
    },
    {
     "id": "x2s",
@@ -291,7 +316,8 @@
     "shareOfOutlineOnDrawnWalls": 0.21,
     "squareMetres": 87,
     "storeys": 2,
-    "groundMetres": 23.9
+    "groundMetres": 23.9,
+    "digStep": null
    },
    {
     "id": "gamma_n",
@@ -300,7 +326,8 @@
     "shareOfOutlineOnDrawnWalls": 0.61,
     "squareMetres": 61,
     "storeys": 2,
-    "groundMetres": 24.3
+    "groundMetres": 24.3,
+    "digStep": 3
    },
    {
     "id": "gamma_s",
@@ -309,7 +336,8 @@
     "shareOfOutlineOnDrawnWalls": 0.96,
     "squareMetres": 95,
     "storeys": 2,
-    "groundMetres": 23.7
+    "groundMetres": 23.7,
+    "digStep": 3
    },
    {
     "id": "beta_n",
@@ -318,7 +346,8 @@
     "shareOfOutlineOnDrawnWalls": 1,
     "squareMetres": 21,
     "storeys": 2,
-    "groundMetres": 24.7
+    "groundMetres": 24.7,
+    "digStep": 1
    },
    {
     "id": "beta_w",
@@ -327,7 +356,8 @@
     "shareOfOutlineOnDrawnWalls": 0.92,
     "squareMetres": 148,
     "storeys": 2,
-    "groundMetres": 24.3
+    "groundMetres": 24.3,
+    "digStep": 1
    },
    {
     "id": "beta_m",
@@ -336,7 +366,8 @@
     "shareOfOutlineOnDrawnWalls": 0.76,
     "squareMetres": 53,
     "storeys": 2,
-    "groundMetres": 24.5
+    "groundMetres": 24.5,
+    "digStep": 1
    },
    {
     "id": "beta_e",
@@ -345,7 +376,8 @@
     "shareOfOutlineOnDrawnWalls": 0.81,
     "squareMetres": 58,
     "storeys": 2,
-    "groundMetres": 24.3
+    "groundMetres": 24.3,
+    "digStep": null
    },
    {
     "id": "bs",
@@ -354,7 +386,8 @@
     "shareOfOutlineOnDrawnWalls": 0.45,
     "squareMetres": 91,
     "storeys": 2,
-    "groundMetres": 23.9
+    "groundMetres": 23.9,
+    "digStep": null
    },
    {
     "id": "xeste3_w",
@@ -363,7 +396,8 @@
     "shareOfOutlineOnDrawnWalls": 0.97,
     "squareMetres": 142,
     "storeys": 3,
-    "groundMetres": 23
+    "groundMetres": 23,
+    "digStep": 7
    },
    {
     "id": "xeste3_e",
@@ -372,7 +406,8 @@
     "shareOfOutlineOnDrawnWalls": 0.92,
     "squareMetres": 150,
     "storeys": 3,
-    "groundMetres": 23.2
+    "groundMetres": 23.2,
+    "digStep": 3
    },
    {
     "id": "se_b1",
@@ -381,7 +416,8 @@
     "shareOfOutlineOnDrawnWalls": 0.92,
     "squareMetres": 108,
     "storeys": 2,
-    "groundMetres": 23.6
+    "groundMetres": 23.6,
+    "digStep": 9
    },
    {
     "id": "se_b2",
@@ -390,7 +426,8 @@
     "shareOfOutlineOnDrawnWalls": 0.87,
     "squareMetres": 42,
     "storeys": 2,
-    "groundMetres": 23.4
+    "groundMetres": 23.4,
+    "digStep": 9
    },
    {
     "id": "se_a",
@@ -399,7 +436,8 @@
     "shareOfOutlineOnDrawnWalls": 0.94,
     "squareMetres": 72,
     "storeys": 2,
-    "groundMetres": 23.5
+    "groundMetres": 23.5,
+    "digStep": 9
    },
    {
     "id": "xeste4_w",
@@ -408,7 +446,8 @@
     "shareOfOutlineOnDrawnWalls": 0.7,
     "squareMetres": 182,
     "storeys": 3,
-    "groundMetres": 23.1
+    "groundMetres": 23.1,
+    "digStep": 6
    },
    {
     "id": "xeste4_e",
@@ -417,7 +456,8 @@
     "shareOfOutlineOnDrawnWalls": 0.54,
     "squareMetres": 217,
     "storeys": 3,
-    "groundMetres": 22.7
+    "groundMetres": 22.7,
+    "digStep": 6
    },
    {
     "id": "south",
@@ -426,7 +466,8 @@
     "shareOfOutlineOnDrawnWalls": 0.65,
     "squareMetres": 66,
     "storeys": 2,
-    "groundMetres": 22.7
+    "groundMetres": 22.7,
+    "digStep": null
    },
    {
     "id": "swx_w",
@@ -435,7 +476,8 @@
     "shareOfOutlineOnDrawnWalls": 0.71,
     "squareMetres": 56,
     "storeys": 2,
-    "groundMetres": 23.3
+    "groundMetres": 23.3,
+    "digStep": 9
    },
    {
     "id": "swx_e",
@@ -444,7 +486,8 @@
     "shareOfOutlineOnDrawnWalls": 0.78,
     "squareMetres": 57,
     "storeys": 2,
-    "groundMetres": 23.1
+    "groundMetres": 23.1,
+    "digStep": 9
    }
   ]
  },
@@ -472,14 +515,187 @@
   "townShare": 0.8,
   "landScaleMetres": 2500,
   "turnsOfTheExcavatedMasses": [
-   6,
-   36
+   0,
+   204
   ],
   "bytesAdded": 466
  },
+ "dig": {
+  "years": [
+   1967,
+   1968,
+   1969,
+   1970,
+   1971,
+   1972,
+   1974,
+   1995
+  ],
+  "steps": [
+   "1967",
+   "1968",
+   "1969",
+   "1970",
+   "1971",
+   "1972",
+   "1974",
+   "1995",
+   "not dated",
+   "today"
+  ],
+  "table": [
+   {
+    "step": 1,
+    "year": "1967",
+    "found": [
+     "alpha (Sat 27 May: 0.5-1)",
+     "delta_n1 (Thu 25 May: 0-0.5)",
+     "delta_n2 (Thu 25 May: 0-0.5)",
+     "delta_c (Thu 25 May: 0-0.5)",
+     "xeste2",
+     "beta_n",
+     "beta_w",
+     "beta_m",
+     "the pithos (takes Cenotaph Square)"
+    ],
+    "inferred": [
+     "beta_e"
+    ],
+    "open": [
+     "Cenotaph Square"
+    ],
+    "colourTurn": 0
+   },
+   {
+    "step": 2,
+    "year": "1968",
+    "found": [],
+    "inferred": [
+     "eta"
+    ],
+    "open": [
+     "cobbled side street"
+    ],
+    "colourTurn": 0.1
+   },
+   {
+    "step": 3,
+    "year": "1969",
+    "found": [
+     "gamma_n",
+     "gamma_s",
+     "xeste3_e"
+    ],
+    "inferred": [],
+    "open": [
+     "Millhouse Square",
+     "Telchines Street"
+    ],
+    "colourTurn": 0.2
+   },
+   {
+    "step": 4,
+    "year": "1970",
+    "found": [
+     "west",
+     "delta_w",
+     "delta_e"
+    ],
+    "inferred": [
+     "delta_e_n"
+    ],
+    "open": [],
+    "colourTurn": 0.3
+   },
+   {
+    "step": 5,
+    "year": "1971",
+    "found": [
+     "ladies",
+     "delta_s16",
+     "delta_s",
+     "Double Horns Square, upper terrace (the plan's \"Terrace 2\")",
+     "Double Horns Square, lower terrace (the plan's \"Terrace 1\")"
+    ],
+    "inferred": [
+     "porch"
+    ],
+    "open": [
+     "Triangle Square",
+     "Double Horns Square",
+     "Dactyls Street"
+    ],
+    "colourTurn": 0.4
+   },
+   {
+    "step": 6,
+    "year": "1972",
+    "found": [
+     "xeste4_w",
+     "xeste4_e"
+    ],
+    "inferred": [],
+    "open": [],
+    "colourTurn": 0.5
+   },
+   {
+    "step": 7,
+    "year": "1974",
+    "found": [
+     "xeste3_w"
+    ],
+    "inferred": [],
+    "open": [],
+    "colourTurn": 0.6
+   },
+   {
+    "step": 8,
+    "year": "1995",
+    "found": [],
+    "inferred": [],
+    "open": [
+     "Curetes Street"
+    ],
+    "colourTurn": 0.7
+   },
+   {
+    "step": 9,
+    "year": "not dated",
+    "found": [
+     "w1",
+     "w2",
+     "se_b1",
+     "se_b2",
+     "se_a",
+     "swx_w",
+     "swx_e"
+    ],
+    "inferred": [
+     "nhol",
+     "de1",
+     "de2",
+     "de3",
+     "anchor",
+     "tw1",
+     "tw2",
+     "xeste5",
+     "dhe",
+     "x2s",
+     "bs",
+     "south"
+    ],
+    "open": [],
+    "colourTurn": 0.8
+   }
+  ],
+  "caption": 28,
+  "play": 8,
+  "plays": "first",
+  "bytesAdded": 932
+ },
  "data": {
-  "bytes": 11210,
-  "sha256": "da331cfa4a911839141d5bfa286c104aaf59b2fc7e0a9c4afbff661ad6aea8ee",
-  "textKilobytes": 14.6
+  "bytes": 12142,
+  "sha256": "3845b0e335ca1b0a7ff0de0a44ad44eb4a3ee213aa97ce8e819380080dc4e552",
+  "textKilobytes": 15.8
  }
 }

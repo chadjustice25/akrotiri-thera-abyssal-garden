@@ -49,10 +49,10 @@ const masses = TRC.buildings.map((t) => {
     if (!FEAT[f.type]) fail(`${t.id}: unknown feature ${f.type}`);
     return { type: f.type, edge: k, t: t01, param: f.sill !== undefined ? Math.round(f.sill * 100) : 0 };
   });
-  return { id: t.id, label: m.label, group: m.group || t.id, partOf: m.partOf || null, status, by: 'plan', share: t.shareOnDrawnWalls, outline: o, storeys: m.storeys, stone: m.stone, kind: m.kind, stringCourses: !!m.stringCourses, bigWindows: !!m.bigWindows, lowStorey: !!m.lowStorey, features, area: Math.abs(area(o)) };
+  return { id: t.id, label: m.label, group: m.group || t.id, partOf: m.partOf || null, status, by: 'plan', share: t.shareOnDrawnWalls, outline: o, storeys: m.storeys, stone: m.stone, kind: m.kind, stringCourses: !!m.stringCourses, bigWindows: !!m.bigWindows, lowStorey: !!m.lowStorey, features, area: Math.abs(area(o)), dig: m.dig };
 });
 const edge = TRC.edge;
-const terraces = T.open.terraces.map((t) => ({ label: t.label, outline: t.outlinePx.map(toWorld) }));
+const terraces = T.open.terraces.map((t) => ({ label: t.label, outline: t.outlinePx.map(toWorld), dig: t.dig }));
 for (const t of terraces) for (const m of masses) if (polysOverlap(t.outline, m.outline)) fail(`a terrace overlaps ${m.id}`);
 const pithos = toWorld(T.open.pithos.atPx);
 for (const m of masses) if (inPoly(m.outline, pithos[0], pithos[1])) fail(`the pithos stands inside ${m.id}`);
@@ -193,9 +193,10 @@ let hectares = 0, builtM2 = 0;
 }
 
 // ---------------------------------------------------------------- the wave: each building's turn (work order 004, D41)
-// A change of layer spreads as a wave, and every building has its turn in it, 0 first to 1 last. Today the turn is the
-// distance from the excavated centre: a way of showing, not the order of the dig (D44) and not how the town grew. The
-// parts of one building share a turn. The page is given the turns as data and the centre for the land beyond the town.
+// A change of layer spreads as a wave, and every building has its turn in it, 0 first to 1 last. For what is reconstructed
+// the turn is the distance from the excavated centre: a way of showing, not how the town grew (L-L2). The parts of one
+// building share a turn. What was found takes its turn from the dig's year instead (below). The page is given the turns as
+// data and the centre for the land beyond the town.
 const WV = T.layers.wave, wave = { centre: [0, 0], far: 0 };
 {
   if (WV.rule !== 'distance') fail(`town.json layers.wave.rule: "${WV.rule}" is not a rule this tool knows`);
@@ -212,26 +213,73 @@ const WV = T.layers.wave, wave = { centre: [0, 0], far: 0 };
   wave.pithosTurn = turn(away(pithos));
 }
 
+// ---------------------------------------------------------------- the dig: what had been begun by each year of the excavation
+// (work order 009, D44, D49; docs/layers/README.md). The steps of the dig are the years the records give, in order (1 the
+// first year ... Y the last), then Y + 1 for what has no year (null, or a range: T8 gives no single year), then Y + 2, today.
+// Each found thing gets a window on that axis: it is not drawn before the window's start and is drawn whole after its end.
+// A place dated only to a year takes the whole of its year's step, and places dated to the day take shares of the step in
+// the order of their days (L-L8); what has no year takes the step after the last year (L-L6). A found thing's turn in the
+// wave of a change of layer (when its colours arrive) is its step, spread evenly over the town's share of the wave (L-L9).
+const DG = T.layers.dig, MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const pithosDig = (() => { const r = T.open.pithos.dig, sq = r && T.open.squares.find((q) => q.label === r.takes); if (!sq || !sq.dig) fail('the pithos takes the year of a square that has none'); return sq.dig; })();
+const openRecs = [...T.open.squares, ...T.open.streets].map((o) => o.dig);
+for (const m of masses) if (!m.dig) fail(`${m.id} has no dig record (work order 009)`);
+for (const r of [...openRecs, ...terraces.map((t) => t.dig)]) if (!r) fail('a street, square or terrace has no dig record');
+const allRecs = [...masses.map((m) => m.dig), ...openRecs, ...terraces.map((t) => t.dig), pithosDig];
+const years = [...new Set(allRecs.filter((r) => typeof r.begun === 'number').map((r) => r.begun))].sort((a, b) => a - b);
+const NODATE = years.length + 1, TODAY = years.length + 2;
+const stepOf = (r) => (typeof r.begun === 'number' ? years.indexOf(r.begun) + 1 : NODATE);
+const dayKey = (d) => { const m = d.match(/(\d+) ([A-Z][a-z]{2})/); if (!m || MONTHS.indexOf(m[2]) < 0) fail(`cannot read the day "${d}"`); return MONTHS.indexOf(m[2]) * 100 + Number(m[1]); };
+const daysIn = new Map(); // a step's days, in order
+for (const r of allRecs) if (r.day) { const k = stepOf(r), a = daysIn.get(k) || []; if (!a.includes(r.day)) a.push(r.day); daysIn.set(k, a); }
+for (const a of daysIn.values()) a.sort((p, q) => dayKey(p) - dayKey(q));
+const windowOf = (r) => { const k = stepOf(r), d = r.day && daysIn.get(k); if (!d) return [k - 1, k]; const i = d.indexOf(r.day); return [k - 1 + i / d.length, k - 1 + (i + 1) / d.length]; };
+const digTurn = (r) => Math.round(255 * WV.townShare * (stepOf(r) - 1) / (NODATE - 1));
+const NOWIN = [0, 0]; // (what is reconstructed has no window: the dig does not hide it)
+for (const m of [...masses, ...town]) m.win = NOWIN;
+for (const m of masses) if (m.status === 'excavated') { m.win = windowOf(m.dig); m.turn = digTurn(m.dig); }
+for (const t of terraces) { t.win = windowOf(t.dig); t.turn = digTurn(t.dig); }
+wave.pithosWin = windowOf(pithosDig); wave.pithosTurn = digTurn(pithosDig);
+// The caption (docs/layers/README.md): one entry for each row of T8's table, in the table's order, with the step it belongs
+// to, T8's label, how sure where it is not "to the year" (with the day or the range), and whether the Found layer draws it:
+// 1 drawn, 0 not drawn, 2 a street or square (its paving comes with the houses beside it, L-L10). A row that names
+// several separate buildings is given once for each layer, with how many.
+const caption = [];
+{
+  const items = [...masses.map((m) => ({ r: m.dig, found: m.status === 'excavated', building: !m.partOf })), ...openRecs.map((r) => ({ r, open: true })), ...terraces.map((t) => ({ r: t.dig, found: true }))];
+  const byRow = new Map(); for (const it of items) { const a = byRow.get(it.r.t8) || []; a.push(it); byRow.set(it.r.t8, a); }
+  for (const n of [...byRow.keys()].sort((a, b) => a - b)) {
+    const its = byRow.get(n), r = its[0].r, k = stepOf(r);
+    for (const it of its) if (JSON.stringify(it.r) !== JSON.stringify(r)) fail(`row ${n} of T8 has two different records`);
+    const note = r.sure === 'to the year' || r.sure === 'unknown' ? '' : `${r.day || (Array.isArray(r.begun) ? r.begun.join('–') : r.begun)} (${r.sure})`;
+    const bs = its.filter((it) => it.building);
+    if (bs.length > 1) { for (const f of [1, 0]) { const c = bs.filter((it) => +it.found === f).length; if (c) caption.push([k, r.label, note, f, c]); } }
+    else caption.push([k, r.label, note, its.some((it) => it.found) ? 1 : its.some((it) => it.open) ? 2 : 0, 0]);
+  }
+}
+const play = { years, play: DG.playSeconds, plays: DG.plays, hold: DG.holdSeconds, down: DG.downSeconds, rows: caption };
+if (!['every', 'first', 'control'].includes(DG.plays)) fail(`layers.dig.plays: "${DG.plays}" is not every, first or control`);
+
 // ---------------------------------------------------------------- 3. pack it
 const Q = 16, OX = P.centreWorld[0], OZ = P.centreWorld[1], bytes = [];
 const u8 = (v) => { if (v < 0 || v > 255 || !Number.isInteger(v)) fail('byte out of range: ' + v); bytes.push(v); }, i16 = (v) => { v = Math.round(v); if (v < -32768 || v > 32767) fail('out of range: ' + v); bytes.push(v & 255, (v >> 8) & 255); };
 const pt = (p) => { i16((p[0] - OX) * Q); i16((p[1] - OZ) * Q); };
 const seedOf = (id) => createHash('sha1').update(id).digest()[0];
 const all = [...masses, ...town];
-u8(2); i16(OX); i16(OZ); i16(all.length); i16(edge.length); u8(terraces.length);
+u8(3); i16(OX); i16(OZ); i16(all.length); i16(edge.length); u8(terraces.length);
 for (const m of all) {
   const o = m.outline; if (o.length > 30) fail(`${m.id} has too many corners`);
   u8(o.length);
   u8((m.status === 'excavated' ? 1 : 0) | ((m.storeys - 1) << 1) | ((STONE[m.stone] || 0) << 3) | (m.stringCourses ? 32 : 0) | (m.bigWindows ? 64 : 0) | (m.lowStorey ? 128 : 0));
   u8((KIND[m.kind] || 0) | (m.partOf ? 4 : 0) | (m.by === 'plan' ? 8 : 0) | (m.features.length << 4));
   u8(m.seed !== undefined ? m.seed : seedOf(m.id));
-  u8(m.turn);
+  u8(m.turn); u8(Math.round(m.win[0] * 20)); u8(Math.round(m.win[1] * 20));
   for (const p of o) pt(p);
   for (const f of m.features) { u8(FEAT[f.type]); u8(f.edge); u8(Math.round(f.t * 255)); u8(clamp(f.param, 0, 255)); }
 }
 for (const p of edge) pt(p);
-for (const t of terraces) { u8(t.outline.length); for (const p of t.outline) pt(p); u8(t.turn); }
-pt(pithos); u8(wave.pithosTurn);
+for (const t of terraces) { u8(t.outline.length); for (const p of t.outline) pt(p); u8(t.turn); u8(t.win[0] * 20); u8(t.win[1] * 20); }
+pt(pithos); u8(wave.pithosTurn); u8(wave.pithosWin[0] * 20); u8(wave.pithosWin[1] * 20);
 const data = Uint8Array.from(bytes), b64 = Buffer.from(data).toString('base64');
 const wrap = (s) => s.match(/.{1,118}(\s|$)/g).map((l) => '//   ' + l.trim()).join('\n');
 const rules = {
@@ -259,7 +307,9 @@ writeFileSync(path.join(root, 'source', 'src', 'town-data.js'),
   + `// Each wall drawn from the plan is grade A that it exists and grade C in its exact line. Everything beyond the edge of the excavated\n`
   + `// walls is reconstruction by rule (docs/town/README.md, liberty A-L1). Every label is a modern one: no ancient name is known.\n`
   + `const TOWN = '${b64}';\n`
-  + `const TOWNR = ${JSON.stringify(rules).replace(/"(\w+)":/g, '$1:')};\n`);
+  + `const TOWNR = ${JSON.stringify(rules).replace(/"(\w+)":/g, '$1:')};\n`
+  + `// The dig (work order 009): its years, a play's settings, and the caption's entries (step, T8's label, how sure, drawn, how many)\n`
+  + `const TOWND = ${JSON.stringify(play).replace(/"(\w+)":/g, '$1:')};\n`);
 
 // ---------------------------------------------------------------- the report
 const houses = all.filter((m) => !m.partOf && m.kind !== 'porch'), count = (f) => houses.filter(f).length, areas = town.map((m) => m.area).sort((a, b) => a - b);
@@ -272,15 +322,26 @@ const report = {
   byRule: { lotsCut: lots.length, kept: town.length, dropped, footprintSquareMetres: { smallest: Math.round(areas[0]), median: Math.round(areas[areas.length >> 1]), largest: Math.round(areas[areas.length - 1]), allowed: RU.footprint.typicalSquareMetres }, byDistrict: Object.fromEntries(TW.districts.map((d) => [d.id, town.filter((m) => m.id.startsWith(d.id + '-')).length])) },
   excavatedPart: {
     wallExtentMetres: TRC.wallExtentMetres, edgePoints: edge.length, edgeAreaSquareMetres: TRC.edgeAreaSquareMetres,
-    masses: masses.map((m) => ({ id: m.id, label: m.label, status: m.status, shareOfOutlineOnDrawnWalls: m.share, squareMetres: Math.round(m.area), storeys: m.storeys, groundMetres: r1(ground(...centroid(m.outline))) })),
+    masses: masses.map((m) => ({ id: m.id, label: m.label, status: m.status, shareOfOutlineOnDrawnWalls: m.share, squareMetres: Math.round(m.area), storeys: m.storeys, groundMetres: r1(ground(...centroid(m.outline))), digStep: m.status === 'excavated' ? stepOf(m.dig) : null })),
   },
   ground: { atXeste3Metres: r1(ground(...centroid(masses.find((m) => m.id === 'xeste3_e').outline))), sourcedAtXeste3Metres: 23.1, atTheEastEdgeByXeste2Metres: r1(ground(...toWorld([1935, 2100]))), sourcedBasementFloorThereMetres: [21.7, 21.8], claims: ['T2#19', 'T2#80', 'T2b#36'] },
   wave: { rule: WV.rule, excavatedCentre: wave.centre, furthestBuildingMetres: wave.far, townShare: WV.townShare, landScaleMetres: WV.landScaleMetres, turnsOfTheExcavatedMasses: [Math.min(...masses.filter((m) => m.status === 'excavated').map((m) => m.turn)), Math.max(...masses.filter((m) => m.status === 'excavated').map((m) => m.turn))], bytesAdded: all.length + terraces.length + 1 },
+  dig: {
+    years, steps: [...years.map(String), 'not dated', 'today'],
+    table: [...years.map(String), 'not dated'].map((y, i) => ({ step: i + 1, year: y,
+      found: [...masses.filter((m) => m.status === 'excavated' && stepOf(m.dig) === i + 1).map((m) => m.id + (m.win[1] - m.win[0] < 1 ? ` (${m.dig.day}: ${r2(m.win[0])}-${r2(m.win[1])})` : '')), ...terraces.filter((t) => stepOf(t.dig) === i + 1).map((t) => t.label), ...(stepOf(pithosDig) === i + 1 ? ['the pithos (takes ' + T.open.pithos.dig.takes + ')'] : [])],
+      inferred: masses.filter((m) => m.status !== 'excavated' && stepOf(m.dig) === i + 1).map((m) => m.id),
+      open: [...T.open.squares, ...T.open.streets].filter((o) => stepOf(o.dig) === i + 1).map((o) => o.label),
+      colourTurn: r2(Math.round(255 * WV.townShare * i / (NODATE - 1)) / 255) })),
+    caption: caption.length, play: DG.playSeconds, plays: DG.plays, bytesAdded: (masses.length + town.length + terraces.length + 1) * 2,
+  },
   data: { bytes: data.length, sha256: createHash('sha256').update(data).digest('hex'), textKilobytes: r1(b64.length / 1024) },
 };
 mkdirSync(path.join(root, 'docs', 'town'), { recursive: true });
 writeFileSync(path.join(root, 'docs', 'town', 'build-report.json'), JSON.stringify(report, null, 1) + '\n');
-console.log(JSON.stringify({ ...report, excavatedPart: { ...report.excavatedPart, masses: report.excavatedPart.masses.length } }, null, 1));
+console.log(JSON.stringify({ ...report, excavatedPart: { ...report.excavatedPart, masses: report.excavatedPart.masses.length }, dig: { ...report.dig, table: report.dig.table.length } }, null, 1));
+console.log('\nThe dig, step by step (what the Found layer draws from each step on; what is named and not drawn; the streets and squares):');
+for (const t of report.dig.table) console.log(`  ${String(t.step).padStart(2)} ${t.year.padEnd(10)} found: ${t.found.join(', ') || '-'}${t.inferred.length ? `  | not drawn in Found: ${t.inferred.join(', ')}` : ''}${t.open.length ? `  | open: ${t.open.join(', ')}` : ''}  | colour turn ${t.colourTurn}`);
 
 // ---------------------------------------------------------------- preview
 if (PREVIEW) {

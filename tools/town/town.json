@@ -199,7 +199,8 @@
       "storeys": 2,
       "claims": ["T2#58", "T2#59", "T2#60", "T2b#49"],
       "features": [{ "type": "lowWindow", "nearPx": [1765, 300] }, { "type": "door", "nearPx": [1560, 478] }],
-      "note": "Long from north to south, entered from a cobbled side street to its south; a large window under 1 m above the street; an upper floor (loom weights fell from it)."
+      "note": "Long from north to south, entered from a cobbled side street to its south; a large window under 1 m above the street; an upper floor (loom weights fell from it).",
+      "dig": { "begun": 1967, "day": "Sat 27 May", "sure": "to the day", "grade": "A", "label": "Sector Alpha (Pithoi Storeroom)", "t8": 3 }
     },
     "eta": {
       "label": "\"Porter's Lodge\" (the plan's label; Building Eta on the excavators' plan)",
@@ -207,14 +208,16 @@
       "status": "reconstructed",
       "claims": ["T2b#50"],
       "grade": "C",
-      "note": "Probably of the last town, not excavated: built as an ordinary house (work order)."
+      "note": "Probably of the last town, not excavated: built as an ordinary house (work order).",
+      "dig": { "begun": 1968, "sure": "to the year", "grade": "B", "label": "\"Porter's Lodge\" (Building Eta)", "t8": 6 }
     },
     "nhol": {
       "label": "unnamed, north of the House of the Ladies",
       "storeys": 2,
       "status": "reconstructed",
       "claims": ["T2b#52"],
-      "note": "The House of the Ladies is the only excavated building of a complex of at least two. Only this building's east wall on Dactyls Street is drawn."
+      "note": "The House of the Ladies is the only excavated building of a complex of at least two. Only this building's east wall on Dactyls Street is drawn.",
+      "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 }
     },
     "ladies": {
       "label": "House of the Ladies",
@@ -222,25 +225,28 @@
       "publishedPlotSquareMetres": 184,
       "claims": ["T2#44", "T2#45"],
       "features": [{ "type": "lightWell", "nearPx": [1215, 880] }, { "type": "door", "nearPx": [1392, 800] }],
-      "note": "Three storeys, west side of Dactyls Street. The town's one known light-well, drawn as an opening in its roof."
+      "note": "Three storeys, west side of Dactyls Street. The town's one known light-well, drawn as an opening in its roof.",
+      "dig": { "begun": 1971, "sure": "to the year", "grade": "A", "label": "House of the Ladies", "t8": 15 }
     },
     "de1": {
       "label": "unnamed, east side of Dactyls Street",
       "storeys": 2,
       "status": "reconstructed",
       "claims": ["T2b#52", "T2b#53"],
-      "note": "Unexcavated buildings face the House of the Ladies; the torrent damaged both sides of the street. Filled in by rule from the wall stubs the plan draws."
+      "note": "Unexcavated buildings face the House of the Ladies; the torrent damaged both sides of the street. Filled in by rule from the wall stubs the plan draws.",
+      "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 }
     },
-    "de2": { "label": "unnamed, east side of Dactyls Street", "storeys": 2, "status": "reconstructed", "claims": ["T2b#52", "T2b#53"] },
+    "de2": { "label": "unnamed, east side of Dactyls Street", "storeys": 2, "status": "reconstructed", "claims": ["T2b#52", "T2b#53"], "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 } },
     "de3": {
       "label": "unnamed, east side of Dactyls Street",
       "storeys": 2,
       "status": "reconstructed",
       "claims": ["T2b#53"],
-      "note": "No wall is drawn here: a gap left by the torrent, filled in by rule."
+      "note": "No wall is drawn here: a gap left by the torrent, filled in by rule.",
+      "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 }
     },
-    "w1": { "label": "unnamed, between the House of the Ladies and the West House", "storeys": 2 },
-    "w2": { "label": "unnamed, south of the House of the Ladies", "storeys": 2 },
+    "w1": { "label": "unnamed, between the House of the Ladies and the West House", "storeys": 2, "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 } },
+    "w2": { "label": "unnamed, south of the House of the Ladies", "storeys": 2, "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 } },
     "west": {
       "label": "West House",
       "storeys": 2,
@@ -254,7 +260,8 @@
         { "type": "pierWindows", "nearPx": [770, 1348] },
         { "type": "penthouse", "nearPx": [1040, 1380] }
       ],
-      "note": "Free-standing on the north side of Triangle Square. Two storeys are certain; a partial third (a room at the north-east corner and a shelter at the stair head) is inferred, grade B. A very large first-floor window to the square; pier-and-window walls on the west and north of its corner room."
+      "note": "Free-standing on the north side of Triangle Square. Two storeys are certain; a partial third (a room at the north-east corner and a shelter at the stair head) is inferred, grade B. A very large first-floor window to the square; pier-and-window walls on the west and north of its corner room.",
+      "dig": { "begun": 1970, "sure": "to the year", "grade": "A", "label": "West House", "t8": 14 }
     },
     "anchor": {
       "label": "House of the Anchor",
@@ -262,38 +269,43 @@
       "status": "reconstructed",
       "claims": ["T2b#44", "T2#58"],
       "features": [{ "type": "lowWindow", "nearPx": [818, 1690] }, { "type": "door", "nearPx": [806, 1625] }],
-      "note": "Only its front on Triangle Square is excavated, with tuff frames of a door and windows; the body behind it is reconstruction."
+      "note": "Only its front on Triangle Square is excavated, with tuff frames of a door and windows; the body behind it is reconstruction.",
+      "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "House of the Anchor", "t8": 25 }
     },
-    "tw1": { "label": "unnamed, west side of Telchines Street", "storeys": 2, "status": "reconstructed", "claims": ["T2b#35"], "liberty": "A-L11", "note": "The plan draws no wall here: the street's west side is unexcavated, though it lies inside the plan's limits of the excavation site, between the House of the Anchor and Building Gamma. Two houses are put there by rule so that the street has its two sides. They stand no further west than the buildings to their north and south." },
-    "tw2": { "label": "unnamed, west side of Telchines Street", "storeys": 2, "status": "reconstructed", "claims": ["T2b#35"], "liberty": "A-L11" },
+    "tw1": { "label": "unnamed, west side of Telchines Street", "storeys": 2, "status": "reconstructed", "claims": ["T2b#35"], "liberty": "A-L11", "note": "The plan draws no wall here: the street's west side is unexcavated, though it lies inside the plan's limits of the excavation site, between the House of the Anchor and Building Gamma. Two houses are put there by rule so that the street has its two sides. They stand no further west than the buildings to their north and south.", "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 } },
+    "tw2": { "label": "unnamed, west side of Telchines Street", "storeys": 2, "status": "reconstructed", "claims": ["T2b#35"], "liberty": "A-L11", "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 } },
     "porch": {
       "label": "\"Pylon\" (the plan's label): the porch at Delta West's entrance",
       "storeys": 2,
       "kind": "porch",
       "claims": ["T2b#45", "T2#54"],
-      "handCorrection": "The plan draws it as a free-standing box in the square. It is a porch added to protect Delta West's entrance, with a room above it, so it is placed against the row of blocks at that entrance."
+      "handCorrection": "The plan draws it as a free-standing box in the square. It is a porch added to protect Delta West's entrance, with a room above it, so it is placed against the row of blocks at that entrance.",
+      "dig": { "begun": 1971, "sure": "to the year", "grade": "C", "label": "\"Pylon\": the porch at Delta West's entrance", "t8": 20 }
     },
     "delta_w": {
       "label": "Complex Delta, West house",
       "group": "Complex Delta",
       "storeys": 2,
       "claims": ["T2#48", "T2#54", "T2b#37", "T2b#51"],
-      "features": [{ "type": "door", "nearPx": [985, 1750] }]
+      "features": [{ "type": "door", "nearPx": [985, 1750] }],
+      "dig": { "begun": 1970, "sure": "to the year", "grade": "A", "label": "Complex Delta, West house", "t8": 12 }
     },
     "delta_n1": {
       "label": "Complex Delta, North house",
       "group": "Complex Delta",
       "storeys": 2,
       "claims": ["T2#48", "T2#52", "T2b#37"],
-      "features": [{ "type": "door", "nearPx": [1340, 1450] }]
+      "features": [{ "type": "door", "nearPx": [1340, 1450] }],
+      "dig": { "begun": 1967, "day": "Thu 25 May", "sure": "to the day", "grade": "B", "label": "Complex Delta, North house", "t8": 1 }
     },
-    "delta_n2": { "label": "Complex Delta, North house", "group": "Complex Delta", "storeys": 2, "partOf": "delta_n1" },
+    "delta_n2": { "label": "Complex Delta, North house", "group": "Complex Delta", "storeys": 2, "partOf": "delta_n1", "dig": { "begun": 1967, "day": "Thu 25 May", "sure": "to the day", "grade": "B", "label": "Complex Delta, North house", "t8": 1 } },
     "delta_c": {
       "label": "Complex Delta, North house",
       "group": "Complex Delta",
       "storeys": 2,
       "partOf": "delta_n1",
-      "note": "Which of the four houses these middle rooms belong to is read from the plan, not published."
+      "note": "Which of the four houses these middle rooms belong to is read from the plan, not published.",
+      "dig": { "begun": 1967, "day": "Thu 25 May", "sure": "to the day", "grade": "B", "label": "Complex Delta, North house", "t8": 1 }
     },
     "delta_e_n": {
       "label": "Complex Delta, East house (north part)",
@@ -302,7 +314,8 @@
       "status": "reconstructed",
       "partOf": "delta_e",
       "claims": ["T2b#53"],
-      "note": "Delta East was cut in two by the torrent; only its east wall is drawn here."
+      "note": "Delta East was cut in two by the torrent; only its east wall is drawn here.",
+      "dig": { "begun": 1970, "sure": "to the year", "grade": "A", "label": "Complex Delta, East house", "t8": 13 }
     },
     "delta_e": {
       "label": "Complex Delta, East house",
@@ -310,7 +323,8 @@
       "storeys": 2,
       "claims": ["T2#48", "T2#49", "T2b#47"],
       "features": [{ "type": "door", "nearPx": [1490, 1800] }, { "type": "horns", "nearPx": [1490, 1800], "grade": "B" }],
-      "note": "A small two-storey building; its entrance on the first terrace of Double Horns Square. Carved tuff horns found outside \"seem to have crowned\" the entrance: grade B, shown."
+      "note": "A small two-storey building; its entrance on the first terrace of Double Horns Square. Carved tuff horns found outside \"seem to have crowned\" the entrance: grade B, shown.",
+      "dig": { "begun": 1970, "sure": "to the year", "grade": "A", "label": "Complex Delta, East house", "t8": 13 }
     },
     "delta_s": {
       "label": "Complex Delta, South house",
@@ -318,7 +332,8 @@
       "storeys": 2,
       "claims": ["T2#48", "T2#55"],
       "features": [{ "type": "door", "nearPx": [1150, 2112] }],
-      "note": "Delta 15 has the usual door-and-window front on Millhouse Square."
+      "note": "Delta 15 has the usual door-and-window front on Millhouse Square.",
+      "dig": { "begun": 1971, "sure": "to the year", "grade": "A", "label": "Complex Delta, South house; South house (Delta 16)", "t8": 16 }
     },
     "delta_s16": {
       "label": "Complex Delta, South house (Delta 16)",
@@ -328,7 +343,8 @@
       "partOf": "delta_s",
       "claims": ["T2#56", "T2#57", "T2#58"],
       "features": [{ "type": "lowWindow", "nearPx": [962, 1960], "sill": 0.1 }],
-      "note": "One low storey on Telchines Street, its floor about 1 m below the street and its large window's sill 10 cm above the paving."
+      "note": "One low storey on Telchines Street, its floor about 1 m below the street and its large window's sill 10 cm above the paving.",
+      "dig": { "begun": 1971, "sure": "to the year", "grade": "A", "label": "Complex Delta, South house; South house (Delta 16)", "t8": 16 }
     },
     "xeste5": {
       "label": "\"Xeste 5\" (a label only)",
@@ -336,9 +352,10 @@
       "status": "reconstructed",
       "claims": ["T2b#50"],
       "grade": "C",
-      "note": "Nothing describes it: built as an ordinary house (work order)."
+      "note": "Nothing describes it: built as an ordinary house (work order).",
+      "dig": { "begun": [1967, 1974], "sure": "range", "grade": "A (range)", "label": "\"Xeste 5\" (a label only)", "t8": 23 }
     },
-    "dhe": { "label": "unnamed, east of Double Horns Square", "storeys": 2, "status": "reconstructed" },
+    "dhe": { "label": "unnamed, east of Double Horns Square", "storeys": 2, "status": "reconstructed", "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 } },
     "xeste2": {
       "label": "Xeste 2",
       "storeys": 3,
@@ -347,15 +364,17 @@
       "claims": ["T2b#41", "T2b#42", "T2b#43", "T2#110"],
       "grade": "B for three storeys (official summary)",
       "features": [{ "type": "door", "nearPx": [1470, 1915] }],
-      "note": "No plan or size is published. Its north front and a west block are drawn; its depth is inferred (liberty A-L10). The north front has rows of dressed tuff at each floor."
+      "note": "No plan or size is published. Its north front and a west block are drawn; its depth is inferred (liberty A-L10). The north front has rows of dressed tuff at each floor.",
+      "dig": { "begun": 1967, "sure": "to the year", "grade": "A", "label": "Xeste 2", "t8": 5 }
     },
-    "x2s": { "label": "unnamed, south of Xeste 2", "storeys": 2, "status": "reconstructed" },
+    "x2s": { "label": "unnamed, south of Xeste 2", "storeys": 2, "status": "reconstructed", "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 } },
     "gamma_n": {
       "label": "Building Gamma (Sector Gamma)",
       "group": "Sector Gamma",
       "storeys": 2,
       "claims": ["T2#63"],
-      "features": [{ "type": "door", "nearPx": [768, 2330] }]
+      "features": [{ "type": "door", "nearPx": [768, 2330] }],
+      "dig": { "begun": 1969, "sure": "to the year", "grade": "A", "label": "Building Gamma (Sector Gamma)", "t8": 10 }
     },
     "gamma_s": {
       "label": "Building Gamma (Sector Gamma)",
@@ -363,17 +382,19 @@
       "group": "Sector Gamma",
       "storeys": 2,
       "claims": ["T2#63"],
-      "note": "Oblong, entered from Telchines Street."
+      "note": "Oblong, entered from Telchines Street.",
+      "dig": { "begun": 1969, "sure": "to the year", "grade": "A", "label": "Building Gamma (Sector Gamma)", "t8": 10 }
     },
-    "beta_n": { "label": "Complex Beta (Sector Beta)", "partOf": "beta_w", "group": "Sector Beta", "storeys": 2, "claims": ["T2#61"] },
+    "beta_n": { "label": "Complex Beta (Sector Beta)", "partOf": "beta_w", "group": "Sector Beta", "storeys": 2, "claims": ["T2#61"], "dig": { "begun": 1967, "sure": "to the year", "grade": "A", "label": "Complex Beta (Sector Beta)", "t8": 4 } },
     "beta_w": {
       "label": "Complex Beta (Sector Beta)",
       "group": "Sector Beta",
       "storeys": 2,
       "claims": ["T2#61", "T2#62"],
-      "note": "Ground-floor rooms became semi-basements when Telchines Street was raised; their small windows were blocked."
+      "note": "Ground-floor rooms became semi-basements when Telchines Street was raised; their small windows were blocked.",
+      "dig": { "begun": 1967, "sure": "to the year", "grade": "A", "label": "Complex Beta (Sector Beta)", "t8": 4 }
     },
-    "beta_m": { "label": "Complex Beta (Sector Beta)", "partOf": "beta_w", "group": "Sector Beta", "storeys": 2, "claims": ["T2#61"] },
+    "beta_m": { "label": "Complex Beta (Sector Beta)", "partOf": "beta_w", "group": "Sector Beta", "storeys": 2, "claims": ["T2#61"], "dig": { "begun": 1967, "sure": "to the year", "grade": "A", "label": "Complex Beta (Sector Beta)", "t8": 4 } },
     "beta_e": {
       "label": "Complex Beta, east wing",
       "partOf": "beta_w",
@@ -381,9 +402,10 @@
       "storeys": 2,
       "status": "reconstructed",
       "claims": ["T2b#53"],
-      "note": "The torrent destroyed the whole east wing; filled in by rule."
+      "note": "The torrent destroyed the whole east wing; filled in by rule.",
+      "dig": { "begun": 1967, "sure": "to the year", "grade": "A", "label": "Complex Beta (Sector Beta)", "t8": 4 }
     },
-    "bs": { "label": "unnamed, south of Complex Beta", "storeys": 2, "status": "reconstructed" },
+    "bs": { "label": "unnamed, south of Complex Beta", "storeys": 2, "status": "reconstructed", "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 } },
     "xeste3_w": {
       "label": "Xeste 3, west part",
       "partOf": "xeste3_e",
@@ -391,7 +413,8 @@
       "storeys": 3,
       "publishedPlotSquareMetres": 283,
       "claims": ["T2#19", "T2#20"],
-      "note": "Ordinary rubble walls and auxiliary rooms."
+      "note": "Ordinary rubble walls and auxiliary rooms.",
+      "dig": { "begun": 1974, "sure": "to the year", "grade": "A", "label": "Xeste 3, west part", "t8": 22 }
     },
     "xeste3_e": {
       "label": "Xeste 3, east part",
@@ -401,11 +424,12 @@
       "bigWindows": true,
       "claims": ["T2#19", "T2#20", "T2#22"],
       "features": [{ "type": "door", "nearPx": [632, 2760] }, { "type": "benches", "nearPx": [640, 2800] }],
-      "note": "A front of large dressed ignimbrite blocks with large windows; the entrance in the east wing, with stone benches outside it. Where the dressed front ends and the rubble begins is read from the plan (liberty A-L10)."
+      "note": "A front of large dressed ignimbrite blocks with large windows; the entrance in the east wing, with stone benches outside it. Where the dressed front ends and the rubble begins is read from the plan (liberty A-L10).",
+      "dig": { "begun": 1969, "sure": "to the year", "grade": "B", "label": "Xeste 3, east part", "t8": 11 }
     },
-    "se_b1": { "label": "unnamed, north of Xeste 4", "storeys": 2 },
-    "se_b2": { "label": "unnamed, north of Xeste 4", "storeys": 2 },
-    "se_a": { "label": "unnamed, north-west of Xeste 4", "storeys": 2 },
+    "se_b1": { "label": "unnamed, north of Xeste 4", "storeys": 2, "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 } },
+    "se_b2": { "label": "unnamed, north of Xeste 4", "storeys": 2, "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 } },
+    "se_a": { "label": "unnamed, north-west of Xeste 4", "storeys": 2, "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 } },
     "xeste4_w": {
       "label": "Xeste 4",
       "group": "Xeste 4",
@@ -414,46 +438,52 @@
       "publishedPlotSquareMetres": 367,
       "claims": ["T2#24", "T2#25", "T2#110", "T2b#38", "T2b#51"],
       "features": [{ "type": "door", "nearPx": [1330, 2985] }],
-      "note": "Over 30 m long from north-west to south-east, in courses of whitish dressed tuff, entered from Curetes Street. Three storeys are built; \"probably more\" in the east wing is grade B and is not shown."
+      "note": "Over 30 m long from north-west to south-east, in courses of whitish dressed tuff, entered from Curetes Street. Three storeys are built; \"probably more\" in the east wing is grade B and is not shown.",
+      "dig": { "begun": 1972, "sure": "to the year", "grade": "A", "label": "Xeste 4", "t8": 21 }
     },
-    "xeste4_e": { "label": "Xeste 4", "group": "Xeste 4", "storeys": 3, "stone": "tuff", "partOf": "xeste4_w" },
+    "xeste4_e": { "label": "Xeste 4", "group": "Xeste 4", "storeys": 3, "stone": "tuff", "partOf": "xeste4_w", "dig": { "begun": 1972, "sure": "to the year", "grade": "A", "label": "Xeste 4", "t8": 21 } },
     "south": {
       "label": "\"South Building\" (the plan's label)",
       "storeys": 2,
       "status": "reconstructed",
       "claims": ["T2b#50", "T2b#38"],
       "grade": "C",
-      "note": "Probably of the last town, not excavated: built as an ordinary house (work order)."
+      "note": "Probably of the last town, not excavated: built as an ordinary house (work order).",
+      "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "\"South Building\" (the plan's label)", "t8": 26 }
     },
-    "swx_w": { "label": "unnamed, south of Curetes Street", "storeys": 2, "claims": ["T2b#38"] },
+    "swx_w": { "label": "unnamed, south of Curetes Street", "storeys": 2, "claims": ["T2b#38"], "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 } },
     "swx_e": {
       "label": "unnamed, south of Curetes Street",
       "storeys": 2,
       "claims": ["T2b#38"],
-      "note": "Two unexcavated buildings on the street's south side form terraces in front of Xeste 4."
+      "note": "Two unexcavated buildings on the street's south side form terraces in front of Xeste 4.",
+      "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 }
     }
   },
   "open": {
     "about": "Streets and squares of the excavated part (modern labels: T2#7) and the things that stand in them. Positions are read from the plan; no width or gradient is published (T2b#35, grade C).",
     "squares": [
-      { "label": "Triangle Square", "atPx": [900, 1640], "acrossMetres": [8, 12], "claims": ["T2#7", "T2b#35"] },
+      { "label": "Triangle Square", "atPx": [900, 1640], "acrossMetres": [8, 12], "claims": ["T2#7", "T2b#35"], "dig": { "begun": 1971, "sure": "to the year", "grade": "A", "label": "Triangle Square", "t8": 17 } },
       {
         "label": "Cenotaph Square",
         "atPx": [1410, 1440],
         "claims": ["T2#7", "T2b#46"],
-        "note": "The cairn the square is named after holds objects a thousand years older; the open space is kept and no monument is built. The strip the plan calls \"Terrace 3\" is unexplained and is left open ground."
+        "note": "The cairn the square is named after holds objects a thousand years older; the open space is kept and no monument is built. The strip the plan calls \"Terrace 3\" is unexplained and is left open ground.",
+        "dig": { "begun": 1967, "sure": "to the year", "grade": "B (1967); A (1969 pyre)", "label": "Cenotaph Square", "t8": 2 }
       },
       {
         "label": "Double Horns Square",
         "atPx": [1590, 1780],
         "claims": ["T2#7", "T2b#41", "T2b#47"],
-        "note": "Terraced; the plan's \"Terrace 1\" and \"Terrace 2\". The large public square before Xeste 2's stepped north front."
+        "note": "Terraced; the plan's \"Terrace 1\" and \"Terrace 2\". The large public square before Xeste 2's stepped north front.",
+        "dig": { "begun": 1971, "sure": "to the year", "grade": "A", "label": "Double Horns Square (and its two terraces)", "t8": 18 }
       },
       {
         "label": "Millhouse Square",
         "atPx": [1150, 2118],
         "claims": ["T2#7", "T2#55"],
-        "note": "In front of Delta 15. Its place is read from the plan's open ground south of Complex Delta (liberty A-L10)."
+        "note": "In front of Delta 15. Its place is read from the plan's open ground south of Complex Delta (liberty A-L10).",
+        "dig": { "begun": 1969, "sure": "to the year", "grade": "B", "label": "Millhouse Square", "t8": 9 }
       }
     ],
     "streets": [
@@ -461,44 +491,51 @@
         "label": "Telchines Street",
         "alongPx": [[900, 1800], [880, 2000], [800, 2200], [776, 2400], [800, 2600]],
         "widthMetres": [1.2, 2.2],
-        "claims": ["T2#7", "T2b#25", "T2b#35"]
+        "claims": ["T2#7", "T2b#25", "T2b#35"],
+        "dig": { "begun": 1969, "sure": "to the year", "grade": "A", "label": "Telchines Street", "t8": 8 }
       },
       {
         "label": "Dactyls Street",
         "alongPx": [[1440, 520], [1420, 780], [1395, 1040], [1330, 1300]],
         "claims": ["T2#7", "T2#13", "T2b#53"],
-        "note": "A sewer runs under it."
+        "note": "A sewer runs under it.",
+        "dig": { "begun": 1971, "sure": "to the year", "grade": "B", "label": "Dactyls Street", "t8": 19 }
       },
       {
         "label": "Curetes Street",
         "alongPx": [[1230, 2900], [1420, 3040], [1640, 3190]],
         "claims": ["T2#7", "T2#25", "T2b#38"],
-        "note": "Steep, and a cul-de-sac before Xeste 4."
+        "note": "Steep, and a cul-de-sac before Xeste 4.",
+        "dig": { "begun": 1995, "sure": "to the year", "grade": "A", "label": "Curetes Street", "t8": 24 }
       },
       {
         "label": "cobbled side street",
         "alongPx": [[1450, 478], [1760, 484]],
         "claims": ["T2#60"],
-        "note": "The Pithoi Storeroom is entered from it."
+        "note": "The Pithoi Storeroom is entered from it.",
+        "dig": { "begun": 1968, "sure": "to the year", "grade": "C", "label": "cobbled side street", "t8": 7 }
       }
     ],
     "terraces": [
       {
         "label": "Double Horns Square, upper terrace (the plan's \"Terrace 2\")",
         "outlinePx": [[1500, 1648], [1684, 1648], [1684, 1790], [1500, 1790]],
-        "claims": ["T2b#47"]
+        "claims": ["T2b#47"],
+        "dig": { "begun": 1971, "sure": "to the year", "grade": "A", "label": "Double Horns Square (and its two terraces)", "t8": 18 }
       },
       {
         "label": "Double Horns Square, lower terrace (the plan's \"Terrace 1\")",
         "outlinePx": [[1500, 1794], [1684, 1794], [1684, 1908], [1500, 1908]],
-        "claims": ["T2b#47"]
+        "claims": ["T2b#47"],
+        "dig": { "begun": 1971, "sure": "to the year", "grade": "A", "label": "Double Horns Square (and its two terraces)", "t8": 18 }
       }
     ],
     "pithos": {
       "atPx": [1392, 1470],
       "heightMetres": 1.3,
       "claims": ["T2#53"],
-      "note": "A monolithic andesite pithos stood in Cenotaph Square before the Delta North front; where exactly is not published (liberty A-L10)."
+      "note": "A monolithic andesite pithos stood in Cenotaph Square before the Delta North front; where exactly is not published (liberty A-L10).",
+      "dig": { "t8": null, "takes": "Cenotaph Square", "liberty": "L-L7" }
     },
     "notBuilt": "The visitor path, both border lines and the \"Tunnels\" are modern (T2b#54). No town wall: none is reported (T2b#70). No harbour, quay or ship (D19; T1c#16, T1c#17, T1c#34). No palace: none has been found (T2#18, T2#64)."
   },
@@ -545,14 +582,25 @@
     "wave": {
       "about": "Each building's turn in the wave is a number from 0 (first) to 1 (last) that build.mjs writes into the page's data, one byte a building. The page draws what it is given: changing the order is a change to this rule or to the data, not to the page.",
       "rule": "distance",
-      "ruleNote": "By distance from the excavated centre (the centre of the excavated buildings' ground, weighted by area), the same for every part of one building. LIBERTY (L-L2 in docs/layers/README.md): it is a way of showing. It is not the order in which the site was dug, and not a claim about how the town was built. D44 asks for the order of the excavation once research lane T8 has been checked.",
+      "ruleNote": "By distance from the excavated centre (the centre of the excavated buildings' ground, weighted by area), the same for every part of one building. Since work order 009 this rule gives the turns of what is reconstructed (the Inferred layer) and of the land only. LIBERTY (L-L2 in docs/layers/README.md): it is a way of showing, and not a claim about how the town was built. What was found takes its turn from the dig's year instead (\"dig\" below; L-L9).",
       "townShare": 0.8,
       "townShareNote": "The furthest building has this turn. The land beyond the town takes the rest of the wave, the colour reaching the far end of the island as the wave ends.",
       "landScaleMetres": 2500,
       "landScaleNote": "How fast the turn of the land beyond the town approaches 1 with distance."
     },
+    "dig": {
+      "about": "Work order 009 (D44, D49): in the Found layer the excavated town can be shown as it stood in a year of the excavation. The steps are the years the records above give (in order), then one step for the places that have no year, then today, when everything that was dug is shown. A place appears whole in the year its excavation was begun (liberty L-L5). Found buildings with no year come in the step after the last year, named \"Not dated\" (L-L6); no place is given a neighbour's year. Each step is the same length, whatever the years between; within a year, the places dated to the day come in that order, each in its own share of the step, and the places dated only to the year come in together across the whole step (L-L8). When the layer goes from Found to Inferred, the colours of what was found arrive by the same steps (L-L9). The paving and street shade of the Found layer come with the nearest found building (L-L10). build.mjs writes each found thing's place in the steps into the page's data.",
+      "playSeconds": 8,
+      "playSecondsNote": "How long a play of the dig takes, from before the first year to the step of what has no year. A choice of Chad's (O33): 3 (the wave's time across the town, D56), or about 8, a second for each dated year (the leaning; built).",
+      "plays": "first",
+      "playsNote": "When the dig plays. A choice of Chad's (O33): \"every\" time Found is chosen; the \"first\" time Found is chosen in a visit, and after that only by the control (the leaning; built); or only by the \"control\".",
+      "holdSeconds": 1.5,
+      "holdNote": "At the end of a play the step of what has no year is held this long before the page returns to today, so that its caption can be read.",
+      "downSeconds": 0.6,
+      "downNote": "A play starts by taking the found town away, quickly, to before the first year."
+    },
     "years": {
-      "about": "Every building stands for the whole span: nothing in the town is dated yet (D34, D37). The page's table has a first and a last year for each building, and no building's row differs from the span."
+      "about": "Two kinds of year, kept apart (D33). The world's year: every building still stands for the whole span, so nothing in the town is dated in the world's own time (D34, D37), and the page's table gives every building a first year of 9999 and a last of 0 (BCE). The dig's year (D44, D49; work order 009): the year in which the excavation of each place was begun, as the check of research lane T8 gives it (docs/research/verification/T8.md, section 2), in the \"dig\" record of each mass, street, square and terrace, and of the pithos. \"begun\" is the year (a pair for a range, null where T8 has none); \"day\", \"sure\", \"grade\" and \"label\" are T8's cells; \"t8\" is the row of that table (1 to 27). The pithos has no row: it takes the year of the square it stands in (liberty L-L7). tools/town/dig-check.mjs compares every record with the table."
     }
   }
 }

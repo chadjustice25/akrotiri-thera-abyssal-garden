@@ -244,7 +244,10 @@ struct WV { w: array<vec4f, ${NWAVE * 2}> };
 @group(0) @binding(13) var tTs: texture_depth_2d;
 @group(0) @binding(14) var tT: texture_2d<f32>;
 @group(0) @binding(15) var tT2: texture_2d<f32>;
-struct TB { r: array<vec4f, 512> };
+// The town's table: a row a building (r), then the dig (work order 009): dg.x is the step of the excavation shown (0 before
+// the first year ... the last step is today, when all that was dug is shown), and dw holds each building's window in those
+// steps, two buildings to a row. The dig's place lives here, not in G, because G is full (docs/layers/README.md, §3b).
+struct TB { r: array<vec4f, 512>, dg: vec4f, dw: array<vec4f, 256> };
 @group(0) @binding(16) var<uniform> tb: TB;
 const MIP0 = ${log2(DOM / TS)};
 const LK = ${LK};
@@ -257,6 +260,10 @@ fn visL(lt: vec2f) -> f32 { return clamp((g.ly.x - lt.x + 1.) * (1. + g.ly.w) - 
 fn visY(y: vec2f) -> f32 { return clamp((y.x - g.ly.y) / 3. + 1., 0., 1.) * clamp((g.ly.y - y.y) / 3. + 1., 0., 1.); }
 fn visD(d: vec2f) -> f32 { let h = fract((d.y - d.x) / 365.) * 182.5; let q = abs(fract((g.ly.z - d.x - h) / 365. + .5) - .5) * 365.; return clamp((h - q) / 8. + 1., 0., 1.); }
 fn vis(lt: vec2f, years: vec2f, days: vec2f) -> f32 { return visL(lt) * visY(years) * visD(days); }
+// the dig: how far a found thing whose window in the dig's steps is w is shown at the step shown now (a window of 0, 0 is
+// none, and the thing is not held back). The same dither shows it in between (D41).
+fn visW(w: vec2f) -> f32 { return select(1., clamp((tb.dg.x - w.x) / max(w.y - w.x, .001), 0., 1.), w.y > 0.); }
+fn visG(i: u32) -> f32 { let q = tb.dw[i >> 1u]; return visW(select(q.xy, q.zw, (i & 1u) == 1u)); }
 // the turn of a place on the land: by its distance from the excavated centre (a liberty: a way of showing). The town has
 // the first share of the wave; the land beyond it takes the rest
 fn turn(p: vec2f) -> f32 { let d = distance(p, vec2f(${TOWNR.wave[0]}, ${TOWNR.wave[1]})) / ${TOWNR.wave[2]}.; return select(${TOWNR.wave[3]} * d, 1. - ${+(1 - TOWNR.wave[3]).toFixed(4)} * exp((1. - d) * ${TOWNR.wave[2] / TOWNR.wave[4]}), d > 1.); }
@@ -613,9 +620,11 @@ fn tri(p: vec3f, n: vec3f, s: f32) -> TP {
   let tu = tnuv(i.wp.xz); var mark = 0.; var pv = 0.;
   if (all(abs(tu - .5) < vec2f(.5)) && y > .5) {
     // (a street's paving and shade belong to its houses: where only what was found is shown, only its streets are, and
-    // the rest arrive with their houses, by the turn the plan gives each place)
+    // the rest arrive with their houses, by the turn the plan gives each place. In the Found layer the paving also waits
+    // for the step of the dig of the nearest found building, t2.a x 255 / 16: L-L10)
     let tw = textureSampleLevel(tT, sC, tu, 0.); let t2 = textureSampleLevel(tT2, sC, tu, 0.); let sp = hue(t2.b);
-    let den = mix(textureSampleLevel(tT2, sC, tu, 4.).r, textureSampleLevel(tT, sC, tu, 4.).r, sp);
+    let dk = t2.a * 15.9375; let dgp = select(1., clamp(tb.dg.x - dk + 1., 0., 1.), dk > .5);
+    let den = mix(textureSampleLevel(tT2, sC, tu, 4.).r * dgp, textureSampleLevel(tT, sC, tu, 4.).r, sp);
     pv = ss(.07, .24, den);
     alb = mix(alb, flags(i.wp.xz, dist * g.right.w * 2. * g.res.z) * (.8 + .4 * B.h), pv);
     // little sky reaches the foot of a wall, or the floor of a narrow street
@@ -653,9 +662,10 @@ fn tri(p: vec3f, n: vec3f, s: f32) -> TP {
 const W_TOWN = S_B + /*wgsl*/`
 struct TI { @location(0) p: vec3f, @location(1) uv: vec2f, @location(2) n: vec4f, @location(3) m: vec4u, @location(4) li: vec2u };
 struct TO { @builtin(position) cp: vec4f, @location(0) wp: vec3f, @location(1) uv: vec2f, @location(2) n: vec3f, @location(3) @interpolate(flat) m: vec4u, @location(4) @interpolate(flat) lh: vec2f, @location(5) zen: vec3f, @location(6) @interpolate(flat) fd: vec2f };
-// The building's row of the table (tb): its layer, its turn in the wave, the first and the last year it stands for. Returns
-// how far it is shown, and how far its colours have come (what was found stands plain in the Found layer).
-fn shown(i: TI) -> vec2f { let t = tb.r[i.li.y]; return vec2f(vis(t.xy, t.zw, vec2f(0., 364.99)), select(hue(t.y), 1., t.x >= 1.)); }
+// The building's row of the table (tb): its layer, its turn in the wave, the first and the last year it stands for, and its
+// window in the steps of the dig. Returns how far it is shown, and how far its colours have come (what was found stands
+// plain in the Found layer).
+fn shown(i: TI) -> vec2f { let t = tb.r[i.li.y]; return vec2f(vis(t.xy, t.zw, vec2f(0., 364.99)) * visG(i.li.y), select(hue(t.y), 1., t.x >= 1.)); }
 @vertex fn vs(i: TI) -> TO {
   var o: TO; let dq = i.p.xz - g.cam.xz;
   o.wp = i.p; o.uv = i.uv; o.n = i.n.xyz; o.m = i.m; o.lh = vec2f(f32(i.li.x) / 2048., i.n.w * 31.75); o.zen = skyL(vec3f(0., 1., 0.)); o.fd = shown(i);

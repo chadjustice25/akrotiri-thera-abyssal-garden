@@ -61,7 +61,8 @@ cd source && npm run build     # then rebuild index.html (also: npm run town)
 - `traced.json` is committed, so the town can be rebuilt without the plan. The plan itself is never committed.
 - The town depends on the terrain: `build.mjs` reads the ground from `source/src/terrain-data.js`. Rebuild the town after any change to the terrain.
 - `tools/town/shot.mjs` drives `dev.html` in headless Chrome: development pictures, and the scripted moves that test walking (§8). It is not a check.
-- `tools/town/layers.mjs` measures the layers with it: each layer at rest and each change of layer, on High, Medium and Low (`docs/layers/README.md`). It is not a check either.
+- `tools/town/layers.mjs` measures the layers with it: each layer at rest and each change of layer and (since work order 009) each play of the dig, on High, Medium and Low (`docs/layers/README.md`). It is not a check either
+- `tools/town/dig-check.mjs` checks the years of the excavation in `town.json` against research lane T8's table (§7c). It is a check: exit 0 PASS, 1 FAIL.
 
 **What is automatic and what is by hand.**
 - *Automatic:* `trace.mjs` finds the plan's yellow wall shapes (the exact colour 245, 211, 103, with its black outline; the legend's own yellow box is left out), separates the thick strokes (building walls) from the thin double lines (terrace edges and drains), turns them into outlines, and derives the edge of the excavated walls (§3).
@@ -239,6 +240,33 @@ One more thing moved, from Part A of the same order: the terrain was repacked, s
 ## 7b. What work order 007 changed under the town (2026-12-03)
 
 Nothing in the town. Work order 007 redrew Pre-Kameni and the ring's shore on the bay, 6 km to the north (`docs/terrain/README.md`, E4, E5, E7). The model of the ground is the same at the Akrotiri terrace to the last digit. The terrain was repacked, so the stored ground there differs by rounding: 340 of the terrace's 679 cells, by 0.23 m rms and 1.25 m at most. `node tools/town/build.mjs` was run again on the new terrain and **wrote `source/src/town-data.js` byte for byte the same** (11,210 bytes, sha256 `da331cfa…`). In `docs/town/build-report.json` the ground under 33 masses is reported 0.1 or 0.2 m higher or lower, and the ground under Xeste 3 as 23.2 m (23.4 before; sourced: 23.1). The houses are built on the stored ground when the page loads, so each stands that much higher or lower than before.
+
+## 7c. What work order 009 changed: the years of the excavation (2026-12-08)
+
+The town's plan, its rules and its look at rest are as they were. What changed is data about the excavation, and the page's use of it (`docs/layers/README.md` §10).
+
+**Part A: a record a place.** Every one of the 43 masses that have a label of T8's, the 8 streets and squares and the 2 terraces carries a `dig` record in `town.json`, written from T8 §2 (`docs/research/claude/T8_Claude.md`, checked in `docs/research/verification/T8.md`): the year the excavation of the place was begun (`begun`: a year, a range of two years, or `null`), the day where T8 gives one, how sure (`sure`: "to the day", "to the year", "range", "unknown"), T8's grade, T8's label, and the row of T8's table (`t8`). The pithos has no row of T8's; its record says it takes Cenotaph Square's year (liberty L-L7 of the layers record). The 420 masses built by rule have no record and no label of T8's: they are reconstructed and never drawn in Found. `layers.years.about` says how this year differs from the world's year (D33).
+
+**The check.** `node tools/town/dig-check.mjs` reads T8 §2's table by itself, row by row (its heading is checked, so a changed table stops it), and requires every record in `town.json` to agree with its row in year, day, sureness, grade and label, every row to have its places, and no record to name a row that is not there. It prints the table and which places are Found and which Inferred. On 2026-12-08: **PASS, 27 rows, for 43 masses, 8 streets and squares and 2 terraces**. Made to fail by hand (a wrong grade; a renamed key), it failed.
+
+**Part B: the steps in the page's data.** `build.mjs` turns the records into the dig's steps, 1 to 8 for the years the records give, 9 for what has no year (null, or a range), 10 for today, and gives each found mass, terrace and the pithos a window on them: two bytes after its turn (the data's format is 3; 932 bytes). A found thing's turn in the wave is now its step (L-L9). The page is also given `TOWND`: the years, a play's settings from `layers.dig`, and the caption's 28 entries. The build report has a `dig` section with the table below.
+
+| step | year | drawn in Found from this step | named, not drawn in Found | streets and squares begun | colour turn |
+|--:|---|---|---|---|--:|
+| 1 | 1967 | Complex Delta: the North house (25 May, the step's first half) and its parts `delta_n1`, `delta_n2`, `delta_c`; Sector Alpha (27 May, the second half); Complex Beta (`beta_n`, `beta_w`, `beta_m`); Xeste 2; the pithos (L-L7) | `beta_e` | Cenotaph Square | 0 |
+| 2 | 1968 | nothing | "Porter's Lodge" (`eta`) | cobbled side street | 0.1 |
+| 3 | 1969 | Building Gamma (`gamma_n`, `gamma_s`); Xeste 3, east part | | Millhouse Square, Telchines Street | 0.2 |
+| 4 | 1970 | the West House; Complex Delta, West and East houses | `delta_e_n` | | 0.3 |
+| 5 | 1971 | the House of the Ladies; Complex Delta, South house and Delta 16; Double Horns Square's two terraces | the "Pylon" (`porch`) | Triangle Square, Double Horns Square, Dactyls Street | 0.4 |
+| 6 | 1972 | Xeste 4 (`xeste4_w`, `xeste4_e`) | | | 0.5 |
+| 7 | 1974 | Xeste 3, west part | | | 0.6 |
+| 8 | 1995 | nothing | | Curetes Street | 0.7 |
+| 9 | not dated | seven unnamed masses (`w1`, `w2`, `se_a`, `se_b1`, `se_b2`, `swx_w`, `swx_e`) | "Xeste 5" (1967–1974, a range), the House of the Anchor, the "South Building", nine unnamed masses | | 0.8 |
+| 10 | today | everything that was dug | | | |
+
+**The data**: 12,142 bytes (11,210 before), sha256 `3845b0e3…`, 15.8 kB as text in the page with `TOWND`. Run twice, `build.mjs` wrote the same `town-data.js` (sha256 `5ae34efa…`).
+
+**Part D was stopped** (the paving of each street and square by its own year): `open.streets` and `open.squares` do not say where each lies well enough. The reason and what would be needed are in `docs/layers/README.md` §10.
 
 ## 8. Walking, and how it was tested
 

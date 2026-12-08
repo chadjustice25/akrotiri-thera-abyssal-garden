@@ -129,6 +129,11 @@ button:active { transform: translateY(.1em); filter: brightness(.9); }
 #r :disabled { pointer-events: none; }
 #r small { font-size: .68em; letter-spacing: .08em; }
 #e { display: none; }
+/* the dig (work order 009): Play, a button for each year of the excavation, what has no year, today */
+#dg { display: flex; align-items: center; }
+#dg span { flex: 0 0 7.7em; }
+#dg i { flex: 1; display: flex; flex-wrap: wrap; font-style: normal; }
+#dg button { flex: 1 1 auto; margin: 0 0 -1px -1px; }
 
 /* the keys, each kept beside its label */
 #k { padding-top: .8em; border-top: 1px solid var(--ln); font: 400 .8em/1.3 var(--d); }
@@ -161,6 +166,17 @@ summary { padding-top: .2em; cursor: pointer; }
 /* (beside the opening panel the stats line moves to the far corner, on a dark ground, so that it can be read) */
 .m #i { left: auto; right: 1em; padding: .2em .7em; background: #1b1a17cc; }
 #i:empty { display: none; }
+/* the dig's caption: what was begun in the year shown, over the world at the bottom right, clear of the stats line and the
+   menu button; only in the world, and only while a year of the excavation is chosen */
+#dc {
+  position: absolute; right: 1em; bottom: 1em; box-sizing: border-box; max-width: min(32em, 46%); max-height: calc(100% - 5em); overflow: hidden;
+  padding: .55em .85em .65em; border-left: 3px solid #c4932b; background: #1b1a17d9; color: #ecebe5;
+  font: 400 .78em/1.35 system-ui, sans-serif; pointer-events: none;
+}
+#dc b { display: block; margin-bottom: .25em; font-size: 1.2em; letter-spacing: .04em; }
+#dc p { margin: .12em 0 0; }
+#dc small { font-size: .9em; opacity: .78; }
+body:not(.g) #dc { display: none; }
 </style>
 </head>
 <body class=l>
@@ -171,7 +187,7 @@ summary { padding-top: .2em; cursor: pointer; }
     <h1>Thera</h1>
     <p id=u><b>1628 BCE</b>The island and its town at Akrotiri, before the eruption</p>
     <p id=in>Walk the streets of a Bronze Age town before the eruption that buried it. Everything here is either tied to published evidence and graded, or listed as a guess.</p>
-    <p id=pe>Centred on 1628 BCE, on the high (radiocarbon) chronology. The hour and the season can be moved now. The years on either side, through the eruption, are to come.</p>
+    <p id=pe>Centred on 1628 BCE, on the high (radiocarbon) chronology. The hour and the season can be moved now, and the Found layer can be stepped through the years of the excavation. The years on either side of 1628 BCE, through the eruption, are to come.</p>
     <div id=a>
       <div id=l><div id=p><i id=b></i></div><p id=s>Opening…</p><p id=w hidden>Use Google Chrome for optimal experience</p></div>
       <div id=g>
@@ -180,6 +196,7 @@ summary { padding-top: .2em; cursor: pointer; }
         <p id=h>Hold to move forward · slide to steer · second finger to go faster · fly down onto the ground to walk · look well up to take off</p>
         <p id=r><span>Layer</span><button>Found</button><em>Only what was dug up, where it was found</em><button>Inferred</button><em>Adds what the evidence points to</em><button disabled>Imagined<small>to come</small></button><em>Adds what brings the place to life</em></p>
         <p id=e></p>
+        <p id=dg><span>Excavation</span><i><button>Play</button></i></p>
         <p id=q><span>Detail</span><button>Low</button><button>Medium</button><button>High</button></p>
         <p id=t><span>Time</span><button>Dawn</button><button>Noon</button><button>Afternoon</button><button>Golden</button><button>Dusk</button><button>Night</button></p>
         <p id=n><span>Date</span><input id=f type=range max=364 aria-label="Day of the year"><b id=z></b><i><button>Spring equinox</button><button>Summer solstice</button><button>Autumn equinox</button><button>Winter solstice</button></i></p>
@@ -194,6 +211,8 @@ summary { padding-top: .2em; cursor: pointer; }
           <u><i><b>T</b></i>Time of day</u>
           <u><i><b>[</b><b>]</b></i>Date</u>
           <u><i><b>K</b></i>Layer</u>
+          <u><i><b>,</b><b>.</b></i>Year of the excavation</u>
+          <u><i><b>R</b></i>Play the excavation</u>
           <u><i><b>L</b></i>Excavated edge</u>
           <u><i><b>M</b></i>Mute</u>
           <u><i><b>H</b></i>Stats</u>
@@ -203,13 +222,14 @@ summary { padding-top: .2em; cursor: pointer; }
     </div>
     <details>
       <summary>About, sources and licences</summary>
-      <p id=x>Thera (Santorini) is the island's later name and Akrotiri a modern village's: the Bronze Age names of the island and of the town are not known, and every building, street and square is called by a modern excavation label. The three layers: Found shows only what was dug up, where it was found, with the land and those buildings whole and in one plain tone, because no colour is sourced and the height each wall survives to is not published; Inferred adds what the evidence points to, and Imagined, which will add what brings the place to life, holds nothing yet. A change of layer spreads outward from the excavated centre as a way of showing: it is not the order in which the site was dug. The date is a seasonal one: a day counted from the spring equinox and named as today's calendar names that time of year, not a date in any calendar of the time; the sun, the ground and the plants follow it. The town: its centre follows the excavated plan. Everything beyond the edge of the excavated walls (key L, or the switch above) is reconstruction by rule, to about 10 ha in all, and no colour of any wall, roof or paving is sourced. The town is shown from outside and empty: people, animals and interiors are still to come, and no harbour is built, because none has been found. The plants are modern stand-ins for what was found here as seeds, wood and charcoal: every size, colour and month is a living plant's in today's climate, and where each grows, like where the fields lie, is a rule, not a record. Liberties taken: colours are chosen by eye; the ground's yearly greening follows Crete's, set two weeks earlier for a drier island; three wheats are drawn as one plant, vines as low free-standing bushes, and flowers as flecks of colour; a deciduous oak whose kind is not known is drawn as one of today's; and a walker passes through plants. Excavated walls of Akrotiri digitised, rescaled, georeferenced and reinterpreted from "Akrotiri in the Bronze Age, about 1600 B.C." (File:Map Akrotiri 1600 BC-en.png) by Maximilian Dörrbecker, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Map_Akrotiri_1600_BC-en.png, licensed CC BY-SA 2.5 (https://creativecommons.org/licenses/by-sa/2.5/). Dörrbecker drew it from a Thera Foundation web map (2005) and other sources. This derived data is licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). The plan is placed on the centre of the modern shelter over the site, measured from OpenStreetMap (way 299988161), © OpenStreetMap contributors, Open Database License (https://www.openstreetmap.org/copyright). The town's outlines are under CC BY-SA 4.0, not the engine's MIT licence. The land and sea floor are a model of the past, not a survey: present-day data, changed to undo the eruption. Land: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. Sea floor: EMODnet Digital Bathymetry (DTM 2024). This data product was created by EMODnet ( https://emodnet.ec.europa.eu/en/ ), and is owned by the EU and licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) license. Licence: https://creativecommons.org/licenses/by/4.0/ · changed here · not for navigation. This data is not under the engine's MIT licence. Engine: Abyssal Garden by Noniv (MIT).</p>
+      <p id=x>Thera (Santorini) is the island's later name and Akrotiri a modern village's: the Bronze Age names of the island and of the town are not known, and every building, street and square is called by a modern excavation label. The three layers: Found shows only what was dug up, where it was found, with the land and those buildings whole and in one plain tone, because no colour is sourced and the height each wall survives to is not published; Inferred adds what the evidence points to, and Imagined, which will add what brings the place to life, holds nothing yet. In the Found layer the town can also be stepped through the years of its excavation (the Excavation row above, or the , . and R keys): each place appears whole from the year its excavation was begun, where "begun" means the first trench, shaft, tunnel or clearing that touched the place. The years are those of the excavators' yearly reports, as checked by an AI agent for this project; places with no known year come last, as "Not dated", each year takes an equal step whatever the time between, and a street's paving comes with the houses beside it. A change of layer spreads outward from the excavated centre, for what is inferred and for the land, as a way of showing; what was found takes its colours in the order of the excavation. The date is a seasonal one: a day counted from the spring equinox and named as today's calendar names that time of year, not a date in any calendar of the time; the sun, the ground and the plants follow it. The town: its centre follows the excavated plan. Everything beyond the edge of the excavated walls (key L, or the switch above) is reconstruction by rule, to about 10 ha in all, and no colour of any wall, roof or paving is sourced. The town is shown from outside and empty: people, animals and interiors are still to come, and no harbour is built, because none has been found. The plants are modern stand-ins for what was found here as seeds, wood and charcoal: every size, colour and month is a living plant's in today's climate, and where each grows, like where the fields lie, is a rule, not a record. Liberties taken: colours are chosen by eye; the ground's yearly greening follows Crete's, set two weeks earlier for a drier island; three wheats are drawn as one plant, vines as low free-standing bushes, and flowers as flecks of colour; a deciduous oak whose kind is not known is drawn as one of today's; and a walker passes through plants. Excavated walls of Akrotiri digitised, rescaled, georeferenced and reinterpreted from "Akrotiri in the Bronze Age, about 1600 B.C." (File:Map Akrotiri 1600 BC-en.png) by Maximilian Dörrbecker, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Map_Akrotiri_1600_BC-en.png, licensed CC BY-SA 2.5 (https://creativecommons.org/licenses/by-sa/2.5/). Dörrbecker drew it from a Thera Foundation web map (2005) and other sources. This derived data is licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). The plan is placed on the centre of the modern shelter over the site, measured from OpenStreetMap (way 299988161), © OpenStreetMap contributors, Open Database License (https://www.openstreetmap.org/copyright). The town's outlines are under CC BY-SA 4.0, not the engine's MIT licence. The land and sea floor are a model of the past, not a survey: present-day data, changed to undo the eruption. Land: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. Sea floor: EMODnet Digital Bathymetry (DTM 2024). This data product was created by EMODnet ( https://emodnet.ec.europa.eu/en/ ), and is owned by the EU and licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) license. Licence: https://creativecommons.org/licenses/by/4.0/ · changed here · not for navigation. This data is not under the engine's MIT licence. Engine: Abyssal Garden by Noniv (MIT).</p>
     </details>
   </div>
   <p id=cp>A reconstruction · 1628 BCE</p>
 </div>
 <button id=o aria-label=Menu>≡</button>
 <pre id=i></pre>
+<div id=dc hidden></div>
 <script>
 /*SCRIPT*/
 </script>
