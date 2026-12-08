@@ -131,8 +131,10 @@ const WK = array<vec3f, 10>(vec3f(1., 2., 1.), vec3f(-2., 1., .9), vec3f(3., 1.,
 // SHOWN BY (docs/layers/README.md): the layer (0 Found, 1 Inferred, 2 Imagined, moving smoothly during a change), the
 // year BCE, the day of the year counted from the spring equinox, and w: how sharply a change of layer spreads as a wave;
 // pt = the plain tone of the land where its colour has no source (w: 1 for the frames of a fade); pb = the plain tone of buildings.
+// a colour from the data, as WGSL
+const v3 = (c) => `vec3f(${c})`;
 const S_G = /*wgsl*/`
-struct G { vp: mat4x4f, sm: mat4x4f, cam: vec4f, right: vec4f, up: vec4f, fwd: vec4f, sun: vec4f, res: vec4f, mis: vec4f, sunc: vec4f, tm: mat4x4f, ly: vec4f, pt: vec4f, pb: vec4f };
+struct G { vp: mat4x4f, sm: mat4x4f, cam: vec4f, right: vec4f, up: vec4f, fwd: vec4f, sun: vec4f, res: vec4f, mis: vec4f, sunc: vec4f, tm: mat4x4f, ly: vec4f, pt: vec4f, pb: vec4f, se: vec4f };
 const TAU = 6.2831853;
 const LOW = ${LV > 1};
 const DOM = ${DOM}.;
@@ -159,14 +161,16 @@ fn n2(p: vec2f) -> f32 { let i = floor(p); let f = fract(p); let u = f * f * (3.
 fn gn(p: vec2f, f: f32) -> f32 { return n2(p * f) * .6 + n2(p * f * 2.7 + 11.3) * .28 + n2(p * f * 7.1 + 5.7) * .12; }
 fn h22(p: vec2f) -> vec2f { var q = fract(p.xyx * vec3f(.1031, .1030, .0973)); q += dot(q, q.yzx + 33.33); return fract((q.xx + q.yz) * q.zy); }
 // stones fitted together (rubble in a wall, flags in a street): x = how far to the nearest joint, in cells; yz = the stone's own two numbers
-fn vor(p: vec2f) -> vec3f {
+fn vorc(p: vec2f, c: ptr<function, vec2f>) -> vec3f {
   let i = floor(p); let f = fract(p); var a = vec2f(0.); var b = vec2f(0.); var da = 9.; var db = 9.; var id = vec2f(0.);
   for (var y = -1; y <= 1; y++) { for (var x = -1; x <= 1; x++) {
     let o = vec2f(f32(x), f32(y)); let hh = h22(i + o); let r = o + hh - f; let d = dot(r, r);
     if (d < da) { db = da; b = a; da = d; a = r; id = hh; } else if (d < db) { db = d; b = r; }
   } }
+  *c = a;
   return vec3f(dot((a + b) * .5, normalize(b - a)), id);
 }
+fn vor(p: vec2f) -> vec3f { var c: vec2f; return vorc(p, &c); }
 // paving of large flagstones (T2#11); its colour is a liberty (A-L2). px = the width of a pixel there, in metres
 fn flags(p: vec2f, px: f32) -> vec3f {
   let v = vor(p * 1.6); let fine = ss(.3, .06, px);
@@ -368,6 +372,55 @@ fn ring(q: vec2i, lv: vec4f, sea: bool) -> vec3f {
 }
 `;
 
+// ---------------------------------------------------------------- the plants' table, and where things grow
+// The same text for the ground's shader, the pass that places the plants and the plants' own shader, so that a plot of
+// barley is one plot in all three. WHERE THINGS GROW IS A RULE, NOT A RECORD (tools/plants/rules.json, "where"; liberties
+// V-L11 and V-L13): eight kinds of ground, each read from the land itself.
+//   pl.hc[k]   the colour of kind k's plants on this day, and how much of the ground they hide seen from far
+//   pl.r[i]    plant i: [0] its level and form, least and greatest height, width to height; [1] the dials of its shape;
+//              [2] its leaf colour today, and how grown or how leafy it is; [3] the colour of its flowers or ears, and
+//              how much it shows; [4], [5] the chance that a cell of each kind of ground holds one
+// hab() gives a: barley, the wheats, pulse, vineyard; b: grove, low scrub, tall scrub with trees, wet ground; t: tilled;
+// f: the way the plot's furrows run.
+const PF = PLANT.fd, f1 = (v) => (Number.isInteger(v) ? v + '.' : '' + v);
+const S_P = /*wgsl*/`
+struct PL { hc: array<vec4f, 8>, r: array<array<vec4f, 6>, ${PLANT.r.length}> };
+@group(0) @binding(17) var<uniform> pl: PL;
+const HL = ${(log2(25) - log2(DOM / TS)).toFixed(2)};
+struct HB { a: vec4f, b: vec4f, t: f32, f: f32 };
+// the height of the ground at p as the ground is drawn there (the land's own mesh is coarser far off)
+fn gy(p: vec2f) -> f32 { return hgt(p, max(log2(max(distance(vec3f(p.x, hgt(p, 3.), p.y), g.cam.xyz), 1.) / LK), 0.) - MIP0); }
+fn stp(p: vec2f) -> f32 { let v = textureSampleLevel(tN, sC, tuv(p), HL).xy * 2. - 1.; return 1. - sqrt(max(1. - dot(v, v), .01)); }
+fn hab(p: vec2f) -> HB {
+  var o: HB; let h = hgt(p, HL); let s = stp(p);
+  let st = mix(${PLANT.bare[0]}, ${PLANT.bare[1]}, ss(${PLANT.bare[2]}., ${PLANT.bare[3]}., h));
+  var open = ss(st + .11, st - .11, s) * (1. - .92 * textureSampleLevel(tG, sC, tuv(p), HL).b) * ss(1.5, 4., h);
+  // (nothing is planted in the town)
+  let tu = tnuv(p); if (all(abs(tu - .5) < vec2f(.5))) { open *= ss(.05, .005, textureSampleLevel(tT, sC, tu, 5.).r); }
+  let T = vec2f(${f1(PF[0])}, ${f1(PF[1])}); let Fi = vec2f(${f1(PF[3])}, ${f1(PF[4])});
+  if (min(distance(p, T) / ${f1(PF[2])}, distance(p, Fi) / ${f1(PF[5])}) < 1.15) {
+    // fields: strips of plough-land, block by block (a block has one direction); a strip is tilled whole or not at
+    // all, by the ground at its own middle. v: the block; l: the place in the block's own frame; id: the strip
+    var c: vec2f; let v = vorc(p / ${f1(PF[8])}, &c); let an = v.y * 3.14; let cs = cos(an); let sn = sin(an); let d = c * -${f1(PF[8])};
+    let l = vec2f(d.x * cs + d.y * sn, d.y * cs - d.x * sn) / vec2f(${f1(PF[10])}, ${f1(PF[11])}); let ow = hs(floor(l.x) * 7.3 + v.z * 31.);
+    let id = floor(vec2f(l.x, l.y + ow)); let fr = (.5 - abs(fract(vec2f(l.x, l.y + ow)) - .5)) * vec2f(${f1(PF[10])}, ${f1(PF[11])});
+    let lc = (id + vec2f(.5, .5 - ow)) * vec2f(${f1(PF[10])}, ${f1(PF[11])}); let q = p - d + vec2f(lc.x * cs - lc.y * sn, lc.x * sn + lc.y * cs);
+    let hh = h22(id + v.yz * 91.); let dF = distance(q, Fi) / ${f1(PF[5])};
+    if (min(distance(q, T) / ${f1(PF[2])}, dF) < 1. - .25 * hh.y && stp(q) < ${PF[6]} && s < ${PF[6] * 2} && hgt(q, HL) < ${f1(PF[7])}) {
+      let u = select(hh.x, ${PLANT.fg} + ${+(1 - PLANT.fg).toFixed(3)} * hh.x, dF < 1.);
+      o.t = open * ss(0., ${f1(PF[9])}, min(min(fr.x, fr.y), v.x * ${f1(PF[8])})) * step(u, ${PLANT.sh[4]}); o.f = an;
+      o.a = (step(vec4f(0., ${PLANT.sh.slice(0, 3)}), vec4f(u)) - step(vec4f(${PLANT.sh.slice(0, 4)}), vec4f(u))) * o.t;
+      o.b.x = step(${PLANT.sh[3]}, u) * o.t;
+    }
+  }
+  let w = open - o.t;
+  o.b.y = w * (.4 + .6 * gn(p, .006));
+  o.b.z = w * ss(${PLANT.wd[1]}, ${PLANT.wd[1] + 0.18}, gn(p + 3000., ${+(1 / PLANT.wd[0]).toFixed(5)}));
+  o.b.w = open * ss(${PLANT.wt[0] * 0.4}, ${PLANT.wt[0] * 1.4}, hgt(p, HL + 3.) - h) * ss(${f1(PLANT.wt[1])}, ${PLANT.wt[1] * 0.5}, h);
+  return o;
+}
+`;
+
 // ---------------------------------------------------------------- one-time bakes of the terrain
 // 1. Height: the 40 m data, smoothly interpolated, plus the detail the data cannot hold: gullies and spurs on slopes,
 //    ledges on cliffs, blocky lava on Pre-Kameni, soft waves of sand under water. The detail has zero mean, stays within
@@ -446,7 +499,7 @@ const W_BAKEG = S_BK + /*wgsl*/`
 `;
 
 // ---------------------------------------------------------------- terrain
-const W_TERR = S_B + /*wgsl*/`
+const W_TERR = S_B + S_P + /*wgsl*/`
 struct VO { @builtin(position) cp: vec4f, @location(0) wp: vec3f, @location(1) zen: vec3f };
 @vertex fn vs(@location(0) q: vec2i, @location(1) lv: vec4f) -> VO {
   let r = ring(q, lv, false); let p = r.xy;
@@ -503,12 +556,37 @@ fn tri(p: vec3f, n: vec3f, s: f32) -> TP {
   rk = mix(rk, mix(vec3f(.21, .23, .20), vec3f(.33, .28, .21), big) * fol, gw.a * (1. - nt.a));
   rk = mix(rk, vec3f(.47, .46, .43) * (.85 + .3 * B.c), gw.a * nt.a);
   rk *= .68 + .62 * hd;
-  // loose ground on gentle slopes; bare, because plants come in a later work order
-  var earth = mix(vec3f(.19, .145, .095), vec3f(.265, .215, .15), big2);
-  earth = mix(earth, vec3f(.24, .12, .075), ss(.52, .7, big) * .6);         // rusty scoria soil
-  earth = mix(earth, vec3f(.095, .088, .085), ss(.56, .74, big3) * .6);     // dark cinder and lava rubble
+  // Loose ground on gentle slopes: thin, sandy and dark over dark lava, red where the older tuff shows through it
+  // (T3b#14a, T3b#44c; the texture is sourced, every colour is a liberty, T-L8 and V-L1)
+  var earth = mix(${v3(PLANT.soil[0])}, ${v3(PLANT.soil[1])}, big2);
+  earth = mix(earth, ${v3(PLANT.soil[2])}, ss(.52, .7, big) * ${PLANT.soilMix[0]});
+  earth = mix(earth, ${v3(PLANT.soil[3])}, ss(.56, .74, big3) * ${PLANT.soilMix[1]});
   earth = mix(earth, rk, .3 * gw.a * nt.a + .25 * gw.r) * (.76 + .48 * B.h);
-  var alb = mix(rk, earth, ss(.42, .2, slope + (C.h - .5) * .1 * fk) * (1. - .92 * gw.b));
+  // steep ground is bare rock, and high ground sooner (T3b#14a, grade B: "bare rock faces or poorly developed soils")
+  let stp = mix(${PLANT.bare[0]}, ${PLANT.bare[1]}, ss(${PLANT.bare[2]}., ${PLANT.bare[3]}., y));
+  let soil = ss(stp + .11, stp - .11, slope + (C.h - .5) * .1 * fk) * (1. - .92 * gw.b);
+  // Grasses and annual herbs, the ground's own year (g.se: how green, how much of the soil they hide, how much is in
+  // flower, how grey the dry ones have gone). The curve is lowland Crete's, leaned drier (T3c_Claude#222-228, grade C; V-L2, V-L3).
+  let tuf = sat((B.h * .5 + C.h * .5 - .5) * 2.6 + .5);
+  // (the cover is never whole: thin soil shows between the tufts, more where the soil is poorer and towards the bare rock)
+  let cov = g.se.y * sat(.2 + .8 * A.h + .6 * big2 - .6 * ss(stp - .22, stp, slope));
+  let hm = mix(cov * .9, sat((cov - tuf) * 3. + .5), fk * .8) * ss(1.5, 5., y);
+  var herb = mix(mix(${v3(PLANT.gc[1])}, ${v3(PLANT.gc[2])}, sat(g.se.w + (big - .5) * .7)), ${v3(PLANT.gc[0])}, ss(0., 1., g.se.x * 1.6 - .6 * big3)) * (.62 + .76 * tuf);
+  // (in flower: the annuals' share only, faint, because the yellow of a Cretan April is a broom that Thera has not got: V-L4)
+  herb = mix(herb, ${v3(PLANT.gc[3])}, g.se.z * ${PLANT.gb} * (.4 + 1.6 * ss(.56, .74, C.h) * fk));
+  earth = mix(earth, herb, hm);
+  // Fields, and the far look of plants: the ground takes the colour of what grows on it, by the same rule the plants are
+  // placed by (hab), so that a hillside does not go bare beyond the reach of single plants (V-L14). Tilled ground is
+  // plain dark soil, in furrows near the eye. All of it belongs to the Inferred layer: hu is how far that has come here.
+  let hu = hue(turn(i.wp.xz));
+  if (hu > 0. && y > 1.) {
+    let hb = hab(i.wp.xz);
+    earth = mix(earth, ${v3(PLANT.til)} * (.75 + .5 * B.h) * (1. - .22 * sin(dot(i.wp.xz, vec2f(cos(hb.f), sin(hb.f))) * 9.) * ss(70., 8., dist)), hb.t);
+    var tn = vec4f(0.);
+    for (var k = 0; k < 4; k++) { tn += vec4f(pl.hc[k].rgb, 1.) * (hb.a[k] * pl.hc[k].a) + vec4f(pl.hc[k + 4].rgb, 1.) * (hb.b[k] * pl.hc[k + 4].a); }
+    earth = mix(earth, tn.rgb / max(tn.a, .001) * (.6 + .8 * tuf), mix(min(tn.a, 1.) * .9, sat((tn.a - tuf) * 3. + .5), fk * .8));
+  }
+  var alb = mix(rk, earth, soil);
   // the shore: dark sand and shingle, wet at the water's edge
   alb = mix(alb, mix(vec3f(.15, .145, .135), rk, gw.b) * (.6 + .8 * C.h), ss(3.4, .9, y + (B.h - .5) * 2.4) * ss(.5, .2, slope));
   let wet = ss(.8, -.1, y);
@@ -523,7 +601,6 @@ fn tri(p: vec3f, n: vec3f, s: f32) -> TP {
   var am = i.zen * (.3 + .7 * (N.y * .5 + .5)) + skyL(normalize(vec3f(N.x, .1, N.z))) * (.5 - .25 * N.y);
   // The layers: every colour above is a liberty, so the Found layer draws the land in one plain tone (D31); light, shadow
   // and haze stay. The colours come with the wave (D41): hu is how far they have come here.
-  let hu = hue(turn(i.wp.xz));
   // sunlight thrown back by the ground around (which has the ground's colour, or the plain tone)
   let bnc = mix(g.pt.rgb, vec3f(.30, .25, .19), hu);
   am += g.sunc.rgb * max(L.y, 0.) * bnc * (.45 - .35 * N.y) * .5;
@@ -868,4 +945,156 @@ fn sat3(x: vec3f) -> vec3f { return clamp(x, vec3f(0.), vec3f(1.)); }
   let n = ign(fc.xy) + ign(fc.xy + 37.) - 1.;
   return vec4f(c + n / 255., 1.);
 }
+`;
+
+// ---------------------------------------------------------------- plants: placed by rule on the GPU, every frame
+// Nothing is stored and JavaScript does no work for any one plant (docs/plants/README.md). The ground round the viewer
+// is cut into cells at four sizes, a size for each size of plant (PLANT.lv), GP x GP cells a level. A cell's own number
+// gives four dice, the same every frame and on every GPU. The first two put a spot in the cell; the spot must be shown by
+// its layer and its turn in the wave (the one visibility function), be on land and in view; the third picks the plant
+// by the chances of the ground there (hab), or none; the fourth is the plant's own number: its height between its least
+// and greatest, and the seed of its shape. What is kept goes into one of five lists by its form and by how large it
+// looks, and the GPU draws each list from the count it kept itself (indirect draws).
+// TRUE SCALE: a plant's height is in metres, and it stands where its spot is on the land (ARCHITECTURE 12).
+const GP = PLANT.gp, PCAP = [1024, 16384, 65536, 32768, 65536], PVERT = [2556, 456, 90, 144, 24], PBASE = PCAP.map((_, i) => PCAP.slice(0, i).reduce((a, b) => a + b, 0));
+const W_PLACE = S_B + S_P + /*wgsl*/`
+struct I { p: vec4f, q: vec4f };   // p: where it stands, and its height; q: its row in the table with its own number as the fraction, how far it is shown, how much sun reaches it
+@group(1) @binding(0) var<storage, read_write> cn: array<atomic<u32>, 28>;
+@group(1) @binding(1) var<storage, read_write> ia: array<I>;
+fn pcg(v: u32) -> u32 { let s = v * 747796405u + 2891336453u; let w = ((s >> ((s >> 28u) + 4u)) ^ s) * 277803737u; return (w >> 22u) ^ w; }
+fn put(l: u32, it: I) {
+  let i = atomicAdd(&cn[l * 4u + 1u], 1u);
+  if (i < array<u32, 5>(${PCAP.map((v) => v + 'u')})[l]) { ia[array<u32, 5>(${PBASE.map((v) => v + 'u')})[l] + i] = it; } else { atomicSub(&cn[l * 4u + 1u], 1u); }
+}
+// (the two nearer lists of crowns are drawn a second time, as shadows on the ground: their counts are copied for that)
+@compute @workgroup_size(1) fn after() { atomicStore(&cn[21], atomicLoad(&cn[1])); atomicStore(&cn[25], atomicLoad(&cn[5])); }
+@compute @workgroup_size(8, 8, 1) fn place(@builtin(global_invocation_id) id: vec3u) {
+  let L = id.z; let c = array<f32, 4>(${PLANT.lv.map(f1)})[L]; let r1 = c * ${GP / 2}.;
+  let o = vec2i(floor(g.cam.xz / (2. * c))) * 2 + vec2i(id.xy) - ${GP / 2};
+  var h = pcg(bitcast<u32>(o.x) + pcg(bitcast<u32>(o.y) + pcg(L + 7u)));
+  let d1 = f32(h >> 8u) / 16777216.; h = pcg(h); let d2 = f32(h >> 8u) / 16777216.; h = pcg(h); let d3 = f32(h >> 8u) / 16777216.; h = pcg(h); let d4 = f32(h >> 8u) / 16777216.;
+  let pz = (vec2f(o) + vec2f(d1, d2)) * c; let dq = pz - g.cam.xz; let dd = length(dq);
+  if (dd > r1) { return; }
+  let v = visL(vec2f(1., turn(pz)));
+  if (v <= 0.) { return; }
+  let y = gy(pz); let p = vec3f(pz.x, y, pz.y);
+  let cp = g.vp * vec4f(p.x, y - dot(dq, dq) / (2. * RE), p.z, 1.); let mg = c * 2. + 1.;
+  if (y < 1.5 || cp.w < -mg || abs(cp.x) > cp.w + mg || abs(cp.y) > cp.w + mg * 2.5) { return; }
+  let hb = hab(pz);
+  var acc = 0.; var k = -1;
+  for (var i = array<i32, 5>(${PLANT.ls})[L]; i < array<i32, 5>(${PLANT.ls})[L + 1u]; i++) { acc += dot(pl.r[i][4], hb.a) + dot(pl.r[i][5], hb.b); if (d3 < acc) { k = i; break; } }
+  if (k < 0) { return; }
+  let R = pl.r[k]; let kd = u32(R[0].x);
+  // (an annual is as tall as it has grown; everything sinks into the ground at the edge of its level's reach)
+  let H = mix(R[0].y, R[0].z, d4) * select(1., R[2].w, kd >= 8u) * (1. - ss(.8, 1., dd / r1));
+  if (H < .03) { return; }
+  var it: I; it.p = vec4f(p, H); it.q = vec4f(f32(k) + d4 * .999, v, shadow(p + vec3f(0., H * .6, 0.)), f32(1u - ((kd >> 2u) & 1u)));
+  let ps = H / max(distance(p, g.cam.xyz), .5);
+  if ((kd & 4u) == 0u) { put(select(select(2u, 1u, ps > .03), 0u, ps > .12), it); } else { put(select(4u, 3u, ps > .05), it); }
+}
+`;
+// Drawing: no vertex buffer. A corner's place comes from its number, the plant from the list. Every plant is one of two
+// forms, each a recipe with a few dials (pl.r[i][1]):
+//   a crown   a trunk and up to seven lumpy lobes of leaf (trees, bushes, cushions): where the crown starts, how many
+//             lobes, how conical, how thick the trunk. A tree that has lost its leaves keeps the lobes as twigs.
+//   a tuft    up to twelve blades from one foot (cereals, reeds, rushes): how far they lean, how many, how far they
+//             droop, and whether each carries a head (an ear, a plume) or one tall stem does.
+// Three sizes of crown and two of tuft, by how large the plant looks. Colour and season come from the table; the flecks
+// of leaf and flower are drawn here. A plant fades with its layer through the same screen of holes as the town (fsF).
+const W_PLANT = S_B + S_P + /*wgsl*/`
+struct I { p: vec4f, q: vec4f };
+@group(1) @binding(0) var<storage, read> inst: array<I>;
+struct VO { @builtin(position) cp: vec4f, @location(0) wp: vec3f, @location(1) n: vec3f, @location(2) c: vec4f, @location(3) @interpolate(flat) f: vec4f, @location(4) u: vec4f, @location(5) zen: vec3f, @location(6) @interpolate(flat) v: vec4f, @location(7) d: vec3f };
+const CN = array<u32, 6>(0u, 1u, 2u, 2u, 1u, 3u);
+const BARK = vec3f(.085, .07, .058);
+fn outp(it: I, l: vec3f, n: vec3f, d: vec3f, c: vec4f, f: vec4f, gr: f32) -> VO {
+  var o: VO; let w = it.p.xyz + l; let dq = w.xz - g.cam.xz;
+  o.wp = w; o.n = n; o.d = d; o.c = c; o.f = f; o.u = vec4f(l, fract(it.q.x)); o.zen = skyL(vec3f(0., 1., 0.)); o.v = vec4f(it.q.yz, it.q.w * clamp(3. / it.p.w, .6, 8.), gr);
+  o.cp = g.vp * vec4f(w.x, w.y - dot(dq, dq) / (2. * RE), w.z, 1.);
+  return o;
+}
+// T corners of trunk, then lobes of A x B faces; ML lobes at most
+fn crown(vi: u32, ii: u32, T: u32, A: u32, B: u32, ML: f32) -> VO {
+  let it = inst[ii]; let R = pl.r[u32(it.q.x)]; let sd = fract(it.q.x); let H = it.p.w;
+  let W = H * R[0].w; let tb = R[1].x * H; let ch = H - tb; let gr = select(R[2].w, 1., R[0].x >= 8.);
+  if (vi < T) {
+    let c = CN[vi % 6u]; let v = f32(c >> 1u); let a = f32(vi / 6u + (c & 1u)) * TAU * 6. / f32(T) + sd * 6.; let d = vec3f(cos(a), 0., sin(a));
+    return outp(it, d * (R[1].w * H * (1. - .5 * v)) + vec3f(0., mix(-.5, tb + ch * .5, v) * step(.001, R[1].w), 0.), d, d, vec4f(BARK, .7), vec4f(0.), 9.);
+  }
+  let lv = vi - T; let per = A * B * 6u; let j = f32(lv / per); let q = (lv % per) / 6u; let c = CN[lv % 6u];
+  let n = min(R[1].y, ML); let iu = (q % A + (c & 1u)) % A; let iv = q / A + (c >> 1u);
+  let th = f32(iu) / f32(A) * TAU; let ph = f32(iv) / f32(B) * 3.14159;
+  let dir = vec3f(sin(ph) * cos(th), cos(ph), sin(ph) * sin(th));
+  let t = (j + .5) / n; let an = j * 2.4 + sd * TAU; let h1 = hs(j * 5.3 + sd * 77.); let cone = R[1].z;
+  // one lobe is the whole crown; more share it out: round a middle one, or stacked up the trunk for a conical tree
+  var ce = vec3f(0., tb + ch * .5, 0.); var ra = vec3f(W * (.5 - .12 * cone), ch * .55, W * (.5 - .12 * cone));
+  if (n > 1.5) {
+    let rr = W * mix(select(.3, .39, j < .5), .42 * (1.15 - t), cone) * (.8 + .4 * h1) * sqrt(R[1].y / n);
+    let ro = W * mix(.27 * step(.5, j), .12 * (1. - t), cone);
+    ce = vec3f(cos(an) * ro, tb + ch * mix(select(.3 + .45 * h1, .55, j < .5), .12 + .8 * t, cone), sin(an) * ro);
+    ra = vec3f(rr, min(rr * mix(.85, 1.1, cone), ch * .5), rr); ce.y = min(ce.y, H - ra.y);
+  }
+  let hv = hs(f32(iu * u32(iv > 0u && iv < B)) * 3.1 + f32(iv) * 17.3 + j * 31.7 + sd * 113.);
+  var l = ce + dir * ra * (.86 + .2 * hv + .14 * sin(th * 3. + j * 2. + sd * 50.) * sin(ph * 2.));
+  l.y = max(l.y, .02);
+  if (j >= n) { l = vec3f(0.); }
+  return outp(it, l, normalize(dir + normalize(l - vec3f(0., tb + ch * .4, 0.))), dir, vec4f(mix(BARK * 1.2, R[2].rgb, sat(gr * 1.6 - .1)), .4 + .6 * sat((l.y - tb) / max(ch, .01))), R[3], gr);
+}
+// blades of S pieces each; MB blades at most
+fn tuft(vi: u32, ii: u32, S: u32, MB: f32) -> VO {
+  let it = inst[ii]; let R = pl.r[u32(it.q.x)]; let sd = fract(it.q.x); let H = it.p.w;
+  let per = S * 6u; let j = f32(vi / per); let c = CN[vi % 6u]; let s = f32((vi % per) / 6u + (c >> 1u)) / f32(S);
+  let nb = min(R[1].y, MB); let h1 = hs(j * 7.1 + sd * 91.); let h2 = hs(j * 3.3 + sd * 47.);
+  let az = j * 2.4 + sd * TAU; let d = vec2f(cos(az), sin(az)); let one = R[1].w > 1.5; let st = one && j < .5;
+  let hh = H * select(.72 + .28 * h1, select(.32, mix(.32, 1., sat(R[3].w * 4.)), st), one);
+  let ou = H * R[0].w * .5 * sqrt(h2) * select(1., 0., st) + (s * R[1].x * (.3 + 1.4 * h2) * select(1., select(2.2, .1, st), one) + s * s * R[1].z) * hh;
+  let hd = R[3].w * step(.5, R[1].w) * select(1., f32(st), one);
+  let wd = (.012 + H * .02) * pow(R[1].y / nb, .7) * (1. - s * (1. - .6 * hd));
+  // (the engine's own wind bends the tips a little)
+  let sw = sin(g.cam.w * 1.6 + it.p.x * .35 + it.p.z * .27 + j) * (.2 + g.sun.w) * .05 * s * s * hh;
+  var l = vec3f(d.x * ou + sw, s * hh * (1. - .3 * R[1].z * s), d.y * ou + sw * .6) + vec3f(d.y * -1., 0., d.x) * ((f32(c & 1u) - .5) * wd);
+  if (j >= nb) { l = vec3f(0.); }
+  return outp(it, l, normalize(vec3f(d.x * .5, 1., d.y * .5)), vec3f(0.), vec4f(mix(R[2].rgb * (.5 + .5 * s), R[3].rgb, hd * ss(.45, 1., s)), .5 + .5 * s), vec4f(0.), 1.);
+}
+@vertex fn vA(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> VO { return crown(vi, ii, 36u, 10u, 6u, 7.); }
+@vertex fn vB(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> VO { return crown(vi, ii, 24u, 6u, 4u, 3.); }
+@vertex fn vC(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> VO { return crown(vi, ii, 0u, 5u, 3u, 1.); }
+@vertex fn vD(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> VO { return tuft(vi, ii, 2u, 12.); }
+@vertex fn vE(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> VO { return tuft(vi, ii, 1u, 4.); }
+// FLAT SCREEN: px is the width of a pixel at the plant, in metres. The flecks fade out before they are smaller than a pixel.
+fn px(i: VO) -> f32 { return length(i.wp - g.cam.xyz) * g.right.w * 2. * g.res.z; }
+// soft noise that stays on the plant, f features to the metre (i.v.z makes them finer on a small plant)
+fn n3(i: VO, f: f32) -> f32 { let q = (i.u.xyz + i.u.w * 40.) * f * max(i.v.z, 1.); return .5 * (n2(q.xz) + n2(vec2f(q.x + q.z, q.y * 1.4) * .8 + 9.)); }
+fn lit(i: VO) -> vec4f {
+  let N = normalize(i.n); let L = g.sun.xyz; let V = normalize(g.cam.xyz - i.wp); let p = px(i) * max(i.v.z, 1.);
+  // leaves: light and dark flecks, coarse and fine
+  let m = mix(.5, n3(i, 4.), ss(.25, .06, p)) * .5 + mix(.5, n3(i, 19.), ss(.05, .013, p)) * .5;
+  var alb = i.c.rgb * (.3 + 1.4 * m);
+  // flowers are flecks of their own colour (V-L16)
+  alb = mix(alb, i.f.rgb, mix(i.f.w * .25, step(.76 - .2 * i.f.w, n3(i, 24.)) * step(.001, i.f.w), ss(.05, .015, p)));
+  let am = i.zen * (.3 + .7 * (N.y * .5 + .5)) + g.sunc.rgb * max(L.y, 0.) * vec3f(.3, .25, .19) * (.45 - .35 * N.y) * .5;
+  let c = alb * (g.sunc.rgb * i.v.y * (sat(dot(N, L) * .65 + .35) * (.5 + .5 * i.c.a) + .3 * pow(sat(dot(V, L) * -1.), 3.)) + (am + vec3f(.0016, .0022, .004) * g.sunc.w) * i.c.a);
+  return fin(medium(c, i.wp));
+}
+// A crown's edge is ragged: where a lobe turns away from the eye, leaves are cut out of it, more of them the fewer
+// leaves the plant carries (a bare tree is a lace of twigs). Only the two nearer sizes of crown are cut.
+fn cut(i: VO) -> bool {
+  return i.v.z > 0. && mix(1.7, .62, i.v.w) * (.25 + .75 * n3(i, 3.5)) * (.6 + .8 * n3(i, 13.)) > abs(dot(normalize(i.d), normalize(g.cam.xyz - i.wp)));
+}
+@fragment fn fs(i: VO) -> @location(0) vec4f { return lit(i); }
+@fragment fn fsK(i: VO) -> @location(0) vec4f { if (cut(i)) { discard; } return lit(i); }
+@fragment fn fsF(i: VO) -> @location(0) vec4f { if (holes(i.v.x, i.cp.xy) || cut(i)) { discard; } return lit(i); }
+// The shadow of a crown: a soft dark oval on the ground where the crown's middle shades it, longer when the sun is low.
+// A stand-in for a true shadow, which the island's one shadow map is far too coarse to hold.
+struct SO { @builtin(position) cp: vec4f, @location(0) uv: vec2f, @location(1) @interpolate(flat) a: f32 };
+@vertex fn vS(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> SO {
+  let it = inst[ii]; let R = pl.r[u32(it.q.x)]; let c = CN[vi]; var o: SO; o.uv = vec2f(f32(c & 1u), f32(c >> 1u)) * 2. - 1.;
+  let H = it.p.w; let W = H * R[0].w * .62; let L = g.sun.xyz; let sd = normalize(L.xz + vec2f(1e-4, 0.)) * -1.; let el = max(L.y, .25);
+  let p = it.p.xz + sd * (H * (.5 + .5 * R[1].x) * sqrt(1. - el * el) / el + o.uv.y * W * (.5 + .5 / el)) + vec2f(sd.y * -1., sd.x) * o.uv.x * W;
+  let dq = p - g.cam.xz;
+  o.a = it.q.y * it.q.z * ss(.02, .2, L.y) * .72 * select(R[2].w, 1., R[0].x >= 8.);
+  o.cp = g.vp * vec4f(p.x, gy(p) + .05 - dot(dq, dq) / (2. * RE), p.y, 1.);
+  return o;
+}
+@fragment fn fsS(i: SO) -> @location(0) vec4f { return vec4f(0., 0., 0., i.a * ss(1., .45, length(i.uv))); }
 `;

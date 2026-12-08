@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { transformSync } from 'esbuild';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const FILES = ['quality.js', 'math.js', 'terrain-data.js', 'town-data.js', 'world.js', 'shaders.js', 'main.js', 'audio.js']; // concatenation order matters
+const FILES = ['quality.js', 'math.js', 'terrain-data.js', 'town-data.js', 'plants-data.js', 'world.js', 'shaders.js', 'main.js', 'audio.js']; // concatenation order matters
 const has = (f) => process.argv.includes(f), opt = (f) => { const i = process.argv.indexOf(f); return i > 0 ? process.argv[i + 1] : null; };
 const dev = has('--dev'), readable = dev || has('--readable');
 const out = dev ? opt('--out') || 'dev.html' : 'index.html';
@@ -40,7 +40,7 @@ if (has('--size')) {
   // and the minified text is cut at the markers. A marker can keep two statements from being joined, so the parts are a few
   // bytes off the real page; the last line is the real page, and the line before it says how far off the sum is.
   const real = page(minJs(FILES.map(read).join('\n')));
-  const PARTS = { 'terrain-data.js': 'terrain data', 'town-data.js': 'town data', 'shaders.js': 'shaders', 'audio.js': 'sound' };
+  const PARTS = { 'terrain-data.js': 'terrain data', 'town-data.js': 'town data', 'plants-data.js': 'plant data', 'shaders.js': 'shaders', 'audio.js': 'sound' };
   const cut = minJs(FILES.map((f, i) => `__PART__(${i});\n` + read(f)).join('\n')).split(/__PART__\(\d\)[;,]/);
   const sum = {}, add = (k, s) => { sum[k] = (sum[k] || '') + s; };
   add('engine code', cut[0]); FILES.forEach((f, i) => add(PARTS[f] || 'engine code', cut[i + 1]));
@@ -48,7 +48,7 @@ if (has('--size')) {
   console.log('The released page, part by part (kB = 1024 bytes; "gzip" is each part compressed by itself, so the column does not add up)\n');
   console.log('  part                 bytes       kB   gzip kB   share');
   let tot = 0;
-  for (const k of ['terrain data', 'town data', 'shaders', 'engine code', 'sound', 'menu and styles']) { const n = Buffer.byteLength(sum[k]); tot += n; console.log(`  ${k.padEnd(16)} ${String(n).padStart(9)}  ${kB(n)}   ${kB(gz(sum[k]))}   ${(n * 100 / Buffer.byteLength(real)).toFixed(1).padStart(5)}%`); }
+  for (const k of ['terrain data', 'town data', 'plant data', 'shaders', 'engine code', 'sound', 'menu and styles']) { const n = Buffer.byteLength(sum[k]); tot += n; console.log(`  ${k.padEnd(16)} ${String(n).padStart(9)}  ${kB(n)}   ${kB(gz(sum[k]))}   ${(n * 100 / Buffer.byteLength(real)).toFixed(1).padStart(5)}%`); }
   console.log(`  ${'(markers)'.padEnd(16)} ${String(Buffer.byteLength(real) - tot).padStart(9)}`);
   console.log(`  ${'the whole page'.padEnd(16)} ${String(Buffer.byteLength(real)).padStart(9)}  ${kB(Buffer.byteLength(real))}   ${kB(gz(real))}   100.0%`);
   process.exit(0);
