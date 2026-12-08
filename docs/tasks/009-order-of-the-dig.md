@@ -1,0 +1,308 @@
+# 009-order-of-the-dig: the Found layer appears in the order of the excavation, and the viewer steps through its years
+**Status:** open · **Branch:** `task/009-order-of-the-dig`
+
+Written on 2026-12-07 by the integrator. Chad decided both halves of it in November (D44, D49), the research is in and checked (lane T8), and the two orders it was to follow (007 and 005) are merged. It needs no new research. Two choices are Chad's (O33): the order is written to their leanings, marked **(leaning)**, and they are put to him in one small chooser when the mechanism runs.
+
+It runs as **Lane 009** on Claude Opus 5.5 at effort high, and its branch is reviewed by another maker's model, Astra 6.2, before the integrator checks it (D68; unghost's `ROUTING.md` §4).
+
+```harness-spec
+{
+ "spec_version": 1,
+ "id": "009-order-of-the-dig",
+ "family": "code",
+ "task_type": "procedural-world",
+ "status": "open",
+ "assignee": {"person": "Chad", "agent": "claude-code", "model": "claude-opus-5-5"},
+ "branch": "task/009-order-of-the-dig",
+ "owns": [
+  "index.html",
+  "source/src/",
+  "source/template.html",
+  "tools/town/",
+  "docs/town/",
+  "docs/layers/",
+  ".gitignore"
+ ],
+ "forbids": [
+  "checks/",
+  "docs/tasks/",
+  "docs/research/",
+  "docs/spike/",
+  "docs/opening-page/",
+  "docs/terrain/",
+  "tools/terrain/",
+  "tools/plants/",
+  "source/build.mjs",
+  "docs/ARCHITECTURE.md",
+  "docs/DECISIONS.md",
+  "docs/HISTORICAL_STANDARD.md",
+  "docs/STANDARDS_AUDIT.md",
+  "docs/WORLD_CLOCK.md",
+  "README.md",
+  "CITATION.cff",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "GEMINI.md",
+  "HANDOFF.md",
+  "LESSONS.md",
+  "LICENSE",
+  "akrotiri-frescoes-sources/",
+  "correspondence/",
+  ".harness/project.json"
+ ],
+ "read_first": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "LESSONS.md",
+  "docs/DECISIONS.md",
+  "docs/HISTORICAL_STANDARD.md",
+  "docs/STANDARDS_AUDIT.md",
+  "docs/ARCHITECTURE.md",
+  "docs/layers/README.md",
+  "docs/town/README.md",
+  "docs/town/build-report.json",
+  "docs/research/verification/T8.md",
+  "docs/tasks/004-layers-and-time.md",
+  "tools/town/town.json",
+  "tools/town/build.mjs",
+  "tools/town/shot.mjs",
+  "tools/town/layers.mjs",
+  "source/template.html",
+  "source/src/main.js",
+  "source/src/shaders.js",
+  "source/src/world.js",
+  "source/src/dev.js",
+  "checks/build.sh",
+  "checks/views.mjs"
+ ],
+ "gate": {"argv": ["checks/build.sh"], "timeout_s": 300},
+ "review_tier": "P0",
+ "parallel_safe": false,
+ "budget": {"max_attempts": 2, "max_tokens": null, "max_budget_usd": null}
+}
+```
+
+## Goal
+
+The Found layer shows what was dug up at Akrotiri. Today a change of layer spreads by distance from the excavated centre, which the record calls a way of showing and not the order of the dig (liberty L-L2). This order replaces that, for what was found, with the order in which the excavators reached each place, as lane T8's check established it from their own yearly reports:
+
+1. **Each excavated place carries the year its excavation began,** as data, copied from the checked table and compared with it by a script.
+2. **In Found, the excavated town can be shown as it stood in any year of the dig:** 1967, 1968, 1969, 1970, 1971, 1972, 1974 and 1995. What had not been begun by that year is not drawn.
+3. **The dig can be played** from 1967 to today, so that the town appears in the order it was dug.
+4. **The viewer can stop on a year and read what was begun in it.** That caption is the first place in the page where a viewer is told how a thing is known.
+
+**The evidence sets the limits.** A year that T8 does not give is not supplied. A place that T8 could not date is shown as not dated. Stopping a part short, with the reason written down, is a good result.
+
+**Who will look at it.** Chad is writing to the excavation (D46, D66), and the letter says the reconstruction is to show the order of the dig. The people who dug the site may open this page. It claims no approval, support or link with them.
+
+## Decisions this order rests on
+
+| | |
+|---|---|
+| D31, D38 | Three cumulative layers. Found is what was dug up, drawn whole and plain (liberty L-L1). A change of layer never reloads, rebuilds or pauses the world |
+| D41, D56 | A layer fades as a per-pixel dither. The wave crosses the town in 3 seconds |
+| D44 | The Found layer is to appear in the order the site was excavated. Chad: "It would be lovely and give people at the dig a way to see how it looks over time." |
+| D49 | The viewer can step through the years of the excavation and read what was begun in each. Chad: "Yes, this is a heritage archaeology." The years are those of §2 of the T8 check. A place that could not be dated takes a turn that is written down as a liberty |
+| D25, D42 | The world must be able to answer "how do we know?" where the viewer stands. Marking and labelling in full is its own later order; this order's caption is a first step and no more |
+| D33 | The world's own year (1628 BCE) is a value the viewer will move. The year of the dig is a second, separate value |
+| D43 | Keep the door open for a headset: nothing here may depend on a flat screen in a way that the record does not name |
+| D46, D66 | The work is shown to the excavators, and the page claims nothing of them |
+| D62 | No size budget. The frame-pace floor of the views check is the limit |
+| D68 | This order runs on Claude Opus 5.5 at effort high (an exception to D14 for this order), and is reviewed by Astra 6.2 |
+| O33 | **(leaning)** When the dig plays, and how long a play takes: "Choices for Chad" below |
+
+## Read first
+
+- `AGENTS.md`, `HANDOFF.md` and `LESSONS.md`. The lessons of work orders 002 and 004 apply: every figure a parameter, nothing read by eye off a picture, print what the tool decided, and never report a look that nobody took.
+- `docs/DECISIONS.md`: the decisions in the table above. `docs/HISTORICAL_STANDARD.md`: the six laws, §6 (the liberties table, rows L-L1 to L-L4) and the rule that no ancient name is invented. Every label here is a modern excavation label.
+- `docs/STANDARDS_AUDIT.md`: its summary. The gap this order touches is that a viewer cannot find out from the page how a thing is known.
+- `docs/research/verification/T8.md`: **§2, "The order of excavation, as checked", is the table to build from.** Read §3 (corrections), §4 (gaps) and §5 (the five inferences) with it. Do not build from the research report's own table (`docs/research/claude/T8_Claude.md`): the check moved four places.
+- `docs/layers/README.md`: how the layers work (§3), the liberties (§4), the choices put to Chad for work order 004 (§6) and its measurements (§7). `docs/tasks/004-layers-and-time.md`, Part B and its Result: the method this order continues.
+- `docs/ARCHITECTURE.md`, §3 and §4.1: one visibility function for layer, year and season. It has no design for a second year beside the world's year. This order makes one and records it.
+- `docs/town/README.md` and `docs/town/build-report.json`: which masses are excavated (19 buildings, 27 masses), which are reconstructed inside the plan (13), and how each gets its turn today.
+- `tools/town/town.json` (`masses`, `open`, `layers.wave`, `layers.years`), `tools/town/build.mjs` (the wave block and the packing), `tools/town/shot.mjs` and `tools/town/layers.mjs` (pictures and timings from `dev.html`).
+- `source/src/main.js` (`setLayer`, `showAll`, the glide in `frame()`, the uniforms in `render()`), `source/src/shaders.js` (`visL`, `vis`, `hue`, `turn`, `shown`, `holes`, `struct G`), `source/src/world.js` (`decodeTown`, `buildTown`, the plan maps), `source/src/dev.js` (`dev.at`, `dev.layer`, `dev.change`, `dev.state`), `source/template.html` (the menu rows, the key list `#k`, the about text `#x`, the line `#pe`, the stats line `#i`).
+- `checks/build.sh` (the gate) and `checks/views.mjs` (the views check). You may not change either.
+
+### How the page works today, as mapped on 2026-12-07
+
+A read-only agent mapped the code for this order. **Check each point against the code before relying on it.**
+
+- **Found is never hidden.** A Found row has layer 0, so `visL` is 1 for it in every layer. Its turn only times when its colour arrives: `hue(turn)`. Only Inferred things are dithered in and out (`holes`, pipeline `fsF`).
+- **A building's turn** is one byte, worked out in `tools/town/build.mjs` by distance, and shared by every part of one building (its `group`). It reaches the shader in the uniform table `TB`, one row of four numbers a thing: layer, turn, first year, last year. 467 of 512 rows are in use. The two year columns hold 9999 and 0 for every row today.
+- **`struct G` is full:** 96 floats, every slot used, shared by every shader through `S_G`. Two more values mean a wider struct and three wider buffers, or a place found elsewhere.
+- **No label and no id reaches the page.** `source/src/town-data.js` holds the packed town and the wave's five constants.
+- **Streets and squares are not built from `town.json`.** `open.streets` and `open.squares` have labels and no ids, and `build.mjs` does not read them. In the page a street is paving, drawn from the plan maps `map` and `map2` in `world.js`. The alpha channel of `map2` is not written and not read.
+- **Key `K`** switches between Found and Inferred only. `[` and `]` move the day of the year. The released page has no control for the world's year.
+- **Text over the world:** the stats line `#i` is the only element shown over the world outside the menu.
+- **In `dev.html`:** `dev.at(v)` pins the layer part way through a change, and a `run` step of `tools/town/shot.mjs` can call it, so a still can be taken at any moment.
+
+### The checked claims this order builds from
+
+Every row is a row of `docs/research/verification/T8.md` §2. "Begun" is that section's word: "the first trench, shaft, tunnel or clearing that touched the place". The last column was read from `docs/town/build-report.json` on 2026-12-07 (27 masses with the status excavated, 16 reconstructed): **check it against the report as it stands, and write any difference in the Result.**
+
+| Year begun | How sure | Grade | Place (T8's label) | In `town.json` | Drawn today in |
+|---|---|---|---|---|---|
+| 1967, 25 May | to the day | B | Complex Delta, North house | `delta_n1`, `delta_n2`, `delta_c` | Found |
+| 1967 | to the year | B | Cenotaph Square | `open.squares`; its pithos is `open.pithos` | Found (paving, pithos) |
+| 1967, 27 May | to the day | A | Sector Alpha (Pithoi Storeroom) | `alpha` | Found |
+| 1967 | to the year | A | Complex Beta | `beta_w`, `beta_n`, `beta_m`; `beta_e` | Found; `beta_e` Inferred |
+| 1967 | to the year | A | Xeste 2 | `xeste2` | Found |
+| 1968 | to the year | B | "Porter's Lodge" (Building Eta) | `eta` | Inferred |
+| 1968 | to the year | C | cobbled side street | `open.streets` | Found (paving) |
+| 1969 | to the year | A | Telchines Street | `open.streets` | Found (paving) |
+| 1969 | to the year | B | Millhouse Square | `open.squares` | Found (paving) |
+| 1969 | to the year | A | Building Gamma | `gamma_n`, `gamma_s` | Found |
+| 1969 | to the year | B | Xeste 3, east part | `xeste3_e` | Found |
+| 1970 | to the year | A | Complex Delta, West house | `delta_w` | Found |
+| 1970 | to the year | A | Complex Delta, East house | `delta_e`; `delta_e_n` | Found; `delta_e_n` Inferred |
+| 1970 | to the year | A | West House | `west` | Found |
+| 1971 | to the year | A | House of the Ladies | `ladies` | Found |
+| 1971 | to the year | A | Complex Delta, South house; South house (Delta 16) | `delta_s`, `delta_s16` | Found |
+| 1971 | to the year | A | Triangle Square | `open.squares` | Found (paving) |
+| 1971 | to the year | A | Double Horns Square (and its two terraces) | `open.squares`, `open.terraces` | Found (paving, terraces) |
+| 1971 | to the year | B | Dactyls Street | `open.streets` | Found (paving) |
+| 1971 | to the year | C | "Pylon": the porch at Delta West's entrance | `porch` | Inferred |
+| 1972 | to the year | A | Xeste 4 | `xeste4_w`, `xeste4_e` | Found |
+| 1974 | to the year | A | Xeste 3, west part | `xeste3_w` | Found |
+| 1967–1974 | range | A (range) | "Xeste 5" (a label only) | `xeste5` | Inferred |
+| 1995 | to the year | A | Curetes Street | `open.streets` | Found (paving) |
+| unknown | unknown | none | House of the Anchor | `anchor` | Inferred |
+| unknown | unknown | none | "South Building" | `south` | Inferred |
+| unknown | unknown | none | unnamed masses | `w1`, `w2`, `se_a`, `se_b1`, `se_b2`, `swx_w`, `swx_e` | Found |
+| unknown | unknown | none | unnamed masses | `nhol`, `de1`, `de2`, `de3`, `tw1`, `tw2`, `dhe`, `x2s`, `bs` | Inferred |
+
+Three things follow from the table, and the order is built round them:
+
+- **Two parts of one building have different years.** Xeste 3's east part was begun in 1969 and its west part in 1974. A year belongs to a mass, not to a group.
+- **Two years have no Found building.** 1968 has Building Eta, which the Found layer does not draw because the public map does not draw its walls, and a side street. 1995 has Curetes Street. Without the streets (Part D), those two steps change nothing in the picture.
+- **Seven Found buildings have no date,** and the three named places that T8 could not date to a year (the House of the Anchor, the "South Building" and Xeste 5) are all Inferred masses. Chad's letter asks the excavators about those three. Their answer would change one data file.
+
+## You may change
+
+- `tools/town/` (the town's data file: the dig's years, and the rule under its layers; the build: how a turn or a year is worked out and packed; a new checking script; the picture tool and the timing tool only to reach the new state)
+- `source/src/` (the page's code, and the generated town data)
+- `source/template.html` (a menu row, the caption's element, the key list, and the two texts named in Part C; nothing else)
+- `index.html` (rebuilt from the source folder, never edited by hand)
+- `docs/town/` and `docs/layers/` (the records)
+- `.gitignore`
+
+Everything else belongs to the integrator. If this work shows that one of those files is wrong, say so in the Result.
+
+## What the lane owes
+
+unghost's `~/Developer/agent-lab/unghost/docs/harness/CONTRACTS.md` §1.4 holds for this order. In short:
+
+1. The deliverable is commits on the task branch. Uncommitted work is not done.
+2. Never weaken a check or its input to make it pass.
+3. Never bend the page to fit a check. If the order, a check and a rule cannot all be met, stop on that item and write it in the Result under **Spec conflict**.
+4. A blank this order leaves is a question for the Result, not a thing to fill from a neighbouring file. That holds above all for a year, a source or a name.
+5. Write what got in the way (a refused command, a flaky step) in the Result under **Harness note**.
+
+## Build
+
+Commit each part by itself. Stage by path, never `git add -A`.
+
+### Part A: the dig's years as data
+
+- Give every mass, terrace and pithos that the table names a record of its dig in `tools/town/town.json`: the year begun (or the range, or none), how sure (`to the day`, `to the year`, `range`, `unknown`), the grade, the day where T8 gives one, and the row of T8 §2 it comes from. Give the streets and squares of `open` the same record.
+- **Copy, do not compose.** The year, the sureness, the grade and the label are T8's, cell for cell. Where the table leaves something out (the pithos has no row of its own), do not supply it: Part B says what such a thing does, as a liberty.
+- Write `tools/town/dig-check.mjs`. It reads §2 of `docs/research/verification/T8.md` and `tools/town/town.json`, compares every id and every open space with its row, prints the table it compared, and exits 0 only when every cell agrees and no id of the table is missing from the data. It also prints which ids the page draws in Found and which in Inferred.
+- Replace `layers.years` in `town.json`, which says that nothing is dated, with what is now true.
+
+### Part B: Found by the dig's year
+
+- Add **the year of the dig** as a value of the page beside the layer, the world's year and the day. It runs from before 1967 to "today", where everything that was dug is shown. At rest it is "today", so the page looks as it does now.
+- In Found, a Found thing whose excavation had not begun by the year shown is not drawn, and it comes in with the same per-pixel dither the layers use (D41). Its shadow and the walker's collision follow what is shown, as they do for an Inferred building today.
+- **A place appears whole in the year it was begun.** The dig uncovered each building over several seasons, and after 1974 it went deeper and not wider. Write that down as a liberty.
+- **Within a year,** the two places T8 dates to the day come in that order (25 May, then 27 May 1967). Everything else of a year comes together. No order is made up inside a year.
+- **Not dated (leaning, D49):** the seven Found buildings with no date come in a last step after 1995, named "not dated" in the caption. A liberty. Do not give them the year of a neighbour.
+- **The pithos and the terraces** take the year of the square they stand in. For the terraces T8's row says so. For the pithos it does not: a liberty.
+- **The Inferred layer and the land keep the wave by distance.** Reword liberty L-L2 to say that it now covers those two only.
+- **The colour of Found things** arrives by the same year when the layer goes from Found to Inferred, in place of the turn by distance, if that can be done without a second set of turns. If it cannot, leave it by distance and say so.
+- **No allocation in a frame** (engine law 3), and a change of the dig's year never reloads, rebuilds or pauses the world (D31).
+- Say in `docs/layers/README.md` how the second year reaches the shader and what it cost. The integrator carries it into `docs/ARCHITECTURE.md`.
+
+### Part C: the control and the caption
+
+- **A control for the dig** in the menu, beside the layer's: one step for each dated year, a last step for what is not dated if Part B has one, "today", and a way to play it. On a keyboard, two free keys step back and forward and one plays; add them to the key list `#k`. On a touch screen the menu's buttons do the same.
+- **Choosing a year of the dig while another layer is shown** changes the layer to Found first.
+- **The caption** is one element over the world, outside the menu, shown while a year of the dig is chosen. It says the year, and each place begun in it by T8's label, with how sure the year is where it is not "to the year". A place that the Found layer does not draw is still named, and marked as not drawn in this layer.
+- **The caption's words are data.** Every label, year and mark in it comes from a field of `town.json`. Outside those fields it uses only fixed words of the interface ("Begun in", "not dated", "not drawn in this layer", and the like). **Write no sentence about the past.**
+- **Say once what "begun" means,** in T8's words, in the about text `#x`. In the same text, replace the sentence that says the wave is not the order in which the site was dug, and in `#pe` replace the line that says the years are to come. List every sentence of the page that this order added or changed in the Result, word for word: the integrator and Chad read them before the merge.
+- The caption must not cover the stats line or the menu's button, and must be readable on a phone held upright. Nobody will have tried it on a phone: say so.
+- Add `dev.dig` to `source/src/dev.js`, so that `tools/town/shot.mjs` can pin a year in a `run` step, and show the dig's year in `dev.state()`.
+
+### Part D: the streets and squares
+
+T8 dates eight open spaces, and two of the dig's years (1968 and 1995) change nothing in the picture without them.
+
+- Find out whether `open.streets` and `open.squares` in `town.json` say where each street and square lies well enough to give its paving a year. If they do, draw the Found paving of each by its year (the free channel of `map2` is one place to carry it).
+- **If they do not, stop this part** and say what is missing. The caption still names what was begun in 1968 and 1995. Do not trace a street from a picture to make this work.
+
+### Choices for Chad: one small chooser, not a gallery
+
+Two things are his (O33). Build each as a parameter, and put them to him on one page, **Thera Dig 009**, when Parts B and C run: each option defined in a sentence, with one short clip or a pair of stills, a pick button on each option and a box for a note, stored with the page so that a session can read his answer.
+
+| Choice | Options |
+|---|---|
+| **When the dig plays** | (a) Every time Found is chosen. (b) **(leaning)** The first time Found is chosen in a visit, and after that only by the control. (c) Only by the control. |
+| **How long a play takes** | (a) 3 seconds, the wave's time across the town (D56). (b) **(leaning)** About 8 seconds, a second for each dated year. |
+
+Build to the leanings. Do not ask Chad what he saw on his own devices, and do not wait for his answer to finish the order.
+
+### The record
+
+- `docs/layers/README.md`: how the dig's year works, the liberties (the reworded L-L2 and each new one, numbered on from L-L4), the choices put to Chad, the measurements, and what was tested and who looked. The liberties table of `docs/HISTORICAL_STANDARD.md` is the integrator's: write the rows in §4 of this record and the integrator copies them.
+- `docs/town/README.md` and `docs/town/build-report.json`: what changed in the town's data, with the table of years as the build printed it.
+
+## Measure
+
+Every time is this Mac's. Take the baseline in the same run, before any change.
+
+- The frame rate at the nine views: `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60`.
+- A play of the dig and a change of layer, timed frame by frame with `tools/town/layers.mjs`: the mean, the longest frame, and how many frames ran over 33 ms, before and after. Work order 004 saw rare single frames of 250 to 840 ms at view 9 and did not find their cause: report any you see, and do not hide them in a mean.
+- The page's size before and after (`cd source && npm run size`). It has no budget; report the figure.
+- The JavaScript heap across twenty plays, with the `heap` step of `tools/town/shot.mjs`.
+
+## Known gaps
+
+- **"Begun" is one moment of a long dig.** A building appears whole in the year a trench first touched it. The page cannot yet show a building half uncovered.
+- **The Found layer draws only what the public map draws.** Five named places that the excavators dug (Building Eta, the "Pylon", Xeste 5, the House of the Anchor and the "South Building") are Inferred masses here, so the dig's years name them and do not show them. Closing that needs the excavation's own plan (O8).
+- **Seven Found buildings have no date,** and no source in hand dates them.
+- **Three rows rest on an inference** (the cobbled side street and the "Pylon", grade C; the label "Porter's Lodge"). The caption shows the grade's consequence only as far as Part C says. Marking how each thing is known is the labelling order's work (D25).
+- **Nobody but an AI agent will have looked at the pictures** when the order ends. Say so.
+- **No phone and no iPad.** Every time is one Mac's.
+- **No archaeologist has seen the order of the dig as drawn.** The table is with the excavators for correction only once Chad's letter has gone.
+
+## Done when
+
+- `node tools/town/dig-check.mjs` exits 0 and prints the table: every year, sureness and grade in `tools/town/town.json` equals its row of T8 §2.
+- `node tools/town/build.mjs` writes the same `source/src/town-data.js` twice (compare the two files' checksums with `shasum -a 256`).
+- `checks/build.sh` prints PASS.
+- `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` prints PASS, and its pictures are published to the Thera Views artifact.
+- `cd source && npm run build:dev` builds a `dev.html` in which `dev.dig` pins a year, and `node tools/town/shot.mjs --nohud` has taken one still of the town for each step of the dig, from one place, saved under `.harness/views/` and named in the Result.
+- With the dig at "today", the nine views are the same pictures as before the change, within the noise of two runs of `node checks/views.mjs --views 9` on `main`. Say how they were compared.
+- The chooser page **Thera Dig 009** exists with both choices, and its address is in the Result (`git log --oneline main..HEAD` shows the commit that records it in `docs/layers/README.md`).
+- `docs/layers/README.md`, `docs/town/README.md` and `docs/town/build-report.json` are complete, and `git status` shows nothing uncommitted.
+- Everything is committed on `task/009-order-of-the-dig` (`git log --oneline main..HEAD`). Nothing is pushed or merged.
+- The final report gives the Result: what was built part by part, the table the check printed, every sentence of the page that was added or changed, every liberty with its number, the measurements, any **Spec conflict** and **Harness note**, and who looked at what (`AGENTS.md` §6). The integrator pastes it into this file.
+
+If a part cannot be done inside its limits, **stop that part and report** instead of working round it.
+
+## Out of scope
+
+- The marking and labelling of finds, wall paintings and objects (D25), and any label fixed to a building in the world. The caption is the only new text.
+- The world's own year and its control (D33), the sky, the date and the seasons.
+- The town's plan, its rules, its look and its buildings' heights. No mass is added, moved or given a new layer, the five named Inferred places included.
+- The wave of the Inferred layer and of the land, apart from the wording of L-L2.
+- A link from the page to the repository or the standard. It is wanted and is the integrator's to bring, because the gate reads the page for anything loaded at run time.
+- The terrain, the plants and the opening page's three looks.
+- Anything about the excavation after 1995, the shelters, or who directs the dig.
+- Writing to anyone. The letter to the excavation is Chad's.
+
+## Result
+(To be filled in by the worker's report and the integrator.)
+
+## Review
+(To be filled in after the review by another maker's model, the integrator's check, and Chad's look.)

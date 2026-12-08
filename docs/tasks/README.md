@@ -17,6 +17,7 @@ One file per task: `docs/tasks/NNN-slug.md`, numbered from 001. A work order is 
 
 | # | Order | Status |
 |---|---|---|
+| 009 | `009-order-of-the-dig.md`: the Found layer appears in the order of the excavation, and the viewer steps through its years (Lane 009 on Opus 5.5, effort high; reviewed by Astra 6.2; D44, D49, D68) | open, written 2026-12-07; not started. O33 (when the dig plays, and how long a play takes) is built to its leanings and put to Chad in a chooser |
 | 008 | `008-plant-data.md`: every plant's form and months in one file, copied from the checked tables (Gemini 4 Neon, high, by `agy`; D61) | carried out and checked 2026-12-07: 744 cells, 8 corrected (`docs/research/verification/008-plant-data.md`). **Merged**, on `main` and on GitHub since Chad's push of 2026-12-07 |
 | 007 | `007-pre-kameni-and-the-ring.md`: redraw the island in the bay with the ring's shore, so that the restored land comes nearer 17.1 km³ (Fable 5.2, effort high, D14, D57) | carried out 2026-12-03: 15.59 km³, rounded dome (D58, D59). Checked by the integrator on 2026-12-06; **merged**, on `main` and on GitHub since Chad's push (reported 2026-12-07) |
 | 006 | `006-opening-page.md`: the opening page as the entrance to a heritage site, in three looks (built by the integrator's session, an exception to D14; D53, D55) | merged and published 2026-11-21 |
