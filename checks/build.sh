@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Gate "build" (docs/DECISIONS.md D7): the checkout in the current directory builds, its
-# committed index.html is exactly what source/ builds, the page loads nothing at run time,
-# and it stays under the size budget.
+# Gate "build" (docs/DECISIONS.md D7, D62): the checkout in the current directory builds, its
+# committed index.html is exactly what source/ builds, and the page loads nothing at run time.
+# It prints the page's size and does not judge it: the page has had no size budget since D62
+# (2026-12-07; it was 256 kB before).
 #
 # Exit codes and result line follow the harness gate contract (unghost
 # docs/harness/CONTRACTS.md section 2): 0 PASS, 1 FAIL, 3 ERROR (the setup is broken, so
@@ -10,7 +11,6 @@
 # it checks the checkout you are in (`cd source && npm run check` does the same).
 set -u
 NAME=build
-BUDGET_KB="${BUILD_BUDGET_KB:-256}"   # provisional budget, DECISIONS.md D7
 
 err()  { echo "ERROR $NAME: $*"; exit 3; }
 fail() { echo "FAIL $NAME: $*"; exit 1; }
@@ -42,7 +42,6 @@ fi
 
 bytes=$(wc -c <"$tree/index.html" | tr -d ' ')
 kb=$(( (bytes + 1023) / 1024 ))
-[ "$kb" -le "$BUDGET_KB" ] || fail "index.html is ${kb} kB, over the ${BUDGET_KB} kB budget"
 
 hits="$(grep -n -o -E '<script[^>]+src=|<link[^>]+stylesheet|fetch\(|import\(|new Worker\(|XMLHttpRequest|<img[^>]+src="?https?:' "$tree/index.html" | head -n 5)"
 if [ -n "$hits" ]; then
@@ -50,4 +49,4 @@ if [ -n "$hits" ]; then
   fail "index.html loads something at run time; everything must be inline and procedural"
 fi
 
-echo "PASS $NAME: index.html matches a fresh build of source/, ${kb} kB of a ${BUDGET_KB} kB budget, nothing loaded at run time"
+echo "PASS $NAME: index.html matches a fresh build of source/, ${kb} kB (${bytes} bytes; no size budget, D62), nothing loaded at run time"

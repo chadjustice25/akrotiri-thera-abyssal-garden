@@ -75,6 +75,8 @@ Each plant species gets a few numbers from lane T3c: when it leafs, flowers, fru
 
 ## 5. The size budget
 
+**Since D62 (2026-12-07) the page has no size budget.** Chad lifted it, which goes further than option 1 below, and set photorealism as the aim for every layer. The estimates stand as a record of what each part was expected to cost before that aim; a real finish will cost more, and nobody has estimated it. What limits the page now is frame time and GPU memory. Size still matters to a visitor as what has to be downloaded (the compressed size). How long a device takes to start a larger page has not been measured.
+
 Estimates only, in kB of page, uncompressed.
 
 | Part | First estimate | After work order 003 |
@@ -196,7 +198,7 @@ Augmented and virtual use (D43) runs beside this list, in the steps §12 gives: 
 
 | # | Question | Leaning |
 |---|---|---|
-| 1 | The size budget, when a work order's numbers pass 256 kB | Keep one file and raise the budget (§5, option 1) |
+| 1 | The size budget, when a work order's numbers pass 256 kB | Decided: one file, and no size budget at all (D62, 2026-12-07) |
 | 2 | Whether the layers and time are built first (O14) | Decided: yes, as work order 004, after the measuring spike (D39) |
 | 3 | Which iPad is the slowest device the world must run well on | The one used in the touch test, until a slower one matters |
 | 4 | Whether to study Formosa Forest's source and credit what is learned | Yes |

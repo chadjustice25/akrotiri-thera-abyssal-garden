@@ -56,6 +56,8 @@ Chad confirmed this reading on 2026-11-21, to be looked at again as more is lear
 ## 6. Liberties
 Departures from the evidence, made for the experience. One row each; nothing is a liberty until it is written here.
 
+**How fine a row is (D62, 2026-12-07).** The world is to look real in every layer, and a real finish is made of invented detail. A row is written for each kind of thing or material whose finish is invented (for example, that plaster is weathered by eye), and not for each detail: no row for a single crack, stain or leaf.
+
 | # | Liberty | Why | Where | Decision |
 |---|---|---|---|---|
 | L1 | *Ended 2026-11-18.* The scene was underwater swimming until the Thera terrain replaced it. | It was still upstream's world; nothing was Theran yet. | whole scene | D1; ended by work order 001 |
@@ -108,7 +110,7 @@ Departures from the evidence, made for the experience. One row each; nothing is 
 |---|---|---|---|---|
 | L-L1 | The excavated buildings stand whole in the Found layer: full height, with roofs, parapets and every opening the town's rules give them. | The height each wall survives to is not published (O8), so what was found cannot be told from what was restored above it. Found is what was dug up in plan, not in elevation. | every excavated building | D31, D38; work order 004 |
 | L-L2 | A change of layer spreads outward from the excavated centre by distance, the town first and then the land. | A way of showing. It is not the order in which the site was dug, and not a claim about how the town was built. | the wave | D41; to be replaced by the order of the dig (D44, D49) |
-| L-L3 | The plain tones of Found: one for buildings, a deeper one for the land and the sea floor, and paved ground a fifth darker than the land. | Tones have to be chosen, and none is evidence. Two, because one pale tone washed out the water. The darker paving keeps a sourced thing (flagstones, T2#11) visible without its unsourced look. | the Found layer | D31; work order 004; Chad chooses among three sets |
+| L-L3 | The plain tones of Found: one for buildings, a deeper one for the land and the sea floor, and paved ground a fifth darker than the land. | Tones have to be chosen, and none is evidence. Two, because one pale tone washed out the water. The darker paving keeps a sourced thing (flagstones, T2#11) visible without its unsourced look. | the Found layer | D31, D56 (Chad chose plaster on stone); work order 004; ends when a work order gives Found its real finish (D62) |
 | L-L4 | The sun goes round its yearly path at an even pace, counted from the spring equinox. | The true pace is uneven, so the true sun is ahead of or behind this one by up to about four days, by today's orbit. | the date | D33; ended by the sky order |
 
 **The opening page's liberty** (work order 006, recorded 2026-11-21). The record is `docs/opening-page/README.md`.
@@ -123,7 +125,7 @@ How the world shows what is known and what is added (D31, D38), and how it moves
   - **Found:** only what was dug up, where it was found (grade A, in its place).
   - **Inferred:** adds what the evidence points to (grades B and C, and every liberty whose reason is evidence).
   - **Imagined:** adds what brings the place to life (liberties made for the experience, and things known only from paintings).
-- A thing's layer follows from the grade or liberty it already carries. The land is drawn in every layer, and in Found a colour or form with no source is drawn plain.
+- A thing's layer follows from the grade or liberty it already carries. The land is drawn in every layer, and in Found a colour or form with no source is drawn plain. **D62 (2026-12-07) changes this:** every layer is to look real, Found included. Found stays plain as built (L-L3) until a work order gives it its real finish; that order says what each colour and texture shown in Found rests on, and writes the liberties it takes.
 - **The date and the year can be moved.** The world opens in late May of 1628 BCE. Everything that grows carries its yearly cycle. Every thing carries the years it stands for, with a grade for that dating; a thing with no dated beginning or end stands for the whole span.
 - **Thera's years run through the end:** the damaged town, the eruption and the island it left are shown when the year reaches them.
 - **Changing layer, date or year never reloads or pauses the world.** Things fade in and fade out.
