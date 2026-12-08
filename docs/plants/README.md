@@ -341,3 +341,11 @@ On 2026-12-07 Chad opened the merged page from the public link on an iPad Pro of
 - **Neither device offers `float32-filterable` or `texture-compression-bc`,** which the Mac does. The page uses neither. Both report `timestamp-query`.
 - **Both pictures are coarse** (stepped edges along the hills), which is what the page looks like when it has lowered its resolution to hold its frame rate. No stats line was read, so the resolution and frame rate on the iPad are still not on record.
 - **A lesson for the integrator's `LESSONS.md`:** a number written into a 16-bit float texture must be kept under 65,504 by the shader; a Mac hides the overflow and an iPhone does not. And a fault that shows only on a device is found fastest by letting the page draw its own diagnosis there.
+
+## 13. Where the visitor starts
+
+On 2026-12-07 Chad asked that the visitor "start above Akrotiri looking out towards the sea and the town and groves/agriculture spread out", as "a more dramatic opening". The page used to open on viewpoint 1, low over the sea to the south.
+
+- **The start is now a place of its own** (`START` in `source/src/world.js`): in the air to the town's north-east, 120 m above the ground, looking south-west across the fields and groves to the town, the shore and the open sea. It is also what lies behind the opening page.
+- **The nine viewpoints are unchanged.** Key 1 is still the view from the sea; the start is not one of the nine and no key returns to it.
+- **Chosen by eye** from eight tries (five, then three round the best), by the worker; Chad has not yet seen it. The worker looked at it behind the opening page at a desktop's size and at an iPad's, and after entering. The gate and the nine-view check pass.

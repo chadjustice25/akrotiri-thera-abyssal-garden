@@ -455,3 +455,6 @@ const POSES = [
   [-111.5, 1.5, 5916.4, -109, 28, 5929, 1],      // 8 on foot in Double Horns Square, facing Xeste 2's north front
   [-30, 34, 5490, -118, 6, 5900],                // 9 over the roofs from the town's north edge, looking across it to the sea
 ];
+// where the visitor starts (and what lies behind the opening page): in the air to the town's north-east, 120 m above the
+// ground, looking across the fields and groves to the town and the sea beyond. Not one of the nine: key 1 is the sea's view.
+const START = [300, 120, 5350, -220, 5, 6150];

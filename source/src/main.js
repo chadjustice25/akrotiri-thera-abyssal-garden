@@ -277,6 +277,7 @@ F[LAY] = layTo; F[YEAR] = yearTo; F[DAY] = dayTo; showAll();
 // a height given above the ground (or the sea), or a depth below the surface, as an absolute height
 const lift = (p) => { p[1] = p[1] < 0 ? p[1] : max(hAt(p[0], p[2]), 0) + p[1]; };
 for (const p of POSES) lift(p);
+lift(START);
 // The viewer swims, flies or walks (D12). walk: on foot, with FEET the height of the ground underfoot. Eye height and pace
 // are liberties (A-L9): TOWNR.eye is the one figure a source gives, an architect's reading of one room's paintings (T2#35, grade B).
 let walk = 0, show = 0; // show: the edge of the excavated walls is drawn
@@ -766,7 +767,7 @@ $('q').querySelectorAll('button').forEach((b, i) => { if (i === 2 - LV) b.classN
 document.addEventListener('pointerlockchange', () => ui(!document.pointerLockElement));
 
 // draw the first frame and wait for the GPU to finish it (pipelines get compiled on first use) before the reveal
-lookAt(...POSES[0]);
+lookAt(...START);
 await say('Letting the light in…', 1, 400);
 render(); await Q.onSubmittedWorkDone();
 setTimeout(keep, 15e3, 'abyssalLoad', ''); // the load counts as survived after 15 s of frames
