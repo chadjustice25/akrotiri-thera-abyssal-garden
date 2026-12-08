@@ -110,7 +110,7 @@ const scenePipe = (m, vsE, fsE, buffers, o = {}) => device.createRenderPipeline(
   vertex: { module: m, entryPoint: vsE, buffers },
   fragment: { module: m, entryPoint: fsE, targets: [{ format: HDR, blend: o.blend }] },
   primitive: { topology: o.strip ? 'triangle-strip' : 'triangle-list', cullMode: o.cull || 'none' },
-  depthStencil: { format: DEPTH, depthWriteEnabled: !o.blend || !!o.dw, depthCompare: 'greater', depthBias: o.bias ? 40 : 0, depthBiasSlopeScale: o.bias ? 3 : 0 }, multisample: { count: AA } });
+  depthStencil: { format: DEPTH, depthWriteEnabled: !o.blend && !o.back || !!o.dw, depthCompare: o.back ? 'always' : 'greater', depthBias: o.bias ? 40 : 0, depthBiasSlopeScale: o.bias ? 3 : 0 }, multisample: { count: AA } });
 
 await say('Compiling shaders…', 0.08, 300);
 const mTerr = mod(W_TERR), mSea = mod(W_SEA), mSky = mod(W_SKY), mTown = mod(W_TOWN);
@@ -122,7 +122,9 @@ const townSh = (fragment) => device.createRenderPipeline({ layout: pl0, vertex: 
   depthStencil: { format: 'depth16unorm', depthWriteEnabled: true, depthCompare: 'less', depthBias: 3, depthBiasSlopeScale: 2.5 } });
 const pTownSh = townSh(), pTownShF = townSh({ module: mTown, entryPoint: 'fsS', targets: [] });
 const pSea = scenePipe(mSea, 'vs', 'fs', [vbGrid, ibLevel], { blend: BLEND, dw: 1 });
-const pSky = scenePipe(mSky, 'vs', 'fs', []);
+// The sky is drawn first, behind everything, and takes no part in the depth test: drawn last at the far edge of depth
+// (1e-7 against a cleared 0) it did not land at all on an iPad Pro of 2018 (A12X), and the sky stayed black.
+const pSky = scenePipe(mSky, 'vs', 'fs', [], { back: true });
 const pSpeck = scenePipe(mSky, 'vsP', 'fsP', [ibSpeck], { strip: true, blend: ADD });
 const pShadow = device.createRenderPipeline({ layout: pl0, vertex: { module: mTerr, entryPoint: 'vsS' }, primitive: { cullMode: 'none' },
   depthStencil: { format: DEPTH, depthWriteEnabled: true, depthCompare: 'less', depthBias: 2, depthBiasSlopeScale: 2 } });
@@ -526,9 +528,10 @@ function render() {
   // the plants are placed for this frame (none in the Found layer at rest: they belong to Inferred)
   Q.writeBuffer(indPl, 0, IND0);
   if (m[80] > 0) { const c = e.beginComputePass(); c.setPipeline(pPlace); c.setBindGroup(0, bg0); c.setBindGroup(1, bgPC); c.dispatchWorkgroups(GP / 8, GP / 8, 4); c.setPipeline(pAfter); c.dispatchWorkgroups(1); c.end(); }
-  // scene: land, sea, sky, and specks in the water when the camera is in it
+  // scene: sky, land, sea, and specks in the water when the camera is in it
   r = e.beginRenderPass(passScene);
-  r.setBindGroup(0, bg0); r.setVertexBuffer(0, vbMesh); r.setIndexBuffer(ibMesh, 'uint16');
+  r.setBindGroup(0, bg0); r.setPipeline(pSky); r.draw(3);
+  r.setVertexBuffer(0, vbMesh); r.setIndexBuffer(ibMesh, 'uint16');
   r.setPipeline(pTerrain); r.setVertexBuffer(1, ibTerr);
   r.drawIndexed(GM.nFull, 1, 0, 0, 0); if (nT > 1) r.drawIndexed(GM.nRing, nT - 1, GM.nFull, 0, 1);
   r.setPipeline(fading ? pTownF : pTown); r.setVertexBuffer(0, vbTown); r.setIndexBuffer(ibTown, 'uint32'); r.drawIndexed(nDraw);
@@ -538,7 +541,6 @@ function render() {
   }
   r.setPipeline(pSea); r.setVertexBuffer(0, vbMesh); r.setIndexBuffer(ibMesh, 'uint16'); r.setVertexBuffer(1, ibSea);
   r.drawIndexed(GM.nFull, 1, 0, 0, 0); if (nS > 1) r.drawIndexed(GM.nRing, nS - 1, GM.nFull, 0, 1);
-  r.setPipeline(pSky); r.draw(3);
   if (cy < F[HSEA]) { r.setPipeline(pSpeck); r.setVertexBuffer(0, ibSpecks); r.draw(4, NSPECK); }
   r.end();
   // light shafts
