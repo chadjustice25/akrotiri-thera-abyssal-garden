@@ -9,6 +9,11 @@ Durable lessons for this project, newest first. Only Chad's session edits this f
 - **From Uruk: grade evidence by its distance in time, not only by whether it exists.** State how far each piece of evidence is from the target moment. A text or image made centuries later is grade C, even when it is famous.
 - **From Uruk and unghost: reports carry errors that only a check against the sources catches.** Nothing from a report is adopted until its claim is checked (`docs/research/verification/`).
 
+## The research lanes T9 to T15 and Lane 024 (2026-12-18)
+- **2026-12-18: read a database's terms before a report quotes its records into a public file.** T15 copied many records of TiMMA, whose terms forbid copying by outsiders without its director's agreement; the commit was cut before any push (D94). A research prompt should ask the agent to note each database's terms of reuse beside its address.
+- **2026-12-18: an `agy` Gemini agent is not Deep Research.** Run headless, it refused every command until they were allowed for the run; it held its whole report until the end, so a run that hit the limit or the 90-minute timeout left nothing; and one lane of T9 cost more than a five-hour window and most of a week. Ask any such agent to write its report section by section, and expect to split a lane.
+- **2026-12-18: a lane's saved sources live in its scratchpad, which a restart clears.** Lane 024's 986 MB were copied by the integrator to `.harness/notes/024-sources/` of its worktree. An order whose check needs the saved sources should name an ignored folder in the worktree for them.
+
 ## Work order 009, as written (2026-12-07)
 - **Map the code before writing an order, and set the map beside the research table.** The decisions said the Found layer would appear in the dig's order. A read-only map of the code and one join with the T8 table showed what none of the records said: two of the dig's eight years have no Found building, and the three named places the letter asks the excavators to date are not in the Found layer at all, because the public map does not draw their walls.
 - **A map made by an agent is a claim.** The order says so and tells the worker to check each point against the code before relying on it.
