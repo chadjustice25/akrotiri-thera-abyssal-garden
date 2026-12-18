@@ -1,9 +1,9 @@
 # 024-second-reports-compared: the four unread Neon reports are set against the adopted record
 **Status:** open · **Branch:** `task/024-second-reports-compared`
 
-Written on 2026-12-11, as a draft that neither the integrator nor Chad has read. It was written by a Claude Fable 5.2 agent in a few minutes, from the handoff, the lessons, the model check and a listing of the research folders. It is a research order: it changes no page, no data file and no decision. Three small questions are Chad's ("O-new", which the integrator numbers); the order is written to their leanings, marked **(leaning)**.
+Written on 2026-12-11 by a Claude Fable 5.2 agent, in a few minutes, from the handoff, the lessons, the model check and a listing of the research folders. Read by the integrator on 2026-12-17 and corrected from Chad's answers of that day: **D89** governs it (it starts now, on Opus 5.5, one report at a time, each committed when done; Astra 6.3 re-checks every fifth row; how far W2 goes), with D74 (pausing) and D81 (016 waits for the T3 comparison). It is a research order: it changes no page, no data file and no decision. Its three questions are decided (D89) and are written below as decided. **It waits for nothing and starts first** (D71, D89).
 
-It runs as **Lane 024** on Claude Opus 5.5 at effort high (D14: research stays on Opus), which starts one named checking agent for each report (D13). Whether another maker's model then reads a sample is one of Chad's three questions.
+It runs as **Lane 024** on Claude Opus 5.5 at effort high (D89; D14: research stays on Opus). The lane takes the four reports **one at a time** (D89), and for each starts one named checking agent, on Opus 5.5, which writes that report's comparison file (D13). Each file is committed when it is done, before the next agent starts, so a stop loses at most one (D74 (5)). **Astra 6.3 at effort high re-checks every fifth row** of each file (D89, D72), in a review of its own, reading and changing nothing. The lane follows "Pausing and resuming" in `docs/tasks/README.md` (D74); its checkpoint file is `.harness/notes/lane-024-checkpoint.md` in its worktree (that folder is ignored by git, so the file stays on disk and is not committed). Chad is doing other work while it runs (D74, D89): the lane works carefully, keeps the checkpoint current, and stops cleanly when told to pause or when its usage runs low.
 
 ```harness-spec
 {
@@ -96,7 +96,7 @@ Four reports by Gemini Neon have been in the repository since 2026-11-21 and nob
 
 By historical law 6 a report is not evidence until its claims are checked. Until then these four can be neither used nor set aside, and three later orders lean on them:
 
-- **Order 016, the animals,** waits on the T3 comparison. Its text says of the second T3 report: "Build nothing from it."
+- **Order 016, the animals,** waits on the T3 comparison (D81). Its text says of the second T3 report: "Build nothing from it."
 - **Order 013, the town made real,** and any later order on wall paintings lean on lane T6, art and colour.
 - **The world clock** leans on W2.
 
@@ -113,12 +113,16 @@ One comparison paid before. The check of Neon's X1 found that it reversed one cl
 - **D36:** the world opens in 1628 BCE, high chronology. The four reports were asked about c. 1650 or 1615 BCE. They are read at 1628, and each file says which year its report was asked about.
 - **D50:** claims about the modern excavation are graded by how close the source stands to the season.
 - **D26:** Theran art is grade B for Thera; art from elsewhere is grade C.
+- **D72:** Astra 6.3 at effort high is the reviewer from another maker.
+- **D74:** every lane can be paused and resumed without loss; a research lane with several reports takes them one at a time and commits each when it is done.
+- **D81:** order 016 (animals) waits for lane T11 and for this order's comparison of the T3 reports.
+- **D89:** this order starts now, on Opus 5.5, one report at a time, each committed when done; Astra 6.3 re-checks every fifth row; W2 is compared with the world clock, and what the clock does not cover is checked in full.
 
 ## Read first
 
 In this order:
 
-1. The rulebook and the records: `AGENTS.md`, `HANDOFF.md`, `LESSONS.md`, `docs/DECISIONS.md`, `docs/HISTORICAL_STANDARD.md` (§3, the grades), `docs/WORLD_CLOCK.md` and `docs/research/README.md`.
+1. The rulebook and the records: `AGENTS.md`, `HANDOFF.md`, `LESSONS.md`, "Pausing and resuming" in `docs/tasks/README.md`, `docs/DECISIONS.md`, `docs/HISTORICAL_STANDARD.md` (§3, the grades), `docs/WORLD_CLOCK.md` and `docs/research/README.md`.
 2. The model, whole: `docs/research/verification/X1_Neon.md`, with the first check it was set against, `docs/research/verification/X1.md`, and the first report, `docs/research/claude/X1_Claude.md`.
 3. For Part A: `docs/research/neon/T1_Neon.md`, the first report `docs/research/claude/T1_Claude.md`, the adopted checks `docs/research/verification/T1.md`, `docs/research/verification/T1b.md` and `docs/research/verification/T1c.md`, and the prompt `docs/research/prompts/T1-land-sea-climate.md`.
 4. For Part B: `docs/research/neon/T3_Neon.md`, `docs/research/claude/T3_Claude.md`, `docs/research/verification/T3.md` and `docs/research/prompts/T3-plants-animals.md`.
@@ -129,7 +133,7 @@ In this order:
 
 ### What is on disk, as listed on 2026-12-11
 
-These are a writing agent's claims from one listing. Check each before relying on it.
+These are a writing agent's claims from one listing. **The integrator's reading of 2026-12-17 found that the counts below and the absence of a first W2 report hold;** this order's corrector measured the four rows again the same day with the commands below and got the same figures. Check each before relying on it.
 
 | Report | Size without the picture line | Lines that begin a table row | The adopted record it is set against |
 |---|---|---|---|
@@ -162,6 +166,12 @@ This order adds two sections to that form:
 - **§7 Every row.** One line for each numbered claim of the Neon report: its number; the row or rows of the adopted check it meets (lane and number, such as `T3#12`); one of **agrees**, **adds**, **contradicts** or **cannot be checked**; and a few words. No row is left out. A row that was not attempted is marked "not attempted", never dropped (`LESSONS.md`: "A report that skips a missing value reports a success").
 - **§8 What would change if adopted.** A short list for the integrator: the file and the line or field that would change, from what, to what, on which row of §2 or §3, with its grade. If nothing would change, it says so.
 
+### How the lane starts
+
+The lane's worktree must hold this corrected order. Before the lane starts, the integrator commits it on the integrator's branch and Chad merges that into `main`, as was done before Lane 009 (`HANDOFF.md`: "Chad pushed the order"). The integrator then gives Chad the start line, in the form used for Lane 009 (`HANDOFF.md`, the commands at its end): a worktree `~/Developer/akrotiri-thera-024` on a new branch `task/024-second-reports-compared` from `main`; `(cd source && npm ci)` in it, so that the gate can build; and a session named `Lane 024: second reports compared (claude-opus-5-5, high)`. The resume line tells the lane to read its checkpoint first, then this order (D74 (4)).
+
+The sources are opened on the web, so the session needs the network. Every download stays in the session's scratchpad.
+
 ## You may change
 
 Only the four files this order owns, each created new:
@@ -176,15 +186,16 @@ Nothing else in the repository. Every download, every text copy of a PDF and eve
 ## What the lane owes
 
 - **The Result comes back in the lane's final report**, and the integrator pastes it into this file. The lane does not edit this file.
-- **The lane does not push and does not merge.** Its closing report does not tell Chad to merge or what to adopt. The integrator merges, and every proposal in the four files is Chad's to accept or refuse.
-- **Each commit is staged by path**, one commit for each comparison file.
+- **The lane never merges into `main` and never pushes.** Its closing report does not tell Chad to merge or what to adopt. The integrator checks the branch after Astra's re-check; Chad merges into `main` and pushes (`AGENTS.md` §3). Every proposal in the four files is Chad's to accept or refuse.
+- **Each commit is staged by path**, one commit for each comparison file, made as soon as that file is done and before the next report is started (D74, D89).
+- **The checkpoint file** (`.harness/notes/lane-024-checkpoint.md`) is brought up to date after each finished step: which report is done and committed, which is under way and how far (the last row reached in §7), what is next, the last command run, and any question waiting.
 - **Every check names who made it:** an AI agent, and no archaeologist.
 
 ## Build
 
-One part for each report. The four parts do not depend on each other and may run at the same time, each as its own checking agent started by the lane and named as below. Each agent is given this order, the model check, and its three files. No agent reads another's comparison before it has written its own.
+One part for each report, **run one at a time** (D89), in this order: **Part B (T3) first**, because order 016 waits on it (D81); then Part C (T6), which orders 013 and 020 lean on; then Part A (T1); then Part D (W2). The order of the last three is this order's and the integrator may change it before the lane starts. For each part the lane starts one checking agent on Opus 5.5, named as below, gives it this order, the model check and its files, and waits for it. When its file is written, the lane reads it against this order's form, commits it by path, brings the checkpoint up to date, and only then starts the next part. No agent reads another's comparison before it has written its own.
 
-If a part stops, the other three go on, and the Result says which stopped and why.
+If a part stops, the next one goes on, and the Result says which stopped and why.
 
 ### Part A: the land, the sea and the climate
 - Agent: **Verify: T1 second report**. It writes `docs/research/verification/T1_Neon.md`.
@@ -194,7 +205,7 @@ If a part stops, the other three go on, and the Result says which stopped and wh
 ### Part B: the plants and the animals
 - Agent: **Verify: T3 second report**. It writes `docs/research/verification/T3_Neon.md`.
 - It sets `docs/research/neon/T3_Neon.md` against `docs/research/verification/T3.md`.
-- **It runs first (leaning)**, because order 016 waits on it. Its §3 and §8 say plainly, animal by animal, whether the second report gives a checked form, size or colour that the first check did not pass, or only presence again. A painted animal stays at most grade B for Thera (D26).
+- **It runs first** (D89, D81), because order 016 waits on it. Its §3 and §8 say plainly, animal by animal, whether the second report gives a checked form, size or colour that the first check did not pass, or only presence again. A painted animal stays at most grade B for Thera (D26).
 - Plant rows that the later plant lanes have already settled are marked "settled by" with the row of `T3b.md`, `T3c_Claude.md` or `T3d.md`, and are not checked again.
 
 ### Part C: art and colour
@@ -205,7 +216,7 @@ If a part stops, the other three go on, and the Result says which stopped and wh
 ### Part D: who was where
 - Agent: **Verify: W2 report**. It writes `docs/research/verification/W2_Neon.md`.
 - It sets `docs/research/neon/W2_Neon.md` against `docs/WORLD_CLOCK.md`, `docs/research/verification/X1.md` and `docs/research/verification/X1_Neon.md`.
-- Rows the clock covers are compared. **Rows it does not cover get a full check (leaning)**: the source opened, the claim found in it, the grade set. The file's opening says that no first W2 report exists.
+- Rows the clock covers are compared. **Rows it does not cover get a full check (decided, D89):** the source opened, the claim found in it, the grade set. The file's opening says that no first W2 report exists.
 - Every date names its chronology (historical law 3). §8 names the section of the clock a row would touch. The clock is not edited.
 
 ### In every part
@@ -214,16 +225,17 @@ If a part stops, the other three go on, and the Result says which stopped and wh
 - **A source that would not open** is named with what was tried. Its row is "cannot be checked", and is never passed on the strength of the report's own words.
 - **No fact about the past comes from the agent's own knowledge.** A row is confirmed by a source opened in this run or it is not confirmed.
 
-## Choices for Chad
-The integrator puts these to Chad in plain words before the lane starts. No chooser page is needed.
+## Chad's choices for this order (all decided, D89)
 
-1. **O-new: does another maker's model read a sample?** **(leaning)** Yes: Astra 6.2 at high, reading and changing nothing, takes every fifth row of §2, §3 and §7 in each file and opens its source again. The review of work order 009 by another maker found eleven faults the integrator's check had missed.
-2. **O-new: all four at once, or one first?** **(leaning)** T3 first, since an order waits on it, then the other three together.
-3. **O-new: how far does Part D go?** **(leaning)** A comparison, with a full check only of rows the clock does not cover. The other course is a full check of every row, as a first report gets.
+1. **Another maker's model re-checks a sample: yes.** Astra 6.3 at effort high (D72), reading and changing nothing, takes every fifth row of §2, §3 and §7 in each file and opens its source again. (The review of work order 009 by another maker found eleven faults the integrator's check had missed.) It runs as a Reviewer in its own session, which Chad starts from a line the integrator gives him, as for 009's review (`HANDOFF.md`). It may take each file as soon as that file is committed. Its findings come back to the integrator, file by file and row by row, saying for each row re-checked whether it agrees, and what it could not open. The first review confirms the model's exact name when it starts (D72). It needs the network to open sources, and writes nothing in the repository.
+2. **One report at a time,** each committed when done (D89, D74); T3 first (above).
+3. **Part D:** a comparison with the world clock, and a full check of every row the clock does not cover.
 
 ## Known gaps
 
 - **Nothing is adopted.** A reader who wants to know what changed in the world will find that nothing did.
+- **Astra's re-check is a sample,** every fifth row: the other four in five rest on one agent's check.
+- **The review line for Astra 6.3 is not yet tested:** the line for 009's review ran read-only, and a re-check needs to open sources on the web. The integrator settles it before the first file is committed.
 - **Some sources will not open.** In the model check 20 of 63 addresses refused an automated reader. Those rows stay unchecked until a person with a library opens them.
 - **T1b and T1c have no second report**, so the caldera and the sea level are compared only where the T1 report happens to touch them.
 - **The reports were asked about c. 1650 or 1615 BCE**, not 1628. A row that depends on the year is read again at 1628 and marked.
@@ -236,7 +248,7 @@ The integrator puts these to Chad in plain words before the lane starts. No choo
 - The four files exist in `docs/research/verification/`, each in the form above with its §7 and §8, and each ends with the line that nothing was adopted. A part that stopped has its three lines instead.
 - In each file every numbered claim of the Neon report has a line in §7: the lane counts the report's numbered claims (`grep -v 'data:image' docs/research/neon/T3_Neon.md` shows them) and the lines of §7, and the two counts are equal.
 - The lane's script has looked for every quotation in the saved sources (`pdftotext` for a PDF, line breaks ignored), and the Result gives the counts and the misses.
-- `git diff --stat main...HEAD` lists the four files of `owns` and no other.
+- `git diff --stat main...HEAD` lists the four files of `owns` and no other, and `git log --oneline main..HEAD` shows one commit for each file, in the order the parts were run.
 - `checks/build.sh` PASSes: the page is unchanged.
 - The final report holds the Result, written after `git status --short` shows nothing left uncommitted: for each file the claims counted, how many agree, add, contradict and could not be checked, whether any source was made up, the three most important findings in a sentence each, and what the lane could not do.
 
@@ -252,4 +264,4 @@ The integrator puts these to Chad in plain words before the lane starts. No choo
 
 ## Review
 
-*(The integrator's check, and the sample by another maker's model if Chad asks for one.)*
+*(Astra 6.3's re-check of every fifth row (D89), and the integrator's check.)*

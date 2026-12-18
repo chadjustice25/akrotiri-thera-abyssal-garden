@@ -1,9 +1,11 @@
 # 022-streets-squares-and-names: the streets and squares as ground of their own, with their own years, and the names the excavators' plan gives
 **Status:** open · **Branch:** `task/022-streets-squares-and-names`
 
-Written on 2026-12-11 by a Claude Fable 5.2 agent, as a draft that neither the integrator nor Chad has read. It needs no new research and does not wait for the book or the excavation's plan: everything it builds from is in the checks of lanes T8, T2 and T2b. Its choices are Chad's: the order is written to their leanings, marked **(leaning)**, each question is called "O-new" until the integrator numbers it, and all of them go to him on one small chooser.
+Written on 2026-12-11 by a Claude Fable 5.2 agent. Read by the integrator on 2026-12-17 and corrected from Chad's answers of that day: **D87** governs it (it runs; it replaces liberty L-L10 when merged; who copies the names; the places dug in 1984–93; the labels printed only in Greek), with D71 (when it runs), D72 (the reviewer), D73 (no chooser) and D74 (pausing). It needs no new research and does not wait for the book or the excavation's plan: everything it builds from is in the checks of lanes T8, T2 and T2b. Three of its four questions are decided (D87) and are written below as decided. One is not: the caption's words for a street or square (still "O-new 3"), which is a question of words, so it goes to Chad in words and not on a chooser (D73).
 
-It runs as **Lane 022** on Claude Fable 5.2 at effort high, and its branch is reviewed by another maker's model, Astra 6.2 at high, before the integrator checks it (D14, D68).
+**When it runs (D71).** Builds run one at a time, because each rebuilds `index.html`. 022 comes after 014's Parts A and B, and before 017: 010, 011, 012, 013, 014, **022**, 017, 015, and so on. It starts from the integrator's branch with 010 to 014 merged.
+
+It runs as **Lane 022** on Claude Fable 5.2 at effort high (D14), and its branch is reviewed by another maker's model, **Astra 6.3 at effort high**, before the integrator checks it (D72). The lane follows "Pausing and resuming" in `docs/tasks/README.md` (D74); its checkpoint file is `.harness/notes/lane-022-checkpoint.md` in its worktree (that folder is ignored by git, so the file stays on disk and is not committed).
 
 ```harness-spec
 {
@@ -91,8 +93,8 @@ It runs as **Lane 022** on Claude Fable 5.2 at effort high, and its branch is re
 
 Three pieces of the town's data are sourced and are not in the world. None waits for the book or for the excavation's own plan.
 
-1. **Each excavated street and square becomes ground of its own, with its own year.** Work order 009's Part D stopped because the data gives a square as one point and a street as a rough line. So in the Found layer a street's paving comes with the nearest found building, in that building's year (liberty L-L10). The reviewer of 009 graded that a blocker; Chad accepted it (D70) and his ruling stands until an order ends it. This order ends it, if the areas can be had by rule: every street and square already has a year in §2 of the T8 check.
-2. **The names the excavators' plans give, which the town's data lacks, are recorded** with the claim each rests on. Work order 012 left them out as data work. They are modern excavation labels. None is an ancient name, and none is made up or translated by the worker.
+1. **Each excavated street and square becomes ground of its own, with its own year.** Work order 009's Part D stopped because the data gives a square as one point and a street as a rough line. So in the Found layer a street's paving comes with the nearest found building, in that building's year (liberty L-L10). The reviewer of 009 graded that a blocker; Chad accepted it (D70 (3)). **D87 decides that this order runs and that, when it is merged, it replaces L-L10:** each street's paving comes in its own year (amending D70 (3) from then on). It can, if the areas can be had by rule: every street and square already has a year in §2 of the T8 check.
+2. **The names the excavators' plans give, which the town's data lacks, are recorded** with the claim each rests on. Work order 012 left them out as data work. They are modern excavation labels. None is an ancient name, and none is made up by the worker. **A label printed only in Greek** is shown as printed, with an English rendering beside it marked as the project's own translation (D87); more languages are out of scope.
 3. **The covered drain and the cobbled side street are shown,** only as far as their claims give a place and a form (liberty A-L14).
 
 **The evidence sets the limits.** A coordinate read by eye off a picture is not data (`LESSONS.md`, work order 002). An area is taken from the traced plan by a rule the tool prints, or it is not taken. A name whose place the checks do not give is recorded as named and not placed. Stopping a part short, with the reason written down, is a good result, and this order says below what the rest does when a part stops.
@@ -110,17 +112,22 @@ Three pieces of the town's data are sourced and are not in the world. None waits
 | D62 | Photorealism in every layer; a liberty is written once for each kind of thing. |
 | D69 | A play of the dig takes 3 seconds and runs the first time Found is chosen in a visit. |
 | D70 | Chad accepted L-L10 on 2026-12-08, before the review that graded it a blocker was read. This order is the other course. |
-| Historical law 4 | No ancient word or name is invented. Every label here is a modern excavation label (T2#7). |
+| D71 | The order the drafts run in: 022 after 014's Parts A and B, before 017. |
+| D72 | Astra 6.3 at high reviews every build order's branch. |
+| D73 | A chooser only where pictures decide; choices answered in words are built to the answer. |
+| D74 | Every lane can be paused and resumed without loss. |
+| **D87** | **This order runs, and replaces L-L10 when merged (amends D70 (3) from then on). The lane copies the 1994 plan's names, and Astra compares every cell. Places dug in 1984–93 go in the data, and the dig keeps its eight years. A label printed only in Greek is shown as printed, with an English rendering beside it marked as the project's own translation. More languages come later, through one language switch, in an order of their own.** |
+| Historical law 4 | No ancient word or name is invented. Every label here is a modern excavation label (T2#7). A rendering into English of a modern label is a translation, not an invention, and is marked as the project's. |
 
 ## Read first
 
 In this order:
 
-1. `AGENTS.md`, `HANDOFF.md` and `LESSONS.md`.
+1. `AGENTS.md`, `HANDOFF.md` and `LESSONS.md`; then "Pausing and resuming" in `docs/tasks/README.md`.
 2. `docs/DECISIONS.md` (the decisions in the table above), `docs/HISTORICAL_STANDARD.md` (§3, and liberties A-L14 and L-L10) and the summary of `docs/STANDARDS_AUDIT.md`.
 3. `docs/layers/README.md` (§10, the dig) and `docs/town/README.md`, with `docs/town/build-report.json`.
 4. `docs/research/verification/T8.md`: §2 whole (with its list "Dated places not in town.json"), §3 and §4. Then the rows this order cites, below, in `docs/research/verification/T2.md` and `docs/research/verification/T2b.md`.
-5. `docs/tasks/009-order-of-the-dig.md`, with its Result and Review (Part D, and the reviewer's finding on the paving), and the draft `docs/tasks/012-how-it-is-known.md`, which leaves the missing names to this order.
+5. `docs/tasks/009-order-of-the-dig.md`, with its Result and Review (Part D, and the reviewer's finding on the paving), and `docs/tasks/012-how-it-is-known.md` with its Result (it runs before this order, D71), which leaves the missing names to this order. Read also the Results of 013 and 014, which change the town's finish and the ground before this order starts.
 6. The town's tools: `tools/town/town.json`, `tools/town/traced.json`, `tools/town/trace.mjs`, `tools/town/build.mjs`, `tools/town/dig-check.mjs`, `tools/town/fetch.mjs`, `tools/town/shot.mjs` and `tools/town/layers.mjs`.
 7. The page: `source/template.html`, `source/src/main.js` and `source/src/shaders.js`.
 8. The checks, which this order may not change: `checks/build.sh` and `checks/views.mjs`.
@@ -136,7 +143,7 @@ In this order:
 5. **The steps use eleven of the sixteen values:** before 1967, eight years, "Not dated", today.
 6. **The streets and squares have years already, and no ids.** Each record under `open` carries a `dig` object (`begun`, `sure`, `grade`, `label`, `t8`). `tools/town/dig-check.mjs` compares them with T8 §2 and lists each as "(paving)". T8 §2 says of them: "streets and squares there have labels but no ids".
 7. **The traced plan holds what an area can be cut from.** `tools/town/traced.json` (written by `tools/town/trace.mjs`, never by hand) has `edge`, the outline of the excavated walls (97 points, 4,638 m² by its own field), the outline of each of 43 excavated or reconstructed buildings, 121 walls and 17 low walls, all in metres in the terrain's frame. Open ground inside the edge and outside every building outline is a region a rule can compute.
-8. **The plan itself is not in a worktree.** `tools/town/cache/` is ignored by git and lives in the main folder; `node tools/town/fetch.mjs` fetches the plan again. Whether the map prints the streets' and squares' labels, or tints open ground, in a way a rule could read was not looked at.
+8. **The plan itself is not in a worktree.** `tools/town/cache/` is ignored by git (`.gitignore`) and exists only in the main folder (`~/Developer/akrotiri-thera-abyssal-garden`); a new worktree has none. Before any part reads the plan, run `node tools/town/fetch.mjs` once in the worktree: it fetches the plan again over the network into the worktree's own `tools/town/cache/`, which stays out of git. Do not copy or link the main folder's cache. Whether the map prints the streets' and squares' labels, or tints open ground, in a way a rule could read was not looked at.
 9. **The words a viewer reads.** `source/src/main.js`, where the caption is built: `const marks = ['not drawn in this layer', '', 'paving drawn with the houses beside it'];`. `tools/town/build.mjs` has the comment "2 a street or square (its paving comes with the houses beside it, L-L10)".
 10. **Beyond the excavated edge the streets are made by rule** (the cuts in `tools/town/build.mjs`) and paved by the same density. This order does not change them.
 
@@ -170,6 +177,8 @@ This table is a copy made for the reader. The check's §2 is the source: if they
 
 Only the paths the header lists as owned: `index.html` (as a fresh build), `source/src/`, `source/template.html`, `tools/town/`, `docs/town/` and `docs/layers/`.
 
+No new file is added to `source/src/`: the town's data goes in the files that exist, because the build script bundles only the fixed list of files on its line 17, and this order may not change that script (the header forbids it). If the work cannot be done without a new file, stop on that item and report it.
+
 Everything else is closed, and above all the gates, the research and its checks, the standard, the decisions, the audit, the handoff, the lessons and this folder of orders. The Result comes back in the lane's final report, and the integrator pastes it in.
 
 A liberty is written into the record of the layers or the record of the town, and listed in the final report. The integrator copies it into the standard.
@@ -178,12 +187,13 @@ Change no sentence of the page that this order does not name, unless this order 
 
 ## What the lane owes
 
-1. One commit for each part, on this branch. No push and no merge.
+1. One commit for each part, on this branch, staged by path, with the checkpoint file brought up to date after each finished step (D74). The lane never merges into `main` and never pushes.
 2. `checks/build.sh` run on its own line before every commit that touches `source/` or `index.html`, and `node tools/town/dig-check.mjs` before every commit that touches `tools/town/town.json`.
 3. The Result, in the final report, in the form of the section "Result" below.
 4. A list of every liberty added, reworded or ended, for the integrator.
-5. **The closing report does not tell Chad to merge, and does not tell him which page to judge.** The integrator merges and publishes, and Chad asks the integrator which page to look at.
+5. **The closing report does not tell Chad to merge, and does not tell him which page to judge.** The integrator checks the branch after Astra's review; Chad merges into `main` and pushes (`AGENTS.md` §3), and asks the integrator which page to look at.
 6. The record says who looked at each picture, and that no iPad or phone has seen the change.
+7. Every English rendering of a Greek label that the lane wrote itself, listed with the Greek beside it, and the two or three wordings of O-new 3.
 
 ## Build
 
@@ -195,21 +205,23 @@ Part A changes no released byte. Part B is built only if Part A ends with areas.
 2. In the same tool, give each piece of that open ground to one street or square. Try the rules in this order and stop at the first that holds: (a) the plan itself marks the open space, by a printed label or a tint a rule can read (map point 8); (b) the open ground is cut where it narrows, and each piece takes the label whose point or line in `tools/town/town.json` lies inside it. Under (b) the hand-typed positions decide only which label a piece gets, never where its edge runs. Write the rule, and every threshold in it, into `tools/town/town.json` as parameters.
 3. Print a table and read it (`LESSONS.md`: "A number can flatter"): each street and square with its area, its least and greatest width, the buildings that bound it, and any piece of open ground that got no label or two. Put the table in `docs/town/README.md`.
 4. **If no rule gives areas** (the open ground does not part where the streets meet, or a label falls in no piece), Part A stops here for the areas, Part B is not built, and L-L10 stands. Say in `docs/town/README.md` which rule failed and show the table. Items 5 to 7 are still done.
-5. In `tools/town/town.json`, give every street, square and terrace an id, and add the places and names of T8 §2 and §4 that the data lacks, each with the T8 row or section it rests on, its grade under D50, its label as the check prints it (the Greek, and the check's own English where the check gives one), and one of three states: placed by rule, placed by the check's words (name the two masses or walls it lies between), or named and not placed. Add no `note` that says anything about the past in the worker's own words.
-6. In `tools/town/dig-check.mjs`, compare every new record with T8 §2 and §4, cell by cell, and refuse a duplicated id, a label that is in neither section, and a year that the check does not give. Feed it at least four wrong inputs it must fail on (a year moved, a label altered, a place marked placed with no rule, a row dropped) and report each run. Astra's review feeds it others.
+5. In `tools/town/town.json`, give every street, square and terrace an id, and add the places and names of T8 §2 and §4 that the data lacks, each with the T8 row or section it rests on, its grade under D50, its label as the check prints it, and one of three states: placed by rule, placed by the check's words (name the two masses or walls it lies between), or named and not placed. Add no `note` that says anything about the past in the worker's own words. **The labels in Greek (D87):** every label keeps the Greek exactly as the check prints it, in its own field. Beside it goes an English rendering in a second field, with a third field that marks it as the project's own translation and not the excavators'. Where the check gives an English rendering in brackets (such as "Street of the Daimons"), that is already the project's translation (the check was written by an AI agent for this project): copy it and mark it so. Where the check gives none, the lane writes a plain, literal rendering of the modern Greek words and marks it the same way. A rendering translates the label's words and adds nothing to them. Every rendering the lane wrote itself is listed in the final report.
+
+   **The places dug in 1984–93 (D87).** T8 §2's "Dated places not in town.json" (the lane between the Cenotaph Square terrace wall and Xeste 5, the House of the Benches, the Terrace of the Beds) go into `tools/town/town.json` with their years as the check gives them. **The dig keeps its eight years (D49):** no step is added for them, the menu's row of years does not change, and nothing new is drawn for them at any step of the dig. What the page shows of them beyond that is only what their state (placed or not) allows.
+6. In `tools/town/dig-check.mjs`, compare every new record with T8 §2 and §4, cell by cell, and refuse a duplicated id, a label that is in neither section, a Greek label that differs from the check's by one character, an English rendering not marked as the project's translation, and a year that the check does not give. Feed it at least four wrong inputs it must fail on (a year moved, a label altered, a place marked placed with no rule, a row dropped) and report each run. Astra's review feeds it others.
 7. In `docs/town/README.md`, record the rule, the table, what stopped, and the open questions. Rebuild nothing in the page: `git status` after `node tools/town/build.mjs` must show the page's data unchanged at the end of Part A, or the difference is explained.
 
-**Who does Part A (O-new 1).** Work order 008 gave copying work to another maker's model, with a second model comparing every cell. Here the larger half is a geometric rule in code and the copying is about twenty rows. **(leaning)** Lane 022 does all of Part A, and Astra's review compares every copied cell with T8 §2 and §4. The other option: the copying of item 5 goes to Gemini 4 Neon as 008 did, and a Claude agent compares every cell.
+**Who does Part A (decided, D87).** Lane 022 does all of Part A, the copying of item 5 included, and Astra 6.3's review compares every copied cell with T8 §2 and §4. (Work order 008 gave copying to another maker's model; here the larger half is a geometric rule in code and the copying is about twenty rows.) Commit Part A by path.
 
 ### Part B: the paving by its own year (only if Part A gave areas)
 
 1. In `tools/town/build.mjs`, write into the town's second texture the step of the street's or square's own year for every cell inside its area, in place of the step of the nearest found building. First measure the size of a cell on the ground against the narrowest street's width from Part A's table. If a cell is wider than the narrowest street, say so and choose between a finer table and a street that takes its year from the cells it shares; time the choice against the views floor.
 2. In `source/src/shaders.js`, change the paving block only as far as the new data needs, and rewrite its comment, which today reads: "(a street's paving and shade belong to its houses: where only what was found is shown, only its streets are, and the rest arrive with their houses, by the turn the plan gives each place. In the Found layer the paving also waits for the step of the dig of the nearest found building, t2.a x 255 / 16: L-L10)". If a new pass is added, `#diag` in `source/src/main.js` gains a band for it.
-3. In `source/src/main.js`, the caption's mark for a street or square changes. Today: `'paving drawn with the houses beside it'`. It becomes words built from the record's fields that say the paving is drawn in its own year. Propose the words on the chooser (O-new 3); write no sentence about the past.
+3. In `source/src/main.js`, the caption's mark for a street or square changes. Today: `'paving drawn with the houses beside it'`. It becomes words built from the record's fields that say the paving is drawn in its own year. **O-new 3 (not decided):** the lane writes two or three wordings, builds the first, and puts all of them in its final report, each with the fields it is built from; the integrator puts them to Chad in words before the branch is merged (D73: no chooser). Write no sentence about the past.
 4. In `tools/town/build.mjs`, the comment "2 a street or square (its paving comes with the houses beside it, L-L10)" and the printed step-by-step table are brought into line.
 5. **1968 and 1995 now change the picture.** Those two steps had no Found building, only a caption. Take a still of each step with `tools/town/shot.mjs` and check that the cobbled side street arrives in 1968 and Curetes Street in 1995, and that no paving shows before its year.
 6. **Tried at every option, at 3 seconds (D69).** Run `tools/town/layers.mjs` through a play at 3 seconds on High and Low, and a scripted run that reads the page's state every half second, for every row of the table below. A missing measurement is reported as missing.
-7. In `docs/layers/README.md`, end L-L10 or reword it for what is left, and write the new liberty: where two open spaces meet, the line between them is the rule's and not a source's.
+7. In `docs/layers/README.md`, end L-L10 (D87: this order replaces it when merged), or, if some street or square could not be given an area, reword it for those only and name them. Write the new liberty: where two open spaces meet, the line between them is the rule's and not a source's. The final report gives both for the integrator to copy into the standard. Commit Part B by path.
 
 | State | By the menu's year buttons | By comma and full stop | By `R` or Play | By itself (first time Found is chosen) |
 |---|---|---|---|---|
@@ -229,16 +241,16 @@ Fill every cell with what the viewer sees, from a run, before calling Part B che
 2. In `source/src/shaders.js`, give the cobbled side street a cobbled surface inside its area from Part A, if row 60 gives a form. Its colour is a liberty under A-L2, as every colour of the town is.
 3. In `source/src/shaders.js` or `tools/town/build.mjs`, show the drain only if a row gives something a viewer could see from the street (a line of cover slabs, an opening). A drain that is known only to run under a street is recorded and not drawn. Draw no house drain unless a row places one on a named building.
 4. In `docs/town/README.md`, reword A-L14 for what is now shown and what still is not.
-5. **If Part A gave no areas, Part C stops:** the cobbles have no ground to lie on. **If a row gives a place and no form,** that thing is recorded and not drawn. Parts A and B stand without Part C.
+5. **If Part A gave no areas, Part C stops:** the cobbles have no ground to lie on. **If a row gives a place and no form,** that thing is recorded and not drawn. Parts A and B stand without Part C. Commit Part C by path.
 
-### Choices for Chad: one small chooser, not a gallery
+### Chad's choices for this order
 
-One page, with a pick button on each option and a note box, whose answer a session can read. Each option is named in plain words, defined in one sentence, and shown built.
+No chooser page is built: none of these is decided by pictures (D73).
 
-- **O-new 1: who copies the names.** Above. **(leaning)** the lane, with every cell compared by the reviewer.
-- **O-new 2: the places first touched in years that are not among the eight.** The lane beside Xeste 5, the House of the Benches and the Terrace of the Beds fall between 1974 and 1995, and D49 fixed eight years. Options: (a) **(leaning)** they are in the data and the dig's steps stay eight, so nothing new is drawn for them; (b) the steps gain their years, which amends D49 and changes the menu's row; (c) they are drawn only at "Today".
-- **O-new 3: the caption's words for a street or square,** now that its paving is its own. Two or three wordings, each built from the data's fields.
-- **O-new 4: the labels in Greek.** Where the check gives a name only in Greek, the options are: (a) **(leaning)** the Greek as the plan prints it, with nothing added; (b) the Greek with an English rendering that Chad or the excavation supplies. The worker supplies none.
+- **Who copies the names: decided (D87).** The lane, with every cell compared by Astra 6.3 (Part A).
+- **The places first touched in 1984 to 1993: decided (D87).** The lane beside Xeste 5, the House of the Benches and the Terrace of the Beds go in the data, and the dig keeps its eight years (D49): nothing new is drawn for them (Part A, item 5).
+- **The labels printed only in Greek: decided (D87).** Shown as printed, with an English rendering beside it marked as the project's own translation (Part A, item 5). More languages would come later through one language switch, in an order of their own: not this one.
+- **O-new 3: the caption's words for a street or square, not decided.** The lane builds the first of its wordings and reports all of them; the integrator puts them to Chad in words (Part B, item 3).
 
 ### The record
 
@@ -263,7 +275,9 @@ One page, with a pick button on each option and a note box, whose answer a sessi
 - **Rows 11, 12, 13 and 60 of the T2 check were not read by this order's writer.** Part C may find they give too little.
 - **This order's map of the code was made in minutes and nothing was run.**
 - **No iPad or phone has seen any of it,** and nobody has watched a play of the dig in motion (`HANDOFF.md`).
-- **Orders 012 and 013 are drafts that also change the town.** If either is merged first, start from it; if neither is, this order stands alone and says so in its record.
+- **Orders 012, 013 and 014 change the town and the ground before this order** (D71), and their code maps were written before them. Where they changed what this order's map describes, the map is out of date: the lane checks each point against the code it starts from.
+- **The English renderings of Greek labels are the project's,** written by AI agents, and no Greek speaker or archaeologist has read them. D87 does not say who approves them: the lane lists them for the integrator.
+- **One language switch for more languages** (D87) is not in this order.
 
 ## Done when
 
@@ -275,7 +289,9 @@ One page, with a pick button on each option and a note box, whose answer a sessi
 - [ ] If Part C is built: nothing is drawn that a row of `docs/research/verification/T2.md` does not give; A-L14 is reworded in `docs/town/README.md`.
 - [ ] The page gained no sentence about the past that is not built from a field of the data: `git diff main -- source/template.html source/src/main.js` shows every new word a viewer reads, and each is listed in the final report.
 - [ ] `checks/build.sh` and the views check pass, and nothing is allocated in a frame.
-- [ ] The chooser is published with its four questions, every option built, and its address is in `docs/town/README.md`.
+- [ ] `node tools/town/dig-check.mjs` shows the three places of 1984–93 in the data with their years, and `git diff main -- source/src/main.js` shows the dig's eight years unchanged (D87, D49).
+- [ ] Every label printed only in Greek has its Greek as printed and an English rendering marked as the project's own translation, in `tools/town/town.json`, and `node tools/town/dig-check.mjs` refuses a label whose Greek differs from T8 or whose rendering is not marked. No chooser page is built (D73).
+- [ ] The checkpoint file is up to date, and `git diff main -- source/build.mjs` shows nothing.
 - [ ] The final report carries the Result, the liberties, who looked, and no instruction to merge; `git status` is clean and `git log --oneline main..HEAD` shows one commit for each part built.
 
 ## Out of scope

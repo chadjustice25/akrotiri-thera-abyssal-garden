@@ -1,11 +1,13 @@
-# 011-the-sky: the sun, the moon and the stars where they stood, and the air that lights the island
+# 011-the-sky: the sun, the moon and the stars where they stood
 **Status:** open · **Branch:** `task/011-the-sky`
 
-Written on 2026-12-11, as a draft that neither the integrator nor Chad has read. It was drafted by a session Chad asked for the next work orders, from the records and a read-only map of the code. Nothing in it is decided by being written here: the integrator checks it, numbers its open questions and its decisions, and Chad starts it or does not.
+Written on 2026-12-11 by a session Chad asked for the next work orders, from the records and a read-only map of the code. **Read on 2026-12-17 for the integrator (by an Opus agent, spot-checked by the integrator) and corrected from Chad's answers of that day** (D71, D72, D73, D74, D75, D76). D76 split it: this order builds the sun, the moon and the stars; **the air and its light, which were its Part C, are now work order 026 (`docs/tasks/026-the-air.md`).**
 
-Chad decided a computed sky in November (D33, D34) and said how it is to be reached: the way Beyond the Gates of Uruk's is (2026-11-18). The handoff has the sky as the first realism order after D62, following work order 009. Six choices are Chad's ("O-new 1" to "O-new 6": the integrator gives them their numbers). The order is written to their leanings, marked **(leaning)**, and they are put to him in one chooser.
+**What it waits for.** By D71 it is the second of the builds: it starts when work order 010 (the page measures itself) is merged, and reads 010's record as its budget. It does not wait for research lane T9, which runs beside it (D71) and which this order does not build from. **Two things must be settled before the integrator merges it, not before it starts:** Chad's choice of the star catalogue, made in words once the lane has quoted each catalogue's terms (D76; "Questions for Chad" below), and a check of the sources it builds from by an agent that did not write them (historical law 6; "Before it is merged" below).
 
-It runs as **Lane 011** on Claude Fable 5.2 at effort high (D14: the build, and the hardest lighting passes), and its branch is reviewed by another maker's model, Astra 6.2 at high, before the integrator checks it (D68; unghost's `ROUTING.md` §4).
+Chad decided a computed sky in November (D33, D34) and said how it is to be reached: the way Beyond the Gates of Uruk's is (2026-11-18).
+
+It runs as **Lane 011** on Claude Fable 5.2 at effort high (D14, D72: the build, and the hardest lighting passes), and its branch is reviewed by another maker's model, Astra 6.3 at effort high (D72; unghost's `ROUTING.md` §4), before the integrator checks it.
 
 ```harness-spec
 {
@@ -20,6 +22,7 @@ It runs as **Lane 011** on Claude Fable 5.2 at effort high (D14: the build, and 
   "index.html",
   "source/src/",
   "source/template.html",
+  "source/build.mjs",
   "tools/sky/",
   "docs/sky/",
   "docs/layers/",
@@ -34,10 +37,11 @@ It runs as **Lane 011** on Claude Fable 5.2 at effort high (D14: the build, and 
   "docs/terrain/",
   "docs/town/",
   "docs/plants/",
+  "docs/measure/",
   "tools/terrain/",
   "tools/town/",
   "tools/plants/",
-  "source/build.mjs",
+  "tools/measure/",
   "docs/ARCHITECTURE.md",
   "docs/DECISIONS.md",
   "docs/HISTORICAL_STANDARD.md",
@@ -59,6 +63,9 @@ It runs as **Lane 011** on Claude Fable 5.2 at effort high (D14: the build, and 
   "AGENTS.md",
   "HANDOFF.md",
   "LESSONS.md",
+  "docs/tasks/README.md",
+  "docs/tasks/010-the-page-measures-itself.md",
+  "docs/tasks/026-the-air.md",
   "docs/DECISIONS.md",
   "docs/HISTORICAL_STANDARD.md",
   "docs/STANDARDS_AUDIT.md",
@@ -67,9 +74,14 @@ It runs as **Lane 011** on Claude Fable 5.2 at effort high (D14: the build, and 
   "docs/layers/README.md",
   "docs/plants/README.md",
   "docs/terrain/README.md",
+  "docs/town/README.md",
+  "docs/research/verification/T2b.md",
+  "docs/research/prompts/T9-sky-and-events.md",
   "docs/tasks/005-plants-and-ground.md",
+  "tools/terrain/lib.mjs",
   "tools/town/shot.mjs",
   "tools/town/layers.mjs",
+  "source/build.mjs",
   "source/template.html",
   "source/src/main.js",
   "source/src/shaders.js",
@@ -88,86 +100,102 @@ It runs as **Lane 011** on Claude Fable 5.2 at effort high (D14: the build, and 
 
 ## Goal
 
-Today the sun goes round its year at an even pace, the stars are a random field that does not turn, there is no moon, and the night is lit by three colours set by hand (liberties L-L4 and T-L12). This order replaces that with a sky that is computed for the place, the date, the hour and the year shown, and with air that carries its light onto everything under it:
+Today the sun goes round its year at an even pace, the stars are a random field that does not turn, and there is no moon (liberties L-L4 and T-L12). This order replaces that with a sky computed for the place, the date, the hour and the year shown:
 
-1. **The sun and the moon stand where a published model puts them** for Akrotiri at the instant shown, the moon with its phase. The model's error that far back is measured against a reference, written into the record, and told to the viewer in one plain sentence.
-2. **The stars are the real bright stars,** from a published catalogue carried inside the page as code, moved to the year shown and turning with the hour.
-3. **The air is modelled,** so that day, twilight and night light the land, the sea, the town and the plants from the sun, the moon and the sky itself.
-4. **The planets,** if the first three parts leave room (Part D may stop).
+1. **The sun and the moon stand where a published model puts them** for Akrotiri at the instant shown, the moon with its phase. The model's error is measured against NASA's JPL Horizons ephemeris by a script, written into the record, and told to the viewer in one plain sentence.
+2. **The stars are the real bright stars,** from a published catalogue carried inside the page as code, moved to the year shown and turning with the hour. Which catalogue is Chad's, chosen once the lane has quoted each one's terms (D76).
+3. **The Milky Way is placed by its real coordinates** (D76): a band made in code, its detail a liberty.
+4. **The planets,** if the first three leave room (Part D may stop).
 
-**A computed sky is a model with an error, and the page says so.** It is not an observation from 1628 BCE. By the standard's §3 as it stands, a modern model is grade C; whether computed positions with a measured error need their own line in §3 is O-new 6, for the integrator and Chad. The lane writes the proposed wording into its record and does not touch the standard.
+**The air is not in this order.** The physically based sky, the moon's light and shadows on the land, the moon's glint on the sea and the exposure at night are work order 026, which follows this one (D76). Here the air, the haze and the night's light on the land stay as they are.
 
-**No event is shown as a fact.** This order builds no eclipse, no jump to an event and no label that says a thing was seen on a day. Those wait for a research lane on the sky and its events (its prompt is being drafted beside this order as lane T9; it may not exist when you read this). Part A says what the model does when the sun and the moon line up.
+**A computed sky is a model with an error, and the page says so.** It is not an observation from 1628 BCE. Its grades are those D75 added to the standard's §3: **A** for a position computed by a published model whose stated error for the date is below what the eye can tell and which does not depend on the uncertainty of the Earth's rotation (ΔT); **B** for a position or time that depends on ΔT where ΔT's uncertainty changes what a viewer would see (for example the moon's place against the horizon at a given hour); **C** for everything else about the sky: its colours and brightness as drawn, the Milky Way's detail and the moon's markings. The record gives each body its grade, with the figures that decide it.
 
-**The sky adds no claim about the town.** It changes how everything is lit. So the nine views will change, and the order asks for them before and after, side by side.
+**No event is shown as a fact.** This order builds no eclipse, no jump to an event and no label that says a thing was seen on a day. Those wait for research lane T9 (`docs/research/prompts/T9-sky-and-events.md`, not yet run) and for an order of their own. Part A says what the model does when the sun and the moon line up.
+
+**The sky adds no claim about the town.** It changes where the sun stands and what is in the sky. The nine views may change a little, since the sun moves; the order asks for them before and after, side by side.
 
 ## Decisions this order rests on
 
 | | |
 |---|---|
 | D33 | The viewer moves the time of day and the date. "The sky is then computed for the date and the place, not drawn, by the method Beyond the Gates of Uruk uses; liberty T-L12 ends with it." Jumps to eclipses are part of D33 and **not part of this order** |
-| D34 | The year can be moved, and the sky is seen to change with it: "the planets on their courses". How far the year reaches is still open (D34 names it O18). The released page has no control for the year today |
+| D34, D37 | The year can be moved, and the sky is seen to change with it: "the planets on their courses". D37 closed the question of its reach (O18): about 1800–1500 BCE, the standard's window. The released page has no control for the year today, and this order adds none (D76) |
 | D36 | The world opens in 1628 BCE |
+| D71 | The builds run one at a time: 010, then this order, then 012 and the rest. The air (026) comes after the builds D71 lists |
+| D72 | Fable 5.2 builds; Astra 6.3 at high reviews the branch before the integrator checks it |
+| D73 | A chooser page is built only where pictures decide. This order's choices are answered in words, so it builds none |
+| D74 | The lane can be paused and resumed without loss |
+| D75 | How a computed sky is graded (the standard's §3, "For a computed sky") |
+| D76 | Years about 1800–1500 BCE; the star catalogue chosen only after its terms are quoted from its maker's page, Uruk's approval not carried over; the split, with a check against JPL Horizons; a night readable to the eye, with T-L17 reworded rather than ended; the Milky Way by real coordinates; the date's season with the moon's phase; no year control here, because 018 owns it |
 | D11, D48, engine law 2 | One self-contained page, everything in code, no image, model or sound file. A star catalogue is carried as a generated module, as the terrain and the town are |
 | D62, engine law 6 | Photorealism in every layer; no size budget; the frame-pace floor of the views check is the limit. A finish that is invented is a liberty, written once for each kind of thing |
 | D43 | Keep the door open for a headset: true directions on the Earth, one camera that every pass reads, nothing that works only on a flat screen without a note |
-| D14, D68 | The lane is Fable 5.2 at high; the review is Astra 6.2 at high |
+| D64, D66 | The repository is public and is to be archived with a DOI: whatever data it carries is published |
 | Historical law 4; `docs/WORLD_CLOCK.md` §6 | The Aegean has no attested way of counting time: "Show only the season and the moon's phase, never an invented month or year name." No ancient name is given to a star, a planet or a month |
-| Liberties T-L9, T-L11, T-L12, L-L4 | What the sky is today: a tilt of 23.89° in local solar time; haze chosen by eye; random stars and no moon; a sun at an even pace. This order ends T-L12 and L-L4 and rewords T-L9 |
-| O-new 1 to 6 | **(leaning)** "Choices for Chad" below |
+| Historical law 6 | A source is not evidence until it is checked. The sources this order builds from are checked before it is merged ("Before it is merged") |
+| Liberties T-L9, T-L11, T-L12, T-L17, L-L4 | What the sky is today: a tilt of 23.89° in local solar time; haze chosen by eye; random stars and no moon; a night far brighter than starlight; a sun at an even pace. This order ends T-L12 and L-L4, rewords T-L9, and proposes the rewording of T-L17 that D76 asks for. T-L11 is 026's |
 
 ## Read first
 
 - `AGENTS.md`, `HANDOFF.md` and `LESSONS.md`. Of the lessons, these bear hardest on this order: a number written into a 16-bit float target stays under 65,504; the views check is one Mac's; `#diag` gains a band for a new pass; shader text is squeezed by the build (no `- -`, every texture sample before a branch on a varying); a fact about what a service or a product does comes from the maker's own page; a checking script is fed wrong inputs.
-- `docs/DECISIONS.md`: the decisions in the table above. `docs/HISTORICAL_STANDARD.md`: the six laws, §3 (the grades, and the lines D28 and D50 added to them), §6 (rows T-L9 to T-L12 and L-L4). `docs/STANDARDS_AUDIT.md`: its summary and its §5 on photorealism.
+- `docs/tasks/README.md`, "Pausing and resuming" (D74). `docs/tasks/010-the-page-measures-itself.md` and, once 010 is merged, its record `docs/measure/README.md`: the budget this order is held to. `docs/tasks/026-the-air.md`: what was split off, so that nothing here closes a door it needs.
+- `docs/DECISIONS.md`: the decisions in the table above. `docs/HISTORICAL_STANDARD.md`: the six laws, §3 (the grades, and the lines D28, D50 and D75 added to them), §6 (rows T-L9 to T-L12, T-L17 and L-L4). `docs/STANDARDS_AUDIT.md`: its summary and its §5 on photorealism.
 - `docs/WORLD_CLOCK.md`: §1 and §6. The page's date is a seasonal one, and the page names no calendar of the time.
 - `docs/layers/README.md` §3a: how the date, the hour and the year move today, and what follows them. `docs/plants/README.md` §12: the sky that was black on an iPad, and `#diag`. `docs/tasks/005-plants-and-ground.md`, its Result and Review: the same mend as the order recorded it.
-- `docs/terrain/README.md`: the grid ("640 × 640 cells of 40 m, centred on 36.405 N, 25.405 E", x east, z south, y up). Find there how the grid was projected: Part A needs to know whether the grid's north is true north.
+- `docs/terrain/README.md` and `tools/terrain/lib.mjs`, lines 4 to 8: the world's frame (x east, z south, in metres from 36.405 N, 25.405 E). `docs/town/README.md` §1 and `docs/research/verification/T2b.md`, correction 1: where the town stands.
+- `docs/research/prompts/T9-sky-and-events.md`: what the research lane on the sky asks, so that this order neither builds what it is to settle nor contradicts it.
 - `docs/ARCHITECTURE.md` §4 (one visibility function for layer, year and season), §6 (performance) and §12 (headsets).
-- **Uruk's method note, outside this repository (read only): `~/Developer/beyond-gates-uruk/docs/research/2026-10-19-sky-ephemeris.md`.** It is the method D33 names. Read all of it, and that project's `HANDOFF.md` for what of the sky was finished after the note was written. Its code is GDScript and Python in another engine: carry the method over, not the files. **Its fitted terms are valid only for 3500 to 2500 BCE** (the note's §3), so Thera needs its own fit or a model good across its own years.
-- `source/src/world.js` (`LAT`, `TILT`, `DAY0`, `declAt`, `sunAt`, `hoursTo`, `TIMES`, `SUNE`, `sunLight`), `source/src/main.js` (`setSun`, `hourOf`, `setDay`, `setTime`, the glide of the hour and the day in `frame()`, the uniforms in `render()`, `passSky`, `DG` and the six names of the diagnosis bands), `source/src/shaders.js` (`struct G`, `W_SKYLUT`, `skyUV`, `skyL`, `airT`, `band`, `W_SKY`, the light-shaft pass and its note on 65,504, `wlit`, and every use of `g.sunc`), `source/src/dev.js` (`dev.hour`, `dev.day`, `dev.year`, `dev.look`, `dev.state`, `dev.quiet`), `source/src/quality.js` (the three detail levels), `source/template.html` (the Date row, the menu's notes, the about text `#x`, the key list `#k`).
+- **Uruk's method note, outside this repository (read only): `~/Developer/beyond-gates-uruk/docs/research/2026-10-19-sky-ephemeris.md`.** It is the method D33 names. Read all of it, and that project's `HANDOFF.md` for what of the sky was finished after the note was written. Its code is GDScript and Python in another engine: carry the method over, not the files. **Its fitted terms are valid only for 3500 to 2500 BCE** (the note's §3), so Thera needs its own fit or a model good across 1800–1500 BCE.
+- `source/src/world.js` (`LAT`, `TILT`, `DAY0`, `declAt`, `sunAt`, `hoursTo`, `TIMES`, `hourOf`, `SUNE`, `sunLight`), `source/src/main.js` (`setSun`, `setDay`, `setTime`, the glide of the hour and the day in `frame()`, the uniforms in `render()`, `passSky`, `DG` and the six names of the diagnosis bands), `source/src/shaders.js` (`struct G`, `W_SKYLUT`, `skyUV`, `skyL`, `band`, `W_SKY`, the light-shaft pass and its note on 65,504, and every use of `g.sunc`), `source/src/dev.js` (`dev.hour`, `dev.day`, `dev.year`, `dev.look`, `dev.state`, `dev.quiet`), `source/src/quality.js` (the three detail levels), `source/template.html` (the Date row, the about text `#x`, the key list `#k`).
+- `source/build.mjs`: the fixed `FILES` list at line 17. A file in `source/src/` whose name is not in it is not bundled.
 - `tools/town/shot.mjs` and `tools/town/layers.mjs`: pictures and frame timings from `dev.html`. You may not change them; use them, or write the sky's own beside them in the sky's tools folder.
 - `checks/build.sh` (the gate) and `checks/views.mjs` (the views check). You may not change either.
 
 ### How the page works today, as mapped on 2026-12-11
 
-The session that drafted this order mapped the code by reading it. **A map made by an agent is a claim: check each point against the code before relying on it,** and write any difference in the Result.
+The session that drafted this order mapped the code by reading it, and the reading of 2026-12-17 added three points (marked). **A map made by an agent is a claim: check each point against the code before relying on it,** and write any difference in the Result.
 
 - **The sun** is `sunAt(hour, dc, out)` in `world.js`: latitude 36.4° (`LAT`), tilt 23.89° (`TILT`, "from Laskar's 1986 series" by its comment), declination from `declAt(day)` at an even pace, the hour in local solar time ("the sun is due south at 12"). There is no longitude anywhere in the page, and no instant: only a day counted from the spring equinox, an hour and a year.
+- **The world's frame is on true north** (2026-12-17). `tools/terrain/lib.mjs` (lines 4 to 8) turns a longitude into x and a latitude into z each by one multiplication from 36.405 N, 25.405 E, so z runs due south along every meridian and the grid's north is true north. The sky needs no turn for it. Confirm it from the code and state it in the record.
 - **`setSun()` in `main.js`** writes the sun's direction and the wind into `UB[48..51]`, the sunlight at sea level and a night value into `UB[60..63]`, and both shadow maps. The shadow map looks along the sun's rays with the sun's height held at 0.03 or more: by its comment, "a sun under the horizon lights nothing". **Nothing casts a shadow at night.**
-- **The named moments** (`TIMES`, `hourOf`, `hoursTo`) are the hours at which the sun reaches a set height on the day shown (1.6° up for Dawn, 8.6° up for Golden, 4.0° down for Dusk); Night is the hour 23.5. They are solved from `declAt`, so they move when the sun's model does.
-- **The exposure** is a curve fitted by hand to the sun's height in `setSun()`: "steady by day, opening up through dusk to a night lit only by stars (far brighter than the eye would see it)".
-- **The sky's colours** are a table of 192 × 108 (`tSky`, drawn by `W_SKYLUT` every frame): single scattering by air, haze and ozone on a round Earth, "plus a flat share for light scattered more than once". **The table is turned to the sun:** `skyUV` measures the compass angle from the sun's, so a second light cannot be read from it as it is.
-- **The night's light is three constants.** `skyL` adds `vec3f(.0005, .0008, .0016)` at night, and the land's, the town's and the plants' shaders each add `vec3f(.0016, .0022, .004)` at night (search for `g.sunc.w`). No moon, no star and no table stands behind them.
+- **The named moments** (`TIMES`, `hourOf`, `hoursTo` in `world.js`). By the comment above `TIMES`, Dawn, Golden and Dusk are the hours at which the sun stands as high as it did at those hours in late May (1.6° up, 8.6° up, 4.0° down); Afternoon keeps its share of the time from noon to sunset; Noon and Night are 12 and 23.5. **The heights are not stored:** they are computed when the page loads, from the late-May hours (5.02, 18.35, 19.5) under today's sun (`declAt(DAY0)`). So a new sun would move them unless they are held.
+- **The exposure** is a curve fitted by hand to the sun's height in `setSun()`: "steady by day, opening up through dusk to a night lit only by stars (far brighter than the eye would see it)". It is 026's.
+- **The sky's colours** are a table of 192 × 108 (`tSky`, drawn by `W_SKYLUT` every frame). **The table is turned to the sun:** `skyUV` measures the compass angle from the sun's. It is 026's.
+- **The night's light is three constants.** `skyL` adds `vec3f(.0005, .0008, .0016)` at night, and the land's, the town's and the plants' shaders each add `vec3f(.0016, .0022, .004)` at night (search for `g.sunc.w`). This order leaves them as they are; 026 replaces them.
 - **The stars and the sun's disc** are drawn in the fragment shader of `W_SKY`. The stars are a hash of the view direction (`rd * 190.`), fixed to the world's axes: **they do not turn with the hour or the date.** The same shader holds bands 4 and 5 of the diagnosis and the branch that draws only water when the camera is under the sea.
-- **`struct G` is full:** 96 floats (`vp`, `sm`, `cam`, `right`, `up`, `fwd`, `sun`, `res`, `mis`, `sunc`, `tm`, `ly`, `pt`, `pb`, `se`), shared by every shader through `S_G`. A moon, a rotation for the stars and a second light need a wider block or a buffer of their own. Work order 009 put its second year into the town's table for the same reason (`docs/layers/README.md` §10).
+- **`struct G` is full:** 96 floats (`vp`, `sm`, `cam`, `right`, `up`, `fwd`, `sun`, `res`, `mis`, `sunc`, `tm`, `ly`, `pt`, `pb`, `se`), shared by every shader through `S_G`. A moon and a rotation for the stars need a wider block or a buffer of their own. Work order 009 put its second year into the town's table for the same reason (`docs/layers/README.md` §10). Leave room for 026's second light.
 - **The sea** reflects `skyL` and adds the sun's glint from `g.sun` and `g.sunc`. It reflects no star, and would reflect no moon.
 - **The scene's targets are 16-bit floats** (`HDR = 'rgba16float'`). The sun's disc is drawn at 45 times `g.sunc`. Anything brighter, or any distance, depth or radiance in real units, must be held under 65,504 in the shader (work order 005's lesson; the sky was black on an iPad for this reason).
 - **The date's text** is made in `setDay()` from a table of month lengths that starts at "20 Mar". The year has 365 days. The ground and the plants read the same day (`UB[92..95]`, `docs/plants/README.md`), so **"the day" must stay a count of days from the spring equinox,** or the plants move.
-- **The page's own text says nothing about the stars or the moon.** A search of the template on 2026-12-11 for "star", "moon" and "sky" found only the date's note. The random stars are recorded in the standard (T-L12) and not told to the viewer.
+- **The page's own text says nothing about the stars or the moon.** A search of the template on 2026-12-11 for "star", "moon" and "sky" found only the date's sentence in the about text `#x`. The random stars are recorded in the standard (T-L12) and not told to the viewer.
+- **The about text `#x` carries four data notices** (2026-12-17): the town's plan after Dörrbecker on Wikimedia Commons, OpenStreetMap, Copernicus WorldDEM-30 and EMODnet, then the engine's credit.
+- **Stale text** (2026-12-17). The comment above `setSun()` in `main.js` (near line 364) and `docs/layers/README.md` §3a both say the ground is bare all year. Since work order 005 the ground and the plants follow the date. Both are mended by this order, since it rewrites what follows the date.
 - **The views check photographs one moment,** the afternoon of late May that the page opens on. It sees no night and no twilight.
 - **There are no clouds in the page** (no "cloud" in `shaders.js`), and `docs/layers/README.md` §3a says: "No winter is invented: no rain, no cloud, no green."
 
 ### What this order builds from
 
-No research lane of this project has checked a claim about the sky. **This order therefore states nothing about what was seen from Thera.** It builds from published astronomy and from one data source, each named in the record with where it was read:
+No research lane of this project has checked a claim about the sky. **This order therefore states nothing about what was seen from Thera.** It builds from published astronomy and from data, each named in the record with where and when it was read:
 
 | What | Named in Uruk's note as | Status here |
 |---|---|---|
-| The planets' and the Earth's paths | Standish and Williams (1992), with corrections fitted to JPL's DE441 | the lane checks the source, and makes a fit for Thera's years or shows it needs none |
+| The planets' and the Earth's paths | Standish and Williams (1992), with corrections fitted to JPL's DE441 | the lane reads the source, and makes a fit for 1800–1500 BCE or shows it needs none |
 | The moon | Meeus (1998), chapter 47, with corrections fitted to DE441 | the same |
 | Precession | Vondrák, Capitaine and Wallace (2011) | the same |
-| The clock error ΔT | Stephenson, Morrison and Hohenkerk (2016, with the 2020 addendum), "the parabola Horizons itself uses before 721 BCE" | the lane reads the value and its uncertainty for 1628 BCE at the source |
+| The clock error ΔT | Stephenson, Morrison and Hohenkerk (2016, with the 2020 addendum), "the parabola Horizons itself uses before 721 BCE" | the lane reads the value and its uncertainty at 1800, 1628 and 1500 BCE at the source |
 | Refraction | Saemundsson's formula | the same |
-| The reference to test against | JPL Horizons (DE441) | used to fit and to test; nothing of it ships but fitted terms and test answers |
-| The stars | the Yale Bright Star Catalogue, 5th revised edition (1991) | O-new 5: its licence is not plain, by Uruk's own note |
+| The reference to test against | JPL Horizons (DE441) | used to fit and to test; nothing of it ships but fitted terms and test answers. The lane reads at the maker's page the span DE441 covers and what is said of its accuracy there |
+| The stars | the Yale Bright Star Catalogue, 5th revised edition (1991); Uruk's note also names Hipparcos and HYG | chosen by Chad after the lane quotes each candidate's terms from its maker's page (D76; O-new 5) |
+| The Milky Way's place | not in this table in Uruk's note; its note describes a band placed by galactic coordinates | the lane names the definition of the galactic frame it uses and reads it at its source |
 
-Every row is a statement of Uruk's note, copied here. **None was checked for this order.** Open each source, or the maker's page for it, before relying on it, and record where and when it was read (`LESSONS.md`: "A search's summary is not the maker's page").
+Every row taken from Uruk's note is that note's statement, copied here. **None was checked for this order.** Open each source, or the maker's page for it, before relying on it, and record where and when it was read (`LESSONS.md`: "A search's summary is not the maker's page"). The record's table of sources is what the check before merging reads.
 
 ## You may change
 
-- `source/src/` (the page's code; a new generated module for the sky's data)
-- `source/template.html` (the Date row, the menu's notes, the about text, the key list; only as Parts A to D say)
+- `source/src/` (the page's code; a new generated module for the sky's data, and the sky's code)
+- `source/build.mjs`, **for one line only:** the names of the new files in the source folder are added to the fixed list of files at line 17, where the order of the list puts them before the code that reads them. Nothing else in it changes. Without that line the new files are not bundled
+- `source/template.html` (the Date row, the about text, the key list; only as Parts A to D say)
 - `index.html` (rebuilt from the source folder, never edited by hand)
 - `tools/sky/` (new: the tools that fetch, fit, pack and check the sky; their cache is ignored by git)
 - `docs/sky/` (new: the sky's record)
@@ -185,72 +213,74 @@ unghost's `~/Developer/agent-lab/unghost/docs/harness/CONTRACTS.md` §1.4 holds 
 3. Never bend the page to fit a check. If the order, a check and a rule cannot all be met, stop on that item and write it in the Result under **Spec conflict**.
 4. A blank this order leaves is a question for the Result, not a thing to fill from memory. That holds above all for a date, a source, a licence, an error figure and a name.
 5. Write what got in the way (a refused command, a flaky step) in the Result under **Harness note**.
-6. **The integrator merges and publishes.** The closing report does not tell Chad to merge, to push or which page to judge: he asks the integrator. Do not ask Chad what he saw on his own devices.
+6. **The lane never merges into `main` and never pushes** (`AGENTS.md` §3). The integrator checks the branch after the review; Chad merges and pushes. The closing report does not tell Chad to merge, to push or which page to judge: he asks the integrator. Do not ask Chad what he saw on his own devices.
 7. A request to an outside service (Horizons, a catalogue's server) carries no name, address or other detail of Chad's. Downloads go into the tools' cache or the scratchpad, never into a tracked folder.
+8. **Pausing.** The lane follows "Pausing and resuming" in `docs/tasks/README.md` (D74). Its checkpoint file is `.harness/notes/011-checkpoint.md` in its worktree, brought up to date after each finished step; the questions for Chad below are written into it as soon as they arise.
 
 ## Build
 
 Commit each part by itself. Stage by path, never `git add -A`.
 
-**If work order 010 (the page measures itself) is merged,** read its record and hold the sky to the budget it sets, on each detail level. **If it is not,** do not wait: take your own baseline first (below, "Measure"), hold the floor of the views check, and say in the record that no budget from a device exists.
+**The budget.** Work order 010 is merged before this order starts (D71). Read its record, `docs/measure/README.md`, and hold the sky to the headroom it gives on each detail level. Take your own baseline as well (below, "Measure"). If 010's record gives no figure for a case this order meets (night, for one), say so and hold the floor of the views check.
 
 ### Part A: the instant, the sun and the moon
 
-- **The place.** Work out Akrotiri's latitude and longitude from the terrain grid's centre and the town's place in it (`TNX`, `TNZ` in `world.js`), print them, and use them. Find out from the terrain's record and tools whether the grid's north is true north; if it is not, measure the angle and turn the sky by it, so that the stars rise where they rose (D43 wants true directions too).
-- **The instant.** Make one function that turns the three numbers the page has (the year BCE, the day counted from the spring equinox, the hour) into an instant the model can use, and print both forms of a date for it in the development page and the tools: the proleptic Julian calendar date with astronomical year numbering, and the seasonal date, as Uruk's note does. **The day stays a count from the spring equinox of the year shown,** now the equinox the model computes, so the ground and the plants do not move. **The hour stays local solar time (leaning):** the sun due south at 12, so that the page's sentence and the named moments stay true; say in the record how the true sun's uneven pace is taken up. If that cannot be done cleanly, use local mean time and report the sentence as changed. The year has 365 days in the page and the true year does not: say what happens at the seam.
-- **The sun** at that instant from the model: its direction for Akrotiri, with refraction at the horizon. `declAt` and the even pace go; liberty L-L4 ends. The named moments keep their rule (the same height of the sun all year) and are solved from the new sun.
-- **The moon**: its direction as seen from Akrotiri (not from the Earth's centre), its phase, and which way its lit edge faces. Its disc is drawn at its true size. Its markings are made in code and are a liberty (no image file: engine law 2).
-- **The clock error.** How far the Earth has turned by a given instant is known less well the further back one goes. Read the value used and its stated uncertainty for 1628 BCE from the source, work out what that uncertainty does to the place of the sun, the moon and the stars as seen from Akrotiri (in degrees, and for the moon in widths of its own disc), and write it into the record. **Put one plain sentence about it in the page** (the about text `#x`), built from those figures. Write no figure you have not computed or read at the source.
+- **The place.** The town's plan is centred on 36.35170 N, 25.40345 E, within 10 m: the centre of the drawn walls, in the world's metres x −139, z 5914 (`docs/town/README.md` §1, from `docs/research/verification/T2b.md`, correction 1). Check it against `TNX`, `TNZ` in `world.js` converted by the four numbers of `tools/terrain/lib.mjs`, print both, and use the town's centre as the observer. The T9 prompt gives the Ephorate's point, 36.3517 N, 25.4035 E (T2b#25); print the difference. **The grid's north is true north** (the map above): confirm it and say so in the record, and turn nothing.
+- **The instant.** Make one function that turns the three numbers the page has (the year BCE, the day counted from the spring equinox, the hour) into an instant the model can use, and print both forms of a date for it in the development page and the tools: the proleptic Julian calendar date with astronomical year numbering, and the seasonal date, as Uruk's note does. **The day stays a count from the spring equinox of the year shown,** now the equinox the model computes, so the ground and the plants do not move. The year has 365 days in the page and the true year does not: say what happens at the seam.
+- **The hour (O-new 7, leaning; not decided).** The hour stays local solar time: the sun due south at 12, so that the page's sentence and the named moments stay true. Say in the record how the true sun's uneven pace is taken up. If that cannot be done cleanly, use local mean time and report the sentence as changed. Chad has not answered this; it goes to him in words with the Result ("Questions for Chad").
+- **The sun** at that instant from the model: its direction for Akrotiri, with refraction at the horizon. `declAt` and the even pace go; liberty L-L4 ends.
+- **The named moments keep their heights.** Before changing the sun, print the three heights today's code computes for Dawn, Golden and Dusk (by its comment 1.6° up, 8.6° up and 4.0° down) and write them into `world.js` as fixed numbers, so that the new sun does not move them. The late-May hours are then only where the heights came from, and say so in the comment. Afternoon keeps its share of the time from noon to sunset; Noon and Night stay 12 and 23.5. Each moment is solved from the new sun on each day.
+- **The moon**: its direction as seen from Akrotiri (not from the Earth's centre), its phase, and which way its lit edge faces. Its disc is drawn at its true size. Its markings are made in code and are a liberty, grade C (no image file: engine law 2). **It lights nothing in this order:** the land, the sea, the town and the plants keep today's night light until 026. Write that as a liberty.
+- **The clock error and the grades.** How far the Earth has turned by a given instant is known less well the further back one goes. Read the value of ΔT used and its stated uncertainty at 1800, 1628 and 1500 BCE from the source. Then work out, for the sun, the moon, each planet built and the stars, whether its place at a shown hour depends on ΔT, given how the hour is tied (with local solar time, the hour is fixed by the sun itself), and by how much across that uncertainty, in degrees and, for the moon, in widths of its own disc. **Grade each body by D75 from those figures** (A if its place does not depend on ΔT and the model's stated error is below what the eye can tell; B if ΔT's uncertainty changes what a viewer would see), and write the figures and grades into the record. **Put one plain sentence about it in the page** (the about text `#x`), built from those figures. Write no figure you have not computed or read at the source.
 - **When the sun and the moon line up.** The model will sometimes put the new moon across the sun, or the full moon in the Earth's shadow. This order draws neither: the day does not darken, the moon is not reddened, and a new moon does not cover the sun's disc. Write that as a liberty ("the model's eclipses are not shown: which of them could be seen from Thera depends on the clock error, and is a research question"). Leave one function that an events order can call for the sun's and the moon's places at an instant, and say in the record where it is.
-- **The check.** Write a check in the sky's tools folder, run as `node tools/sky/check.mjs`. It imports the very functions the page uses, compares them with reference answers saved in the tools folder (from JPL Horizons, at instants spread across the years the page can show and at hours the fit never sampled), prints the table of worst errors by body, and exits 0 only inside tolerances that the record states and justifies. It also checks the model's spring equinox against the reference, and the two forms of the date against each other. **Feed it wrong inputs on purpose** (a latitude a degree off; the clock error left out; a year off by one from the BCE and astronomical numbering) and show that it fails each: put the three runs in the Result.
-- **Which years.** The fit and the check cover the years the page can show. **(leaning)** 1800 to 1500 BCE, so that the whole window of the world clock is inside; say what the model does outside them (it must not be silently wrong: hold the year inside the fit, or mark the sky as outside its tested years).
+- **The check against JPL Horizons.** Write a check in the sky's tools folder, run as `node tools/sky/check.mjs`. It imports the very functions the page uses, compares them with reference answers fetched from JPL Horizons and saved in the tools folder (at instants spread across 1800–1500 BCE and at hours the fit never sampled), prints the table of worst errors by body, and exits 0 only inside tolerances that the record states and justifies. It also checks the model's spring equinox against the reference, and the two forms of the date against each other. **Feed it wrong inputs on purpose** (a latitude a degree off; the clock error left out; a year off by one between the BCE and astronomical numbering) and show that it fails each: put the three runs in the Result.
+- **The years: about 1800 to 1500 BCE** (D37, D76). The fit and the check cover them. Say what the model does outside them: it must not be silently wrong, so hold the year inside the span or mark the sky as outside its tested years.
 - **No allocation in a frame** (engine law 3). The ephemeris runs on preallocated numbers, and only when the instant has moved.
 
-**If the moon cannot be brought inside a tolerance the record can defend,** stop the moon, keep the sun, leave T-L12's "no moon" standing, and say what is missing. Parts B and C go on without it: the night is then lit by the stars and the sky's own glow.
+**If the moon cannot be brought inside a tolerance the record can defend,** stop the moon, keep the sun, leave T-L12's "no moon" standing, and say what is missing. Parts B and D go on without it.
+
+**If the sun or the instant cannot be brought inside a tolerance the record can defend** (the check fails for the sun anywhere in 1800–1500 BCE, or the computed equinox cannot be the day's zero without moving the ground and the plants), **stop the order at Part A.** Parts B and D need the instant, so they do not start. The page keeps today's sun and stars: change nothing in `source/` that the released page runs, and L-L4 and T-L12 stand. Commit the tools, the check, its failing table and a record of what was tried and what is missing, and report. Do not narrow the years below D76's span to make the check pass: if only the ends of the span fail, say which years pass and stop there for the integrator.
 
 ### Part B: the stars
 
-- **The catalogue** is fetched by a tool into the tools' cache, cut to a brightness limit, packed, and written as a generated module in the source folder, as `tools/terrain/` and `tools/town/` write theirs. The tool prints what it kept: how many stars at each limit from magnitude 4 to the catalogue's end, the bytes each costs, and the build is the same twice (`shasum -a 256`). **The limit is a parameter; the lane measures and proposes it.**
-- **Which catalogue is O-new 5.** Read each candidate's terms at its maker's own page and quote them in the record with the date read. Uruk's note says the Yale catalogue's ReadMe "states no copyright or restriction", that Debian files it as non-free, and that Hipparcos forbids commercial use and HYG is CC BY-SA; **none of that was checked for this order.** This repository is public, is MIT with two kinds of data under other licences, and is to be archived with a DOI (D64, D66). **Build to the leaning and do not let the choice hold up the work:** the tool takes the source as a parameter. The catalogue's credit goes into the menu's notices beside the two that are there, character for character from the source, and into the record; the integrator carries it to the README.
-- **Moved to the year shown.** Each star is carried from the catalogue's epoch to the year shown by its own motion, then by precession into the sky of the date, then by the Earth's turning into Akrotiri's sky at the instant. The stars turn with the hour and with the date. Say in the record what each step is worth across the page's years (the largest shift from a star's own motion, the shift from precession), and which is done per star and which as one rotation.
-- **Drawn as points of light, not as a picture of the sky.** Brightness follows the catalogue's magnitude through the exposure. Near the horizon the air dims and reddens a star as it does the sun. The land hides them. They are not drawn under water.
-- **Liberties, each written once:** the stars' colours (from the catalogue's colour index if it has one; say how it becomes a colour), their size on the screen, any twinkle, and whether the sea reflects them.
-- **The Milky Way is O-new 4.** **(leaning)** A band made in code, placed by real galactic coordinates and brightest toward the galactic centre, as Uruk's note describes its own; its detail is a liberty and the record says that it is not a photograph of the sky. The other option is to leave it out. Build both.
-- **Checks.** `node tools/sky/check.mjs` gains the stars: the count packed against the count kept; the three stars with the largest own motion in the catalogue, compared with a position worked out a second way; and the height of the sky's pole above the horizon against the latitude. Name no star by an ancient name. A modern name in the tools' output is fine; the page shows no star's name in this order.
+- **Which catalogue (O-new 5; D76).** First, before any star is packed, read each candidate's terms at its maker's own page: the Yale Bright Star Catalogue (5th revised edition), Hipparcos and HYG, which Uruk's note names, and any other with the fields this order needs whose terms are plainer. Quote each catalogue's terms word for word in the record with the address and the date read. Uruk's note says the Yale catalogue's ReadMe "states no copyright or restriction", that Debian files it as non-free, that Hipparcos forbids commercial use and that HYG is CC BY-SA; **none of that was checked, and Chad's approval of a catalogue for Uruk, another project, does not carry over** (D76). This repository is public, is MIT with data under other licences, and is to be archived with a DOI (D64, D66). Write the quoted terms into the checkpoint as a question waiting: the integrator puts them to Chad, who chooses in words. **The work does not wait for his answer:** the tool takes the source as a parameter, and the lane goes on with whichever candidate it judges plainest, saying which. **The branch is not merged until Chad has chosen and the module is built from his choice.**
+- **The catalogue** is fetched by a tool into the tools' cache, cut to a brightness limit, packed, and written as a generated module in the source folder, as `tools/terrain/` and `tools/town/` write theirs. The module's name goes into the `FILES` list of `source/build.mjs` (above). The tool prints what it kept: how many stars at each limit from magnitude 4 to the catalogue's end, the bytes each costs, and the build is the same twice (`shasum -a 256`). **The limit is a parameter; the lane measures and proposes it.**
+- **The credit.** The chosen catalogue's credit goes into the about text `#x`, beside the four data notices there (the town's plan, OpenStreetMap, Copernicus WorldDEM-30, EMODnet), in the words its maker asks for, character for character, and into the record. The integrator carries it to the README.
+- **Moved to the year shown.** Each star is carried from the catalogue's epoch to the year shown by its own motion, then by precession into the sky of the date, then by the Earth's turning into Akrotiri's sky at the instant. The stars turn with the hour and with the date. Say in the record what each step is worth across 1800–1500 BCE (the largest shift from a star's own motion, the shift from precession), and which is done per star and which as one rotation.
+- **Drawn as points of light, not as a picture of the sky.** Brightness follows the catalogue's magnitude through today's exposure. Near the horizon the air dims and reddens a star as it does the sun. The land hides them. They are not drawn under water.
+- **A night readable to the eye** (D76). The night stays as light as it is shown today, so that the land can be read; the stars and the moon are drawn so that they read against it. Liberty T-L17 ("The night is far brighter than starlight") is **reworded, not ended:** write in the record the reworded first half of the row, saying what the night now shows and why it is shown brighter than the eye would see it, for the integrator to copy into the standard. Its second half (the water) is not this order's.
+- **Liberties, each written once:** the stars' colours (from the catalogue's colour index if it has one; say how it becomes a colour), their size on the screen, any twinkle, and that the sea reflects no star and no moon until 026.
+- **The Milky Way** (decided, D76): a band made in code, placed by real galactic coordinates and brightest toward the galactic centre, as Uruk's note describes its own. Its detail is a liberty, grade C, and the record says that it is not a photograph of the sky. Name the definition of the galactic frame used and where it was read.
+- **Checks.** `node tools/sky/check.mjs` gains the stars: the count packed against the count kept; the three stars with the largest own motion in the catalogue, compared with a position worked out a second way; the height of the sky's pole above the horizon against the latitude; and the Milky Way's centre and pole against the frame's definition. Name no star by an ancient name. A modern name in the tools' output is fine; the page shows no star's name in this order.
 
-**If no catalogue's terms allow it to be published in this repository,** stop Part B with the quoted terms, leave the stars as they are (T-L12 stands, and the page now says so in one sentence), and go on to Part C.
-
-### Part C: the air and its light
-
-- **A physically based sky.** Today's table is single scattering with a flat share for the rest. Replace it, or build on it, with a published model that carries light scattered more than once and holds through twilight, when the sun is under the horizon and the high air is still lit. Name the model, its paper and where each constant comes from in the record. Read the paper, not a summary of it.
-- **Two lights.** The sun by day; by night the moon, at a brightness that follows its phase and its height by a published law named in the record; and the sky's own light in between and under both. The land, the sea, the town and the plants take their sky light from the model, not from the three constants at `g.sunc.w`. Remove each constant or say why one stays.
-- **The moon's shadows.** **(leaning)** When the sun is too low to light anything and the moon is up, the two shadow maps follow the moon. The change from one light to the other must not show as a jump: say how it is hidden and take stills on both sides of it. **If that cannot be made clean, stop it:** moonlight then casts no shadow, written as a liberty.
-- **The sea** takes the moon's glint as it takes the sun's.
-- **The exposure** stays a choice of how to show a scene (a camera's, not the eye's): it is a liberty and stays one. **How dark the night is shown is O-new 3.**
-- **What stays as it is, and is still a liberty:** the amount of haze (T-L11), a cloudless sky all year, the wind (T-L10). Add none. The sky's own faint glow at night, if you give it one, is a liberty with its reason.
-- **16-bit floats.** Every value written to a float target stays under 65,504 in the shader: the sun's disc, the moon, a star's peak, any depth or distance. Say in the record where each is held.
-- **`#diag`.** Every new pass, and every pass that now writes something new to a float target, gets a band of its own or a colour in the fault band, and the list of names in `main.js` says what each shows. Keep the six that are there working. Take one still of `#diag` at noon and one at night for the record.
-- **Detail levels.** The sky holds on High, Medium and Low (`quality.js`). Say what each level gives up.
-
-**If the new air cannot hold the floor at one of the nine views,** keep today's table for the day, light the night from the moon and the stars through it, and report the measurements. Parts A and B stand without Part C: the sun, the moon and the stars are then in their places under the old air.
+**If no candidate's terms allow it to be published in this repository,** stop Part B with the quoted terms, leave the stars as they are (T-L12 stands, and the page now says so in one sentence), and go on to Part D.
 
 ### Part D: the planets (may stop)
 
-- Mercury, Venus, Mars, Jupiter and Saturn at the instant, as seen from Akrotiri, each a point of light at a brightness the model gives, by the same method and the same check as the sun and the moon.
-- **Stop this part** if the planets cannot be brought inside a stated tolerance across the page's years without more work than Parts A to C took, or if the frame pace is at the floor. The sky then has no planets, and the record and the page's sentence say so. Do not draw a planet by eye.
+- Mercury, Venus, Mars, Jupiter and Saturn at the instant, as seen from Akrotiri, each a point of light at a brightness the model gives, by the same method and the same check as the sun and the moon, and graded by D75 in the same way.
+- **Stop this part** if the planets cannot be brought inside a stated tolerance across 1800–1500 BCE without more work than Parts A and B took, or if the frame pace is at the floor. The sky then has no planets, and the record and the page's sentence say so. Do not draw a planet by eye.
 - No planet is named in the page by an ancient name, and no sentence says what a planet's rising meant to anyone.
+
+(Part C, the air and its light, is now work order 026: `docs/tasks/026-the-air.md`.)
+
+### What holds in every part
+
+- **16-bit floats.** Every value written to a float target stays under 65,504 in the shader: the sun's disc, the moon, a star's peak, the Milky Way. Say in the record where each is held.
+- **`#diag`.** Every new pass, and every pass that now writes something new to a float target, gets a band of its own or a colour in the fault band, and the list of names in `main.js` says what each shows. Keep the six that are there working. Take one still of `#diag` at noon and one at night for the record.
+- **Detail levels.** The sky holds on High, Medium and Low (`quality.js`). Say what each level gives up.
 
 ### The date's text and the controls
 
-- **The Date row keeps its seasonal date.** With O-new 1 it also shows the moon in fixed words of the interface (its phase and its age in days), built from the model's numbers. `docs/WORLD_CLOCK.md` §6 allows the season and the moon's phase and nothing more for the Aegean.
-- **The sentence to replace** is in the menu's notes in `source/template.html`. It reads: "The date is a seasonal one: a day counted from the spring equinox and named as today's calendar names that time of year, not a date in any calendar of the time; the sun, the ground and the plants follow it." It is about what the page's date is. Keep its first half true and say after it what now follows the date (the sun, the moon, the stars, the ground and the plants). **Change no other sentence unless this order makes it untrue, and then report it.**
+- **The Date row keeps its seasonal date, and adds the moon** (decided, D76): its phase and its age in days, in fixed words of the interface, built from the model's numbers. `docs/WORLD_CLOCK.md` §6 allows the season and the moon's phase and nothing more for the Aegean. The Julian date is shown in the development page and the tools only.
+- **The sentence to replace** is in the about text `#x` in `source/template.html`. It reads: "The date is a seasonal one: a day counted from the spring equinox and named as today's calendar names that time of year, not a date in any calendar of the time; the sun, the ground and the plants follow it." Keep its first half true and say after it what now follows the date (the sun, the moon, the stars, the ground and the plants). **Change no other sentence unless this order makes it untrue, and then report it.**
 - **A new sentence for the about text `#x`:** what the sky is (computed for this place and instant by a model, not observed), its error in plain words, and what in it is made by eye. List every sentence of the page that this order added or changed in the Result, word for word.
-- **The year.** The sky follows the year through the value the page already has (`F[YEAR]`, `dev.year`). **Whether the released page gets a control for the year now is O-new 2.**
+- **The stale comment** above `setSun()` in `main.js` ("the ground is bare all year") is brought up to date with what now follows the date.
+- **The year.** The sky follows the year through the value the page already has (`F[YEAR]`, `dev.year`). **The released page gets no control for the year in this order** (D76): work order 018 builds it (D71, "018's year control"). Leave the sky's year one value that a control can set, and say in the record where it is.
 - **In the development page:** `dev.sky()` (or the like) returns the instant in both forms of the date, and the height and compass direction of the sun, the moon and each planet; `dev.state()` shows them. `tools/town/shot.mjs` can then pin any instant with `dev.year`, `dev.day` and `dev.hour` in a `run` step.
 
 **Before calling the controls checked, write this table into the record and fill every cell with what the viewer sees:**
 
-| | the hour changes (T, the menu) | the date changes (slider, marks, `[` `]`) | the year changes (`dev.year`, and the control if O-new 2 has one) | the layer changes | the dig plays |
+| | the hour changes (T, the menu) | the date changes (slider, marks, `[` `]`) | the year changes (`dev.year` only) | the layer changes | the dig plays |
 |---|---|---|---|---|---|
 | by day, in the air | | | | | |
 | at night, in the air | | | | | |
@@ -261,80 +291,82 @@ Commit each part by itself. Stage by path, never `git add -A`.
 | at the seam of the year (day 364 to day 0) | | | | | |
 | at an hour when the sun or the moon is on the horizon | | | | | |
 
-### Choices for Chad: one small chooser, not a gallery
+### Questions for Chad, in words
 
-Build each as a parameter. Put them to him on one page, **Thera Sky 011**, when Parts A to C run: each option defined in a sentence, one pair of stills or one short clip for each, the cost beside it only if it was measured more than once, a pick button on each option and a box for a note, stored with the page so that a session can read his answer (`HANDOFF.md`, "Choosers"; the artifact server's `answers` collection). **Run the checks and the measurements at every option, not only at the leaning** (`LESSONS.md`, work order 009).
+No chooser page is built (D73): Chad's answers in D76 settle the night, the Milky Way, the Date row and the year control, and D75 settles the grades. Two questions are still his, and the lane puts them in its final report, each in a few lines with what it built meanwhile. (The draft numbered six choices O-new 1 to 6; all but the fifth are now decided, and the hour, an unnumbered leaning in the draft, takes the number 7.)
 
-| | Choice | Options |
+| | Question | What the lane does meanwhile |
 |---|---|---|
-| O-new 1 | **What the Date row says** | (a) **(leaning)** The seasonal date as now, and the moon's phase and age. (b) The same, and the date in the astronomers' backward-counted Julian calendar, marked as a modern convention. |
-| O-new 2 | **A control for the year in the released page** | (a) **(leaning)** Not yet: how far the year reaches is still open (D34), and only the sky would follow it. (b) A Year row now, held inside the years the sky is tested for. |
-| O-new 3 | **How dark the night is shown** | (a) **(leaning)** Readable: a night without a moon still shows the land's shapes, as today, and a full moon is clearly brighter. (b) Nearer the eye: a night without a moon is close to black on land, and the moon makes the difference. |
-| O-new 4 | **The Milky Way** | (a) **(leaning)** A band made in code in its true place, its detail a liberty. (b) Left out until it can be made from data. |
-| O-new 5 | **The star catalogue** | (a) **(leaning)** The Yale Bright Star Catalogue, as Chad approved for Uruk on 2026-10-19, credited in the page. (b) Another catalogue whose terms the lane has read and quoted, if its terms are plainer for a public repository that is to be archived. **This one must be answered before the integrator merges:** a pushed catalogue is published. |
-| O-new 6 | **How a computed sky is graded** | (a) **(leaning)** Grade C, a modern model, with its measured error stated in the record and the page. (b) A line of its own in the standard's §3 for computed positions with a measured error, as D28 and D50 added lines. The lane writes the wording for (b); the integrator and Chad decide. |
-
-Build to the leanings. Do not wait for his answer to finish the order.
+| O-new 5 | **Which star catalogue** (D76). The lane's quotation of each candidate's terms, from its maker's page, with the date read | Builds with the candidate it judges plainest, as a parameter. **Must be answered before the integrator merges:** a pushed catalogue is published |
+| O-new 7 | **The hour: local solar time (leaning) or local mean time.** Solar time keeps the sun due south at 12 and the named moments where they are; mean time is a clock's hour, and the sun is then up to some minutes off south at 12 | Builds to the leaning, and says how large the difference is in the page's years |
 
 ### The record
 
-Write `docs/sky/README.md`: what is computed and by which published method, with each source and where and when it was read; the place and how it was worked out; the instant and the two forms of the date; the table of worst errors that the check printed; the clock error and what it does to each body; the catalogue, its terms as quoted, its limit and its count; the air's model and constants; the liberties (each new one numbered S-L1 onward, and the rewording of T-L9; T-L12 and L-L4 marked as ended or, where a part stopped, as standing); the table of states above, filled in; the choices put to Chad; the measurements; what was tested and who looked. **Say in it that no iPad and no phone has seen this sky.**
+Write `docs/sky/README.md`: what is computed and by which published method; **a table of sources,** one row for each source the build rests on, with what was used from it (the figure or the statement), where it was read (address, page or section) and when, for the check before merging; the place and how it was worked out; the instant and the two forms of the date; the table of worst errors that the check printed; the clock error, what it does to each body, and each body's grade by D75; the catalogue candidates and their terms as quoted, the one used, its limit and its count; the Milky Way's frame; the liberties (each new one numbered S-L1 onward, the rewording of T-L9, the proposed rewording of T-L17, and T-L12 and L-L4 marked as ended or, where a part stopped, as standing); the table of states above, filled in; Chad's answers as built and the two questions still open; the measurements; what was tested and who looked. **Say in it that no iPad and no phone has seen this sky.**
 
-In `docs/layers/README.md`, bring §3a and the row L-L4 up to date, and change nothing else there. The liberties table of `docs/HISTORICAL_STANDARD.md` is the integrator's: the integrator copies your rows.
+In `docs/layers/README.md`, bring §3a and the row L-L4 up to date (including its sentence that the ground is bare all year, untrue since work order 005), and change nothing else there. The liberties table of `docs/HISTORICAL_STANDARD.md` is the integrator's: the integrator copies your rows.
+
+## Before it is merged
+
+Two things, both the integrator's to arrange; the lane's part is to make them possible.
+
+1. **The sources are checked** (historical law 6). An agent that did not write the record (a `Verify:` agent on Opus 5.5, as D13 and D14 have it) checks each row of the record's table of sources against the source itself, and writes `docs/research/verification/011-sky-sources.md`, as `008-plant-data.md` was written for order 008. The rows to check are at least: the ephemeris or fitted model for the sun and the planets and its stated error for 1800–1500 BCE; the moon's theory and its error; the precession model; ΔT's value and stated uncertainty at 1800, 1628 and 1500 BCE; the refraction formula; JPL Horizons and DE441, their span and stated accuracy; the chosen star catalogue's fields, epoch and terms; and the galactic frame used for the Milky Way. Where research lane T9 has been run and checked by then (`docs/research/verification/T9.md`), a row it covers may cite that check instead, row by row. **This answers the handoff's wish for a research lane before the sky** (`HANDOFF.md`, "The sky and the calendar"): this order builds no event and states nothing about what was seen, so it does not wait for T9, but nothing it uses is adopted unchecked. A row that fails is mended on the branch before the merge.
+2. **Chad has chosen the star catalogue** (O-new 5), and the module on the branch is built from it.
 
 ## Measure
 
 Every time is this Mac's. Take the baseline in the same run, before any change, and run each set more than once.
 
 - The frame rate at the nine views: `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60`, before and after.
-- **Night and twilight, which the views check does not see:** at views 1, 3 and 9, at Dawn, Dusk and Night, with a full moon and with none, on High, Medium and Low: the mean frame time, the longest frame and the render scale, read from the page's own stats in `dev.html` by a script in the sky's tools folder. Report them against the same floor. A missing reading is marked missing and nothing is claimed for it.
-- The cost of each new pass by itself, with the timestamp queries the page already uses for its stats, if they give it.
+- **Night and twilight, which the views check does not see:** at views 1, 3 and 9, at Dawn, Dusk and Night, with a full moon and with none, on High, Medium and Low: the mean frame time, the longest frame and the render scale, read from the page's own stats in `dev.html` by a script in the sky's tools folder. Report them against the same floor and against 010's headroom. A missing reading is marked missing and nothing is claimed for it.
+- The cost of each new pass by itself, with the timestamp queries the page already uses for its stats or the per-pass timing 010 built, if they give it.
 - A glide of the hour through sunset and through moonrise, timed frame by frame: the longest frame, and how many ran over 33 ms.
 - The page's size before and after (`cd source && npm run size`), and what the catalogue alone weighs. It has no budget; report the figures.
 - The JavaScript heap across a full day's glide and twenty changes of date, with the `heap` step of `tools/town/shot.mjs`.
 
 ## Known gaps
 
-- **No claim about the sky has been through a research lane.** The model's sources are published astronomy, read by an AI agent. No astronomer and no archaeologist has checked this sky.
-- **No eclipse, no event and no jump.** They wait for the research lane on the sky and for an order of their own.
+- **No claim about the sky has been through a research lane.** The model's sources are published astronomy, read by an AI agent, and checked before the merge by another (above). No astronomer and no archaeologist has checked this sky.
+- **No eclipse, no event and no jump.** They wait for research lane T9 and for an order of their own.
 - **The clock error is not removable.** The record and the page say what it does. Which eclipses were visible from Thera turns on it.
+- **The air is today's** until 026: the moon lights nothing on the land, casts no shadow and is not seen in the sea, and the night's light is three fixed colours.
 - **The views check sees only the afternoon.** Night and twilight are timed by the lane's own script, on one Mac. A run at night in the views check is the integrator's to add.
 - **No phone and no iPad.** A sky was black on both once and passed every check on the Mac. `#diag` is the only instrument for it; the integrator arranges a look on a device before a later visual order builds on this one.
-- **Haze, cloud and wind are not modelled.** The sky is clear all year (T-L11).
 - **The stars carry no names and no labels,** and nothing says how anyone of the time read the sky.
 - **Nobody but an AI agent will have looked at the pictures** when the order ends. Say so.
 - **The seam of the year, the horizon as the camera's height changes, and the moon's markings** are approximations; the record says how each is done.
 
 ## Done when
 
-- `node tools/sky/check.mjs` exits 0 and prints the table of worst errors by body against the reference, inside the tolerances the record states; it fails on each of the three wrong inputs, and those runs are in the Result.
+- `node tools/sky/check.mjs` exits 0 and prints the table of worst errors by body against JPL Horizons, inside the tolerances the record states, across 1800–1500 BCE; it fails on each of the three wrong inputs, and those runs are in the Result.
 - The sky's data tool writes the same generated module twice (compare the two files' checksums with `shasum -a 256`).
 - `checks/build.sh` prints PASS.
 - `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` prints PASS, and its pictures are published to the Thera Views artifact, with the nine views of before beside them.
-- `cd source && npm run build:dev` builds a `dev.html` in which an instant can be pinned, and `node tools/town/shot.mjs --nohud` has taken, from view 9 and from view 3: noon, Golden, Dusk, the middle of twilight, Night with a full moon, Night with no moon, and Dawn, at the summer and the winter solstice of 1628 BCE and at one other year of the tested range. The stills are saved under `.harness/views/` and named in the Result.
-- One still each of `#diag` at noon and at night shows every band drawn.
-- The table of states against ways in is filled in `docs/sky/README.md`, and each cell was looked at or scripted; the record says which.
-- The chooser page **Thera Sky 011** exists with the six choices, every option built, and its address is in the Result (`git log --oneline main..HEAD` shows the commit that records it in `docs/sky/README.md`).
-- `docs/sky/README.md` is complete, `docs/layers/README.md` §3a is true again, and `git status` shows nothing uncommitted.
+- `cd source && npm run build:dev` builds a `dev.html` in which an instant can be pinned, and `node tools/town/shot.mjs --nohud` has taken, from view 9 and from view 3: noon, Golden, Dusk, the middle of twilight, Night with a full moon, Night with no moon, and Dawn, at the summer and the winter solstice of 1628 BCE, and at one solstice each of 1800 and 1500 BCE. The stills are saved under `.harness/views/` and named in the Result.
+- One still each of `#diag` at noon and at night shows every band drawn (`node tools/town/shot.mjs` with `#diag`).
+- The table of states against ways in is filled in `docs/sky/README.md`, and each cell was looked at or scripted; the record says which (`git log --oneline main..HEAD` shows the commit).
+- `docs/sky/README.md` is complete, with its table of sources ready for the check before merging, `docs/layers/README.md` §3a is true again, and `git status` shows nothing uncommitted.
 - Everything is committed on `task/011-the-sky` (`git log --oneline main..HEAD`). Nothing is pushed or merged.
-- The final report gives the Result: what was built part by part and what stopped; each point of the code map that proved wrong; the place, as worked out; the table the check printed; the clock error and its effect; the catalogue's terms as quoted; every sentence of the page that was added or changed, word for word; every liberty with its number; the measurements at every option; any **Spec conflict** and **Harness note**; and who looked at what (`AGENTS.md` §6). The integrator pastes it into this file.
+- The final report gives the Result: what was built part by part and what stopped; each point of the code map that proved wrong; the place, as worked out; the table the check printed; the clock error, its effect and each body's grade; every catalogue's terms as quoted, and the two questions for Chad; every sentence of the page that was added or changed, word for word; every liberty with its number, and the proposed wording of T-L9 and T-L17; the measurements; any **Spec conflict** and **Harness note**; and who looked at what (`AGENTS.md` §6). The integrator pastes it into this file.
 
 If a part cannot be done inside its limits, **stop that part and report** instead of working round it.
 
 ## Out of scope
 
+- The air and its light: a physically based sky, the moon's light and shadows on the land, the moon's glint on the sea, the exposure, the night's three constants. They are work order 026.
 - Eclipses, conjunctions, risings and any other event: showing one, jumping to one, listing or naming one.
 - Any ancient name for a star, a planet, a constellation or a month, and any drawing of constellations.
 - A calendar of the time. The page keeps its seasonal date.
 - Clouds, rain, weather through the year, and any change to the wind or the haze.
-- How far the year reaches (D34's open question) and anything else that follows the year: the town, the land, the plants.
+- A control for the year, and anything else that follows the year: the town, the land, the plants. D37 set the year's reach; work order 018 builds the control.
+- A chooser page (D73).
 - The town, the plants' look, the terrain and the opening page.
 - Sound.
-- `checks/`, the standard, the decisions and the README: the integrator's.
+- `checks/`, the standard, the decisions, the README and the check of the sources: the integrator's.
 - A headset. Keep true directions and one camera; build nothing for it.
 
 ## Result
 (To be filled in by the worker's report and the integrator.)
 
 ## Review
-(To be filled in after the review by another maker's model, the integrator's check, and Chad's look.)
+(To be filled in after the review by Astra 6.3, the integrator's check, and Chad's look.)

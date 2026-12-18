@@ -1,9 +1,13 @@
 # 023-the-southern-cliff-and-the-ridge: the restored southern wall as a cliff, and the fall at Xeste 4
 **Status:** open · **Branch:** `task/023-the-southern-cliff-and-the-ridge`
 
-Written on 2026-12-11 by a Claude Fable 5.2 agent, as a draft that neither the integrator nor Chad has read. It was written in a few minutes, from the terrain's record, its edits file and a search of the checks, and it ran nothing. Chad has decided nothing in it: every choice is a leaning, marked **(leaning)**, and every question is called "O-new" until the integrator numbers it. Its map of the code is an agent's claim, for the worker to check.
+Written on 2026-12-11 by a Claude Fable 5.2 agent, in a few minutes, from the terrain's record, its edits file and a search of the checks; it ran nothing. Read by the integrator on 2026-12-17 and corrected from Chad's answers of that day: **D88** governs it, with D71 (when it runs), D72 (the reviewer), D73 (its chooser stays, because pictures decide) and D74 (pausing). Its map of the code is an agent's claim, for the worker to check.
 
-It runs as **Lane 023** on Claude Fable 5.2 at effort high (D14), and its branch is reviewed by another maker's model, Astra 6.2 at high, before the integrator checks it (D68).
+**D88: nothing in this order is decided until its chooser shows the pictures.** The pictures do not exist yet: the lane makes them in Part A. So its choices stay leanings, marked **(leaning)**, and its questions stay "O-new" until Chad answers them on the chooser. **This order waits for Chad** between Part A and Part B. Beside the order's leaning on the ring's volume stands the integrator's advice, to hold it at 15.59 km³ within 0.05 (D88, by D58's reasoning); both go on the chooser.
+
+**When it runs (D71, D88).** Builds run one at a time, because each rebuilds `index.html`. 023 runs after 013 and 014 (D88), and in D71's sequence it is the last of the builds: 010, 011, 012, 013, 014, 022, 017, 015, the painted plants, 018's year control, **023**. It starts from the integrator's branch with every one of those merged.
+
+It runs as **Lane 023** on Claude Fable 5.2 at effort high (D14), and its branch is reviewed by another maker's model, **Astra 6.3 at effort high**, before the integrator checks it (D72). The lane follows "Pausing and resuming" in `docs/tasks/README.md` (D74); its checkpoint file is `.harness/notes/lane-023-checkpoint.md` in its worktree (that folder is ignored by git, so the file stays on disk and is not committed). While it waits for Chad's answers after Part A, the checkpoint says so and names the chooser's address.
 
 **The record is thin, and the order says where.** No checked claim in hand gives the slope, the height of the face or the look of the ring's lost southern wall, and the excavator's "sheer eastward slope" at Xeste 4 comes with no height and no gradient. So Part A measures and lays out candidates, each form is a liberty, and Part B builds only what Chad picks. If Part A finds that no candidate fits inside the limits below, the order stops there, as work order 007 was allowed to.
 
@@ -110,20 +114,23 @@ When this order is done, the ring's inner wall on the bay has a form Chad chose 
 - **D22:** the town is placed to within about 10 m.
 - **D28:** grades for claims about the land are read as lane T1 read them.
 
+- **D71, D72, D73, D74:** when it runs, the reviewer, the chooser, pausing (above).
+- **D88:** nothing is decided until the chooser shows the pictures; it runs after 013 and 014; the integrator's advice on the ring's volume stands beside the order's leaning.
+
 Nothing here amends a decision. If the worker finds that a candidate needs one amended, that candidate goes to Chad as a question and is not built.
 
 ## Read first
 
 In this order:
 
-- The rules and where things stand: `AGENTS.md`, `HANDOFF.md`, `LESSONS.md`, `docs/DECISIONS.md` (D22, D28, D29, D57 to D59, D62), `docs/HISTORICAL_STANDARD.md` (§3 and the liberties T-L2, T-L6, T-L7, T-L8, T-L15), `docs/STANDARDS_AUDIT.md` (its summary and §5), `docs/ARCHITECTURE.md` (how the ground is stored and drawn).
+- The rules and where things stand: `AGENTS.md`, `HANDOFF.md`, `LESSONS.md`, "Pausing and resuming" in `docs/tasks/README.md`, `docs/DECISIONS.md` (D22, D28, D29, D57 to D59, D62, D71 to D74, D88), `docs/HISTORICAL_STANDARD.md` (§3 and the liberties T-L2, T-L6, T-L7, T-L8, T-L15), `docs/STANDARDS_AUDIT.md` (its summary and §5), `docs/ARCHITECTURE.md` (how the ground is stored and drawn).
 - The land's record, above all: `docs/terrain/README.md` whole (the edits table, "E4", "E8", "Known weaknesses", the note on work order 007's Part A) and `docs/terrain/build-report.json`.
 - The town's record: `docs/town/README.md` §3 to §9.
 - The checks the claims below come from: `docs/research/verification/T1.md` (rows 4, 14, 18 to 20 and the addendum), `docs/research/verification/T1b.md` (row 12), `docs/research/verification/T1c.md` (row 24), `docs/research/verification/T2b.md` (rows 36 to 38 and its gaps).
 - The two orders that shaped the land, with their Results: `docs/tasks/001-terrain-and-sea.md` and `docs/tasks/007-pre-kameni-and-the-ring.md`. Work order 007 is the model for this one: measure first, build second, limits that stop it.
 - The land's tools: `tools/terrain/edits.json` (E4, E8 and `grid`), `tools/terrain/build.mjs`, `tools/terrain/compare.mjs`, `tools/terrain/shore.mjs`, `tools/terrain/lib.mjs`.
 - The town's tools: `tools/town/build.mjs`, `tools/town/town.json`, `tools/town/shot.mjs`.
-- The page: `source/src/main.js`, `source/src/shaders.js`, `source/src/world.js`.
+- The page: `source/src/main.js`, `source/src/shaders.js`, `source/src/world.js`. Read also the Results of the orders merged before this one (013, 014 and 018's year control above all), which change the ground's finish, the plants and the page this map describes.
 - The checks, which the lane runs and never changes: `checks/build.sh` and `checks/views.mjs`.
 
 ### How the land works today, as mapped on 2026-12-11
@@ -160,7 +167,7 @@ Read each row in its check before using it. The wording below is the check's own
 
 - `tools/terrain/` (the edits file: E4's wall and E8's ridge only; the build, to carry a new wall form; a new measuring script for slopes)
 - `tools/town/` (the build and the data only as far as the new ground requires; the picture tool only to reach a new place)
-- `source/src/` (the generated terrain and town data; the bake and the ground's shading if the chosen form needs them)
+- `source/src/` (the generated terrain and town data; the bake and the ground's shading if the chosen form needs them). No new file goes in `source/src/`: the build script bundles only the fixed list of files on its line 17, and this order may not change that script.
 - `index.html` (rebuilt from the source folder, never edited by hand)
 - `docs/terrain/` and `docs/town/` (the records)
 - `.gitignore`
@@ -176,11 +183,12 @@ unghost's `~/Developer/agent-lab/unghost/docs/harness/CONTRACTS.md` §1.4 holds 
 3. Never bend the page to fit a check. If the order, a check and a rule cannot all be met, stop on that item and write it in the Result under **Spec conflict**.
 4. A blank this order leaves is a question for the Result, not a thing to fill from a neighbouring file. That holds above all for a slope, a height or a source.
 5. Write what got in the way in the Result under **Harness note**.
-6. The Result comes back in the lane's final report, and the integrator pastes it into this file. The report does not tell Chad to merge anything or which page to judge: the integrator merges and publishes, and Chad asks the integrator which page to look at.
+6. The Result comes back in the lane's final report, and the integrator pastes it into this file. The lane never merges into `main` and never pushes. The report does not tell Chad to merge anything or which page to judge: the integrator checks the branch after Astra's review, Chad merges into `main` and pushes (`AGENTS.md` §3), and Chad asks the integrator which page to look at.
+7. The checkpoint file brought up to date after each finished step, and a commit at every clean stopping point, by path (D74).
 
 ## Build
 
-Commit each part by itself. Stage by path, never `git add -A`. A new worktree needs `(cd source && npm ci)`, and the terrain's two datasets: `node tools/terrain/fetch.mjs` once (they go into the tool's cache folder, which git ignores).
+Commit each part by itself. Stage by path, never `git add -A`. A new worktree needs `(cd source && npm ci)`, and the terrain's two datasets: the cache `tools/terrain/cache/` exists only in the main folder (`~/Developer/akrotiri-thera-abyssal-garden`), so run `node tools/terrain/fetch.mjs` once in the worktree. It fetches both over the network into the worktree's own `tools/terrain/cache/`, which git ignores (`.gitignore`). Do not copy or link the main folder's cache.
 
 ### Part A: measure, and change nothing in the page
 
@@ -197,12 +205,14 @@ Commit each part by itself. Stage by path, never `git add -A`. A new worktree ne
 - **Candidates for the fall at Xeste 4:** (a) as it is; (b) a steeper side in `E8.ridge` as far as the 40 m data carries; (c) the ridge's east side sharpened in the bake or as a small patch of finer ground under the town. No wall, revetment or step is built as a made thing: nothing in hand says one stood there. Each candidate is checked against the two sourced levels and for what it does to the excavated buildings' footing and to the rule-built houses on the east side.
 - **The limits, which stop a candidate:**
   - the dome (E7) and the bay's outline do not change at all: `node tools/terrain/shore.mjs --check` passes and the bay's area is the same;
-  - the ring's volume does not fall below 15.54 km³ and does not pass 17.1 km³ **(leaning: it may rise inside that range, and the rise is reported; O-new 1)**;
+  - the ring's volume does not fall below 15.54 km³ and does not pass 17.1 km³, so that both answers to O-new 1 can be shown. Each candidate's table marks whether it holds 15.59 km³ within 0.05 (the integrator's advice, D88) or rises above it (the order's leaning), and by how much. Where a wall form can be built both ways, both are built and measured;
   - the rim crest stays at 260 m and on its line;
   - the model's ground stays within 0.3 m of what it gives today at the two sourced levels **(leaning)**;
   - the 19 excavated buildings and the 13 reconstructed inside the plan keep their outlines and places; a change in the count of rule-built houses is reported, not hidden;
   - the views floor holds.
 - **If no wall candidate but (a) passes the limits, the wall is left and the order goes on with the ridge alone. If no ridge candidate but (a) passes, the reverse. If neither, the order stops after Part A with its measurements as the result.**
+
+Commit Part A by path, publish the chooser, and stop. The checkpoint says the lane waits for Chad's answers and gives the chooser's address. The lane resumes when the integrator says the answers are in.
 
 ### Part B: build what Chad chose
 
@@ -218,9 +228,11 @@ A steeper face shows more rock. If Part B built a cliff, give its face the look 
 
 ### Choices for Chad: one small chooser, not a gallery
 
-One page, **Thera Cliff 023**, with pick buttons on each option and a note box, stored with the page so that a session can read the answer. Each option is defined in one sentence, with its cost and its drawback beside it, and the pictures are of the same three places for every option.
+This chooser stays (D73, D88): cliff or slope is a visual choice, and Chad decides it from the pictures. One page, **Thera Cliff 023**, with pick buttons on each option and a note box, stored with the page so that a session can read the answer. Each option is defined in one sentence, with its cost and its drawback beside it, and the pictures are of the same three places for every option. The chooser shows choices and nothing more: the decision is Chad's, on the page.
 
-- **O-new 1: the ring's volume.** Held at 15.59 km³ within 0.05, or allowed to rise towards the source's preferred 17.1 if the steeper wall adds land **(leaning: allowed to rise)**.
+- **O-new 1: the ring's volume.** Two options, each with its pictures and figures, side by side and given the same weight:
+  - **held at 15.59 km³ within 0.05: the integrator's advice (D88).** By D58's reasoning, a gain below about half a cubic kilometre is not worth changing the land under a published page, its town and all nine views; and a gain from a wall shaped by analogy is not evidence;
+  - **allowed to rise towards the source's preferred 17.1 km³** if the steeper wall adds land: the order's leaning.
 - **O-new 2: the wall's form.** The candidates of Part A that passed, side by side **(leaning: none; it depends on the pictures and on what the analogy with the northern walls will bear)**.
 - **O-new 3: the fall at Xeste 4.** The candidates that passed **(leaning: the steepest that keeps both sourced levels and every excavated building's footing)**.
 - **O-new 4: whether an unsourced cliff is better than an unsourced slope.** Both are liberties. Leaving the wall as it is, and saying so in the page's record, is an honest option and is on the chooser **(leaning: build the cliff, because the surviving old walls of the same bay are cliffs; this is an analogy, grade C)**.
@@ -249,14 +261,15 @@ Every time is this Mac's. Take the baseline in the same run, before any change, 
 - **"Sheer" has no number.** The fall will be as steep as the page carries and the levels allow, which may still not be sheer. The record says how steep it came out.
 - **The old shore and the harbour are not here** (T-L14; research lane T10 is written and not run). The ground south of the town is not touched.
 - **Shadows stay at about 9 m a texel,** so a new face will be softly shaded up close.
-- **The plants on the new face** follow whatever rule they follow today. If that looks wrong, it is reported for the plants' order (014), not mended here.
+- **The plants on the new face** follow whatever rule they follow today (after 014). If that looks wrong, it is reported for the integrator, not mended here.
 - **Nobody but AI agents will have looked** until Chad opens the chooser. No iPad or phone has seen it.
-- **This order rebuilds `index.html` and both data files,** so it cannot run beside another order that does. It is best run after 013 and 014, or stacked on whichever is open.
+- **This order rebuilds `index.html` and both data files,** so it cannot run beside another order that does. It runs after 013 and 014 (D88), last of D71's builds.
 
 ## Done when
 
 - Part A's tables and pictures are in the record and on the chooser, and `git diff --stat main -- index.html source/src/` on Part A's commit shows the page's bytes unchanged.
-- Chad's answers are read from the chooser's storage (the artifact server's `db_list`, collection `answers`) and quoted in the Result, or the order stopped after Part A with the reason.
+- Chad's answers are read from the chooser's storage (the artifact server's `db_list`, collection `answers`) and quoted in the Result, or the order stopped after Part A with the reason. The chooser showed both answers to O-new 1, the integrator's advice and the leaning, each built and measured.
+- No new file in `source/src/`: `git diff --stat main -- source/build.mjs` shows nothing.
 - The land builds the same twice; `node tools/terrain/shore.mjs --check` passes; `compare.mjs` shows the dome and the bay unchanged and the ring inside the chosen limits.
 - The town is rebuilt, `node tools/town/dig-check.mjs` passes, and the counts of buildings are stated.
 - `checks/build.sh` PASSes and the views check PASSes at `--views 9 --min-fps 55 --min-scale 60`.

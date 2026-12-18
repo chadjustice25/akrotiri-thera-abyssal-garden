@@ -1,9 +1,11 @@
-# 018-the-years-of-the-end: the year becomes a control, and it reaches the damaged town and the island the eruption left
+# 018-the-years-of-the-end: the year becomes a control the viewer moves
 **Status:** open · **Branch:** `task/018-the-years-of-the-end`
 
-Written on 2026-12-11 by a Claude Fable 5.2 agent, as a draft that neither the integrator nor Chad has read. Chad decided what it builds in November (D34, D37); the research on the end is in and checked (lane T7). **The record is thin in two places, and the order says so where it matters:** the check cannot yet say which earthquake each clearing feature belongs to, and nothing checked draws the island as it stood just after the eruption. The questions that are Chad's are written to their leanings, marked **(leaning)**, and called "O-new" until the integrator numbers them.
+Written on 2026-12-11 by a Claude Fable 5.2 agent. Read by the integrator on 2026-12-17 and corrected from Chad's answers of that day (D71, D72, D73, D74, D83). **D83 split the draft:** this order is now the year control only. Its old Part B (the town of the last months) and Part C (the island after the eruption) are in `docs/tasks/028-the-damaged-town-and-the-island-after.md`, and its old Part D (the eruption itself) is in `docs/tasks/029-the-eruption.md`. Nothing in this order waits for research. It waits only for its turn among the builds (D71). One reading in it is the corrector's, not yet confirmed by the integrator, and is marked **(reading)**: the integrator confirms or changes it before the lane starts. The integrator also writes in the year the control ends at (below).
 
-It runs as **Lane 018** on Claude Fable 5.2 at effort high (D14), and its branch is reviewed by another maker's model, Astra 6.2 at high, before the integrator checks it (D68).
+It runs as **Lane 018** on Claude Fable 5.2 at effort high (D14). Its branch is reviewed by another maker's model, Astra 6.3 at effort high, before the integrator checks it (D72). It follows "Pausing and resuming" in `docs/tasks/README.md` (D74), with its checkpoint file at `.harness/notes/lane-018-checkpoint.md` in its worktree.
+
+**When it runs (D71).** Builds run one at a time, because each rebuilds `index.html`. This order comes after 010, 011, 012, 013, 014 (Parts A and B), 022, 017, 015 and order 027 (the painted plants, D79), and before 023. Every one of those before it is merged first. 011 matters most: the sky is computed for the year shown, so moving the year moves the sky. 011 builds no year control, because this order owns it (D76).
 
 ```harness-spec
 {
@@ -19,12 +21,9 @@ It runs as **Lane 018** on Claude Fable 5.2 at effort high (D14), and its branch
   "source/src/",
   "source/template.html",
   "tools/town/",
-  "tools/terrain/",
   "docs/town/",
-  "docs/terrain/",
   "docs/layers/",
-  "docs/end/",
-  ".gitignore"
+  "docs/end/"
  ],
  "forbids": [
   "checks/",
@@ -33,7 +32,9 @@ It runs as **Lane 018** on Claude Fable 5.2 at effort high (D14), and its branch
   "docs/spike/",
   "docs/opening-page/",
   "docs/plants/",
+  "docs/terrain/",
   "tools/plants/",
+  "tools/terrain/",
   "source/build.mjs",
   "docs/ARCHITECTURE.md",
   "docs/DECISIONS.md",
@@ -50,6 +51,7 @@ It runs as **Lane 018** on Claude Fable 5.2 at effort high (D14), and its branch
   "LICENSE",
   "akrotiri-frescoes-sources/",
   "correspondence/",
+  ".gitignore",
   ".harness/project.json"
  ],
  "read_first": [
@@ -61,32 +63,28 @@ It runs as **Lane 018** on Claude Fable 5.2 at effort high (D14), and its branch
   "docs/STANDARDS_AUDIT.md",
   "docs/ARCHITECTURE.md",
   "docs/WORLD_CLOCK.md",
+  "docs/tasks/README.md",
   "docs/layers/README.md",
   "docs/town/README.md",
-  "docs/terrain/README.md",
   "docs/spike/003-measurements.md",
-  "docs/research/verification/T7.md",
-  "docs/research/verification/T1.md",
-  "docs/research/verification/T1b.md",
-  "docs/research/verification/T1c.md",
+  "docs/research/verification/X1_Neon.md",
   "docs/tasks/003-measuring-spike.md",
   "docs/tasks/004-layers-and-time.md",
   "docs/tasks/009-order-of-the-dig.md",
+  "docs/tasks/010-the-page-measures-itself.md",
   "docs/tasks/011-the-sky.md",
+  "docs/tasks/028-the-damaged-town-and-the-island-after.md",
+  "docs/tasks/029-the-eruption.md",
   "tools/town/town.json",
   "tools/town/build.mjs",
   "tools/town/shot.mjs",
   "tools/town/layers.mjs",
-  "tools/terrain/build.mjs",
-  "tools/terrain/edits.json",
-  "tools/terrain/lib.mjs",
+  "tools/town/dig-check.mjs",
   "source/template.html",
   "source/src/main.js",
   "source/src/shaders.js",
-  "source/src/world.js",
   "source/src/dev.js",
   "source/src/spike-year.js",
-  "source/src/spike-island.js",
   "checks/build.sh",
   "checks/views.mjs"
  ],
@@ -99,191 +97,137 @@ It runs as **Lane 018** on Claude Fable 5.2 at effort high (D14), and its branch
 
 ## Goal
 
-The world opens in 1628 BCE with the town whole and lived in (D19, D36). Chad decided that the year can be moved (D34) and that Thera's years run through the end: "the damaged and emptied town, the eruption and the island it left" (D37). The page has carried a year since work order 004, with its plumbing and no control, and nothing in it is dated. This order gives the year its control and its first dated things:
+The world opens in 1628 BCE with the town whole and lived in (D19, D36). Chad decided that the year can be moved (D34), that Thera's years run through the end of the town (D37), and how far they run (D83). The page has carried a year since work order 004, with its plumbing and no control, and nothing in it is dated. This order gives the year its control, and nothing more:
 
-1. **The year is a control the viewer moves,** across the span the world clock gives, and every thing that is dated carries its years as data, each with its claim and its grade.
-2. **The town of the last months,** only as far as the T7 check passes it: named features at named places, not ruin made up for effect.
-3. **The island after the eruption,** in the Inferred layer, as a difference from the island of 1628 BCE.
-4. **The eruption itself** is offered last and may stop (Part D).
+1. **A year control the viewer moves,** across D83's span: from 1628 BCE to some decades after the eruption.
+2. **The control's own years as data,** each with its source and grade: the opening year, the earliest year the town can have stood damaged, the eruption's range and the year the eruption is drawn at.
+3. **The years the page cannot yet show are marked "to come"** on the control, so that moving the year never shows the living town where the record says it was damaged, buried or gone.
 
-**Measure first, then build.** Part A changes what a viewer can do but puts nothing new about the past into the world; it also prices Part C. The lane then stops for Chad's choices. Parts B and C build what he chose. Work orders 003 and 007 proved this shape.
-
-**The evidence sets the limits.** Ruin is easy to invent and the people who dug this town may open the page. A damaged wall, a heap or a fallen stair that no checked row places is not drawn. Stopping a part short, with the reason written down, is a good result.
+It puts nothing new about the past into the world. The damaged town, the island after the eruption and the eruption itself come in orders 028 and 029, and each of them opens more of the control's span when it is merged.
 
 ## Decisions this order rests on
 
 | | |
 |---|---|
-| D19, D36 | In the opening year the town is whole and thriving. Nothing of the last phase is shown in 1628 BCE. |
+| D19, D36 | In the opening year, 1628 BCE, the town is whole and thriving. |
 | D34 | The year can be moved; every thing carries the years it stands for, with a grade for that dating; a thing with no dated beginning or end stands for the whole span. |
-| D37 | The years run through the end. "The slider reaches across the standard's window, about 1800–1500 BCE, unless Chad sets another span." What the end looks like "rests on lane T7 and its check, and on new research where they are thin". |
-| D31, D38 | Three layers. What the evidence points to is Inferred. |
-| D33 | The date and the hour move; the sky is to be computed (order 011). |
-| D62 | The look aimed for is photorealism in every layer; a finish that is invented is a liberty. |
-| D69, D70 | The dig's own year is a second year, in Found only. This order does not change it. |
-
-Not decided, and not to be decided by the lane: the year the eruption stands at on the control, how the eruption itself is passed, and how coarsely the later island is stored (`docs/ARCHITECTURE.md` §9, row 6). They are in "Choices for Chad".
+| D37 | The years run through the end of the town. |
+| D83 | **The span:** from 1628 BCE to some decades after the eruption. Earlier years are marked "to come", since nothing in the world is dated before 1628 and the town was rebuilt after c. 1650 (`docs/WORLD_CLOCK.md` §1). **The eruption's year:** about 1607 BCE, the middle of Manning 2024's 68.3% range, as a recorded liberty; the control shows the 95.4% range, 1618–1584 BCE, as a band. **The split:** the year control first; the damaged town and the island after wait (order 028); the eruption is an order of its own (029). |
+| D76 | 011 builds no year control; this order owns it. |
+| D31, D38 | Three layers. |
+| D69, D70 | The dig's own year is a second year, in Found only. This order does not change it. D70 (4) kept the sentence under the date that says the years on either side of 1628 BCE are still to come; this order rewrites it, and Chad words the new one. |
+| D73 | Chad answers in words; a chooser page only where pictures decide. Nothing in this order needs one. |
+| D72, D74 | The reviewer, and pausing and resuming. |
 
 ## Read first
 
 Everything in the header's `read_first`:
 
-- The rules and where things stand: `AGENTS.md`, `HANDOFF.md`, `LESSONS.md`, `docs/DECISIONS.md`, `docs/HISTORICAL_STANDARD.md`, `docs/STANDARDS_AUDIT.md`, `docs/ARCHITECTURE.md`, `docs/WORLD_CLOCK.md`.
-- The records: `docs/layers/README.md`, `docs/town/README.md`, `docs/terrain/README.md`, `docs/spike/003-measurements.md`.
-- The checks of the research: `docs/research/verification/T7.md`, `docs/research/verification/T1.md`, `docs/research/verification/T1b.md`, `docs/research/verification/T1c.md`.
-- The orders it follows: `docs/tasks/003-measuring-spike.md`, `docs/tasks/004-layers-and-time.md`, `docs/tasks/009-order-of-the-dig.md`, `docs/tasks/011-the-sky.md`.
-- The tools: `tools/town/town.json`, `tools/town/build.mjs`, `tools/town/shot.mjs`, `tools/town/layers.mjs`, `tools/terrain/build.mjs`, `tools/terrain/edits.json`, `tools/terrain/lib.mjs`.
-- The page: `source/template.html`, `source/src/main.js`, `source/src/shaders.js`, `source/src/world.js`, `source/src/dev.js`, `source/src/spike-year.js`, `source/src/spike-island.js`.
+- The rules and where things stand: `AGENTS.md`, `HANDOFF.md`, `LESSONS.md`, `docs/DECISIONS.md` (D19, D31, D34, D36, D37, D69, D70, D71 to D76, D83), `docs/HISTORICAL_STANDARD.md` (§2, §3, §6, §7), `docs/STANDARDS_AUDIT.md` (its summary), `docs/ARCHITECTURE.md` (§4 and §9), `docs/WORLD_CLOCK.md` (§1 whole), `docs/tasks/README.md` ("Pausing and resuming").
+- The records: `docs/layers/README.md` (§3 and §3a), `docs/town/README.md`, `docs/spike/003-measurements.md` (the year's part).
+- The source of the eruption's range: `docs/research/verification/X1_Neon.md`, row D2.
+- The orders it follows and the two that follow it: `docs/tasks/003-measuring-spike.md`, `docs/tasks/004-layers-and-time.md`, `docs/tasks/009-order-of-the-dig.md`, `docs/tasks/010-the-page-measures-itself.md`, `docs/tasks/011-the-sky.md`, `docs/tasks/028-the-damaged-town-and-the-island-after.md`, `docs/tasks/029-the-eruption.md`. Read the records of 010 and 011 as merged, not only their orders.
+- The tools: `tools/town/town.json`, `tools/town/build.mjs`, `tools/town/shot.mjs`, `tools/town/layers.mjs`, `tools/town/dig-check.mjs`.
+- The page: `source/template.html`, `source/src/main.js`, `source/src/shaders.js`, `source/src/dev.js`, `source/src/spike-year.js`.
 - The checks, which the lane reads and may not change: `checks/build.sh`, `checks/views.mjs`.
-
-Above all the T7 check's "Corrections to apply before building", its "Can the timeline be used?" table and its "Gaps"; `docs/WORLD_CLOCK.md` §2; `docs/layers/README.md` §3 and §10; `docs/ARCHITECTURE.md` §4 and §11; and `docs/STANDARDS_AUDIT.md` §5 before any work on Parts B to D.
 
 ### How the page works today, as mapped on 2026-12-11
 
-A read-only map by the agent that wrote this order. **Each line is a claim: check it against the code before relying on it** (`LESSONS.md`, work order 009).
+A read-only map by the agent that wrote the draft. **Each line is a claim: check it against the code before relying on it** (`LESSONS.md`, work order 009). Orders 010 to 015 and the painted plants run before this one and will have changed some of it.
 
-- **The year exists and nothing uses it.** `source/src/main.js` holds `F[YEAR]`, `yearTo` (1628) and `setYear(y)`; the year glides at 12 years a second and reaches every shader beside the layer and the day. `docs/layers/README.md` §3: "nothing in the released page calls the third".
-- **The town's table already has a first and a last year a row** (`struct TB`, written from `tools/town/build.mjs`), and `vis()` in `source/src/shaders.js` already multiplies by them. Every row stands for the whole span, so the control would move and nothing would change.
-- **A building can be hidden by its years, not changed.** The table gives a row one window of years. A building that is whole until a year and damaged after it needs two things with two windows, or a new field. Nothing carries a state of damage.
+- **The year exists and nothing uses it.** `source/src/main.js` holds `F[YEAR]`, `yearTo` (1628) and `setYear(y)`; the year glides at 12 years a second and reaches every shader beside the layer and the day. `docs/layers/README.md` §3: "nothing in the released page calls the third". After 011, the sky reads it.
+- **The town's table already has a first and a last year a row** (`struct TB`, written from `tools/town/build.mjs`), and `vis()` in `source/src/shaders.js` already multiplies by them. Every row stands for the whole span.
 - **The development build has a year prototype:** `source/src/spike-year.js` gives four buildings years by dice, and the `U` and `I` keys move the year. It is not in the released page.
-- **The plants carry no years** (`tools/plants/rules.json` has days, not years), and neither do the land's edits in `tools/terrain/edits.json`.
-- **A second island was measured and not kept.** `node tools/terrain/build.mjs --second` writes today's island on the page's grid as `source/src/spike-island.js`, a difference from the island of 1628 BCE. `docs/spike/003-measurements.md` gives it as 41.3 kB of page, 28.6 kB with heights to 2 m, 133 MB of GPU memory on High and 37 MB on Medium and Low, and blending inside the noise. Those are one Mac's figures of 2026-11-19, on a stand-in: measure again.
-- **That stand-in is today's island, not the island the eruption left.** The spike says so itself.
+- **The plants carry no years** (`tools/plants/rules.json` has days, not years), and neither do the land's edits.
 - **The dig's year is a different number** (`F[DIG]`), moves only in Found, and has its own row in the menu. Two "years" will sit in one menu.
 - **One sentence of the page becomes untrue.** `source/template.html`, `#pe`: "Centred on 1628 BCE, on the high (radiocarbon) chronology. The hour and the season can be moved now, and the Found layer can be stepped through the years of the excavation. The years on either side of 1628 BCE, through the eruption, are to come."
 - **The shared per-frame block is full** (96 floats; work order 009 put its second year in the town's table for that reason).
 
-### The checked claims this order builds from
+### The years this order uses
 
-From `docs/research/verification/T7.md` (rows as corrected there) and `docs/WORLD_CLOCK.md`. The lane copies each row's wording from the check, not from this table.
+From `docs/WORLD_CLOCK.md` §1 and D83. The lane copies each from the file it names, not from this table.
 
-| What | Rows | Grade | Limit |
+| Year | What | Source | Grade |
 |---|---|---|---|
-| The eruption's date range: 1613–1602 BC at 68.3%, 1618–1584 BC at 95.4% | WORLD_CLOCK §2 (X1n D2) | B | No source fixes the end to a year. |
-| The earliest the town can have stood damaged, about 1623 BCE | WORLD_CLOCK §2 | INFERENCE | The clock's own inference. |
-| Earthquake damage before the eruption; pumice froze a partial ruin | T7#1 | A | From an abstract. |
-| Two earthquakes, not one; the decades and the tens of days measure different intervals | T7 Corrections 1–3, #6, #16, #46 | B | **Which earthquake each street heap belongs to is open** (Correction 2). |
-| Return to clear and rebuild: walled upper doors, new walls, pots, baskets and beds moved outside | T7#9 | A | "A short interval". No row places each in a street. |
-| Rubble heaped in main streets behind dry-stone walls | T7#11 | A | Which earthquake: open. |
-| Debris left in streets, for example south of Xeste 4 | T7#12 | A | One place named. |
-| West House, an upper bedroom half plastered, vessels of plaster and paint | T7#13 | A | An interior; the page has none. |
-| Doors shut; valuables taken; no bodies | T7#17, #18, #28 | A / B | Holds for the tenth of the town that is dug (#32). |
-| A thin precursory layer, clearest in open spaces | T7#25, #26, #39 | A / B | |
-| Four main phases; fall up to 6 m | T7#48, #49 | A | |
-| Flows through the town, at least four, two cut deep; the seaward part of Xeste 3 eroded | T7#61 | read the row for its grade | |
-| Collapse 33.1 ± 1.2 km³; a caldera of about 83 km² | T7#66 | B | A volume and an area, not a map. |
-| The makeshift camp | T7#5 | — | **The Ministry's supposition, not a find. Not built.** |
-
-**What the check does not hold, and the lane does not supply:** a list of which building was damaged how; a plan of the heaps; the height of any fallen wall; a map of the deposits' thickness (liberty T-L1); a drawn shore or surface for the island just after the eruption. The check's own "Gaps" names the excavators' yearly reports as what would assign each clearing feature to its earthquake.
+| 1628 BCE | The world opens; the town whole and lived in | D36; WORLD_CLOCK §1 | the project's choice |
+| about 1623 BCE | The earliest the town can have stood damaged | WORLD_CLOCK §1 | INFERENCE (the clock's own) |
+| 1613–1602 BCE | The eruption, 68.3% range | Manning 2024, IntCal20; WORLD_CLOCK §1 (X1n D2) | B |
+| 1618–1584 BCE | The eruption, 95.4% range: shown as a band | as above | B |
+| about 1607 BCE | The year the eruption is drawn at: the middle of the 68.3% range | D83 | a liberty, listed for the standard |
+| (to be given) | The last year of the span: "some decades after the eruption" | D83 gives no figure | **the integrator writes the year here before the lane starts** |
 
 ## You may change
 
 - The page: `index.html` (only as a fresh build), `source/src/`, `source/template.html`.
-- The tools: `tools/town/`, `tools/terrain/`.
-- The records: `docs/town/`, `docs/terrain/`, `docs/layers/`, and a new record for this order in `docs/end/`.
-- `.gitignore`, if a tool gains a cache.
+- The town's tools and data: `tools/town/` (the control's years go in the town's data file; a new check script sits beside the dig's).
+- The records: `docs/town/`, `docs/layers/`, and a new record in `docs/end/`, which orders 028 and 029 extend.
 
-Nothing else. The standard's liberties table is the integrator's: list each new or reworded liberty in the record and in the final report.
+Nothing else. **No new file in the page's source folder:** the build bundles only the files named in its fixed list of files (Build, step 1), and this order does not own the build script. The standard's liberties table is the integrator's: list each new or reworded liberty in the record and in the final report.
 
 ## What the lane owes
 
-- Commit each part on its branch. Do not push, do not merge, and do not edit the integrator's files.
+- Commit each step on its branch, by path. **Never push and never merge.** The integrator checks the branch; Chad merges it into `main` and pushes (`AGENTS.md` §3).
+- Keep the checkpoint file and stop cleanly when asked to pause ("Pausing and resuming", `docs/tasks/README.md`).
 - The Result comes back in the lane's final report; the integrator pastes it into this order.
-- **The closing report does not tell Chad to merge, and does not tell him which page to judge.** The integrator merges and publishes, and Chad asks the integrator which page to look at.
+- The closing report does not tell Chad to merge, and does not tell him which page to judge: he asks the integrator.
 - Say who looked at every picture. Say that no iPad or phone has seen any of it.
 
 ## Build
 
-### Part A: the year as a control, the years as data, and the price of the later island
-
-1. **One year control, never two.** Order 011 offers a year control as one of its choices. If 011 is merged and built one, this order extends it (its reach, its marks) and adds no second control in `source/template.html`. If 011 is merged without one, or is not merged, this order builds it on `setYear` in `source/src/main.js`. Say in the record which case held.
-2. **Its reach (leaning):** the standard's window, as D37 says, with marks at 1628 BCE and at each dated thing. Build the control so that the reach is one number in `tools/town/town.json`.
-3. **The years as data.** In `tools/town/town.json`, a timeline: each entry a thing, its first and last year, its claim and its grade, and a field that says whether the year is a find, a range or a liberty. `tools/town/build.mjs` writes the years into the table's rows. A check script beside `tools/town/dig-check.mjs` compares every entry with the row it cites, and is fed wrong inputs by the reviewer, not only by the lane.
-4. **The words.** In `source/template.html`, replace the last sentence of `#pe`, quoted above ("The years on either side of 1628 BCE, through the eruption, are to come."), with one that says what the year control now reaches. Every other label is built from a field of the data. Change no other sentence unless this order makes it untrue, and then report it.
+1. **One year control.** Build it in `source/template.html` and `source/src/main.js`, on `setYear`. 011 built none (D76); if it did, stop and report. Add no file to `source/src/`: the build bundles only the files in the fixed `FILES` list at `source/build.mjs:17`, which this order may not change. If the control cannot be built without a new file, stop and say so in the checkpoint and the Result.
+2. **Its track.** It runs from 1628 BCE to the last year of the span (the table above). The years before 1628 BCE are marked "to come" at the track's start (D83). The eruption's band, 1618–1584 BCE, and its mark at about 1607 BCE are drawn on the track, each named on asking or on a label built from the data's fields. The span's ends and every mark are numbers in `tools/town/town.json`, so that 028 and 029 change data, not code.
+3. **(reading) What the control can reach before 028 and 029 are merged.** The track is drawn whole, but the year can be set only from 1628 BCE to about 1623 BCE, the earliest the town can have stood damaged. From there to the span's end the track is marked "to come", in the same way as the years before 1628. Reason: nothing is dated yet (D34), so every building stands for the whole span, and a year past about 1623 BCE would show the living town where the record says it may have stood damaged, then buried. The bound is one number in `tools/town/town.json`; 028 and 029 move it when they are merged. If the integrator rules otherwise before the lane starts, build to the ruling and quote it in the record.
+4. **The years as data.** In `tools/town/town.json`, a timeline: each entry a year or a range, what it marks, its source (file and row), its grade, and a field that says whether it is a find, a range, an inference or a liberty. `tools/town/build.mjs` writes what the page needs into the town's data. Write `tools/town/years-check.mjs` beside `tools/town/dig-check.mjs`: it compares every entry with a table of the sources' figures typed into its own file, and fails on a difference. It is fed wrong inputs by the reviewer, not only by the lane.
 5. **The two years told apart.** The menu in `source/template.html` names the world's year and the excavation's year so that neither is taken for the other.
-6. **The price of Part C,** measured in the development build only: run `node tools/terrain/build.mjs --second` again on today's land (the land changed in work orders 004 and 007), and report the page's bytes at each way of storing it, the GPU memory at each detail level, and the frame time blended, twice, with the runs that disagree. If order 010 is merged, use its `#measure` and its budget; if not, say so and use the views floor.
-7. **Stop, and put the choices to Chad** (below). Part A may be merged by itself: with nothing dated the control moves the sky (after 011) and nothing else, and the page says so.
+6. **The words.** The last sentence of `#pe` in `source/template.html` ("The years on either side of 1628 BCE, through the eruption, are to come.") becomes untrue. The lane writes a replacement whose years come from the data's fields, quotes it before and after in the Result, and changes no other sentence unless this order makes it untrue (then reports it). Chad kept the old sentence (D70 (4)), so the integrator puts the new one to him before the branch is merged.
+7. **What moves when the year moves.** With nothing dated, the control moves the sky (011) and nothing else. The record, `docs/end/README.md`, says so, and so does the page's own sentence.
+8. **The table of states,** filled from runs, each cell what the viewer sees:
 
-| State | By the control | By a key | By itself |
+| State | By the control | By a key, if one is added | By itself |
 |---|---|---|---|
-| Layer Found, dig at a year | the lane fills each cell: what the viewer sees | | |
+| Layer Found, dig at a year | | | |
 | Layer Inferred | | | |
+| Layer Imagined | | | |
 | Menu open | | | |
 | A change of layer running | | | |
 | A play of the dig running | | | |
 | On foot inside the town | | | |
-| On foot where the land of that year is sea or air | | | |
+| The handle pushed into a stretch marked "to come" | | | |
 | Touch | | | |
-
-### Part B: the town of the last months
-
-Only what a row above places. In `tools/town/town.json` and `tools/town/build.mjs`:
-
-1. Debris in the street south of Xeste 4 (T7#12), as a thing with years in `tools/town/town.json`.
-2. Nothing else unless the lane finds, in `docs/research/verification/T7.md`, a row that names the place. Heaps "in main streets" (T7#11) name no street in the check's row except through the Ministry's caption for Telchines Street, and which earthquake they belong to is open: **not built**, and listed under Known gaps.
-3. The years it stands for are a range from the clock, shown as a range, never as one year.
-
-**Part B is expected to be small.** If it comes to one or two things, say so plainly in the page's own words built from data ("of the town's last months the checked record places only…"). If Part B stops, Parts A and C stand without it, and the town stays whole until the year of the eruption.
-
-### Part C: the island after
-
-In `tools/terrain/` and `source/src/`, in the Inferred layer:
-
-1. The later island as a second surface the year blends to, stored in the way Chad chose, made only when the year comes near it (`docs/ARCHITECTURE.md` §4.3 and §6).
-2. **What surface.** Today's island is the only one `tools/terrain/build.mjs` holds. Whether today's islands in the bay, today's shore and today's erosion stood then must come from a checked row of T1, T1b, T1c or T7; where no row says, it is a question for the integrator and a liberty, not something to supply. The record names every such liberty.
-3. The town under it: buried, not drawn, from the year of the eruption on (the years in `tools/town/town.json`). The plants: not drawn on the new surface, since nothing checked says what grew when.
-4. A walker, the nine viewpoints and the sea follow the surface of the year shown (`source/src/main.js`, `source/src/world.js`).
-5. `#diag` gains a band if a pass is added.
-
-If Part C stops, the year control ends at the year of the eruption and the page says that the island after is to come.
-
-### Part D (may stop): the eruption itself
-
-**It stops unless Chad has chosen it** (below). The standard counts a spectacle shown as fact as a claim, and the audit's §5 asks that a real-looking picture not carry more certainty than its evidence. **(leaning)** The year passes the eruption as a break: a caption built from the data's fields names the four phases and their figures with their grades (T7#48 to #66), and no plume, flow or wave is drawn. If chosen, each thing drawn names its row, and the plume heights are those of T7#41 and #51.
-
-### Choices for Chad: one small chooser, not a gallery
-
-One page, **Thera End 018**, with a pick button on each option and a note box, whose answer a session can read. Every option is built and checked, not only the leaning.
-
-- **O-new 1: how far the year reaches.** The whole window (leaning, D37) or a shorter span round the town's life.
-- **O-new 2: the year the eruption stands at.** No source fixes it. Options: the middle of the 68.3% range, written as a liberty (leaning); or no single year, the control showing the range as a band.
-- **O-new 3: how the later island is stored,** with the measured bytes and memory beside each option.
-- **O-new 4: the eruption itself:** a break with a caption (leaning), or Part D.
-- **O-new 5: Part B if it is one or two things:** shown as they are (leaning), or held until the excavators' reports are read.
 
 ### The record
 
-`docs/end/README.md`: what is shown and what it rests on, row by row; every liberty; what was measured, with the commands; who looked; and that no iPad or phone has seen it.
+`docs/end/README.md`: the control, its years row by row with their sources and grades, the liberty of the eruption's year, the stretches marked "to come" and why, what was measured with the commands, who looked, and that no iPad or phone has seen it. Orders 028 and 029 add their own sections to it.
 
 ## Measure
 
 - `checks/build.sh` on its own line.
-- `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60`, at the opening year and at the last year the control reaches.
+- `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60`. It opens the page at 1628 BCE and has no way to set another year. At the last year the control can reach, read the frame rate with 010's `#measure` and compare it with 010's budget, and in the scripted run below. If the integrator gives the views check a way to set the year before the lane starts, use it.
 - `node tools/town/layers.mjs` for a change of year at each detail level, with a missing reading marked as missing.
 - A scripted run that reads the page's state every half second through each cell of the table above (`tools/town/shot.mjs`).
 
 ## Known gaps
 
-- **Which earthquake each clearing feature belongs to** (T7 Correction 2). The excavators' yearly reports would settle it; no lane has read them for this.
-- **No drawn island for the years just after the eruption.** A research lane may be needed before Part C can be more than today's island with liberties.
-- No interior, so the West House bedroom (T7#13) cannot be shown.
-- The abandonment evidence holds for about a tenth of the town (T7#32).
-- Every timing is one Mac's. A second island's memory is the likeliest thing to fail on a phone.
+- **The last year of the span** has no figure in any decision: D83 says "some decades after the eruption". The integrator writes it into the table above before the lane starts.
+- **Reading (step 3)** is the corrector's, written on 2026-12-17, and stands only if the integrator confirms it.
+- The eruption's year is a liberty: no source fixes the eruption to a year.
+- Every timing is one Mac's.
 
 ## Done when
 
 - `checks/build.sh` PASSes, run on its own line.
-- `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` PASSes at the opening year and at the last year the control reaches.
+- `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` PASSes, and the record gives the frame rate at the last year the control can reach, read as Measure says.
 - At 1628 BCE the page is the same picture as before this order, view by view: `node tools/town/shot.mjs` takes each view before and after, and the record gives the count of pixels that differ.
-- The years' check script passes, and fails on wrong inputs: `node tools/town/years-check.mjs` (the lane writes it beside `tools/town/dig-check.mjs`).
+- `node tools/town/years-check.mjs` passes, and fails on each wrong input the Result names, one of them the reviewer's.
 - `node tools/town/dig-check.mjs` still PASSes: the dig's years are untouched.
 - `node tools/town/layers.mjs --quick` holds the frame rate through a change of year at High and at Low, with a missing reading marked as missing.
-- Every thing with years names its row and grade in `tools/town/town.json`, and `git diff main -- source/template.html` shows no sentence about the past that was written by the lane.
-- `docs/end/README.md` is written, with the list of liberties, and the chooser has been put to Chad.
+- The table of states is filled from runs, and `docs/end/README.md` is written with the list of liberties.
+- The replacement sentence for `#pe` is quoted before and after in the Result for Chad's wording.
+- Everything is committed on `task/018-the-years-of-the-end` (`git log --oneline main..HEAD`), and `git status` shows nothing uncommitted. Nothing is pushed or merged.
 
 ## Out of scope
 
-People, animals, ships, interiors, the sky (order 011), the town's finish (order 013), the plants' look (order 014), the years before the town, and any other place.
+The damaged town and the island after the eruption (028). The eruption itself (029). People, animals, ships, interiors, the sky's own work (011), the town's finish (013), the plants' look (014), the years before 1628 BCE, and any other place.
 
 ## Result
 

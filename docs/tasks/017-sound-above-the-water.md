@@ -1,9 +1,15 @@
-# 017-sound-above-the-water: the sea and the wind are heard above the water, and the crossing of the surface is smooth
+# 017-sound-above-the-water: the sea, the wind and the birds are heard above the water, and the crossing of the surface is smooth
 **Status:** open · **Branch:** `task/017-sound-above-the-water`
 
-Written on 2026-12-11 as a draft that neither the integrator nor Chad has read. It was written by a fork of the session Chad asked for the next work orders, from the records and from a reading of the code that day. Work order 001 left sound above the water to "a later order", and no order has taken it since. It needs no new research for Parts A and B. Part C builds only what a checked claim carries, and may stop. Four choices are Chad's (O-new, to be numbered by the integrator): the order is written to their leanings, marked **(leaning)**, and they are put to him on one small chooser.
+Written on 2026-12-11 by a fork of the session Chad asked for the next work orders, from the records and from a reading of the code that day. **Read by the integrator on 2026-12-17 and corrected from Chad's answers of that day: D82 governs it, with D71 (when it runs), D72 (who reviews), D73 (no chooser) and D74 (pausing).** Work order 001 left sound above the water to "a later order", and no order has taken it since. The draft's four choices are decided (D82), and no chooser page is made.
 
-It runs as **Lane 017** on Claude Fable 5.2 at effort high (D14), and its branch is reviewed by another maker's model, Astra 6.2 at high, before the integrator checks it (D68; unghost's `ROUTING.md` §4).
+**D82, in short.** Above the water the land sounds of wind and birdsong, not quiet. The birds are kinds that research has checked for Thera, and every sound is made in code (D11). Upstream's underwater drone and chimes stay for now, are to be replaced by a later order, and are recorded as liberty L2 in the standard's §6. Opening the menu does not change the sound. The draft's Part C (sounds of creatures that are not drawn) is dropped. The About text says the underwater sound is the original engine's. **Music is not this order's:** it is open question O35.
+
+**What it waits for.** Parts 0, A and B need no new research and can start in their turn. **Part C, the birdsong, waits for research:** no checked record yet names Thera's birds with their calls (Part C says what is missing). If that research is not checked when the lane runs, Part C stops and the rest is complete without it. **Its run place (D71):** builds run one at a time; 017 comes after 022 and before 015.
+
+It runs as **Lane 017** on Claude Fable 5.2 at effort high (D14), and its branch is reviewed by another maker's model, **Astra 6.3 at effort high**, before the integrator checks it (D72; unghost's `ROUTING.md` §4). The first review confirms the model's exact name when it starts (D72).
+
+**Pausing.** The lane follows "Pausing and resuming" in `docs/tasks/README.md` (D74). Its checkpoint file is `.harness/notes/017-checkpoint.md` in its worktree (git ignores `.harness/notes/`, so the file stays in the worktree).
 
 ```harness-spec
 {
@@ -65,9 +71,11 @@ It runs as **Lane 017** on Claude Fable 5.2 at effort high (D14), and its branch
   "docs/terrain/README.md",
   "docs/research/verification/T1.md",
   "docs/research/verification/T3.md",
+  "docs/research/prompts/T11-animal-forms.md",
   "docs/tasks/001-terrain-and-sea.md",
   "tools/town/shot.mjs",
   "source/template.html",
+  "source/build.mjs",
   "source/src/audio.js",
   "source/src/main.js",
   "source/src/world.js",
@@ -86,14 +94,14 @@ It runs as **Lane 017** on Claude Fable 5.2 at effort high (D14), and its branch
 
 A visitor who flies over the island, walks the town or stands in a field hears nothing. The page's only sound is upstream's underwater ambience, and it is switched off the moment the viewer's eye is above the sea. The tester runbook asks about it, and the README says "There is none above the water yet."
 
-1. **The sea is heard from above and from the shore,** and **the wind is heard on the land and in the air.** Both follow values the page already has: where the coast is, how high the viewer is, and the one wind that already drives the sea.
+1. **The sea is heard from above and from the shore,** and **the wind is heard on the land and in the air.** Both follow values the page already has: where the coast is, how high the viewer is, and the one wind that already drives the sea. The land is alive to the ear, not quiet (D82).
 2. **Going under and coming up changes the sound without a click, a gap or a flutter,** by any way the viewer can cross: swimming, flying down, walking into the sea, and a jump to a viewpoint.
-3. **Living sound is offered and may stop.** A creature is heard only if a checked claim puts it on Thera, in its season by the page's own date.
+3. **Birdsong** (D82), of kinds that research has checked for Thera, in their checked months, made in code. It waits for that research (Part C).
 4. **A visitor on a touch device can turn the sound off.** Today only the key `M` does.
 
-**What this order claims about the past: nothing new.** The sea and the wind are physics of the place. They take their strength from the wind the page already draws, which is today's summer wind carried back (liberty T-L10; T1#50, grade C). The loudness and the tone are chosen by ear and written down as one liberty.
+**What this order claims about the past.** The sea and the wind claim nothing new: they are physics of the place, and take their strength from the wind the page already draws, which is today's summer wind carried back (liberty T-L10; T1#50, grade C). Their loudness and tone are chosen by ear and written down as one liberty. **The birdsong does claim something:** that a kind of bird was on Thera, and in which months. Each kind needs a checked row and grade for that, and its call a checked description (Part C).
 
-**What may never be heard.** No voice, speech, song, music, bell, tool, footstep on a floor, animal kept by people, or any other sound that suggests a person. The town is empty, and no sound may say otherwise. No ancient word or name is spoken or shown (historical law 4).
+**What may never be heard.** No voice, speech, human song, bell, tool, footstep on a floor, animal kept by people, or any other sound that suggests a person. The town is empty, and no sound may say otherwise. No ancient word or name is spoken or shown (historical law 4). **No music above the water.** Under the water upstream's drone and chimes stay as they are until an order replaces them (D82; liberty L2); music for the page is open question O35, and this order adds none.
 
 **Nobody can check this order with their eyes.** The views check cannot hear. A script can show that the sound is there, how loud it is and that it does not click. Whether it sounds like a shore is for a person's ears, and the lane has none. The Result says so.
 
@@ -101,36 +109,41 @@ A visitor who flies over the island, walks the town or stands in a field hears n
 
 | | |
 |---|---|
+| D82 | **This order's own decision** (Chad 2026-12-17: "28. We will want to change these later. The music/audio is terrible right now. … We can decide later.", "29. OK.", "30. bird songs and winds rather than quiet. We'll be replacing the underwater sounds from the upstream."; "28 and 30. Approved."). Wind and birdsong above the water; birds only of kinds research has checked for Thera; every sound made in code; upstream's drone and chimes kept for now as liberty L2; the menu does not change the sound; the draft's Part C dropped; the About text says the underwater sound is the original engine's; music is O35 |
 | D11, engine law 2 | Everything procedural: no sound file. The sound is made live in code |
 | D12 | The viewer swims, flies or walks. Each has to sound right, and so does every change between them |
-| D31, D38 | Three cumulative layers. `docs/layers/README.md` §3: "The sea, the sky and the weather are conditions of seeing, not things, and are in every layer." This order reads the sound of the sea and the wind the same way: heard in every layer, Found included |
+| D31, D38 | Three cumulative layers. `docs/layers/README.md` §1: "The sea, the sky and the weather are conditions of seeing, not things, and are in every layer." This order reads the sound of the sea and the wind the same way: heard in every layer, Found included. That reading is the order's own |
 | D33 | The date and the hour are values the viewer moves. A sound that depends on the season reads the page's own day, and a sound that depends on the wind reads the page's own wind |
-| D43 | Keep the door open for a headset: no sound may depend on a flat screen, and where a sound has a direction it is worked out from the viewer's heading |
+| D43 | Keep the door open for a headset. **This order's reading of D43** (D43 does not speak of sound): no sound may depend on a flat screen, and where a sound has a direction it is worked out from the viewer's heading |
 | D62 | No size budget. The frame-pace floor of the views check is the limit. D62's aim is a world that looks real; this order reads it as a world that also sounds real, and says so as its own reading |
-| D14, D68 | Lane 017 on Claude Fable 5.2 at high; Astra 6.2 at high reviews |
-| O-new | **(leaning)** four choices: "Choices for Chad" below |
+| D71 | The run order: 017 after 022 and before 015. Builds run one at a time |
+| D14, D72 | Lane 017 on Claude Fable 5.2 at high; Astra 6.3 at high reviews |
+| D73 | No chooser page: the choices are answered (D82) |
+| D74 | Pausing and resuming |
+| O35 | Music: open, and not this order's |
 
 ## Read first
 
-- `AGENTS.md`, `HANDOFF.md` and `LESSONS.md`. The lessons that bear hardest: a choice is tried at every option; a control is checked by a table of states against ways in; a fault that shows only on a device is found by letting the page draw its own diagnosis; a check is fed wrong inputs on purpose; a report that skips a missing value reports a success.
+- `AGENTS.md`, `HANDOFF.md` and `LESSONS.md`. The lessons that bear hardest: a control is checked by a table of states against ways in; a fault that shows only on a device is found by letting the page draw its own diagnosis; a check is fed wrong inputs on purpose; a report that skips a missing value reports a success.
 - `docs/DECISIONS.md`: the decisions in the table above.
 - `docs/ARCHITECTURE.md`: §2 for where the page's bytes go (sound is its smallest part) and §12 for the headset, which D43 keeps the door open for. It has no design for sound; this order's record is the first.
-- `docs/HISTORICAL_STANDARD.md`: the six laws, §3 (the grades) and §6 (the liberties table: T-L10 for the wind, T-L14 for the coast, T-L17 for what is kept of the original engine under water).
+- `docs/HISTORICAL_STANDARD.md`: the six laws, §3 (the grades), §4 (rule 2, "Shown is not present") and §6 (the liberties table: **L2** for upstream's underwater sound, T-L10 for the wind, T-L14 for the coast, T-L17 for what is kept of the original engine's look under water, and **A-L13**, which says the town is "empty, silent and dark at night": this order makes "silent" untrue).
 - `docs/STANDARDS_AUDIT.md`: the summary and §5. Clause 4.11 of the London Charter names audio among the media of documentation. This order adds sound to the experience and no documentation; do not claim the clause.
-- `docs/layers/README.md` §3: what is in which layer, and the sentence quoted above.
-- `docs/terrain/README.md`: liberty T-L10 (`WIND` in `world.js`), and "Known weaknesses" for the southern wall (Known gaps below).
-- `docs/research/verification/T1.md`, row 50 (the wind), and `docs/research/verification/T3.md`, whole, before Part C.
+- `docs/layers/README.md` §1: what is in which layer, and the sentence quoted above.
+- `docs/terrain/README.md`: liberty T-L10 (`WIND` in `world.js`).
+- `docs/research/verification/T1.md`, row 50 (the wind). `docs/research/verification/T3.md`, whole, and `docs/research/prompts/T11-animal-forms.md`, before Part C; and `docs/research/verification/T11.md` if it exists when the lane starts.
 - `docs/tasks/001-terrain-and-sea.md`, its Result: "Upstream's whale calls are removed (no animals in this order). The sound is silent above the water."
-- `source/src/audio.js` (all 67 lines), `source/src/main.js` (the camera in `frame()`, `render`, the key handler, `capture`, the touch handler, the button that enters the world), `source/src/world.js` (`WIND`, `windAt`, `seaAt`, `hAt`), `source/src/dev.js` (`dev.state`), `source/template.html` (the key list, the menu rows, the about text `#x`).
+- `source/src/audio.js` (all of it; 67 lines on 2026-12-11), `source/src/main.js` (the camera in `frame()`, `render`, the key handler, `capture`, the touch handler, the button that enters the world), `source/src/world.js` (`WIND`, `windAt`, `seaAt`, `hAt`), `source/src/dev.js` (`dev.state`), `source/template.html` (the key list, the menu rows, the about text `#x`).
+- `source/build.mjs`, line 17: the fixed list `FILES`. A new file in `source/src/` is not bundled unless it is named there, and this order does not own that file. **Keep the sound in `audio.js`** and in files the list already holds. If the work cannot be done that way, stop and write it under Spec conflict.
 - `tools/town/shot.mjs`: how a script drives the development page in headless Chrome. Read it and run it; this order may not change it.
 - `checks/build.sh` and `checks/views.mjs`. You may not change either.
 
 ### How the sound works today, as mapped on 2026-12-11
 
-Read from the code by the fork that wrote this order. **A map made by an agent is a claim: check each point against the code before relying on it.**
+Read from the code by the fork that wrote this order. **A map made by an agent is a claim: check each point against the code before relying on it.** Orders 010 to 014 and 022 run before this one (D71) and may have changed the code round it: read it as it stands.
 
 - **One file, one fixed graph.** `source/src/audio.js`: `mkSound(ac)` builds every node once and returns a tick. `sound()` makes the `AudioContext` on the first call and starts the tick with `setInterval(…, 100)`: ten times a second, outside the frame loop. Nothing is read from a file.
-- **What plays:** a rumble, a surface wash, a water rush that follows the camera's speed, a drone (five pairs of sines stacked in fifths on D), bubbles, and chimes on a pentatonic scale through a reverb. The drone and the chimes are upstream's and are music.
+- **What plays:** a rumble, a surface wash, a water rush that follows the camera's speed, a drone (five pairs of sines stacked in fifths on D), bubbles, and chimes on a pentatonic scale through a reverb. The drone and the chimes are upstream's and are music (liberty L2).
 - **One master gain silences everything above the water and carries the mute:** `out.gain.setTargetAtTime(muted || ly > F[HSEA] ? 0 : VOL, t, 0.25)`. So a sound above the water cannot hang from `out` as it stands, and the mute has to be moved above both.
 - **`F[HSEA]` is the sea's surface over the camera with its waves** (`render` in `main.js` calls `seaAt`). A viewer bobbing at the surface crosses it again and again, and the test above flips with each crossing.
 - **The sound starts at the first press of any kind.** `sound()` is called from the key handler, from `capture` (a click on the world), from the touch handler and from the button that enters the world. Behind the menu the key handler lets only `H` and `M` through, and it calls `sound()` for them: so `M` pressed on the opening page builds the graph before the world is entered. Today that is silent, because the visitor starts in the air. After this order it would not be.
@@ -145,13 +158,13 @@ Read from the code by the fork that wrote this order. **A map made by an agent i
 
 ## You may change
 
-- `source/src/` (the sound's file; the few lines of the page's code that call it; the development helpers)
+- `source/src/` (the sound's file; the few lines of the page's code that call it; the development helpers). No new file: see Read first on the build's list of files.
 - `source/template.html` (one control for sound in the menu, the key list's entry, and one sentence of the about text; nothing else)
 - `index.html` (rebuilt from the source folder, never edited by hand)
 - `tools/sound/` (new: the script that checks the sound)
 - `docs/sound/` (new: the record)
 
-Everything else belongs to the integrator. The README's sentence about sound is the integrator's to change at the merge. If this work shows that another file is wrong, say so in the Result.
+Everything else belongs to the integrator. The README's sentence about sound, and the standard's liberties L2 and A-L13, are the integrator's to change at the merge. If this work shows that another file is wrong, say so in the Result.
 
 ## What the lane owes
 
@@ -160,9 +173,10 @@ unghost's `~/Developer/agent-lab/unghost/docs/harness/CONTRACTS.md` §1.4 holds 
 1. The deliverable is commits on the task branch, one for each part at least. Uncommitted work is not done.
 2. Never weaken a check or its input to make it pass.
 3. Never bend the page to fit a check. If the order, a check and a rule cannot all be met, stop on that item and write it in the Result under **Spec conflict**.
-4. A blank this order leaves is a question for the Result, not a thing to fill from memory. That holds above all for a creature, a season or a source.
+4. A blank this order leaves is a question for the Result, not a thing to fill from memory. That holds above all for a bird, a call, a season or a source.
 5. Write what got in the way in the Result under **Harness note**.
-6. **The closing report goes to the integrator's file through Chad and tells him to do nothing.** The integrator merges and publishes. The report does not tell Chad to merge, to push or which page to judge; if he asks which page to listen to, the answer is "ask the integrator".
+6. **The Result comes back in the lane's final report; the integrator pastes it into this file.** The lane never merges into `main` and never pushes. Astra 6.3 reviews the branch, the integrator checks it, and Chad merges into `main` and pushes (`AGENTS.md` §3). The closing report does not tell Chad to merge, to push or which page to judge; if he asks which page to listen to, the answer is "ask the integrator".
+7. Follow "Pausing and resuming" in `docs/tasks/README.md` (D74), with the checkpoint file named at the top of this order.
 
 ## Build
 
@@ -179,16 +193,16 @@ unghost's `~/Developer/agent-lab/unghost/docs/harness/CONTRACTS.md` §1.4 holds 
 
 ### Part A: the sea and the wind above the water
 
-- **Two buses under one master.** The underwater sound keeps its bus. The above-water sound gets its own. The mute and the limiter sit above both.
+- **Two buses under one master.** The underwater sound keeps its bus, unchanged (D82: it stays until an order replaces it). The above-water sound gets its own. The mute and the limiter sit above both.
 - **The sea from above and from the shore.** Its loudness follows three values and nothing else: how far the nearest sea is, how high the viewer is above it, and how fresh the page's wind is. Its tone may follow the first two (a far sea is duller). Where the shore lies to one side of the viewer's heading, the sound leans to that side.
   - **Finding the shore** is new. Sample `hAt` round the viewer inside the tick, or bake a coarse map once at load: the worker's choice, measured. Either way the tool prints what it found at each test place, the tick allocates nothing, and its cost is in the Result.
   - **The shore is today's coast moved by the sea level** (T-L14). The surf claims no more than the land does.
   - **Inside the bay** the water is 5 m deep and sheltered (T-L3). Whether surf there is quieter is not sourced. Use one rule for every shore and write that down in the liberty.
 - **The wind.** Its strength is `UB[51]`, the wind the sea and the plants already read. **Make no second wind and no second table.** Its loudness may also rise with height above the ground. If a later order makes the wind follow the date, this sound follows with no change.
-- **The viewer's own speed.** In the air the pace grows with height to several hundred metres a second. A rush of air tied to that speed would roar, and the flight is a way of looking, not a body in the wind: **(leaning)** no sound from the viewer's own speed above the water. Under water the rush stays as it is.
-- **In every layer.** The sea and the wind are heard in Found, Inferred and Imagined alike, on the record's own sentence (above). A change of layer or of the dig's year changes no sound. Write that into the record, so that nobody reads the Found layer's sound as a claim about the dig.
+- **The viewer's own speed.** In the air the pace grows with height to several hundred metres a second. A rush of air tied to that speed would roar, and the flight is a way of looking, not a body in the wind: **(leaning)** no sound from the viewer's own speed above the water. Under water the rush stays as it is. (This leaning was not among the questions Chad answered on 2026-12-17; build to it, record it, and the integrator puts it to him in words if it needs settling, D73.)
+- **How loud: not quiet** (D82: "bird songs and winds rather than quiet"). The land is heard about as loud as the sound under water, the draft's option (b) and not its leaning. The level is one parameter, set by the measurement against the underwater level in the same run, and written down with the liberty.
+- **In every layer.** The sea and the wind are heard in Found, Inferred and Imagined alike, on the reading of `docs/layers/README.md` §1 above. A change of layer or of the dig's year changes no sound of the sea or the wind. Write that into the record, so that nobody reads the Found layer's sound as a claim about the dig.
 - **At night and through the year** the sea and the wind sound as the page's wind says. Nothing is added for night.
-- **The level:** build it as one parameter, and measure both options of the choice below.
 
 ### Part B: the crossing, walking and swimming
 
@@ -196,6 +210,7 @@ unghost's `~/Developer/agent-lab/unghost/docs/harness/CONTRACTS.md` §1.4 holds 
 - **A jump to a viewpoint** (keys 1 to 9, and the flight `F` in the development page) cross-fades in a set time. The existing rule that ignores a jump when working out speed stays.
 - **On foot** the viewer hears the sea and the wind as placed. No footstep (it would be a person's sound). **Wading and swimming:** the wash at the surface is already in the underwater bus; say what is heard with the eye just above the water and make it continuous with what is heard just below.
 - **The sound control for touch.** One control in the menu turns the sound off and on, with the same flag as `M`, and shows which it is. Its words are "Sound on" and "Sound off". Look at the menu in a picture afterwards at a computer's and a phone's width: every order's menu text has overflowed before.
+- **The menu** (D82): opening the menu does not change the sound.
 - **The opening page stays silent.** A key pressed before the world is entered must not start anything audible. Say how (the graph may be built; the master stays at zero until the world is entered).
 - **`#diag`.** This order adds no pass that draws, so no band. It adds one line of text to the diagnosis: the context's state, the sample rate, the mute flag and the two buses' levels. A phone that is silent can then say why in one screenshot.
 
@@ -205,49 +220,54 @@ unghost's `~/Developer/agent-lab/unghost/docs/harness/CONTRACTS.md` §1.4 holds 
 |---|---|---|---|---|
 | The opening page, before any press | nothing | nothing audible; the flag may flip | not shown, or shown and silent: say which | nothing starts |
 | The opening page, after a key | nothing | as above | as above | nothing starts |
-| In the world, in the air or on foot | sea and wind by place | off and on within the fade time, no click | the same as `M` | follows place, height and hour |
+| In the world, in the air or on foot | sea and wind by place (and birdsong, if Part C is built) | off and on within the fade time, no click | the same as `M` | follows place, height and hour |
 | In the world, under water | the underwater sound as today | off and on | the same | follows depth and speed |
 | At the surface, floating | a steady mix | off and on | the same | no flutter |
-| The menu open over the world | **(leaning)** as before it opened | works (it does today) | works | goes on |
+| The menu open over the world | as before it opened (D82) | works (it does today) | works | goes on |
 | Muted | nothing | turns it on | turns it on | stays silent through every crossing and jump |
 | The tab hidden, then shown | nothing while hidden; returns without a click | flag only | — | suspended and resumed |
 | A jump to a viewpoint, air to water or back | a cross-fade | — | — | no click, no gap |
-| A change of layer or of the dig's year | no change | — | — | no change |
+| A change of layer or of the dig's year | no change to the sea and the wind (birdsong: as Part C's layer is answered) | — | — | no change |
 | A touch device, silent switch on | **not known**: read the browser maker's own page, or leave it as a question for a device | — | the control works whatever the switch does | — |
 
-### Part C: living sound (may stop, and stops unless a checked claim carries each sound)
+### Part C: birdsong (D82; waits for research, and stops without it)
 
-- **The rule.** A creature is heard only if a row of `docs/research/verification/T3.md` (or another check in `docs/research/verification/`) puts that creature on Thera, and its season is checked too. The sound then plays only in the months the check gives, by the page's own day, and at the hours the check gives if it gives any. Name the row and its grade for every sound.
-- **What a search of the T3 check found on 2026-12-11** (a search, not a reading: read the file whole):
-  - **No row for any insect.** The words cicada, cricket and insect do not occur.
-  - **Swallows are painted** (rows 27, 28 and 36: grade B, shown and not found), and their arrival is dated only from a modern series in Croatia (row 70, grade C). The check's own gaps say: "No dog or bird bones are reported in the sources opened" and "Swallow arrival in Greece itself. Only the NW Croatia series".
-  - **Sheep, goat, pig and cattle are grade A as bones.** They are animals people kept, and none is drawn. Their sound is out of scope here: it waits for the order that brings the animals.
-- **So Part C very likely builds nothing, and that is a good result.** If it stops, the Result names what is missing for each creature the lane considered (a find, a season, a call that can be made in code without a recording), as questions for a research lane.
-- **If one sound does pass:** it is built as a parameter that is off until Chad chooses (below); it is in the layer its grade puts it in and never in Found; no sound comes from a creature the page does not draw unless Chad chooses that; and its liberty says the call is made in code from a description, with the source of the description.
-- **If Part C stops, Parts A and B are complete without it.** Nothing in them waits for it.
+**The draft's Part C, sounds of creatures that are not drawn, is dropped** (D82: no research supports them). This part is the birdsong D82 asks for instead.
 
-### Choices for Chad: one small chooser, not a gallery
+- **The rule.** A bird is heard only if a checked row (in `docs/research/verification/`) places its kind on Thera in the window, with its grade, **and** a checked source gives the months it is there **and** a checked source describes its call well enough to make it in code. The sound then plays only in the months the check gives, by the page's own day, and at the hours the check gives if it gives any. Name every row and its grade. Its liberty says the call is made in code from a description, with the description's source, place and date (a living bird's call is grade C for 1628 BCE).
+- **What the records hold on 2026-12-17:**
+  - **The T3 check places no bird on Thera by remains.** Its Gaps: "No dog or bird bones are reported in the sources opened." The swallow is painted (T3#27, T3#28, T3#36: grade B, shown and not found) and its arrival is dated only from a modern series in north-west Croatia (T3#70, grade C); the falcon is painted on a vase at the early edge of the window (T3#68, B). By the standard's §4 rule 2 a painting places a bird at most at grade B.
+  - **Lane T11** (`docs/research/prompts/T11-animal-forms.md`, not yet run) asks whether any bird is attested on Thera by remains (Topic C), which wild birds are attested by remains in the Cyclades in the window and which are only painted at Akrotiri, with the months the painted ones are present (Topic E), and tests "Swallows are on Thera only from spring to autumn" (T11-4).
+  - **No prompt asks for birds' calls or songs,** or for the hours at which they sing. T11 does not. So even after T11 is checked, the description of a call has no checked source.
+- **So Part C waits** for the T11 check (kinds and months) and for research on the calls, which no prompt yet asks for (the integrator's to arrange). **If either is not checked when the lane reaches this part, Part C stops,** and the Result names what is missing for each kind the lane considered. Parts 0, A and B are complete without it, and nothing in them waits for it. The integrator then decides whether the birdsong is built by a resumed session of this order or by an order of its own.
+- **Two questions the integrator answers before Part C is built** (D73: in words, no chooser):
+  - **O-new: which layer birdsong is heard in.** D31 puts "animals in motion" in Imagined, and D81 puts the drawn animals there; the world opens in Inferred (O21). A bird heard only in Imagined would not be heard by most visitors; heard in every layer, it would be a creature's claim in Found. No leaning is given.
+  - **Birds heard but not drawn.** No order before 016 draws a bird, and 016 runs after this one (D71). D82 drops the sounds of creatures that are not drawn and asks for birdsong in the same decision. This order reads D82 as making birdsong the one exception; the lane does not build Part C until the integrator confirms that reading.
+- **If one bird does pass:** it is built as one voice of the above-water bus, allocates nothing in the tick, and follows the rule above. Nothing else is heard of it.
 
-Put these on one page, **Thera Sound 017**, when Parts A and B run. Each option is defined in a sentence and has a short clip he can play, rendered by the check from one fixed path. Each has a pick button, and the page has a note box, stored with the page so that a session can read his answer. The clips live in the chooser only: never in the repository and never in the world's page. **Build and measure every option, not only the leaning.**
+### Chad's choices, decided (D82)
 
-| Choice | Options |
+The draft put four choices to him on a chooser page. He answered them in words on 2026-12-17, so **no chooser page is made** (D73):
+
+| Choice | Decided |
 |---|---|
-| **How loud the land is** | (a) **(leaning)** Quiet: the sea and the wind sit clearly under the underwater sound's level. (b) As loud as under water. |
-| **The drone and the chimes under water** (upstream's music) | (a) **(leaning)** Keep them: this order changes nothing under water. (b) Take them out, so that the page has no music anywhere. |
-| **The menu** | (a) **(leaning)** Opening the menu does not change the sound. (b) The sound drops while the menu is open. |
-| **A creature that is not drawn** (only if Part C passes a sound) | (a) **(leaning)** Is not heard until the order that draws it. (b) Is heard in Inferred, in its checked months. |
+| How loud the land is | **Not quiet:** wind and birdsong, about as loud as the sound under water (D82) |
+| The drone and the chimes under water (upstream's music) | **Kept for now** and recorded as liberty L2; a later order replaces them; music is O35 (D82) |
+| The menu | **Opening the menu does not change the sound** (D82) |
+| A creature that is not drawn | **Not heard:** the draft's Part C is dropped (D82). Birdsong is Part C now, with its questions above |
 
-One text is his as well. The about text `#x` gains one sentence, and it is shown on the chooser for him to approve or change: **(leaning)** "The sound is made in code: the sea and the wind follow the island's shape and the hour, and none of it is a recording of Thera." Until he answers, the sentence stays out of the released page and in the record.
+**The about sentence.** The about text `#x` gains one sentence that says the sound is made in code, what follows what above the water, and that **the underwater sound is the original engine's, kept for now** (D82). A draft: "The sound is made in code and none of it is a recording of Thera: above the water the sea and the wind follow the island's shape and the hour; under the water the drone and chimes are the original engine's, kept for now." Add the birds to it only if Part C is built. Quote the sentence in the Result for the integrator and Chad to read before the merge.
 
-Build to the leanings. Do not ask Chad what he heard on his own devices, and do not wait for his answer to finish the order.
+Do not ask Chad what he heard on his own devices.
 
 ### The record
 
-`docs/sound/README.md` (new): how the sound is built (the graph as a short table, each bus and what drives it); every parameter with its value and why; the two copies of the table of states; the check's tables before and after; the liberties; the choices put to Chad; what was tested and who listened. The liberties table of `docs/HISTORICAL_STANDARD.md` is the integrator's: write the rows in this record and the integrator copies and numbers them. At least:
+`docs/sound/README.md` (new): how the sound is built (the graph as a short table, each bus and what drives it); every parameter with its value and why; the two copies of the table of states; the check's tables before and after; the liberties; Chad's choices as D82 decided them; what was tested and who listened. The liberties table of `docs/HISTORICAL_STANDARD.md` is the integrator's: write the rows in this record and the integrator copies and numbers them. At least:
 
 - **The sea's and the wind's sound** (one row for the kind of thing, as D62 has it): noise shaped in code; strength from the page's wind (T-L10; T1#50, grade C) and from the distance to today's coast moved by the sea level (T-L14); loudness, tone and fall-off chosen by ear; one rule for every shore, the sheltered bay included; no recording and no measurement of any shore of Thera.
-- **The underwater drone and chimes,** if they stay: upstream's music, kept. Say whether T-L17 already covers them; this order's reading is that it names the water's look and not its sound.
-- One row for each living sound, if any.
+- **The underwater drone and chimes** are liberty L2 already (D82). Add no row for them; say in the record that this order left them unchanged.
+- **A-L13** says the town is "empty, silent and dark at night". After this order the land is not silent. Give the integrator the words for amending it (for example, that no sound of people, of animals kept by people or of vessels is heard), for the integrator to change at the merge.
+- One row for each bird's call, if Part C is built.
 
 ## Measure
 
@@ -264,29 +284,32 @@ Every figure is this Mac's. Take the baseline in the same run, before any change
 - **No phone and no iPad.** Every measurement is one Mac's headless Chrome. Whether Safari on an iPhone starts the sound at the first touch, and what its silent switch does, are not known here. The diagnosis line is there so that one screenshot can tell.
 - **The surf is one rule for the whole coast.** A cliff, a beach and the sheltered bay sound the same at the same distance and wind. No source in hand says how any of them sounded.
 - **The wind follows the hour only,** as the drawn wind does. It is today's summer wind carried back (T-L10) on every day of the year.
-- **The underwater sound is upstream's,** music included, unless Chad chooses otherwise.
-- **Part D is not in this order: the cliff form for the restored southern wall.** Work order 001 noted it with the sound ("the restored southern wall is a gullied slope and not a cliff"), and `docs/terrain/README.md` lists it under "Known weaknesses" and, under what work order 007 did not take, "A steeper inner wall for the ring (E4's `wallWidthMetres`; the order names the shore, not the wall)". The record says that much and no more. It needs its own order, because: it changes the terrain's data and so every picture, the restored volume (15.59 km³) and the ground the town is rebuilt on; no checked claim in hand says how steep the lost southern wall was or what it looked like; and it cannot run beside the visual orders, which this order is meant to do. What is missing for that order: a claim for the wall's form (lanes T1, T1b and T1c, searched for it), a measured answer to what a steeper wall does to the volume, and a look at whether the 40 m data can carry a cliff at all.
+- **The underwater sound is upstream's,** music included (L2), until an order replaces it (D82). What replaces it, and whether the page has music, is O35.
+- **The birdsong waits for research,** and no prompt yet asks for birds' calls (Part C).
+- **The cliff form of the restored southern wall** was noted with the sound by work order 001. It is work order 023's, not this one's.
 
 ## Done when
 
 - `node tools/sound/check.mjs` exits 0 and prints both tables; it has been made to FAIL on purpose at least three ways, each recorded.
 - The table of states is filled in from the readings of `node tools/sound/check.mjs`, with no cell left out.
-- Every option of every choice has been built and measured by `node tools/sound/check.mjs`, and the table of measurements says so option by option.
+- The level above the water is measured against the level under water in the same run of `node tools/sound/check.mjs`, and the figures are in the record.
 - `checks/build.sh` prints PASS.
 - `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` prints PASS. The nine pictures are the same as before within the noise of two runs on `main`: say how they were compared. A still of the open menu at a computer's and a phone's width is named in the Result.
 - With the sound muted the page is silent in every row of the table, as `node tools/sound/check.mjs` reads it.
-- The chooser **Thera Sound 017** exists with its choices and clips, and its address is in the record (`git log --oneline main..HEAD` shows the commit that records it in `docs/sound/README.md`).
+- The underwater sound is unchanged from `main` under water, as the check's tables show.
+- Part C is built and checked by `node tools/sound/check.mjs`, or stopped with what is missing named for each kind considered.
 - `docs/sound/README.md` is complete, and `git status` shows nothing uncommitted.
 - Everything is committed on `task/017-sound-above-the-water` (`git log --oneline main..HEAD`). Nothing is pushed or merged.
-- The final report gives the Result: what was built part by part; whether Part C stopped and on what; every sentence and word the page gained; every liberty; the measurements; any **Spec conflict** and **Harness note**; and who listened and who looked (`AGENTS.md` §6). The integrator pastes it into this file.
+- The final report gives the Result: what was built part by part; whether Part C stopped and on what; every sentence and word the page gained; every liberty, and the words proposed for A-L13; the measurements; any **Spec conflict** and **Harness note**; and who listened and who looked (`AGENTS.md` §6). The integrator pastes it into this file.
 
 If a part cannot be done inside its limits, **stop that part and report** instead of working round it.
 
 ## Out of scope
 
-- Any sound of a person or of anything people made or kept. Any music above the water.
-- The animals themselves, and any research lane. Part C asks questions; it starts no research.
-- The terrain, the cliff form of the southern wall, the town, the plants, the layers and the dig.
+- Any sound of a person or of anything people made or kept. Any music anywhere (O35).
+- Replacing upstream's underwater sound (D82: a later order).
+- The animals themselves, and any research lane. Part C names what is missing; it starts no research.
+- The terrain, the cliff form of the southern wall (023), the town, the plants, the layers and the dig.
 - The sky, the date's control and the weather. This order reads the wind and does not change it.
 - Sound in a headset, and sound that follows the turn of a head beyond the viewer's heading.
 - Remembering the mute between visits, unless it costs nothing: if it is built, it is stored on the visitor's device only and the record says so.
@@ -296,4 +319,4 @@ If a part cannot be done inside its limits, **stop that part and report** instea
 (To be filled in by the worker's report and the integrator.)
 
 ## Review
-(To be filled in after the review by another maker's model, the integrator's check, and a person's listening.)
+(To be filled in after the review by Astra 6.3 at effort high (D72), the integrator's check, and a person's listening.)

@@ -1,9 +1,9 @@
 # 010-the-page-measures-itself: the page takes its own reading on any device, and the Mac gets a table of what each pass costs
 **Status:** open · **Branch:** `task/010-the-page-measures-itself`
 
-Written on 2026-12-11 as a draft that neither the integrator nor Chad has read. It was written by a session Chad asked for the next work orders, from the records and from a reading of the code made that day. The integrator numbers its open questions (called "O-new" here) and may change anything in it before a lane starts.
+Written on 2026-12-11 by a session Chad asked for the next work orders, from the records and from a reading of the code made that day. **Read by the integrator on 2026-12-17 and corrected from Chad's answers of that day** (D71, D72, D73, D74, and his answer "8. Approved." to the three choices below, recorded in D71). It waits for nothing: by D71 it is the first of the builds, and 011 follows it.
 
-It runs as **Lane 010** on Claude Fable 5.2 at effort high (D14), and its branch is reviewed by another maker's model, Astra 6.2 at high, before the integrator checks it (the practice of D68; unghost's `ROUTING.md` §4).
+It runs as **Lane 010** on Claude Fable 5.2 at effort high (D14, D72), and its branch is reviewed by another maker's model, Astra 6.3 at effort high (D72; unghost's `ROUTING.md` §4), before the integrator checks it.
 
 ```harness-spec
 {
@@ -21,6 +21,7 @@ It runs as **Lane 010** on Claude Fable 5.2 at effort high (D14), and its branch
   "tools/measure/",
   "tools/town/shot.mjs",
   "tools/town/layers.mjs",
+  "source/build.mjs",
   "docs/measure/",
   ".gitignore"
  ],
@@ -38,7 +39,6 @@ It runs as **Lane 010** on Claude Fable 5.2 at effort high (D14), and its branch
   "tools/plants/",
   "tools/town/town.json",
   "tools/town/build.mjs",
-  "source/build.mjs",
   "docs/ARCHITECTURE.md",
   "docs/DECISIONS.md",
   "docs/HISTORICAL_STANDARD.md",
@@ -60,6 +60,7 @@ It runs as **Lane 010** on Claude Fable 5.2 at effort high (D14), and its branch
   "AGENTS.md",
   "HANDOFF.md",
   "LESSONS.md",
+  "docs/tasks/README.md",
   "docs/DECISIONS.md",
   "docs/ARCHITECTURE.md",
   "docs/STANDARDS_AUDIT.md",
@@ -75,6 +76,7 @@ It runs as **Lane 010** on Claude Fable 5.2 at effort high (D14), and its branch
   "source/src/world.js",
   "source/src/dev.js",
   "source/src/spike.js",
+  "source/build.mjs",
   "checks/build.sh",
   "checks/views.mjs"
  ],
@@ -92,7 +94,7 @@ Since D62 the page has no size budget. What limits visual work is what a device 
 This order measures. It adds nothing to the world and changes nothing a visitor sees unless they ask for the reading.
 
 1. **`#measure` after the address.** The page flies a fixed tour of its nine viewpoints by itself and ends on one still screen of plain text: for each view the frame rate, the slowest frames and the render scale, and what the browser says of itself. A visitor can screenshot it or copy it. Nothing is sent and nothing is stored.
-2. **A headroom table on the Mac.** For each view and detail level, how many milliseconds each pass of a frame takes, run more than once, written to a record. The realism orders that follow (011 the sky, 013 the town's finish, 014 the plants) read it as their budget.
+2. **A headroom table on the Mac.** For each view and detail level, how many milliseconds each pass of a frame takes, run more than once, written to a record. The realism orders that follow it in D71's sequence (011 the sky, 013 the town's finish, 014 the plants) read it as their budget.
 3. **Offered: the same reading during a change of layer and a play of the dig,** to look for the rare long frames that work order 004 saw and never explained.
 
 **The order is done without any reading from an iPad or a phone.** It builds the means. Whether a reading ever comes back is Chad's and his testers' choice.
@@ -106,17 +108,21 @@ This order measures. It adds nothing to the world and changes nothing a visitor 
 | D45 | The rules Chad approved for the visitor's position: only after the visitor asks, never sent or stored, the page works in full without it, and it says how sure it is. This order takes the same rules for a reading of the visitor's device |
 | D33, D34, D49 | The layer, the day, the year and the dig are values the page moves. The tour fixes each of them and says what it fixed |
 | D43 | Nothing here may depend on a flat screen in a way the record does not name |
-| D14, D68 | The build on Fable 5.2 at high; the finished branch reviewed by a model from another maker |
+| D71 | The builds run one at a time, and this one first: 010, then 011, 012, 013, 014 and the rest. "The page measures itself before the realism orders" |
+| D14, D72 | The build on Fable 5.2 at high; the finished branch reviewed by Astra 6.3 at high, from another maker, before the integrator checks it |
+| D73 | Choices Chad has answered in words are built to his answer, with no chooser page |
+| D74 | The lane can be paused and resumed without loss (`docs/tasks/README.md`, "Pausing and resuming") |
+| Chad, 2026-12-17, answer 8 | "Approved." to the integrator's three leanings for this order: a run measures the detail level the page is on; it is reached only by adding `#measure` to the address; it starts after one press of "Enter 1628 BCE". No numbered decision records this yet |
 | Chad, 2026-11-21 | "I will not report anything so we get unfiltered feedback from our testers." Nobody asks him what he saw, and nobody presses him for a reading |
 
 ## Read first
 
-- `AGENTS.md`, `HANDOFF.md` and `LESSONS.md`. The lessons that bear hardest: work order 005 ("The views check is one Mac's"; `#diag`), work order 003 ("Timings on a Mac in use are good to about a millisecond"; "A shader that may discard costs even when it discards nothing"; a direct `eval()` stops the minifier), after the power cut ("A cost from one run does not go on a chooser"), and work order 009 as reviewed (the table of states against ways in; "A report that skips a missing value reports a success").
+- `AGENTS.md`, `HANDOFF.md` and `LESSONS.md`; `docs/tasks/README.md`, "Pausing and resuming". The lessons that bear hardest: work order 005 ("The views check is one Mac's"; `#diag`), work order 003 ("Timings on a Mac in use are good to about a millisecond"; "A shader that may discard costs even when it discards nothing"; a direct `eval()` stops the minifier), after the power cut ("A cost from one run does not go on a chooser"), and work order 009 as reviewed (the table of states against ways in; "A report that skips a missing value reports a success").
 - `docs/DECISIONS.md`: the rows above. `docs/ARCHITECTURE.md` §2 (where the engine stands), §5 (size, as amended by D62), §6 (performance: "The floor is set on a real iPad, not on this Mac") and §11.
 - `docs/STANDARDS_AUDIT.md`: its summary and §5. This order shows nothing about the past, so it adds no claim and no liberty; if the lane finds that it does, that is a **Spec conflict**.
 - `docs/spike/003-measurements.md` §3 (how it was measured) and §7, K2 (the stats line on a touch device). `docs/layers/README.md` §7 and §10, "Measurements". `docs/plants/README.md` §12 (the black sky and `#diag`).
 - `tools/town/shot.mjs` and `tools/town/layers.mjs` (how a script drives the development page and reads its timings), and `source/src/dev.js` (`dev.time`, `dev.change`, `dev.hold`, `dev.play`, `dev.state`).
-- `source/src/main.js`, `source/src/quality.js`, `source/src/world.js` (`POSES`, `START`), `source/src/shaders.js` (`band()`, which draws the bands of `#diag`), `source/src/spike.js` (`SPK.resTo`, which holds the render scale), `source/template.html` (`#i`, `#y`, the menu).
+- `source/src/main.js`, `source/src/quality.js`, `source/src/world.js` (`POSES`, `START`), `source/src/shaders.js` (`band()`, which draws the bands of `#diag`), `source/src/spike.js` (`SPK.resTo`, which holds the render scale), `source/template.html` (`#i`, `#y`, the menu), and `source/build.mjs` (the fixed `FILES` list at line 17: a file in `source/src/` whose name is not in it is not bundled).
 - `checks/build.sh` and `checks/views.mjs`. You may not change either.
 
 ### How the page works today, as mapped on 2026-12-11
@@ -139,8 +145,9 @@ This map was made by an AI agent reading the code, in a hurry. **Each point is a
 ## You may change
 
 - `source/src/` (the page's code)
-- `source/template.html` (the last screen's element and its fixed words; nothing else, unless Chad's second choice below is built, which adds one quiet button beside Stats)
+- `source/template.html` (the last screen's element and its fixed words; nothing else: no button is added to the menu, by Chad's answer below)
 - `index.html` (rebuilt from the source folder, never edited by hand)
+- `source/build.mjs`, **for one line only:** if the lane puts the measuring in a new file of its own in the source folder, it adds that file's name to the fixed list of files at line 17 of the build script, or the file is not bundled. Nothing else in the build script changes, and if no new file is made, it is not touched
 - `tools/measure/` (new: the scripts of Parts B and C)
 - `tools/town/shot.mjs` and `tools/town/layers.mjs` (only to reach the new state or to return a new reading; what they print for the orders before this one stays as it is)
 - `docs/measure/` (new: the record and its data)
@@ -158,7 +165,8 @@ unghost's `~/Developer/agent-lab/unghost/docs/harness/CONTRACTS.md` §1.4 holds 
 4. A blank this order leaves is a question for the Result, not a thing to fill from a neighbouring file.
 5. Write what got in the way (a refused command, a flaky step) in the Result under **Harness note**.
 6. **The Result comes back in the lane's final report, and the integrator pastes it into this file.** The lane does not edit this file.
-7. **The closing report does not tell Chad to merge anything, and does not tell him which page to open or judge.** The integrator merges and publishes, and Chad asks the integrator which page to look at. The report ends with a list of what is the integrator's to do.
+7. **The lane never merges into `main` and never pushes** (`AGENTS.md` §3). The integrator checks the branch after the review; Chad merges and pushes. The closing report does not tell Chad to merge anything, and does not tell him which page to open or judge: he asks the integrator which page to look at. The report ends with a list of what is the integrator's to do.
+8. **Pausing.** The lane follows "Pausing and resuming" in `docs/tasks/README.md` (D74). It keeps `.harness/notes/010-checkpoint.md` up to date after each finished step, commits at every clean stopping point, and when Chad says "pause" or its usage runs low, writes the checkpoint, commits what is finished and stops at the next clean point, saying where.
 
 ## Build
 
@@ -166,7 +174,7 @@ Commit each part by itself. Stage by path, never `git add -A`. Take the baseline
 
 ### Part A: `#measure`
 
-**What the visitor does.** They open the page's address with `#measure` after it. The page loads as always. **(leaning, O-new 3)** It shows one fixed line that says the page will measure itself and for about how long, and the visitor presses the button that enters the world once. From there the page flies the tour by itself and ends on the last screen. The one press is there because a touch device goes fullscreen only after a tap (map, point 8), and a reading should be of the page as a visitor has it.
+**What the visitor does.** They open the page's address with `#measure` after it. The page loads as always. **(Decided by Chad, 2026-12-17, answer 8: one press starts the run.)** It shows one fixed line that says the page will measure itself and for about how long, and the visitor presses the button that enters the world once. From there the page flies the tour by itself and ends on the last screen. The one press is there because a touch device goes fullscreen only after a tap (map, point 8), and a reading should be of the page as a visitor has it.
 
 **The tour.**
 - The nine viewpoints of `POSES`, in order, in the layer, hour, day and dig the world opens with. The last screen names each of those values as fixed.
@@ -180,28 +188,29 @@ Commit each part by itself. Stage by path, never `git add -A`. Take the baseline
 - the table, one row a view;
 - the detail level, the canvas's size, the pixel ratio, the adapter's own words (`adapter.info`), whether timestamps were offered, and the browser's user-agent line: what `#diag` already prints;
 - how long the page took to start, from the first script to the first frame shown, and the device memory and the JavaScript heap where the browser offers them, "not offered" where it does not (O31 names start time and memory beside frame time);
-- the page's own version: something that ties a screenshot to a build, read from what the build already knows. If nothing in the page can say it without a change to `source/build.mjs`, which this order may not change, say so in the Result and leave it out;
+- the page's own version: something that ties a screenshot to a build, read from what the build already knows. If nothing in the page can say it without a change to `source/build.mjs`, which this order may change only to add a file's name to `FILES`, say so in the Result and leave it out;
 - a Copy button that puts the same text on the clipboard, and one fixed sentence that says the reading has stayed on this device and is the visitor's to send or not.
 - Every word of it is interface text. The Result quotes every sentence the page gained.
 
 **The rules** (D45's, applied here):
 1. Nothing is sent. The gate (`checks/build.sh`) already refuses anything loaded at run time; this order adds no request of any kind.
 2. Nothing is stored by the measuring. If the scaler's own stored pixel count (`frame()` in `source/src/main.js`; map, point 6) would be changed by a tour, say what a tour leaves behind and whether a visitor's next ordinary visit is affected; mend it if it is.
-3. The ordinary page is the same page. Without `#measure` the built `index.html` makes the same GPU calls in a frame as before, allocates nothing new in a frame, and shows no new control (unless Chad's second choice adds one). Show this by reading the code path, by the views check, and by the nine pictures compared with the baseline.
+3. The ordinary page is the same page. Without `#measure` the built `index.html` makes the same GPU calls in a frame as before, allocates nothing new in a frame, and shows no new control. Show this by reading the code path, by the views check, and by the nine pictures compared with the baseline.
 4. It says how sure it is: a run in which the tab was hidden, the window resized or turned, or the device lost is marked "interrupted" on the last screen and shows no table.
 
 **States against ways in.** Before calling Part A checked, fill this table in the record: what the visitor sees in every cell, each tried by script.
 
-| | `#measure` in the address at load | `#measure` added to the address after load | the quiet button, if built |
-|---|---|---|---|
-| a computer, mouse and keys | | | |
-| a touch device, upright and on its side (emulated) | | | |
-| the adapter has no timestamps | | | |
-| a key, a touch or the menu during the tour | | | |
-| the tab hidden, or the window resized, during the tour | | | |
-| the last screen is up: Esc, the corner button, a reload | | | |
-| `#diag` and `#measure` both asked for | | | |
-| the page fails to start (no WebGPU) | | | |
+| | `#measure` in the address at load | `#measure` added to the address after load |
+|---|---|---|
+| a computer, mouse and keys | | |
+| a touch device, upright and on its side (emulated) | | |
+| the adapter has no timestamps | | |
+| a key, a touch or the menu during the tour | | |
+| the tab hidden, or the window resized, during the tour | | |
+| the last screen is up: Esc, the corner button, a reload | | |
+| `#diag` and `#measure` both asked for | | |
+| the page fails to start (no WebGPU) | | |
+| the detail level was changed in the menu before the run | | |
 
 **`#diag`.** This order adds no pass, so `#diag` needs no new band. If the lane adds one after all, it gives `#diag` a band for it.
 
@@ -232,17 +241,17 @@ Work order 004 timed rare single frames of 250 to 840 ms during a change of laye
 
 If Part C is left out or stopped, Parts A and B stand by themselves and the record says that the question of 004 is still open.
 
-### Choices for Chad: one small chooser, not a gallery
+### Chad's choices, decided
 
-Three things are his. Build every option as a parameter, **check every option and not only the leaning**, and put them to him on one page, **Thera Measure 010**: each option defined in a sentence, with a picture of the last screen as that option gives it, a pick button on each option and a box for a note, stored with the page so that a session can read his answer. No cost goes on the page from a single run.
+Chad answered the three choices of this order in words on 2026-12-17 ("8. Approved." to the integrator's leanings), so no chooser page is built (D73). Build to these answers and to nothing else:
 
-| Choice | Options |
+| Choice | Decided |
 |---|---|
-| **O-new 1: which detail levels one `#measure` run covers** | (a) **(leaning)** The level the page is on. One load, nothing stored, and no risk of crashing a weak device down a level (map, point 6). A visitor who wants another level picks it in the menu and runs again. (b) All three, by reloading twice and carrying the reading so far in the address, never in storage. Say what happens when a level crashes the tab. |
-| **O-new 2: how a visitor reaches it** | (a) **(leaning)** Only by the address. A tester is sent the link with `#measure` on it, or is not. (b) Also a quiet button beside Stats in the menu, on every device. |
-| **O-new 3: how a run starts** | (a) **(leaning)** One press of the button that enters the world, so that a touch device is fullscreen as in a visit. (b) By itself when the page has loaded, in the window as it is. |
+| **Which detail levels one `#measure` run covers** | **The level the page is on.** One load, nothing stored, and no risk of crashing a weak device down a level (map, point 6). A visitor who wants another level picks it in the menu and runs again. |
+| **How a visitor reaches it** | **Only by the address.** A tester is sent the link with `#measure` on it, or is not. No button is added to the menu. |
+| **How a run starts** | **One press of the button that enters the world** ("Enter 1628 BCE"), so that a touch device is fullscreen as in a visit. |
 
-Build to the leanings. Do not ask Chad what he saw on his own devices, and do not wait for his answer to finish the order.
+Do not ask Chad what he saw on his own devices.
 
 ### The record
 
@@ -251,7 +260,7 @@ Build to the leanings. Do not ask Chad what he saw on his own devices, and do no
 - the headroom table, its spread, and how to read it;
 - the table of states against ways in, filled;
 - what Part C found or did not find;
-- the choices put to Chad;
+- Chad's three answers, as built;
 - what was tested and who looked. **It says in plain words that no iPad and no phone has run `#measure`,** unless one has, and that an emulated touch device in headless Chrome is this Mac's GPU;
 - known gaps.
 
@@ -278,11 +287,10 @@ Every time is this Mac's.
 
 - `checks/build.sh` prints PASS.
 - `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` prints PASS, and the nine pictures are the same as the baseline's, within the noise of the baseline's two runs. Say how they were compared.
-- The released page opened with `#measure` ends on its last screen by itself after the one press (or by itself, in option 3b), in headless Chrome, at each detail level, and a script has read the screen's text and found a row for each of the nine views with no empty cell: a number, or the words "not offered".
+- The released page opened with `#measure` ends on its last screen by itself after the one press, in headless Chrome, at each detail level (one run for each, with the level chosen in the menu first), and a script has read the screen's text and found a row for each of the nine views with no empty cell: a number, or the words "not offered".
 - A run in which the tab is hidden or the window resized ends marked "interrupted": a scripted run with `tools/town/shot.mjs` shows it, and its picture is named in the Result.
 - The table of states against ways in is filled in `docs/measure/README.md`, every cell from a scripted run.
 - The headroom table is in `docs/measure/README.md` with three runs' spread, and its data is under `docs/measure/data/`.
-- Every option of the three choices was built and run, and the chooser page **Thera Measure 010** exists; its address is in the Result and in the record (`git log --oneline main..HEAD` shows the commit that records it in `docs/measure/README.md`).
 - `git status` shows nothing uncommitted, and everything is committed on `task/010-the-page-measures-itself` (`git log --oneline main..HEAD`). Nothing is pushed or merged.
 - The final report gives the Result: what was built part by part; which points of the map did not hold; every sentence the page gained, quoted; the headroom table in short; what Part C found, or that it was left out and why; the size before and after; any **Spec conflict** and **Harness note**; who looked at what (`AGENTS.md` §6); and the list of what is the integrator's.
 
@@ -290,7 +298,8 @@ If a part cannot be done inside its limits, **stop that part and report** instea
 
 ## Out of scope
 
-- Any change to what the world shows: the sky, the town's finish, the plants. They are orders 011, 013 and 014, and they wait for this table.
+- Any change to what the world shows: the sky, the town's finish, the plants. They are orders 011, 013 and 014, which follow this one in D71's sequence and read this table as their budget.
+- A chooser page. Chad's answers are above (D73).
 - Making the page faster. A slow pass is reported, not mended.
 - The resolution scaler's rules and the detail levels' settings.
 - `checks/views.mjs` and `checks/build.sh`. If the reading shows the views check should also drive `#measure`, say so in the Result; the integrator changes checks.

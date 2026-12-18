@@ -41,7 +41,7 @@ if (has('--size')) {
   // bytes off the real page; the last line is the real page, and the line before it says how far off the sum is.
   const real = page(minJs(FILES.map(read).join('\n')));
   const PARTS = { 'terrain-data.js': 'terrain data', 'town-data.js': 'town data', 'plants-data.js': 'plant data', 'shaders.js': 'shaders', 'audio.js': 'sound' };
-  const cut = minJs(FILES.map((f, i) => `__PART__(${i});\n` + read(f)).join('\n')).split(/__PART__\(\d\)[;,]/);
+  const cut = minJs(FILES.map((f, i) => `__PART__(${i});\n` + read(f)).join('\n')).split(/__PART__\(\d+\)[;,]/);
   const sum = {}, add = (k, s) => { sum[k] = (sum[k] || '') + s; };
   add('engine code', cut[0]); FILES.forEach((f, i) => add(PARTS[f] || 'engine code', cut[i + 1]));
   add('menu and styles', page(''));
