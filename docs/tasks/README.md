@@ -15,6 +15,15 @@ One file per task: `docs/tasks/NNN-slug.md`, numbered from 001. A work order is 
 ~/Developer/agent-lab/unghost/harness/bin/harness lint docs/tasks/NNN-slug.md
 ```
 
+**Pausing and resuming (D74, 2026-12-17).** Every lane can be stopped and picked up again without loss:
+1. It keeps a checkpoint file, `.harness/notes/<lane>-checkpoint.md` in its worktree: what is done, what is next, what is not yet committed, the last command run and the questions waiting. It brings the file up to date after each finished step.
+2. It commits its work at every clean stopping point, by path.
+3. When Chad says "pause", or the lane's usage runs low, it writes its checkpoint, commits what is finished and stops at the next clean point, saying where.
+4. The line that resumes a lane tells it to read its checkpoint first, then its order.
+5. A research lane with several reports takes them one at a time and commits each when it is done.
+
+**The drafts 010 to 025 were read on 2026-12-17** by the integrator (010, 018 to 025) and by three Opus agents (011 to 017), and Chad answered the questions they raised the same day (D71 to D90). D71 sets the order they run in; each is corrected before its lane starts, and its status below says whether it has been.
+
 Orders 010 to 017 were written on 2026-12-11 in one sitting, each by a Claude Fable 5.2 agent that mapped the code for it, at Chad's word ("create the next work orders"). **They are drafts: neither the integrator nor Chad has read them, and none is started.** Their choices are leanings, their questions are called "O-new" until the integrator numbers them, and each code map is an agent's claim for its worker to check. The order they are meant to run in is 010, 011, then 013 and 014; 012, 015 and 017 change less of the picture, but every one of them rebuilds `index.html`, so two that run at once are stacked or merged one after the other (`LESSONS.md`, 2026-11-21); 016 follows 014 and waits for research. Three research prompts were written with them, none yet run: `docs/research/prompts/T9-sky-and-events.md`, `T10-harbour-and-old-shore.md` and `T11-animal-forms.md`.
 
 Orders 018 to 025 were written the same day in a second sitting of a few minutes, by the same means and with less reading behind each. **They are drafts of the same standing, and rougher.** Several cannot start until research is run and checked, and each says so at its top.

@@ -40,6 +40,14 @@ Every claim that reaches the world gets one grade. For a new place, read "Thera"
 
 Chad confirmed this reading on 2026-11-21, to be looked at again as more is learned.
 
+**For a computed sky** (D75, 2026-12-17; the sun, the moon, the planets and the stars as computed for the date shown, not observed):
+
+| Grade | Meaning for a computed sky |
+|---|---|
+| **A** | A position computed by a published model whose stated error for the date is below what the eye can tell, and which does not depend on the uncertainty of the Earth's rotation (ΔT). |
+| **B** | A position or time that depends on ΔT, where ΔT's uncertainty for the date changes what a viewer would see (for example the moon's place against the horizon at a given hour). |
+| **C** | Everything else about the sky: its colours, haze, clouds and brightness as drawn, and any model of the air. |
+
 ## 4. Rules
 1. **Evidence first.** A thing a viewer will see or read needs a source, a grade and a claim reference (lane and number, e.g. `T2#14`), once data files exist to hold them.
 2. **Shown is not present.** A plant, animal, object or landscape known only from art is grade B at most for the place, and the world says so where it matters (the monkeys of the Akrotiri paintings are the test case, T3-1).
@@ -61,6 +69,7 @@ Departures from the evidence, made for the experience. One row each; nothing is 
 | # | Liberty | Why | Where | Decision |
 |---|---|---|---|---|
 | L1 | *Ended 2026-11-18.* The scene was underwater swimming until the Thera terrain replaced it. | It was still upstream's world; nothing was Theran yet. | whole scene | D1; ended by work order 001 |
+| L2 | Under the water, upstream's drone and chimes are heard: music and sound that have nothing to do with Thera. | Kept until an order replaces them, with wind and birdsong above the water and a decision on music (O35). | under the water | D82 |
 
 **The terrain's liberties** (work order 001, recorded 2026-11-18). The numbers are the terrain record's (`docs/terrain/README.md` §4), which gives each one in full, and `tools/terrain/edits.json` holds the parameters.
 
