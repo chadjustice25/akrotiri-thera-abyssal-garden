@@ -1,7 +1,7 @@
 # 018-the-years-of-the-end: the year becomes a control the viewer moves
 **Status:** open · **Branch:** `task/018-the-years-of-the-end`
 
-Written on 2026-12-11 by a Claude Fable 5.2 agent. Read by the integrator on 2026-12-17 and corrected from Chad's answers of that day (D71, D72, D73, D74, D83). **D83 split the draft:** this order is now the year control only. Its old Part B (the town of the last months) and Part C (the island after the eruption) are in `docs/tasks/028-the-damaged-town-and-the-island-after.md`, and its old Part D (the eruption itself) is in `docs/tasks/029-the-eruption.md`. Nothing in this order waits for research. It waits only for its turn among the builds (D71). One reading in it is the corrector's, not yet confirmed by the integrator, and is marked **(reading)**: the integrator confirms or changes it before the lane starts. The integrator also writes in the year the control ends at (below).
+Written on 2026-12-11 by a Claude Fable 5.2 agent. Read by the integrator on 2026-12-17 and corrected from Chad's answers of that day (D71, D72, D73, D74, D83). **D83 split the draft:** this order is now the year control only. Its old Part B (the town of the last months) and Part C (the island after the eruption) are in `docs/tasks/028-the-damaged-town-and-the-island-after.md`, and its old Part D (the eruption itself) is in `docs/tasks/029-the-eruption.md`. Nothing in this order waits for research. It waits only for its turn among the builds (D71). Chad settled its two open points the same day (D91): the span ends in 1500 BCE, and the control is not shown in the published page until 028 is merged.
 
 It runs as **Lane 018** on Claude Fable 5.2 at effort high (D14). Its branch is reviewed by another maker's model, Astra 6.3 at effort high, before the integrator checks it (D72). It follows "Pausing and resuming" in `docs/tasks/README.md` (D74), with its checkpoint file at `.harness/notes/lane-018-checkpoint.md` in its worktree.
 
@@ -154,7 +154,7 @@ From `docs/WORLD_CLOCK.md` §1 and D83. The lane copies each from the file it na
 | 1613–1602 BCE | The eruption, 68.3% range | Manning 2024, IntCal20; WORLD_CLOCK §1 (X1n D2) | B |
 | 1618–1584 BCE | The eruption, 95.4% range: shown as a band | as above | B |
 | about 1607 BCE | The year the eruption is drawn at: the middle of the 68.3% range | D83 | a liberty, listed for the standard |
-| (to be given) | The last year of the span: "some decades after the eruption" | D83 gives no figure | **the integrator writes the year here before the lane starts** |
+| 1500 BCE | The last year of the span: the end of D37's window | D91 (1) | decided by Chad, 2026-12-17 |
 
 ## You may change
 
@@ -176,10 +176,10 @@ Nothing else. **No new file in the page's source folder:** the build bundles onl
 
 1. **One year control.** Build it in `source/template.html` and `source/src/main.js`, on `setYear`. 011 built none (D76); if it did, stop and report. Add no file to `source/src/`: the build bundles only the files in the fixed `FILES` list at `source/build.mjs:17`, which this order may not change. If the control cannot be built without a new file, stop and say so in the checkpoint and the Result.
 2. **Its track.** It runs from 1628 BCE to the last year of the span (the table above). The years before 1628 BCE are marked "to come" at the track's start (D83). The eruption's band, 1618–1584 BCE, and its mark at about 1607 BCE are drawn on the track, each named on asking or on a label built from the data's fields. The span's ends and every mark are numbers in `tools/town/town.json`, so that 028 and 029 change data, not code.
-3. **(reading) What the control can reach before 028 and 029 are merged.** The track is drawn whole, but the year can be set only from 1628 BCE to about 1623 BCE, the earliest the town can have stood damaged. From there to the span's end the track is marked "to come", in the same way as the years before 1628. Reason: nothing is dated yet (D34), so every building stands for the whole span, and a year past about 1623 BCE would show the living town where the record says it may have stood damaged, then buried. The bound is one number in `tools/town/town.json`; 028 and 029 move it when they are merged. If the integrator rules otherwise before the lane starts, build to the ruling and quote it in the record.
+3. **Not shown until 028 is merged (decided, D91 (2)).** The control is built whole and tested, but it sits behind one switch in `source/src/`: off in `index.html`, on in `dev.html`. A done-when line checks that the published page shows no year control. In the development page the year can be set only from 1628 BCE to about 1623 BCE, the earliest the town can have stood damaged, and the rest of the track is marked "to come": nothing is dated yet (D34), so a later year would show the living town where the record says it may have stood damaged, then buried. The bound is one number in `tools/town/town.json`; 028 turns the switch on and moves the bound, and 029 moves it again.
 4. **The years as data.** In `tools/town/town.json`, a timeline: each entry a year or a range, what it marks, its source (file and row), its grade, and a field that says whether it is a find, a range, an inference or a liberty. `tools/town/build.mjs` writes what the page needs into the town's data. Write `tools/town/years-check.mjs` beside `tools/town/dig-check.mjs`: it compares every entry with a table of the sources' figures typed into its own file, and fails on a difference. It is fed wrong inputs by the reviewer, not only by the lane.
 5. **The two years told apart.** The menu in `source/template.html` names the world's year and the excavation's year so that neither is taken for the other.
-6. **The words.** The last sentence of `#pe` in `source/template.html` ("The years on either side of 1628 BCE, through the eruption, are to come.") becomes untrue. The lane writes a replacement whose years come from the data's fields, quotes it before and after in the Result, and changes no other sentence unless this order makes it untrue (then reports it). Chad kept the old sentence (D70 (4)), so the integrator puts the new one to him before the branch is merged.
+6. **The words.** While the switch is off (step 3) the published `#pe` stays as it is, because its sentence is still true there; the replacement is written now and shown with the control. The last sentence of `#pe` in `source/template.html` ("The years on either side of 1628 BCE, through the eruption, are to come.") becomes untrue. The lane writes a replacement whose years come from the data's fields, quotes it before and after in the Result, and changes no other sentence unless this order makes it untrue (then reports it). Chad kept the old sentence (D70 (4)), so the integrator puts the new one to him before the branch is merged.
 7. **What moves when the year moves.** With nothing dated, the control moves the sky (011) and nothing else. The record, `docs/end/README.md`, says so, and so does the page's own sentence.
 8. **The table of states,** filled from runs, each cell what the viewer sees:
 
@@ -208,8 +208,6 @@ Nothing else. **No new file in the page's source folder:** the build bundles onl
 
 ## Known gaps
 
-- **The last year of the span** has no figure in any decision: D83 says "some decades after the eruption". The integrator writes it into the table above before the lane starts.
-- **Reading (step 3)** is the corrector's, written on 2026-12-17, and stands only if the integrator confirms it.
 - The eruption's year is a liberty: no source fixes the eruption to a year.
 - Every timing is one Mac's.
 
@@ -223,6 +221,7 @@ Nothing else. **No new file in the page's source folder:** the build bundles onl
 - `node tools/town/layers.mjs --quick` holds the frame rate through a change of year at High and at Low, with a missing reading marked as missing.
 - The table of states is filled from runs, and `docs/end/README.md` is written with the list of liberties.
 - The replacement sentence for `#pe` is quoted before and after in the Result for Chad's wording.
+- The published page shows no year control and its `#pe` sentence is unchanged (D91 (2)): a scripted run of `index.html` finds neither the control nor a changed sentence, and the same run of `dev.html` finds the control.
 - Everything is committed on `task/018-the-years-of-the-end` (`git log --oneline main..HEAD`), and `git status` shows nothing uncommitted. Nothing is pushed or merged.
 
 ## Out of scope

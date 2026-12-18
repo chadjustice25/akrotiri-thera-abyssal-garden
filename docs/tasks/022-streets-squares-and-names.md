@@ -276,7 +276,7 @@ No chooser page is built: none of these is decided by pictures (D73).
 - **This order's map of the code was made in minutes and nothing was run.**
 - **No iPad or phone has seen any of it,** and nobody has watched a play of the dig in motion (`HANDOFF.md`).
 - **Orders 012, 013 and 014 change the town and the ground before this order** (D71), and their code maps were written before them. Where they changed what this order's map describes, the map is out of date: the lane checks each point against the code it starts from.
-- **The English renderings of Greek labels are the project's,** written by AI agents, and no Greek speaker or archaeologist has read them. D87 does not say who approves them: the lane lists them for the integrator.
+- **The English renderings of Greek labels are the project's,** written by AI agents, and no Greek speaker or archaeologist has read them. Chad approves them (D91 (6)): the lane lists them, and the integrator puts them to him before the branch is merged.
 - **One language switch for more languages** (D87) is not in this order.
 
 ## Done when
