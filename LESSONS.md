@@ -12,6 +12,7 @@ Durable lessons for this project, newest first. Only Chad's session edits this f
 ## The research lanes T9 to T15 and Lane 024 (2026-12-18)
 - **2026-12-18: read a database's terms before a report quotes its records into a public file.** T15 copied many records of TiMMA, whose terms forbid copying by outsiders without its director's agreement; the commit was cut before any push (D94). A research prompt should ask the agent to note each database's terms of reuse beside its address.
 - **2026-12-18: an `agy` Gemini agent is not Deep Research.** Run headless, it refused every command until they were allowed for the run; it held its whole report until the end, so a run that hit the limit or the 90-minute timeout left nothing; and one lane of T9 cost more than a five-hour window and most of a week. Ask any such agent to write its report section by section, and expect to split a lane.
+- **2026-12-19: `codex exec` started from a script must get `< /dev/null`.** Without it, codex prints "Reading additional input from stdin" and waits: the integrator's first background run of Astra's 024 re-check sat 19 hours doing nothing. After starting any background run, look once a minute later that its log is growing.
 - **2026-12-18: a lane's saved sources live in its scratchpad, which a restart clears.** Lane 024's 986 MB were copied by the integrator to `.harness/notes/024-sources/` of its worktree. An order whose check needs the saved sources should name an ignored folder in the worktree for them.
 
 ## Work order 009, as written (2026-12-07)
