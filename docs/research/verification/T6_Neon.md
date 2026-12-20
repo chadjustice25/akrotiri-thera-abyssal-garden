@@ -93,7 +93,7 @@ Only what an order could build from, or what corrects the record. Grades as §3 
 | A7 | **House of the Ladies, Room 1** (#37). The paintings are in Room 1 of an upper storey. The papyri are on the north, west and south walls of the west part, and the women in the east part. | Debbo 2000 (thesis; mis-cited by Neon): "frescoes that gave this building its name are located in Room 1 of the" second storey (Q27). Doumas 2016 counts it as "of the third storey, dimly lit" (Q28). Neon's room size (2.50/2.36 × 2.20 m, preserved to 1.90 m) was not found in either. | A | Fills the gap under T6#58. Order 020: which walls carry which subject. |
 | A8 | **West House Room 4** (#21, #22). There were eight painted ikria. Pairs survive from the north and south walls, the north pair with large losses. The window jambs carried painted windows with a veined-marble vase of lilies. | Wachsmann 1998, the caption of Fig. 6.15, as its OCR text reads: "Otre of the eight pnirrted ikria iir" (= "One of the eight painted ikria in", Room 4) (Q29). Doumas 2016: "Wall-painting with a pair of ‘ikria’, from the north wall" (Q30); "marble flower vase with lilies" (Q31). Neon's "5 lilies" (#23) and "1.55–1.67 m above the floor" (#20) rest on Cambridge chapters that would not open. | A (layout); B (what the ikria were) | Order 020: Room 4's programme. |
 | A9 | **West House rooms** (#6). Room 3 is 33.90 m², with a central column; Room 4b is a 1.30 × 1.95 m sanitary installation. | Doumas 2016: "The main room 3 has a central column because of its size (33.90" m² (Q32); "sanitary installation (1.30 × 1.95 m.)" (Q33) | A | Order 013 (with lane T2). |
-| A10 | **Xeste 3 and Xeste 4** (#24, #38). Xeste 3 stands on a plot of 283 m² at about 19.50 m. Xeste 4 stands on about 367 m², over 30 m long. Its staircase was painted with a procession of almost life-size men. | Doumas 2016: "stands on a plot of 283 sq. m. at an elevation of approximately 19.50 m" (Q34); "It stands on a plot of some 367 square" metres (Q35); "a procession of almost life-size male figures, ascending the" steps (Q36). He says Xeste 4 "probably exceeded three storeys" (Q37); Neon says three. | A | Order 013. |
+| A10 | **Xeste 3 and Xeste 4** (#24, #38). Xeste 3 stands on a plot of 283 m² at about 19.50 m. Xeste 4 stands on about 367 m², over 30 m long. Its staircase was painted with a procession of almost life-size men. | Doumas 2016: "on a plot of 283 sq. m. at an elevation of approximately 19.50 m" (Q34) (corrected 2026-12-19 after Astra 6.3's re-check); "It stands on a plot of some 367 square" metres (Q35); "a procession of almost life-size male figures, ascending the" steps (Q36). He says Xeste 4 "probably exceeded three storeys" (Q37); Neon says three. | A | Order 013. |
 | A11 | **Stone and imported vessels** (#57): a monolithic andesite pithos 1.30 m high, an imported veined-marble chalice, a brownish-red stone conical rhyton, an Egyptian alabaster amphoriskos, ostrich-egg rhyta | Doumas 2016: "huge monolithic pithos (h. 1.30 m.) carved in andesitic lava" (Q38); "Imported ‘communion chalice’ of veined marble." (Q39); "Conical rhyton with curved walls, of brownish-red stone, possibly from Crete." (Q40). Neon's "Syrian stone tripod mortar" and gypsum vases were not found: Doumas names a Canaanite jar from Syria. | A | Order 013 and later object work. It partly fills the adopted check's "stone vessels" gap. |
 | A12 | **Horns and antlers under the pumice** (#42): sheep or goat, and red deer | Masseti 2008: "A huge pile of hundreds of pairs of horns and antlers was also found" (Q41), identified by A. Devetzi (personal communication). Masseti calls the B1 "antelopes" (Q42) East African gazelles, *"Nanger granti (Brook 1872)"* (Q43), not *Oryx beisa* as Neon says. Cattle, lions and griffins are not in this paper. | A [verify] (horns, second-hand); B (painted gazelle) | For lane T3 / order 016. Do not use *Oryx beisa*. |
 | A13 | **The final paintings took about fifty years** (#3) | Cole 2010, an undergraduate journal: "Gates estimates that the Akrotiri wall paintings were done over a span" of about fifty years (Q44) | C (second-hand estimate) | None now. At 1628 BCE the final-phase paintings are standing on the high chronology (§7, #1–#3). |
@@ -112,7 +112,7 @@ Neon's dating row #1 is also confirmed in Doumas 2016, which heads the heyday "(
 | **Opened; not a source under the prompt's rules** | 24 and 57 Wikipedia; 52 pointurier.org (a travel site); 6 Popular Archaeology. No claim cites them. |
 | **Landing page only (paywalled); the work identified, content not checked** | 2 Poursat, "Aegean Wall Painting", ch. 21 of *The Art and Archaeology of the Aegean Bronze Age* (CUP 2022), pp. 169–194, DOI 10.1017/9781108630672.022; 40 "Moving toward life", in *Minoan Zoomorphic Culture* (CUP), pp. 310–371, DOI 10.1017/9781009452045.007 |
 | **Refused; the work identified through Crossref or OpenAlex, content not checked** | 8 is **Tsairis, Palamara, Zacharias & Cosmopoulos 2017, "A non-destructive technological study of three fresco fragments from Iklaina, Pylos, Greece"**, *STAR* 3:418–427: a Mycenaean mainland site, cited by Neon (#47) for Akrotiri; 3 Sotiropoulou et al. 2012, *Archaeol. Anthropol. Sci.* 4:263–275 (Springer bot page, ResearchGate 403); 19 Vakirtzi, Georma & Karnava, *Światowit* 56 (2017):75–88, DOI 10.5604/01.3001.0012.8471 (CEJSH 403; **opened instead from the journal's own file server**); 21 Papaodysseus et al., "Geometric templates…", *Antiquity* **82 (2008) 401–408**, not 80 (2006) 402–415; 31 Mylona 2014, *J. Biol. Res.-Thessaloniki* 21, DOI 10.1186/2241-5793-21-2 (Springer bot page); 33 Höflmayer, *Radiocarbon* **54 (2012)** 435–448, not 2014; 35 Strasser, *JMA* **23 (2010)** 3–26, not 2001; 38 Panagiotakopulu et al. 1997, *Antiquity* 71:420–429 (a silk cocoon, cited for the Flotilla's size); 30 Urbani & Youlatos 2022, "Minoan Monkeys", in *World Archaeoprimatology* (CUP), pp. 225–280; 51 Devolder, "Minoan Master Builders? A Diachronic Study of Mudbrick Architecture in the Bronze Age Palace at Malia (Crete)", *BCH* (2019; Neon: 2018, "Earthen architecture in Neopalatial Crete") |
-| **Could not check** | 10 and 54 Profi 1977 (Aegeus Society security check; the adopted check read it); 11 Perdikatsis slides; 12 Vrettos et al.; 14 Markellou; 15 Georma, Building Beta (timeouts, 503); 16 Palyvou 2005; 17, 36 Palyvou 2012 (OpenEdition challenge); 20 Morgan 2020; 22 Papaodysseus 2024; 26 Papageorgiou; 29 Sarpaki 2019; 32 Warren 1979 (Scribd); 34 Dawson & Nikolakopoulou; 39 Forsyth, *Atlantis*; 42 Younger 2016 (KU 403); 43 Vlachopoulos 2016; 44 *Kavousi IIC*; 45 Portsmouth tourism volume; 47 Brysbaert 2008 (not found in Crossref under that title); 48, 49, 50, 58, 60, 66 ResearchGate; 53 Forsyth 1997; 61 Sidestone (truncated); 64, 65 Heidelberg |
+| **Could not check** | 10 and 54 Profi 1977 (Aegeus Society security check; the adopted check read it); 11 Perdikatsis slides; 12 Vrettos et al.; 14 Markellou; 15 Georma, Building Beta (timeouts, 503); 16 Palyvou 2005; 17, 36 Palyvou 2012 (OpenEdition challenge); 20 Morgan 2020; 22 Papaodysseus 2024; 26 Papageorgiou; 29 Sarpaki 2019; 32 Warren 1979 (Scribd); 34 Dawson & Nikolakopoulou; 39 Forsyth, *Atlantis*; 42 Younger 2016 (KU 403; opened in the re-check through the author's repository (corrected 2026-12-19 after Astra 6.3's re-check)); 43 Vlachopoulos 2016; 44 *Kavousi IIC*; 45 Portsmouth tourism volume; 47 Brysbaert 2008 (not found in Crossref under that title); 48, 49, 50, 58, 60, 66 ResearchGate; 53 Forsyth 1997; 61 Sidestone (truncated); 64, 65 Heidelberg |
 
 **Problems found:**
 - **Works described as what they are not:** 4, 8 and 27 above.
@@ -164,7 +164,7 @@ Neon's dating row #1 is also confirmed in Doumas 2016, which heads the heyday "(
 
 | Result | Claims |
 |---|---|
-| Confirmed | 1, 6, 17, 21, 24, 28 (size and counts; Neon's floor count differs in name), 38 (plot, length, procession; "three-storeyed" is Doumas's "probably exceeded three"), 43, 52 |
+| Confirmed | 1, 6, 17, 21, 24, 26 (the room's size and its four male figures, Younger 2016, p. 436, in the re-check (corrected 2026-12-19 after Astra 6.3's re-check)), 28 (size and counts; Neon's floor count differs in name), 38 (plot, length, procession; "three-storeyed" is Doumas's "probably exceeded three"), 43, 52 |
 | Partly | 3 (the estimate is there; the earthquake framing is not); 22 (pairs N and S; the vase is on the window jambs); 35 (2.75 × 0.94 and 2.75 × 2 m confirmed; the room plan not found); 37 (layout confirmed; the room size not found); 42 (horns and antlers confirmed second-hand; the species contradicted); 44 (1–2 cm is Tell el-Dab'a's); 49 (numbers, volume and findspot confirmed; Raos was a rosette; species contradicted); 50 (Bronos 2 and tempera "probably" confirmed; 5,300 ppm not found; species tentative); 51 (strings in B1 and freehand miniatures confirmed); 55 (kymbe with swallows, lily pithos, imported ovoid rhyta confirmed; the rest not searched); 57; 58 (only the absence of white highlights); 61 |
 | Not supported by the cited source | 11 |
 
@@ -178,7 +178,6 @@ Neon's dating row #1 is also confirmed in Doumas 2016, which heads the heyday "(
 - 15 (a silk-cocoon paper, ResearchGate);
 - 19 (Forsyth, dokumen.pub);
 - 20 (CUP, paywalled);
-- 26 (Younger 2016, KU 403);
 - 31, 36 (Palyvou 2005, dokumen.pub);
 - 32 (*Kavousi IIC*, dokumen.pub);
 - 34's north wall and 4, 5, 29 as Georma states them (Building Beta PDF: timeouts and 503);
@@ -224,12 +223,12 @@ Q25 | Morgan 2018 | PDF p. 2, n. 8 | "none of which is evident in the miniature 
 Q26 | Vakirtzi, Georma & Karnava 2017 | p. 79 | "the painter applied string imprints only on the upper"
 Q27 | Debbo 2000 | PDF p. 42 | "frescoes that gave this building its name are located in Room 1 of the"
 Q28 | Doumas 2016 | PDF p. 152 | "of the third storey, dimly lit"
-Q29 | Wachsmann 1998 | Fig. 6.15 caption (OCR layer) | "Otre of the eight pnirrted ikria iir"
+Q29 | Wachsmann 1998 | Fig. 6.15 caption (OCR layer) | "Otre of the eight pnirrted ikria iir" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
 Q30 | Doumas 2016 | PDF p. 259, caption | "Wall-painting with a pair of ‘ikria’, from the north wall"
 Q31 | Doumas 2016 | PDF p. 259 | "marble flower vase with lilies"
 Q32 | Doumas 2016 | PDF p. 45 | "The main room 3 has a central column because of its size (33.90"
 Q33 | Doumas 2016 | PDF p. 49 | "sanitary installation (1.30 × 1.95 m.)"
-Q34 | Doumas 2016 | PDF p. 35 | "stands on a plot of 283 sq. m. at an elevation of approximately 19.50 m"
+Q34 | Doumas 2016 | PDF p. 35 | "on a plot of 283 sq. m. at an elevation of approximately 19.50 m" (corrected 2026-12-19 after Astra 6.3's re-check)
 Q35 | Doumas 2016 | PDF p. 43 | "It stands on a plot of some 367 square"
 Q36 | Doumas 2016 | PDF p. 43 | "a procession of almost life-size male figures, ascending the"
 Q37 | Doumas 2016 | PDF p. 43 | "probably exceeded three storeys"
@@ -267,7 +266,7 @@ One line for each of Neon's 61 numbered claims. "1628" marks a row read again at
 | 13 | T6#56 | cannot be checked | Frieze ~16 m, 21–43 cm high (Poursat, paywalled). |
 | 14 | T6#56 | cannot be checked | 7.50 of 11.86 m preserved (Warren, Scribd). |
 | 15 | T6#56 | cannot be checked | 0.43 × 3.90 m, cited to a silk-cocoon paper. |
-| 16 | — | cannot be checked | 14 ships and crew counts (Warren, Scribd). Depicted: B. |
+| 16 | — | cannot be checked | 14 ships and crew counts (Warren, Scribd). Depicted: B. (Astra 6.3 re-check 2026-12-19: newly reported in Warren 1979; rests on an unlawful copy (Scribd), awaits a library copy) |
 | 17 | gap under T6 "Sizes" | adds | Miniature figures 6–9 cm (Morgan, Q24; A6). |
 | 18 | T6#32, #57 | cannot be checked | The "Priestess" on the 4/5 door jamb (Poursat, paywalled). |
 | 19 | — | cannot be checked | 150 × 35 cm, from a book on Atlantis that would not open. |
@@ -277,17 +276,17 @@ One line for each of Neon's 61 numbered claims. "1628" marks a row read again at
 | 23 | — | cannot be checked | Five lilies per vase (CUP, paywalled). Doumas gives no count. |
 | 24 | T6#60 | adds | Xeste 3 plot 283 m², ~19.50 m (Doumas, Q34; A10). |
 | 25 | T6#61 | agrees | Ground-floor programme as in T6#61. The antechamber goat and bull were not checked (Papageorgiou would not open). |
-| 26 | T6#61 | cannot be checked | Room 3b ~2 × 4.25 m (Younger 2016, KU 403). |
+| 26 | T6#61 | adds | Room 3b about 2 × 4.25 m and its four males (two boys with gold vessels, a man with a hydria, a youth with blue cloth) confirmed in Younger 2016, p. 436 (KU ScholarWorks, the author's repository). The size is the room's, not the painting's: Neon's A fits the room; the figures are B (corrected 2026-12-19 after Astra 6.3's re-check). |
 | 27 | T6#61 | cannot be checked | Saffron Gatherers 2.44 m high (Poursat, paywalled). |
 | 28 | T6#61 | adds | Potnia panel 3.22 × 2.30 m; 4,147 regions with 156 gaps (Shin, Q21–Q23; A4). |
 | 29 | T6#61 | agrees | Room 2 monkeys (Georma, as in T6#61); a monkey offers to the Potnia (Shin). |
 | 30 | T6#21, #62, #95 | agrees | Second-floor spirals; Room 9 relief lozenges with rosettes (source would not open; compared only). |
-| 31 | T6#46 | cannot be checked | Delta 2 2.10 × 2.50 m, painting 2.50 m high (Palyvou 2005 would not open). |
+| 31 | T6#46 | cannot be checked | Delta 2 2.10 × 2.50 m, painting 2.50 m high (Palyvou 2005 would not open). (Astra 6.3 re-check 2026-12-19: newly reported in Palyvou 2005, Table 1; rests on an unlawful copy (dokumen.pub), awaits a library copy) |
 | 32 | — | cannot be checked | A bed cast 1.60 × 0.68 m, cited to *Kavousi IIC* (a Cretan LM IIIC report). |
 | 33 | T6#46 | agrees | Spring Fresco in Athens (also Doumas, Q49). |
 | 34 | T6#48, #49 | contradicts | Agrees on Beta; "north wall" for the Antelopes against T6#49 (D2; Georma would not open). |
 | 35 | T6#47 | contradicts | Boxing Boys 2.75 m high against 1.95 m (D1; Vakirtzi, Q1, Q2). Room plan not found. |
-| 36 | T6#58 | cannot be checked | Monkeys restored 2.70 m; Ladies 2.10 m (Palyvou 2005 would not open). |
+| 36 | T6#58 | cannot be checked | Monkeys restored 2.70 m; Ladies 2.10 m (Palyvou 2005 would not open). (Astra 6.3 re-check 2026-12-19: newly reported in Palyvou 2005, Table 1; rests on an unlawful copy (dokumen.pub), awaits a library copy) |
 | 37 | T6#58 | adds | House of the Ladies Room 1, upper storey, papyri W half, women E half (Q27, Q28; A7). Size not found. |
 | 38 | T6#64 | adds | Xeste 4 367 m², >30 m, staircase procession (Q35–Q37; A10). |
 | 39 | T6#64 | cannot be checked | Red basket, ducks (Portsmouth volume would not open). Doumas: staircase paintings under conservation. |
@@ -314,7 +313,7 @@ One line for each of Neon's 61 numbered claims. "1628" marks a row read again at
 | 60 | T6 gap "fee schedule" | cannot be checked | 20% of retail price for digital applications (Vrettos, ResearchGate; the JMD text not found). |
 | 61 | T6#86–#88 | adds | Commons licences of two B1 photographs; partly wrong (Q46–Q48; A14). |
 
-**Totals (61 lines):** agrees 16; adds 17; contradicts 4; cannot be checked 24; not attempted 0.
+**Totals (61 lines):** agrees 16; adds 18; contradicts 4; cannot be checked 23; not attempted 0. (corrected 2026-12-19 after Astra 6.3's re-check)
 
 ## 8. What would change if adopted
 
@@ -347,5 +346,9 @@ Nothing is changed by this file. If Chad adopts it, the integrator would make th
    - Sotiropoulou et al. 2012: the findspot and provenance of the riebeckite slate, and the ochre compositions.
    - The text of JMD 126463/2011: the 20% fee for digital applications.
    - Palyvou 2005: the sizes of Delta 2 and the restored heights.
+
+## Astra 6.3's re-check (2026-12-19)
+
+Astra 6.3's review (`.harness/notes/review-024-astra.md`) sampled 17 rows of this file (rows 1, 6, 11 and so on of each table in §§2, 3 and 7). It agreed with 13 and disagreed with 4 (§7 #16, #26, #31, #36). The ruling on those 4: 1 right (#26, now "adds") and 3 unlawful copy only (#16 rests on Warren 1979 on Scribd; #31 and #36 on Palyvou 2005 on dokumen.pub; no change until library copies are read). On its other findings for this file: Q34 had 15 words (right; trimmed to 14). The ruling also marked one copy of doubtful lawfulness this file relied on: Wachsmann 1998 on ancientportsantiques.com (Q29). The corrections above follow `adjudication-024.md`, kept outside git in the integrator's notes. The §7 totals are now: agrees 16; adds 18; contradicts 4; cannot be checked 23. The ruling was made by an AI agent; no archaeologist read it.
 
 Nothing in this file was adopted. Every proposal above is for the project owner to accept or refuse; neither `T6.md`, the standard nor any decision was edited.

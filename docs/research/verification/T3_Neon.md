@@ -18,7 +18,7 @@ Method: the Neon report was read in full with `grep -v 'data:image'` (the file h
 - **Monkeys and antelopes.** Both are painted only, imported in image or in life. The species debates are the same (T3#54–#62).
 - **The gold figurine and the horn pile** under the pumice (T3#44, #63).
 
-**It overturns no decision and no row of T3.** No contradiction of a T3 row could be confirmed. The one attribution that differs (who first called the Building Beta antelopes *Oryx beisa*) rests on a source that would not open in this run (D1).
+**It overturns no decision and no row of T3.** No contradiction of a T3 row could be confirmed. The one attribution that differs (who first called the Building Beta antelopes *Oryx beisa*) is Neon's error: Georma 2019, opened in the re-check, credits Marinatos, so T3#61 stands (D1) (corrected 2026-12-19 after Astra 6.3's re-check).
 
 **It is about as full as the first report in claims, and fuller on form, size and colour.** It has 65 numbered claims on 132 rows; the first report has 73 claims. It is thinner on Akrotiri's own counts (no kitchen NISP, no fish sizes). It is fuller on topic E, the details for building: Section 3 has 41 rows of numbers, many of them the size or colour of a living species (grade C, modern references). Many of those were checked here, and some are wrong (below).
 
@@ -51,7 +51,7 @@ Method: the Neon report was read in full with `grep -v 'data:image'` (the file h
 | C. Murex purple | Two lumps, Delta 12 and west of Xeste 3, mainly *H. trunculus* (T3#50, correction 4) | The same (#34, #35); adds the HPLC ratios | Yes. HPLC confirmed (A7) |
 | C. Insects | Bean weevil found; apiary painted (T3#14, #69) | Adds three stored-product pests, a wild-silk cocoon (#36, #37); hive counts (#38) | Not compared: the additions could not be checked (A12, A11) |
 | D. Monkeys | Painted only; species debated (T3#54–#60) | The same (#41, #42) | Yes |
-| D. Antelopes | Painted only; *Oryx beisa* reading attributed to Marinatos via Georma (T3#61, #62) | The same (#43), but credits Georma herself | Yes, except the attribution, which could not be checked (D1) |
+| D. Antelopes | Painted only; *Oryx beisa* reading attributed to Marinatos via Georma (T3#61, #62) | The same (#43), but credits Georma herself | Yes, except the attribution, which is Neon's error: Georma credits Marinatos (D1) (corrected 2026-12-19 after Astra 6.3's re-check) |
 | D. Birds | Swallows painted, arrival C (T3#27, #28, #70); ducks and mallard (T3d#12) | The same, adding swallows feeding young, duck beads, geese (#44, #49) | Yes. The additions are confirmed (A3, A5) |
 | D. Dolphins | Painted; modern groups C (T3#66, #72) | The same, adding painted colours and modern size (#45, #59) | Yes. The additions are confirmed (A1, A9) |
 | D. Lion, deer, cat, griffin | No checked source for the Miniature Frieze animals (T3 Gaps); griffin imaginary (T3#67) | Lion, fallow deer, serval-like cat, griffins (#47, #48, #50, #51) | Neon adds where T3 had a gap. Confirmed in Morgan and Vlachopoulos (A2, A3) |
@@ -81,7 +81,7 @@ This is the table order 016 needs (D81). "Presence" is the grade of the animal o
 | Honeybee | Apiary painted B (T3#69) | Worker 10–15 mm; red-brown with black and orange-yellow bands | Yes, ADW (Q37, Q38). Hive counts not checked | **Yes, C.** No bee found on Thera |
 | Stored-product insects | Bean weevil A (T3#14) | Three more pests | Work identified, list not checked | No |
 | Wild silk moth (*Pachypasa otus*) | Not in T3 | Cocoon 44 × 18 mm | Work identified (Q52); species and size not checked | No |
-| Dragonflies | Painted B (T3d#6) | Red dragonflies in three rooms; on the goddess's beads | Yes (Q20, Q22, Q23) | **Yes, B (painted).** Red |
+| Dragonflies | Painted B (T3d#6) | Red dragonflies in Room 2 (Q20) and Room 3b (Q23); dragonflies on the Room 3a beads, colour not stated (Q22) | Yes (Q20, Q22, Q23) | **Yes, B (painted).** Red in Rooms 2 and 3b; colour not stated on the beads (corrected 2026-12-19 after Astra 6.3's re-check) |
 | Monkeys | Painted B (T3#54–#60) | Vervet size, face (ADW) | Yes (Q35, Q36) | Yes, C, but a monkey is never placed outside a painting |
 | Antelopes | Painted B (T3#61, #62) | — | — | No |
 | Lion | Painted B; no T3 source | Stalks fallow deer; on ship hulls; two yellows; bones at Tiryns | Yes: Morgan (Q10–Q12), Vlachopoulos (Q24), Palmer (Q26) | **Yes, B (painted).** Lion bones on the mainland, not on Thera |
@@ -97,7 +97,7 @@ Grades follow `HISTORICAL_STANDARD.md` §3. "Opened" means opened in this run.
 
 | # | Point | Adopted record (its source) | Neon (its source) | What the sources say | Grade | Proposal for Chad |
 |---|---|---|---|---|---|---|
-| D1 | **Who called the Building Beta antelopes *Oryx beisa*** | T3#61: Marinatos, as reported by Georma | #43: Georma 2019 herself | Georma's PDF timed out three times (§4). Not re-opened. | B | Keep T3#61. Recheck when the PDF opens. |
+| D1 | **Who called the Building Beta antelopes *Oryx beisa*** | T3#61: Marinatos, as reported by Georma | #43: Georma 2019 herself | Georma's PDF timed out three times (§4). Georma 2019 (Ioannina repository, PDF p. 6, n. 23), opened in the re-check, credits Marinatos with the first identification. Neon's attribution to Georma is wrong; T3#61 stands. | B | Keep T3#61. (corrected 2026-12-19 after Astra 6.3's re-check) |
 | D2 | **Livestock sizes** | None in T3 (T3 Gaps: Topic E missing) | #57: cattle 116.3/110.0 cm (Kastanas); sheep 53.8 cm (Sardinia); sheep 56.5–59.0 and pig 73.3–83.2 cm "Greek"; goat 61.7 cm "Greek" | The "Greek" sheep and pig heights are from Cyprus. The pigs are from a Cistercian nunnery used c. 1230–1550 CE (Q44, Q45); the sheep from 6th–7th-century wells at Amathus (Q46). The goat is from Babadag, Romania, early first millennium BC (Q47, Q48), and it is one of two values (61.7 and 67.9 cm). Kastanas and Sardinia: sources would not open. | — (not supported as labelled) | Use none of #57. Keep livestock sizes for lane T11 or a later lane, from Aegean Bronze Age bones. |
 | D3 | **Dolphinfish size** | None in T3 | #60: Mediterranean maximum about 100 cm FL and 12 kg (FAO catalogue on VLIZ) | The cited PDF is FAO's catalogue of tunas and mackerels. Its "Maximum fork length is 100 cm" is the blackfin tuna's (Q39); the dolphinfish appears only as a predator. | — (not supported) | Do not use. The FAO dolphinfish synopsis (opened) has a growth series from the Pacific (Q40); a Mediterranean figure is still needed. |
 | D4 | **The Therasia shrub's stems** | T3#13: stems about 2.5 cm or less | #7: stems 0.8–2.5 cm, 3–81 growth bands, up to 90 cm of pumice | Pearson et al. 2023 (opened): stems about 1 to 2.5 cm (Q5), about 40 to 81 bands; eruption layers "to a maximum depth of around 90 cm" (Q4) | A | Settled by T3#13. Add, if wanted, "under up to 90 cm of eruption deposits" (Pearson 2023). |
@@ -113,17 +113,17 @@ Only additions checked in this run, or that would matter if checked. Grades foll
 
 | # | Addition | Source (opened) | Grade | Use |
 |---|---|---|---|---|
-| A1 | **Painted dolphins' colours.** Common dolphins in the Ship Procession, striped in blue, yellow, white and sometimes red (Q7); dark flippers against a light belly (Q8). Morgan says they were copied from artistic tradition, not from life (Q9), and that the actual colours of the stripes may not matter (Q58): the painter marks the dark back and light belly, not a real colour. | Morgan 1988, ch. 3, Dolphin (archive.org text) | B (painted) | For dolphins shown inside a painting. A living dolphin follows the modern pattern (A9), not the painting. |
-| A2 | **The West House lion and its prey.** The lion stalks fallow deer above the Departure Town (Q11); lions are painted on the flagship's hull (Q10); two shades of yellow (Q12). The griffin's prey is fallow deer too (Q13). Lion bones are known at Tiryns in LH I–IIIC (Q26). | Morgan 1988, ch. 3, Lion and Griffin; Palmer 2014 (thesis), PDF p. 51 | B (painted); lions on the mainland B, not on Thera | Partly closes T3's gap on the Miniature Frieze animals. Paintings only. The Kea lion bones in #47 could not be checked. |
-| A3 | **The painted cat and geese.** A blue cat flecked with spots in rows, its tail ringed (Q15), closest to the serval (Q14), chases geese. Morgan says its blue colour is a warning against certainty. The flying goose is blue with white (Q16), probably a greylag (Q17). | Morgan 1988, ch. 3, Cat and Birds | B (painted) | Paintings only. |
-| A4 | **The Fisherman's second fish.** Greenwood identified one fish as *Coryphaena hippurus* and "the other perhaps Sarda sarda" (Q18), a bonito, beside T3#65's little tunny or bullet tuna. Morgan says the frieze's fish are painted blue and yellow (Q19). | Morgan 1988, notes to pp. 162–72, n. 41; Introduction | B (painted) | Add bonito to T3#65 as a third reading. |
-| A5 | **Xeste 3's painted animals.** Swallows catch red dragonflies and feed their young in nests (Q20); a woman's belt has flying fish (Q21); the goddess's beads are ducks and dragonflies (Q22); red dragonflies in the reed bed (Q23); a lion attacks a goat or antelope (Q24); a tame, colourful griffin (Q25). | Vlachopoulos 2008, ch. 41 (draft on a saffron grower's site, as T3d noted), PDF pp. 1, 3 | B (painted) | Paintings, and for 016 the behaviour of swallows (nesting, feeding young). |
+| A1 | **Painted dolphins' colours.** Common dolphins in the Ship Procession, striped in blue, yellow, white and sometimes red (Q7); dark flippers against a light belly (Q8). Morgan says they were copied from artistic tradition, not from life (Q9), and that the actual colours of the stripes may not matter (Q58): the painter marks the dark back and light belly, not a real colour. | Morgan 1988, ch. 3, Dolphin (archive.org text) | B (painted) | For dolphins shown inside a painting. A living dolphin follows the modern pattern (A9), not the painting. (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use) |
+| A2 | **The West House lion and its prey.** The lion stalks fallow deer above the Departure Town (Q11); lions are painted on the flagship's hull (Q10); two shades of yellow (Q12). The griffin's prey is fallow deer too (Q13). Lion bones are known at Tiryns in LH I–IIIC (Q26). | Morgan 1988, ch. 3, Lion and Griffin; Palmer 2014 (thesis), PDF p. 51 | B (painted); lions on the mainland B, not on Thera | Partly closes T3's gap on the Miniature Frieze animals. Paintings only. The Kea lion bones in #47 could not be checked. (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use) |
+| A3 | **The painted cat and geese.** A blue cat flecked with spots in rows, its tail ringed (Q15), closest to the serval (Q14), chases geese. Morgan says its blue colour is a warning against certainty. The flying goose is blue with white (Q16), probably a greylag (Q17). | Morgan 1988, ch. 3, Cat and Birds | B (painted) | Paintings only. (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use) |
+| A4 | **The Fisherman's second fish.** Greenwood identified one fish as *Coryphaena hippurus* and "the other perhaps Sarda sarda" (Q18), a bonito, beside T3#65's little tunny or bullet tuna. Morgan says the frieze's fish are painted blue and yellow (Q19). | Morgan 1988, notes to pp. 162–72, n. 41; Introduction | B (painted) | Add bonito to T3#65 as a third reading. (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use) |
+| A5 | **Xeste 3's painted animals.** Swallows catch red dragonflies and feed their young in nests (Q20); a woman's belt has flying fish (Q21); the goddess's beads are ducks and dragonflies (Q22); red dragonflies in the reed bed (Q23); a lion attacks a goat or antelope (Q24); a tame, colourful griffin (Q25). | Vlachopoulos 2008, ch. 41 (draft on a saffron grower's site, as T3d noted), PDF pp. 1, 3 | B (painted) | Paintings, and for 016 the behaviour of swallows (nesting, feeding young). (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use) |
 | A6 | **The House of the Benches deposit has its own study:** Trantalidou, "Sheep-rearing at Late Cycladic I Akrotiri and the deposit of horns", in Doumas and Devetzi (eds) 2021, from p. 515. The editors' preface: a gold ibex figurine and a pile of horns (Q53), "a special deposition, strongly symbolic in character" (Q54). Neon's numbers for it (≥301 animals, >500 by eye, 77.84% male, red ochre) could not be checked. | The volume's table of contents and preface, in a bookseller's PDF excerpt (Works cited 123) | A for the find (T3#44); the numbers unchecked | For 016 the most useful unread source on Theran sheep and goats: horn forms and the sex ratio. A later lane should open it. |
 | A7 | **Murex species by HPLC.** The chromophore ratios of the two Akrotiri lumps and the Raos paint (Neon #35) match the table; the authors read them as mainly *Hexaplex trunculus*, perhaps with some *Bolinus brandaris* (Q6). | Sotiropoulou et al. 2021, *Heritage* 4: 171–187, §4.1 | A (analysed pigment) | Confirms T3#50's species reading. For the pigment, not the living animal. |
 | A8 | **The Palaikastro and Ahmose radiocarbon dates.** Five Palaikastro tsunami bone dates average 3351 ± 17 BP (Q1); the Ahmose mudbrick straw is 3230 ± 60 BP (Q2). The authors conclude the eruption predates Ahmose. Neon's "Akrotiri 3350 ± 10 BP" was not found in the text read. | Bruins and van der Plicht 2025, *PLOS ONE*, sections on the Palaikastro dates and the Ahmose mudbrick | B | For the clock's §3 notes beside the Ahmose straw. It does not move 1628. |
 | A9 | **Modern sizes and colours, grade C:** barn swallow 14.6–19.9 cm, blue-black above, pale beige below, breeds May–August (Q28–Q30); colonies usually ≤10 pairs (Q31, Canada); mid-April is a general peak of spring migration in the Aegean, not a swallow figure (Q32). Common dolphin 5–8 ft (1.5–2.4 m converted) with an hourglass flank pattern (Q33, Q34). Little tunny ≤122 cm FL in the Mediterranean, dark blue back with stripes (Q42, Q43). Dolphinfish 58–66 dorsal rays (Q41). Honeybee worker 10–15 mm, red-brown with black and orange-yellow bands (Q37, Q38). Vervet 400–600 mm head and body, sooty black face (Q35, Q36). | ADW (University of Michigan), COSEWIC 2011, Terra Lemnia 2018, ICCAT manual, FAO synopsis 1982 | C | For 016's living animals, with the region named. ADW and COSEWIC are not Aegean; prefer Aegean figures where a later lane finds them. |
 | A10 | **Early Bronze Age Cycladic flocks:** 60–90% sheep and goat at Emporio (Chios), Phylakopi (Melos) and Zas (Naxos) (Q49). | Hadjikoumis 2016, p. 227 | C (other islands, about 1,000 years earlier) | Background for T3-5 only. |
-| A11 | **The Building Beta apiary's frame:** two vertical and four horizontal blue bands; five rows of black triangles (Q51), read as woven hives. Neon's hive counts (43 whole, 7 partial) are not in the abstract. | Papageorgiou 2016, *BSA* 111: 95–120, abstract | B (painted) | Agrees with T3#69. Hive counts unchecked. |
+| A11 | **The apiary in the Miniature Frieze, south wall, West House (Room 5):** two vertical and four horizontal blue bands; five rows of black triangles (Q51), read as woven hives. Neon's hive counts (43 whole, 7 partial) are not in the abstract. | Papageorgiou 2016, *BSA* 111: 95–120, abstract | B (painted) | Agrees with T3#69. Hive counts unchecked. (corrected 2026-12-19 after Astra 6.3's re-check) |
 | A12 | **Two works identified but not read:** the wild-silk cocoon (Panagiotakopulu et al. 1997, *Antiquity* 71: 420–429; extract only, Q52) and the stored-product pests (Panagiotakopulu and Buckland 1991, *Journal of Stored Products Research* 27: 179–184; Crossref record). Also "Crocus cartwrightianus on Thira" (Larsen, Andersen and Ørgaard 2013; University of Copenhagen record, title only). | Cambridge Core; Crossref; OpenAlex | — | For a later lane. The crocus paper bears on T3#25, which found no source placing *C. cartwrightianus* on Santorini. |
 
 ## 4. Sources check
@@ -178,8 +178,9 @@ Only additions checked in this run, or that would matter if checked. Grades foll
 | Agrees with the adopted record (compared) | 1, 2, 5, 15, 16, 18, 19, 20, 21, 22, 27, 30, 31, 32, 34, 38, 39, 40, 41, 42, 52 |
 | Adds, and the addition was confirmed in full or in part in a source opened here | 3, 4, 29 (second row), 35, 44, 45, 46, 47, 48, 49, 50, 51, 58, 59, 60 (fin rays; Pacific growth), 61 (first row), 63, 64 |
 | Adds, not supported by its own source | 57 (third and fourth rows: other places and periods); 60 (first row: the tuna's size) |
+| Contradicts the adopted record's attribution (the adopted row stands) | 43 (corrected 2026-12-19 after Astra 6.3's re-check) |
 | Settled by a later plant lane, not checked again | 6, 7, 8, 10, 11, 12, 13, 14, 17, 23, 24, 25, 26, 53, 54, 55, 56 |
-| Cannot be checked | 9 (Linear A row), 28, 33, 36, 37, 43, 62, 65; and the refused rows inside other claims (5's counts, 14's 8.5%, 29's first row, 42's "3 of 5 tails", 44's bird net, 45's Vella, 47's Kea lion, 49's Binnberg, 57's Kastanas and Sardinia, 60's FAO record, 61's second and third rows) |
+| Cannot be checked | 9 (Linear A row), 28, 33, 36, 37, 62, 65; 21's pollen part, not in the source opened (corrected 2026-12-19 after Astra 6.3's re-check); and the refused rows inside other claims (5's counts, 14's 8.5%, 29's first row, 42's "3 of 5 tails", 44's bird net, 45's Vella, 47's Kea lion, 49's Binnberg, 57's Kastanas and Sardinia, 60's FAO record, 61's second and third rows) |
 
 **1628 (D36).** Rows read again at 1628:
 - #1–#4 (chronology): the eruption falls after 1628 on every reading in the clock. No change.
@@ -193,7 +194,7 @@ Only additions checked in this run, or that would matter if checked. Grades foll
 - Akrotiri's shell list (#33a, Karali 1999): dokumen.pub refused.
 - The Linear A olive-oil tablet (#9b): dokumen.pub refused.
 - The Kastanas cattle and Sardinian sheep heights (#57a, #57b): a bot wall and an Elsevier redirect.
-- Georma 2019 (#43; D1): timed out three times.
+- Georma 2019 (#43; D1): timed out three times. Opened in the re-check, it credits Marinatos (corrected 2026-12-19 after Astra 6.3's re-check).
 - Murex shell size and pigment yield (#62), little tunny biology (#61b, #61c), the dolphinfish record from the Sea of Marmara (#60b), Binnberg's bird paper (#44a, #49a), Papageorgiou's bird net (#44c), the pig papers (#27b, #29a), cooking-vessel residues (#65): ResearchGate or Taylor & Francis refused.
 - Vella et al. 2021 on Mediterranean common dolphins (#45b, #59a): bot check.
 - The 566 m summit (#6): the cited paper's abstract does not give it; T1c confirms 565 m from another source.
@@ -206,25 +207,25 @@ Q3 | Pearson et al. 2023 | Introduction | "that the sample died either between 1
 Q4 | Pearson et al. 2023 | Introduction | "partially preserved to a maximum depth of around 90 cm"
 Q5 | Pearson et al. 2023 | Methods, Table 2 | "c.1 cm, round wood shoot with clear outer edge and pith"
 Q6 | Sotiropoulou et al. 2021 | §4.1 | "the foremost exploitation of M. trunculus in purple dyeing"
-Q7 | Morgan 1988 | ch. 3, Dolphin | "using the colours blue, yellow, white and (less frequently) red"
-Q8 | Morgan 1988 | ch. 3, Dolphin | "the flippers are blue (= dark), usually contrasting with a yellow (= light) belly"
-Q9 | Morgan 1988 | ch. 3, Dolphin | "an animal copied within artistic traditions rather than from life"
-Q10 | Morgan 1988 | ch. 3, Lion | "the hull of the flagship is decorated with painted lions"
-Q11 | Morgan 1988 | ch. 3, Lion | "stalking its prey the fallow deer"
-Q12 | Morgan 1988 | ch. 3, Lion | "Two shades of yellow are depicted."
-Q13 | Morgan 1988 | ch. 3, Griffin | "the prey of griffin and lion is in both cases fallow deer"
-Q14 | Morgan 1988 | ch. 3, Cat | "the closest animal to that in the painting is the serval"
-Q15 | Morgan 1988 | ch. 3, Cat | "the blue cat is flecked"
-Q16 | Morgan 1988 | ch. 3, Birds (geese) | "painted blue with white in the wing and along the centre of the body"
-Q17 | Morgan 1988 | ch. 3, Birds (geese) | "this represents the large greylag goose, Anser anser"
-Q18 | Morgan 1988 | notes to pp. 162–72, n. 41 | "the other perhaps Sarda sarda"
-Q19 | Morgan 1988 | Introduction, Method and aims (on colour) | "the fish are painted in blue and yellow"
-Q20 | Vlachopoulos 2008 | PDF p. 3, first floor, Room 2 | "swallows catching red dragonflies and feeding their young in the nests"
-Q21 | Vlachopoulos 2008 | PDF p. 3, Room 3 | "a wide belt decorated with sea rocks and flying fish"
-Q22 | Vlachopoulos 2008 | PDF p. 3, Room 3a | "the beads of the Potnia’s necklaces depict ducks and dragonflies"
-Q23 | Vlachopoulos 2008 | PDF p. 3, Room 3b | "Red dragonflies are shown on some tufts or leaves"
-Q24 | Vlachopoulos 2008 | PDF p. 1, ground floor, Room 2 | "a lion is depicted attacking a small goat or antelope"
-Q25 | Vlachopoulos 2008 | PDF p. 3, Room 3a | "flanked by a tame, colourful griffin"
+Q7 | Morgan 1988 | ch. 3, Dolphin | "using the colours blue, yellow, white and (less frequently) red" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q8 | Morgan 1988 | ch. 3, Dolphin | "the flippers are blue (= dark), usually contrasting with a yellow (= light) belly" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q9 | Morgan 1988 | ch. 3, Dolphin | "an animal copied within artistic traditions rather than from life" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q10 | Morgan 1988 | ch. 3, Lion | "the hull of the flagship is decorated with painted lions" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q11 | Morgan 1988 | ch. 3, Lion | "stalking its prey the fallow deer" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q12 | Morgan 1988 | ch. 3, Lion | "Two shades of yellow are depicted." (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q13 | Morgan 1988 | ch. 3, Griffin | "the prey of griffin and lion is in both cases fallow deer" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q14 | Morgan 1988 | ch. 3, Cat | "the closest animal to that in the painting is the serval" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q15 | Morgan 1988 | ch. 3, Cat | "the blue cat is flecked" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q16 | Morgan 1988 | ch. 3, Birds (geese) | "painted blue with white in the wing and along the centre of the body" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q17 | Morgan 1988 | ch. 3, Birds (geese) | "this represents the large greylag goose, Anser anser" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q18 | Morgan 1988 | notes to pp. 162–72, n. 41 | "the other perhaps Sarda sarda" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q19 | Morgan 1988 | Introduction, Method and aims (on colour) | "the fish are painted in blue and yellow" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q20 | Vlachopoulos 2008 | PDF p. 3, first floor, Room 2 | "swallows catching red dragonflies and feeding their young in the nests" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q21 | Vlachopoulos 2008 | PDF p. 3, Room 3 | "a wide belt decorated with sea rocks and flying fish" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q22 | Vlachopoulos 2008 | PDF p. 3, Room 3a | "the beads of the Potnia’s necklaces depict ducks and dragonflies" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q23 | Vlachopoulos 2008 | PDF p. 3, Room 3b | "Red dragonflies are shown on some tufts or leaves" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q24 | Vlachopoulos 2008 | PDF p. 1, ground floor, Room 2 | "a lion is depicted attacking a small goat or antelope" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
+Q25 | Vlachopoulos 2008 | PDF p. 3, Room 3a | "flanked by a tame, colourful griffin" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
 Q26 | Palmer 2014 | PDF p. 51 | "the discovery of lion bones at Tiryns in LH I-IIIC contexts"
 Q27 | CUP 2022, Human–Animal Relations in Bronze Age Crete, ch. "Collecting" | Summary | "Exotic animals arrived on Crete during the Bronze Age as depictions"
 Q28 | ADW, Hirundo rustica | Physical Description | "They range in size from 14.6 to 19.9 cm long"
@@ -257,7 +258,7 @@ Q54 | Doumas and Devetzi (eds) 2021 | Preface, PDF p. 10 | "This seems to be a s
 Q55 | Masseti 2008 | PDF p. 4 | "marked similarities with Caucasian artistic productions"
 Q56 | Risch and Meller 2015 | Abstract | "the months and years just before, during, and immediately after the Thera eruption"
 Q57 | Panagiotakopulu et al. 2013 | Abstract (Europe PMC) | "we argue for a summer eruption, which took place after harvest"
-Q58 | Morgan 1988 | Introduction, Method and aims (on colour) | "The actual colours of the dolphin stripes may not be relevant"
+Q58 | Morgan 1988 | Introduction, Method and aims (on colour) | "The actual colours of the dolphin stripes may not be relevant" (Astra 6.3 re-check 2026-12-19: source opened from a copy of doubtful lawfulness; confirm from a lawful copy before use)
 
 ## 7. Every row
 
@@ -269,7 +270,7 @@ One line for each numbered claim of the Neon report (65). "Adds" means the claim
 | 2 | Clock §1, §3 (X1#14, X1n D2); T3#12 | agrees | Manning 2022 figures as the clock. 1611–1592 / 1616–1571 is one model variant (A_20r1) in Manning 2024's tables, not his combined result. Friedrich 2006 (refused) matches T3#12. |
 | 3 | Clock §3 | adds | Pearson's split confirmed (Q3); it is the Phira branch's, not the Therasia shrub's (D5). Low dates as the clock. |
 | 4 | Clock §3 (Ahmose straw) | adds | Bruins and van der Plicht 2025 confirmed (Q1, Q2); "3350 ± 10" for Akrotiri not found. Second row refused. |
-| 5 | T3#14 | agrees | Date and summer season as T3 (Q57). 298 weevils and 2.73 mg not in the abstract: cannot be checked. 1628: eruption season only (D9). |
+| 5 | T3#14 | agrees | Date and summer season as T3 (Q57). 298 weevils and 2.73 mg not in the abstract: cannot be checked. 1628: eruption season only (D9). (Astra 6.3 re-check 2026-12-19: the 298 weevils are reported from a ResearchGate copy of the 2013 paper; could not be ruled, awaits a library copy) |
 | 6 | T3#9; T3b#21b; T3d plants table (Oak, Pine, Juniper) | settled by T3d (plants table) and T3b#21b | 566 m (fourth row) not in its source's abstract; T1c confirms 565 m. Neon's A for a landform is B. |
 | 7 | T3#11, #12, #13 | settled by T3c_Claude#10 | 172 m and 9 m as T3c_Claude. EBA olive is C (T3#11), not A. Stems c. 1–2.5 cm, not 0.8 (Q5); 90 cm confirmed (Q4) (D4). |
 | 8 | T3d plants table (Olive) | settled by T3b#21b | Mavromati repairs about 50 years before the eruption. 1628: under twenty years old. |
@@ -278,14 +279,14 @@ One line for each numbered claim of the Neon report (65). "Adds" means the claim
 | 11 | T3#10 | settled by T3d (plants table: Almond, Pear, *Pistacia*, Juniper, Pine, Sweet chestnut) | — |
 | 12 | — | settled by T3d (plants table: Alder, Tamarisk) | Stream B, as T3d. |
 | 13 | T3#9 | settled by T3b#22 | Imports from Lebanon, Cyprus and Anatolia, as T3b read in Asouti's abstract. |
-| 14 | T3#1 | settled by T3d#46 | 8.5% infested (third row): cannot be checked. |
+| 14 | T3#1 | settled by T3d#46 | 8.5% infested (third row): cannot be checked. (Astra 6.3 re-check 2026-12-19: the weevil paper was read only in a ResearchGate copy; could not be ruled, awaits a library copy) |
 | 15 | T3#1, #2 | agrees | — |
 | 16 | T3#1 (correction 13) | agrees | Neon keeps "possible crops", as T3 asked. |
 | 17 | — | settled by T3d#56 | Fossil palms, grade C, not A. Neon names *Chamaerops*, T3d *Phoenix theophrasti*; source refused. |
 | 18 | T3 Gaps (no pollen) | agrees | Vineyard pollen and preservation rows: security page and incomplete download. |
 | 19 | T3#27; T3d#4, #7, #13, #17 | agrees | — |
 | 20 | T3#29, #30; T3d#5 | agrees | — |
-| 21 | T3#16, #19, #26 | agrees | — |
+| 21 | T3#16, #19, #26 | agrees (flowers and bulbs); pollen not in the source | The pollen part cannot be checked: Day 2011, p. 339, names only flowers and bulbs (corrected 2026-12-19 after Astra 6.3's re-check). |
 | 22 | T3#21, #24 | agrees | Rackham for cultivation confirmed (Q50); Ferrence and Bendersky not supported as *cartwrightianus* supporters (D7). |
 | 23 | T3#31, #34 | settled by T3d#16, #18 | — |
 | 24 | T3#33 | settled by T3d#6, #18, #56 | — |
@@ -300,14 +301,14 @@ One line for each numbered claim of the Neon report (65). "Adds" means the claim
 | 33 | T3#49, #50 | cannot be checked | Limpets leading Akrotiri's edible shells: Karali 1999 refused. The triton beside the lump agrees with T3 correction 4. |
 | 34 | T3#50 (correction 4) | agrees | Both lumps, 20 cm³, 8 kg ochre, as T3. |
 | 35 | T3#26, #50 | adds | HPLC ratios match the paper's table; *H. trunculus* mainly (Q6) (A7). |
-| 36 | T3#14 | cannot be checked | Pest list: work identified (1991), no abstract. Second row as #5. |
+| 36 | T3#14 | cannot be checked | Pest list: work identified (1991), no abstract. Second row as #5. (Astra 6.3 re-check 2026-12-19: the four pests and 298 weevils are reported from ResearchGate copies; could not be ruled: the publisher withholds the abstract and the 2013 text is paywalled; awaits a library copy) |
 | 37 | — | cannot be checked | Cocoon paper identified (Q52); species and 44 × 18 mm not checked. Thesis row refused. |
 | 38 | T3#69; T3d#31 | agrees | Frame confirmed (Q51); hive counts not checked (A11). |
 | 39 | Clock §1 | agrees | Compared. First row refused; Risch and Meller abstract only (Q56). 1628: describes the end, not the living town. |
 | 40 | T3#53 | agrees | Inference flagged in both. 1628: in 1628 the animals are alive. |
-| 41 | T3#54, #55 | agrees | Xeste 3 monkeys as Vlachopoulos (compared). |
+| 41 | T3#54, #55 | agrees | Xeste 3 monkeys as Vlachopoulos (compared). Vlachopoulos 2008, p. 453, writes 'dried stamens' (Day 2011 n. 16 calls this a confusion; the offering is styles, Day p. 344); T3#36/#54 record Room 2 (Vlachopoulos) against Room 4 (Doumas, Day) (corrected 2026-12-19 after Astra 6.3's re-check). |
 | 42 | T3#57–#60 | agrees | "3 of 5 tails": ResearchGate and Durham refused. |
-| 43 | T3#61, #62 | cannot be checked | Georma as the source of *Oryx beisa* contradicts T3#61; Georma would not open (D1). Masseti row agrees with T3#62. |
+| 43 | T3#61, #62 | contradicts (attribution) | Neon's attribution to Georma is wrong; T3#61 stands: Georma 2019, PDF p. 6, n. 23, credits Marinatos (D1). Masseti row agrees with T3#62. (corrected 2026-12-19 after Astra 6.3's re-check) |
 | 44 | T3#27, #28; T3d#10, #13 | adds | Swallows feed young in nests (Q20). Bird-net row: refused. |
 | 45 | T3#66, #72 | adds | Painted dolphin colours confirmed (Q7–Q9) (A1). Vella row: bot check. |
 | 46 | T3#65 | adds | Flying fish on a belt (Q21); frieze fish blue and yellow (Q19); bonito reading (Q18) (A4). |
@@ -315,7 +316,7 @@ One line for each numbered claim of the Neon report (65). "Adds" means the claim
 | 48 | T3#44 | adds | Painted deer are fallow deer (Q11, Q13). Antlers agree with T3#44. |
 | 49 | T3d#6, #12 | adds | Duck beads (Q22); geese confirmed in Morgan (Q16, Q17). Binnberg's colours: refused. |
 | 50 | — | adds | Serval reading and blue spotted cat (Q14, Q15). Crete row (Q27): grade C for Thera. |
-| 51 | T3#67; T3d#6 | adds | Red dragonflies (Q20, Q22, Q23); griffins in both buildings (Q13, Q25). Penn PDF incomplete. |
+| 51 | T3#67; T3d#6 | adds | Red dragonflies in Room 2 (Q20) and Room 3b (Q23); dragonflies on the Room 3a beads, colour not stated (Q22); griffins in both buildings (Q13, Q25). Penn PDF incomplete. Q20–Q25 come from a copy of doubtful lawfulness: check the row again in a library copy of *Horizon* (McDonald Institute 2008), ch. 41 (corrected 2026-12-19 after Astra 6.3's re-check). |
 | 52 | T3#63 | agrees | Caucasian likeness confirmed (Q55). |
 | 53 | — | settled by T3c_Claude (Olive rows) | Neon's leaves 3–7 cm and drupes 15–25 × 6 mm differ from T3c_Claude's floras; T3c_Claude stands. |
 | 54 | T3#22, #25 | settled by T3c_Claude (Crocus row) | The "Crocus cartwrightianus on Thira" title bears on T3#25 (A12). |
@@ -331,7 +332,7 @@ One line for each numbered claim of the Neon report (65). "Adds" means the claim
 | 64 | T3#56 | adds | ADW size and face (Q35, Q36), C. "Greenish-grey fur" is ADW's greenish upper face. Paintings only. |
 | 65 | — | cannot be checked | Cooking-vessel residues: ResearchGate refused. |
 
-Counts: agrees 21; adds 19; contradicts 0; cannot be checked 8; settled by 17; not attempted 0. Total 65.
+Counts: agrees 21; adds 19; contradicts 1; cannot be checked 7; settled by 17; not attempted 0. Total 65. (corrected 2026-12-19 after Astra 6.3's re-check)
 
 ## 8. What would change if adopted
 
@@ -342,7 +343,7 @@ Nothing in the world, its data or the clock changes by itself. If Chad adopts th
    - Dolphins in the Ship Procession are striped in blue, yellow, white and sometimes red, with dark flippers and a light belly (A1; Morgan 1988, grade B).
    - The West House lion is two shades of yellow and stalks fallow deer; the griffin's prey is fallow deer too (A2; grade B). Any deer in a painting is a fallow deer, not a red deer.
    - The cat is blue, flecked with spots, its tail ringed (serval-like); the goose is blue with white, probably a greylag (A3; grade B).
-   - Swallows in Xeste 3 nest and feed their young; dragonflies are red (A5; grade B).
+   - Swallows in Xeste 3 nest and feed their young; dragonflies are red in Rooms 2 and 3b; colour not stated on the beads (A5; grade B) (corrected 2026-12-19 after Astra 6.3's re-check).
 3. **Order 016, living animals (C, modern references with their region named):**
    - Barn swallow: 14.6–19.9 cm; blue-black above, pale beige below; breeds May–August; colonies usually ≤10 pairs (ADW, COSEWIC; A9). Arrival stays with T3#70.
    - Common dolphin: 1.5–2.4 m (converted), hourglass flank pattern (ADW; A9). Group sizes stay with T3#72.
@@ -350,11 +351,15 @@ Nothing in the world, its data or the clock changes by itself. If Chad adopts th
    - Dolphinfish: 58–66 dorsal rays (FAO 1982). **No size yet:** Neon's 100 cm and 12 kg is the blackfin tuna's (D3).
    - Honeybee worker 10–15 mm, red-brown with bands (ADW; A9). Bees are not found on Thera: the apiary is painted (B).
 4. **Order 016, livestock:** no sizes from this report. Neon's #57 is not to be used (D2). Lane T11 (or a later lane) should open Trantalidou 2021 on the House of the Benches horns (A6) for horn form and sex ratio, and Aegean Bronze Age withers heights.
-5. **T3#61, the antelopes:** no change until Georma's PDF opens (D1).
+5. **T3#61, the antelopes:** no change: Georma, opened in the re-check, credits Marinatos, so Neon's attribution is wrong (D1) (corrected 2026-12-19 after Astra 6.3's re-check).
 6. **T3#21, crocus readings:** add Rackham (cultivated, on dress) (D7; grade B).
 7. **T3#65, the Fisherman:** add Greenwood's reading, dolphinfish and perhaps bonito (*Sarda sarda*) (A4; grade B).
 8. **T3#13 and `docs/WORLD_CLOCK.md` §3:** optional notes only. The Therasia shrub lay under up to 90 cm of eruption deposits (D4; A). Bruins and van der Plicht 2025 could sit beside the Ahmose straw in §3 (A8; B). If the clock ever gives Pearson's 23.2% / 72.3% split, it belongs to the Phira branch (D5). 1628 is not moved by any of these.
 9. **No change for plants.** Every plant row is settled by T3b, T3c_Claude or T3d. The paper "Crocus cartwrightianus on Thira" (A12) is a question for a later plant lane, on T3#25.
 10. **Questions for a later lane:** the House of the Benches chapter (A6); the stored-product pests (1991) and the cocoon (1997) in full (A12); the Kastanas withers heights; a Mediterranean dolphinfish size; Karali 1999 on Akrotiri's shells.
+
+## Astra 6.3's re-check (2026-12-19)
+
+Astra 6.3's review (`.harness/notes/review-024-astra.md`) sampled 18 rows of this file (rows 1, 6, 11 and so on of each table in §§2, 3 and 7). It agreed with 13 and disagreed with 5 (§3 A11; §7 #21, #36, #41, #51). The ruling on those 5: 4 right (A11, #21, #41, #51) and 1 cannot rule (#36). On its other findings for this file: the dragonfly colour in the animal table and §8 (right); newly opened papers outside the sample (partly: Georma settles D1 and #43; the weevil counts in #5 and #14 cannot be ruled); the fifth verdict "settled by" (partly; no change, since the order prescribes it). The ruling also marked the copies of doubtful lawfulness this file relied on: Morgan 1988 as an archive.org text upload (A1–A4, Q7–Q19, Q58) and Vlachopoulos 2008 on a saffron grower's site (A5, Q20–Q25). The corrections above follow `adjudication-024.md`, kept outside git in the integrator's notes. The §7 counts are now: agrees 21; adds 19; contradicts 1; cannot be checked 7; settled by 17. The ruling was made by an AI agent; no archaeologist read it.
 
 Nothing in this file was adopted. Every proposal above is for the project owner to accept or refuse; no check, data file, clock or decision was edited.
