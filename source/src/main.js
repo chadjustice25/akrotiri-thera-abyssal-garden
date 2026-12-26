@@ -21,7 +21,15 @@ const say = (m, to, ms) => {
   // go on once the animation runs: one not started before the thread gets busy stays stuck (timer: hidden tabs)
   return new Promise((r) => { a.ready.then(() => setTimeout(r)); setTimeout(r, document.hidden ? 0 : 1e3); });
 };
-const fail = (m) => { throw new Error(m, { cause: 1 }); }; // cause marks a message that is shown as it is
+// MEASURING (work order 010; measure.js): the page opened with #measure after its address takes a reading of the device it
+// is on. mst is where that stands: 0 not measuring (always, without #measure), 1 waiting for the one press that enters the
+// world, 2 flying its tour, 3 ended, with the last screen up. The address is read once, at load; a change of it to or from
+// #measure loads the page again, so that adding #measure to an open page works as opening it does.
+const MS = location.hash === '#measure';
+let mst = 0;
+addEventListener('hashchange', () => { if (MS || location.hash === '#measure') location.reload(); });
+// (a page that was asked to measure and cannot start says which browser it is in, so that a screenshot of it is a reading too)
+const fail = (m) => { throw new Error(MS ? m + ' Nothing was measured. This browser: ' + navigator.userAgent : m, { cause: 1 }); }; // cause marks a message that is shown as it is
 if (!navigator.gpu) fail('This scene needs WebGPU. Try a current Chrome or Edge.');
 const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
 if (!adapter) fail('No WebGPU adapter found.');
@@ -46,6 +54,7 @@ device.addEventListener('uncapturederror', (e) => { console.error('GPU: ' + e.er
 // out of memory or a GPU timeout: reload a level lower, or on Low say what happened
 device.lost.then((l) => {
   if (l.reason === 'destroyed') return; // the page is closing
+  if (mst > 1) { meEnd(3); return; } // a reading under way is ended as interrupted; one already shown stays as it is
   if (LV < 2) { keep('abyssal', LV + 1); location.reload(); }
   dead = body.className = 'l e'; $('s').textContent = 'The graphics device was lost. Reload the page to try again.';
 });
@@ -593,6 +602,7 @@ function render() {
 }
 
 function frame(now) {
+  if (mst > 2) return; // the last screen of a reading is up (measure.js): it is a still screen, and nothing more is drawn
   requestAnimationFrame(frame);
   const dtr = now - F[LAST]; F[LAST] = now;
   let dt = dtr / 1000; if (dt > 0.1) dt = 0.1;
@@ -607,7 +617,7 @@ function frame(now) {
     else { dynBad = 0; if (a < 12.5) k = 15 / a; else if (++dynOk > dynWait) { k = 1.17; dynOk = 0; } }
     k = k < 0.5 ? 0.5 : k > 1.7 ? 1.7 : k; const top = min(PIXMAX, DW * DH), was = pix;
     pix *= k; pix = pix < PIXMIN ? PIXMIN : pix > top ? top : pix;
-    if (was !== pix) keep('abyssal', [LV, pix < top ? pix | 0 : '']); // nothing kept at full resolution
+    if (was !== pix && !MS) keep('abyssal', [LV, pix < top ? pix | 0 : '']); // nothing kept at full resolution, and nothing by a page opened to measure
     dynN = dynT = dynG = dynGN = 0; resize();
   }
   F[TIME] += dt;
@@ -696,6 +706,7 @@ function frame(now) {
     F[YAW] = yaw; F[PIT] = pitch; F[VX] = vx; F[VY] = vy; F[VZ] = vz; F[CX] = x; F[CY] = y; F[CZ] = z;
   }
   render();
+  if (mst > 1) meStep(dtr);
   if (hud) {
     hN++; if (dtr > hMax_) hMax_ = dtr; if (dtr < hMin) hMin = dtr; if (dtr > hPer * 1.5) { hLate++; hTot++; }
     F[HUDT] += dtr / 1000;
@@ -814,15 +825,18 @@ const key = (e, v) => {
   }
 };
 // behind the menu only the stats and mute keys work
-addEventListener('keydown', (e) => { if (menu && e.code !== 'KeyH' && e.code !== 'KeyM') return; sound(); key(e, 1); });
+addEventListener('keydown', (e) => {
+  if (mst > 1) { if (mst < 3 && e.code === 'Escape') meEnd(4); return; }
+  if (menu && e.code !== 'KeyH' && e.code !== 'KeyM') return; sound(); key(e, 1);
+});
 addEventListener('keyup', (e) => key(e, 0));
 const release = () => { kf = kb = kl = kr = ku = kd = ks = 0; tId = -1; tN = 0; };
-const capture = () => { sound(); const p = canvas.requestPointerLock({ unadjustedMovement: true }); if (p && p.catch) p.catch(() => canvas.requestPointerLock()).catch(() => 0); };
+const capture = () => { if (mst > 1) return; sound(); const p = canvas.requestPointerLock({ unadjustedMovement: true }); if (p && p.catch) p.catch(() => canvas.requestPointerLock()).catch(() => 0); };
 canvas.addEventListener('click', capture);
 addEventListener('mousemove', (e) => { if (document.pointerLockElement === canvas) { mdx += e.movementX; mdy += e.movementY; } });
 addEventListener('blur', release);
 const touch = (e) => {
-  e.preventDefault(); sound(); tN = e.touches.length;
+  e.preventDefault(); if (mst > 1) return; sound(); tN = e.touches.length;
   let f = null, first = false; for (let i = 0; i < tN; i++) if (e.touches[i].identifier === tId) f = e.touches[i];
   if (!f) { tId = -1; if (tN) { f = e.touches[0]; tId = f.identifier; first = true; } }
   if (f) {
@@ -848,7 +862,7 @@ const go = () => {
   sound(); ui(false); bDive.textContent = 'Resume';
   // phones: go fullscreen and ask for landscape; where that is refused the CSS rotation still applies
   if (mob) document.documentElement.requestFullscreen?.()?.then(() => screen.orientation.lock('landscape')).catch(() => 0);
-  if (!mob) capture();
+  if (mst === 1) meGo(); else if (!mob) capture(); // (a tour takes no mouse: it flies by itself)
 };
 bDive.onclick = go; $('o').onclick = () => ui(true);
 // detail buttons: the current level is lit, the others reload the page with theirs
