@@ -3,7 +3,7 @@
 
 **A draft.** Split on 2026-12-17 from work order 011 (the sky), whose Part C it was, by D76: "the air (Part C) becomes an order of its own after it". The text of that part was written on 2026-12-11 by a session Chad asked for the next work orders, read on 2026-12-17 for the integrator and corrected from Chad's answers of that day (D71, D72, D73, D74, D75, D76). Chad has not read this order as a whole.
 
-**What it waits for.** It builds on 011's sun, moon and stars, so **it starts only when work order 011 is merged.** By D71 it comes after the builds D71 lists (010, 011, 012, 013, 014's Parts A and B, 022, 017, 015, the painted plants, 018's year control, 023), as the first of the orders that follow them. D71 puts it among the orders that wait "for research or for the excavation's answer" and names no research lane for it: **the integrator says before it starts whether one is wanted.** Its code map below was made before 011 and is out of date once 011 is merged.
+**What it waits for.** It builds on 011's sun, moon and stars, so **it starts only when work order 011 is merged.** By D71 it comes after the builds D71 lists (010, 011, 012, 013, 014's Parts A and B, 022, 017, 015, the painted plants, 018's year control, 023), as the first of the orders that follow them. D71 puts it among the orders that wait "for research or for the excavation's answer" and names no research lane for it: **the integrator's answer (2026-12-26): none is wanted.** The air is physics with published sources, and they are checked before the merge (below). Research lane T9 has run since, and its check (`docs/research/verification/T9.md`) bears on this order in one place only ("What T9 says about the air"). Its code map below was made before 011 and is out of date once 011 is merged.
 
 It runs as **Lane 026** on Claude Fable 5.2 at effort high, raised to xhigh for the hardest lighting passes when the views check shows a gain (D14, D72), and its branch is reviewed by another maker's model, Astra 6.3 at effort high (D72; unghost's `ROUTING.md` §4), before the integrator checks it.
 
@@ -128,6 +128,11 @@ Work order 011 puts the sun, the moon and the stars where a model says they stoo
 - `tools/town/shot.mjs`: pictures and timings from `dev.html`. Use it; do not change it.
 - `checks/build.sh` and `checks/views.mjs`. You may not change either.
 
+### What T9 says about the air
+
+- **No one measured Thera's air.** The nearest figure is Babylon's: de Jong and Foertmeyer (2010) find that Venus lost about 0.25 to 0.28 magnitudes for each thickness of air (T9#115, from the paper's abstract). It may stand beside this order's own figure as a comparison. It is not evidence for Thera.
+- **Draw no volcanic haze for 1628 BCE.** The sulphur in that year's ice is Alaska's Aniakchak II, not Thera's (T9#112), and Pearson et al. (2022) call the haze only "hypothetically described" (T9 check, C15). Any such haze would be grade C, and Chad has not asked for one.
+
 ### How the page works today, as mapped on 2026-12-11, before 011
 
 **A map made by an agent is a claim, and this one predates 011.** Map the code again once 011 is merged, and write any difference in the Result.
@@ -220,7 +225,7 @@ Every time is this Mac's. Take the baseline in the same run, before any change, 
 
 ## Known gaps
 
-- **D71 names no research for this order,** though it lists it among those that wait for research. The integrator settles that before it starts.
+- **No research lane was run for this order** (the integrator's ruling, 2026-12-26). Its sources are checked before the merge instead.
 - **The air's model is physics, read by an AI agent** and checked before the merge by another. No physicist of the atmosphere has looked at it.
 - **Haze, cloud and wind are not modelled.** The sky is clear all year (T-L11).
 - **The views check sees only the afternoon.** Night and twilight are timed by the lane's own script, on one Mac.
@@ -242,7 +247,7 @@ If a part cannot be done inside its limits, **stop that part and report** instea
 ## Out of scope
 
 - The sun's, the moon's, the stars' and the planets' places, and the date's text: work order 011.
-- Eclipses and every other event (research lane T9 first).
+- Eclipses and every other event (T9's checked tables wait for an order of their own).
 - Clouds, rain, weather through the year, and any change to the wind or the haze.
 - A control for the year (work order 018).
 - A chooser page (D73).
