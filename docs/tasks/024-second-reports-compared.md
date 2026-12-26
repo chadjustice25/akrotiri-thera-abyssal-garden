@@ -260,8 +260,45 @@ If a part stops, the next one goes on, and the Result says which stopped and why
 
 ## Result
 
-*(The integrator pastes the lane's final report here.)*
+Lane 024 (Claude Opus 5.5, high), 2026-12-17 to 2026-12-18, from its checkpoint and closing report. Four files, one commit each, in the order run: T3 (`ff09f36`), T6 (`76333e7`), T1 (`05d4acf`), W2 (`eb9e8e9`). Nothing adopted.
+
+| File | Claims | Lines in §7 | Quotations found | Agrees | Adds | Contradicts | Cannot be checked | Settled by |
+|---|---|---|---|---|---|---|---|---|
+| T3_Neon.md | 65 | 65 | 58/58 | 21 | 19 | 0 | 8 | 17 |
+| T6_Neon.md | 61 | 61 | 49/49 | 16 | 17 | 4 | 24 | — |
+| T1_Neon.md | 66 | 66 | 55/55 | 29 | 25 | 4 | 8 | — |
+| W2_Neon.md | 66 | 66 | 58/58 | 30 | 20 | 6 | 10 | — |
+
+No source was made up. W2's 29 rows that the clock does not cover had a full check. The gate PASSed (207,074 bytes; the page is unchanged). The lane's saved sources (986 MB) were copied by the integrator from its scratchpad to `.harness/notes/024-sources/` (ignored by git).
 
 ## Review
 
-*(Astra 6.3's re-check of every fifth row (D89), and the integrator's check.)*
+**Astra 6.3's re-check** (`gpt-6.3-astra`, effort high, `codex --search exec`, read-only; run by the integrator on 2026-12-19, 14.6 minutes, 167 web searches). It took the 1st, 6th, 11th … row of every table in §2, §3 and §7: **73 rows, 53 agreed, 20 disagreed**, and it found all 220 quotations in the saved sources. It listed eight further findings. Its review is kept outside git, at `.harness/notes/review-024-astra.md` in this worktree.
+
+**The integrator's check.** A Claude Opus 5.5 agent ruled on each of Astra's 28 points against the sources, using lawful copies only (the ruling is kept outside git, in the integrator's notes as `adjudication-024.md`):
+
+| Ruling | Points |
+|---|---|
+| Astra right | 17 |
+| Astra partly right | 4 |
+| Astra wrong | 0 |
+| Cannot be ruled (paywalled, or on ResearchGate only) | 3 |
+| Rests only on an unlawful copy | 4 (Palyvou 2005 twice, Warren 1979, Gertoux) |
+
+Astra had read some sources through a pirate ebook site and through uploads of published works on Scribd. The project does not use such copies: findings that rest on them wait for a lawful copy (Chad will have Palyvou 2005 from a public library). The ruling also marked rows that the lane itself confirmed from copies of doubtful lawfulness, to be confirmed from a lawful copy before use.
+
+**The corrections** were applied on 2026-12-19 by a Claude Opus agent that could change only the four files; the integrator read the diff. Each changed line says "corrected 2026-12-19 after Astra 6.3's re-check". New totals:
+
+| File | Agrees | Adds | Contradicts | Cannot be checked | Settled by |
+|---|---|---|---|---|---|
+| T3_Neon.md | 21 | 19 | 1 | 7 | 17 |
+| T6_Neon.md | 16 | 18 | 4 | 23 | — |
+| T1_Neon.md | 31 | 25 | 2 | 8 | — |
+| W2_Neon.md | 30 | 20 | 6 | 10 | — |
+
+The three that matter most for the world:
+- **The painted apiary** is in the West House's Miniature Frieze, on the south wall, not in Building Beta (T3 A11).
+- **Red dragonflies** are checked only for Xeste 3, Rooms 2 and 3b, and the necklace's beads have no stated colour (T3 #51): order 016 reads a lawful copy before it paints them.
+- **Alalakh VII in 1628** may have just fallen or may stand for about twenty years more, so the clock must not say "within a few years" (W2 D1).
+
+Beyond Astra, the ruling found that #18's "plus up to 3 km³" splits the 17.1 km³ rather than adding to it, so T1's D1 now agrees.
