@@ -134,7 +134,7 @@ Everything in the header's `read_first`:
 1. `AGENTS.md`, `HANDOFF.md` and `LESSONS.md`; then D6, D11, D25, D26, D27, D31, D46, D62, D66, D73, D77, D78 and D85 in `docs/DECISIONS.md`; and "Pausing and resuming" in `docs/tasks/README.md`.
 2. `docs/HISTORICAL_STANDARD.md`: §3 (grades) and §6 (the liberties, A-L1 to A-L15 and L-L1 onwards). `docs/STANDARDS_AUDIT.md`: the summary and §5.
 3. **The house's numbers:** the T15 check, `docs/research/verification/T15.md`, whole, when it exists (from the prompt `docs/research/prompts/T15-one-house.md`), or the checked notes from Palyvou 2005 that the integrator names. Where they revise a row below, they hold.
-4. The checks, whole: `docs/research/verification/T2.md` (the West House's rows are T2#30 to T2#43), `docs/research/verification/T2b.md` (the plan, its scale and its rights), `docs/research/verification/T6.md` (pigments, rooms and the rights rows #75 to #90 and #98), `docs/research/verification/T3d.md` (its warning on room and frieze sizes) and `docs/research/verification/T7.md` (row #13, the room being plastered when the town was left). The reports `docs/research/claude/T2_Claude.md` and `docs/research/claude/T6_Claude.md` are read only through their checks.
+4. The checks, whole: `docs/research/verification/T2.md` (the West House's rows are T2#30 to T2#38; T2#39 to #43 are withheld, D94), `docs/research/verification/T2b.md` (the plan, its scale and its rights), `docs/research/verification/T6.md` (pigments, rooms and the rights rows #75 to #90 and #98), `docs/research/verification/T3d.md` (its warning on room and frieze sizes) and `docs/research/verification/T7.md` (row #13, the room being plastered when the town was left). The reports `docs/research/claude/T2_Claude.md` and `docs/research/claude/T6_Claude.md` are read only through their checks.
 5. `docs/town/README.md` (what a building is in the data, its rules and liberties), `docs/layers/README.md` (the layers, the wave, the dig's steps) and `docs/ARCHITECTURE.md` (the shader's shared block, the town's table, and §12 on keeping the door open for a headset).
 6. The orders this one follows: `docs/tasks/011-the-sky.md`, `docs/tasks/012-how-it-is-known.md` and `docs/tasks/013-the-town-made-real.md`, with their records as merged.
 7. The code: `tools/town/town.json`, `tools/town/build.mjs`, `tools/town/trace.mjs`, `tools/town/shot.mjs`, `source/build.mjs` (its fixed `FILES` list at line 17), `source/template.html`, `source/src/main.js`, `source/src/shaders.js`, `source/src/world.js`, `source/src/dev.js`, and the two checks `checks/build.sh` and `checks/views.mjs` (read, never changed).
@@ -156,12 +156,12 @@ The worker checks every row below against the check files before relying on it; 
 | The house | Free-standing, at least two storeys, on Triangle Square; entrance refitted, windows made smaller | T2#30, A |
 | Ground floor | Storage and food processing; 3a a kitchen; pithoi rooms down a couple of steps | T2#31, B |
 | Room 3 | 6.10 × 5.70 m; 33.90 m² (the small difference is unexplained); central column, very large south window, white plaster, loom weights in the south-west corner | T2#32, T2#33, A |
-| Room 5 | **On the first floor, in the north-west corner,** about 4 × 4 m (T6#54, A; "Room I.5" in T2#42). Flagstone floor, four windows on each outside wall, cupboards and doors opposite (T2#34, A). Pier-and-window partitions 3.90 m (west) and 4.00 m (north) long, 0.65 m wide, four divisions, clay sill (T2#42, A). The 5 × 5 grid and the 1.50 m eye level are analysis, grade B (T2#35) | T2#34, T2#35, T2#42, T6#54 |
+| Room 5 | **On the first floor, in the north-west corner,** about 4 × 4 m (T6#54, A). Flagstone floor, four windows on each outside wall, cupboards and doors opposite (T2#34, A). The measured partitions (T2#42) are withheld (D94). The 5 × 5 grid and the 1.50 m eye level are analysis, grade B (T2#35) | T2#34, T2#35, T6#54 |
 | Room 5's paintings | The Fishermen, a frieze above the windows, a dado (T6#55, A); frieze on three known sides with much Egyptian blue (T6#56, A); pigments of the South Frieze (T6#24: A for Egyptian blue, B for the sea) | T6#24, T6#55, T6#56 |
 | Latrine 4b | 1.30 × 1.95 m, to the alley sewer; L-shaped, west and south windows | T2#36, A |
 | Rooms 6 and 7 | Room 6 small vessels; Room 7 a corridor with a mud-brick cupboard; **a steep service stair** | T2#37, A |
-| The entrance | Door: one leaf, a load-bearing frame, andesite threshold; the window beside it, measured | T2#39, T2#40, T2#41, A, "keep [verify]" |
-| The north-east corner | Ashlar quoins, timbers at three levels | T2#43, A |
+| The entrance | At a corner, onto the staircase; a window beside it. Its measured records (T2#39 to #41) are withheld (D94) | T2#14, T2#111, A |
+| The north-east corner | Withheld (T2#43, D94) | — |
 | **The storey above Room 5** | **Not preserved**; shelter and one north-east room inferred | T2#38, B |
 
 **What is missing from the checks:** the stair's form (where it starts and ends, its flights, steps and width); any ceiling height (the page's 2.8 m is liberty A-L3); a size for any room but 3, 5 and 4b; the inner doors; the heights and lengths of the painted zones (the T3d check says not to use its figures yet, and the T6 check lists them as gaps). T15 is asked for each.
@@ -250,7 +250,7 @@ Nothing else. The Result comes back in the lane's final report and the integrato
 ## Known gaps
 
 - **The checks hold too little for most rooms** until the T15 check or the notes from Palyvou 2005 exist. Three rooms of the West House have sizes; no stair, no ceiling height and no inner door is measured.
-- **The stair to Room 5 has no source** (T2#38, T2#42, T6#54). Unless the T15 check gives one, its form is a liberty.
+- **The stair to Room 5 has no source** (T2#38, T6#54). Unless the T15 check gives one, its form is a liberty.
 - **How the records number the storeys differs.** T6#54 puts Room 5 on the "first floor"; T2#38 says the "second storey" is not preserved; T7#13 places a half-plastered room in Rutter's "second-storey bedroom". The integrator's reading of 2026-12-17 is that Room 5 is on the first floor above the ground floor and that the storey above it is lost; the T15 prompt asks the research to settle it, and the lane reads each row whole.
 - **The full composition of any painting is not shown** before the excavation answers (D85).
 - **The plan is redrawn from a public map with a gap in its chain of rights** (the README and the T2b check say so). Inner walls traced from it carry the same gap.

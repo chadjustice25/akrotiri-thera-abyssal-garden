@@ -121,26 +121,24 @@
       "grade": "A at Delta 16 (about 1 m); \"a few steps\" elsewhere, so the range is liberty A-L5"
     },
     "wallThicknessMetres": {
-      "range": [0.6, 0.8],
       "revealDepth": 0.3,
-      "claims": ["T2#39", "T2#40", "T2#41", "T2#42"],
-      "correction": "T2 correction 1",
-      "grade": "A, axes to verify; how deep an opening sits in the wall is liberty A-L6"
+      "claims": ["T2#65", "T2#67"],
+      "grade": "A for fieldstone and earth in a timber frame; no thickness is given (T2#39 to #42 are withheld, D94); how deep an opening sits in the wall is liberty A-L6"
     },
     "door": {
-      "widthMetres": 1.05,
-      "heightMetres": 1.95,
-      "thresholdMetres": [1.2, 0.6, 0.3],
-      "thresholdShowsMetres": 0.13,
-      "claims": ["T2#39", "T2#40"],
-      "grade": "A, axes to verify (one door, the West House)"
+      "widthMetres": 1,
+      "heightMetres": 2,
+      "thresholdMetres": [1.1, 0.5, 0.25],
+      "thresholdShowsMetres": 0.1,
+      "claims": ["T2#14", "T2#111"],
+      "grade": "A for one entrance at the end of a wall; its sizes and its threshold are liberty A-L6: round numbers chosen for this world, not measurements (T2#39 and #40 are withheld, D94)"
     },
     "windowByDoor": {
-      "widthMetres": 0.66,
-      "heightMetres": 0.8,
+      "widthMetres": 0.7,
+      "heightMetres": 0.9,
       "sillAboveStreetMetres": 1.05,
-      "claims": ["T2#41", "T2#14", "T2#111"],
-      "grade": "A for the size, to verify; its sill height is liberty A-L6"
+      "claims": ["T2#14", "T2#111"],
+      "grade": "A for a window beside the entrance; its size and its sill height are liberty A-L6: round numbers chosen for this world (T2#41 is withheld, D94)"
     },
     "groundWindow": {
       "widthMetres": 0.5,
@@ -154,10 +152,10 @@
       "heightMetres": 1.15,
       "sillAboveFloorMetres": 0.85,
       "spacingMetres": 2.9,
-      "claims": ["T2#34", "T2#42"],
+      "claims": ["T2#34"],
       "grade": "liberty A-L6 (no upper window is published apart from the West House's)"
     },
-    "pierAndWindow": { "lengthsMetres": [3.9, 4], "openings": 4, "claims": ["T2#34", "T2#42"], "grade": "A (West House Room 5)" },
+    "pierAndWindow": { "lengthsMetres": [4, 4], "openings": 4, "claims": ["T2#34", "T2#35"], "grade": "A (West House Room 5: four windows on each outside wall, a room of about 4 × 4 m; T2#42 is withheld, D94)" },
     "largeLowWindow": {
       "widthMetres": 1.9,
       "heightMetres": 1.1,
@@ -178,8 +176,8 @@
       "grade": "A for flat earth roofs, parapets and U-shaped terracotta spouts; parapet height, spout count and spacing are liberty A-L7. The 25% slope is one preserved roof and is not applied to every roof."
     },
     "dressedStone": {
-      "claims": ["T2#68", "T2#69", "T2#43"],
-      "grade": "A: off-white tuff frames round doors and windows, tuff string courses, hard-stone corner blocks, timbers in the wall at three levels at one reinforced corner. Which houses have string courses is liberty A-L8."
+      "claims": ["T2#67", "T2#68", "T2#69"],
+      "grade": "A: off-white tuff frames round doors and windows, tuff string courses, hard-stone corner blocks, timber frames in the walls. The timbers' heights, and which houses have string courses, are liberty A-L8 (T2#43 is withheld, D94)."
     },
     "colours": { "liberty": "A-L2", "note": "No colour of any wall, roof or paving is sourced. Whether the rubble was plastered outside is not known." },
     "walking": {
@@ -251,7 +249,7 @@
       "label": "West House",
       "storeys": 2,
       "partialThirdStorey": true,
-      "claims": ["T2#30", "T2#32", "T2#34", "T2#38", "T2#42", "T2#43", "T2#74", "T2#111"],
+      "claims": ["T2#30", "T2#32", "T2#34", "T2#35", "T2#38", "T2#74", "T2#111"],
       "correction": "T2 correction 3",
       "features": [
         { "type": "door", "nearPx": [1085, 1440] },

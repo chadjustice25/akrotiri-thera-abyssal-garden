@@ -710,7 +710,7 @@ fn shade(i: TO) -> vec4f {
       // (the render: weathered in broad patches, streaked below the parapet, rubbed thin where it meets the street)
       alb = mix(alb, earth * (.78 + .5 * d2.b) * (1. - .12 * ss(.3, .7, d1.a) * fine), render * .88);
       bump = 1. - .6 * render;
-      // corner blocks of hard stone (T2#69), and the timbers that run in the wall at sill and lintel height (T2#43)
+      // corner blocks of hard stone (T2#69), and the timbers of the wall's frame (T2#67; their heights are liberty A-L8)
       let qd = min(u, len - u); let qr = floor(v / .32);
       if (mat == 0u && len > 2.4 && qd < select(.32, .55, fract(qr * .5) < .25)) { alb = hard * (.85 + .4 * hs(qr + seed * 9.)) * (1. - .5 * ss(.02, .0, min(fract(v / .32), 1. - fract(v / .32)) * .32) * fine); bump = .5; }
       else if (mat == 0u) { alb = mix(alb, vec3f(.1, .072, .05) * (.7 + .6 * d1.b), (ss(.07, .05, abs(v - 1.)) + ss(.08, .06, abs(v - 2.17))) * (1. - render * .6) * mid); }

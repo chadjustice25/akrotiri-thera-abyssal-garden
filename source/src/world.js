@@ -211,7 +211,7 @@ function buildTown(hAt) {
   const W = (u, y, inn) => V(ax + dx * u - ox * inn, y, az + dz * u - oz * inn, u, y - gl(u)); // u metres along, `inn` metres behind the face
   const rect = (u0, u1, y0, y1, inn) => { if (u1 - u0 < 1e-3 || y1 - y0 < 1e-3) return; W(u0, y0, inn); W(u0, y1, inn); W(u1, y1, inn); W(u1, y0, inn); quad(); };
   // an opening: a frame of dressed tuff flush with the wall (T2#68), a reveal lined with the timbers its wooden frame was
-  // fixed to (T2#39, T2#41), and what closes it (3 a dark room, 4 a door leaf)
+  // fixed to (T2#68), and what closes it (3 a dark room, 4 a door leaf)
   const hole = (u0, u1, y0, y1, fw, fb, d, back) => {
     const m = cm, n0 = nx, n2 = nz;
     cm = 1; W(u0, y1, 0); W(u0 - fw, y1 + fw, 0); W(u1 + fw, y1 + fw, 0); W(u1, y1, 0); quad();
@@ -221,7 +221,7 @@ function buildTown(hAt) {
     cm = 9; nx = dx; nz = dz; W(u0, y0, 0); W(u0, y1, 0); W(u0, y1, d); W(u0, y0, d); quad();
     nx = -dx; nz = -dz; W(u1, y0, 0); W(u1, y1, 0); W(u1, y1, d); W(u1, y0, d); quad();
     nx = 0; nz = 0; ny = -1; W(u0, y1, 0); W(u1, y1, 0); W(u1, y1, d); W(u0, y1, d); quad();
-    ny = 1; cm = fb ? 9 : 8; W(u0, y0, 0); W(u1, y0, 0); W(u1, y0, d); W(u0, y0, d); quad(); // a sill, or a threshold of dark stone (T2#40)
+    ny = 1; cm = fb ? 9 : 8; W(u0, y0, 0); W(u1, y0, 0); W(u1, y0, d); W(u0, y0, d); quad(); // a sill, or a threshold of dark stone (liberty A-L6)
     ny = 0; nx = n0; nz = n2; cm = back; W(u0, y0, d); W(u0, y1, d); W(u1, y1, d); W(u1, y0, d); quad();
     cm = m;
   };
@@ -310,7 +310,7 @@ function buildTown(hAt) {
         if (i === de) {
           if (m.kind) { const w = min(L - 1.3, 1.7), y0 = gl(L / 2) + 0.06; add(0, L / 2 - w / 2, L / 2 + w / 2, y0, min(y0 + 2.05, lim(0)), 4, 0, 0.5, 1.3); } // a porch: open to the street, the door at its back
           else {
-            // the door (T2#39) on its threshold, and the window beside it (T2#41)
+            // the door on its threshold, and the window beside it (T2#14, T2#111; their sizes are liberty A-L6)
             const w = R.door[0], uc = clamp(dt * L, e0 + w / 2 + 0.25, L - e0 - w / 2 - 0.25), y0 = gl(uc) + R.door[4], uw = uc + (uc < L / 2 ? 1 : -1) * (w / 2 + 0.8 + R.wdoor[0] / 2), s0 = gl(uw) + R.wdoor[2];
             add(0, uc - w / 2, uc + w / 2, y0, min(y0 + R.door[1], lim(0)), 4, 0, 0.5, R.rev);
             add(0, uw - R.wdoor[0] / 2, uw + R.wdoor[0] / 2, s0, min(s0 + R.wdoor[1], lim(0)), 3, 0.2, 0.5, R.rev);
@@ -320,7 +320,7 @@ function buildTown(hAt) {
           const uc = f[2] * L, F1 = F0 + SH;
           if (f[0] === 2) { const w = min(R.low[0], L - 2 * e0 - 0.5), u = clamp(uc, e0 + w / 2 + 0.2, L - e0 - w / 2 - 0.2), y0 = gl(u) + (f[3] ? f[3] / 100 : R.low[2]); add(0, u - w / 2, u + w / 2, y0, min(y0 + R.low[1], lim(0)), 3, 0.2, 0.5, R.rev); } // a large low window (T2#58)
           if (f[0] === 3 && m.st > 1) { const w = min(2.4, L - 2 * e0 - 0.5), u = clamp(uc, e0 + w / 2 + 0.2, L - e0 - w / 2 - 0.2); add(1, u - w / 2, u + w / 2, F1 + 0.8, min(F1 + 2.25, lim(1)), 3, 0.2, 0.5, R.rev); } // a very large upper window (T2#32)
-          if (f[0] === 4 && m.st > 1) { // a wall of piers and windows (T2#34, T2#42)
+          if (f[0] === 4 && m.st > 1) { // a wall of piers and windows (T2#34, T2#35)
             const tot = min(R.pier[0], L - 2 * e0 - 0.4), nw = R.pier[1], w = (tot - (nw - 1) * 0.3) / nw, u0 = clamp(uc - tot / 2, e0 + 0.2, L - e0 - tot - 0.2);
             for (let j = 0; j < nw; j++) add(1, u0 + j * (w + 0.3), u0 + j * (w + 0.3) + w, F1 + 0.75, min(F1 + 2.05, lim(1)), 3, 0.15, 0.04, R.rev);
           }
