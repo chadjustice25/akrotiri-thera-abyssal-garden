@@ -464,7 +464,7 @@ if (hasTS) {
 
 // ---------------------------------------------------------------- frame
 let hud = false;
-let kf = 0, kb = 0, kl = 0, kr = 0, ku = 0, kd = 0, ks = 0, mdx = 0, mdy = 0, lkx = 0, lky = 0, l2x = 0, l2y = 0, hN = 0, hMax_ = 0, hMin = 1e9, hPer = 1e9, hLate = 0, hTot = 0, tId = -1, tN = 0, tx0 = 0, ty0 = 0, tx = 0, ty = 0;
+let kf = 0, kb = 0, kl = 0, kr = 0, ku = 0, kd = 0, ks = 0, mdx = 0, mdy = 0, lkx = 0, lky = 0, l2x = 0, l2y = 0, hN = 0, hMax_ = 0, hMin = 1e9, hPer = 1e9, hLate = 0, hTot = 0, tId = NaN, tN = 0, tx0 = 0, ty0 = 0, tx = 0, ty = 0;
 const TANH = 0.6, NEAR = 0.1, RAYS = 0.5;
 const submitList = [null];
 // The rings to draw around the camera: fills `out` with [x, z, cell, level] from the finest level worth drawing to the
@@ -655,7 +655,7 @@ function frame(now) {
   if (F[HOUR] !== hourTo) { const gap = (hourTo - F[HOUR] + 24) % 24, st = max(gap * 2.2, 1.5) * dt; F[HOUR] = st >= gap ? hourTo : (F[HOUR] + st) % 24; }
   {
     // touch: holding the finger away from where it went down keeps turning, like a joystick
-    if (tId >= 0) {
+    if (tN) {
       const tr = 4 / (innerWidth < innerHeight ? innerWidth : innerHeight); let jx = (tx - tx0) * tr, jy = (ty - ty0) * tr;
       jx = jx > 1 ? 1 : jx < -1 ? -1 : jx; jy = jy > 1 ? 1 : jy < -1 ? -1 : jy;
       lkx += jx * 1.5 * dt; lky += jy * dt;
@@ -669,7 +669,7 @@ function frame(now) {
     // at upstream's swimming pace, in the air the pace grows with the height above the ground, so the whole island is a
     // short flight from anywhere. Coming down onto land puts the viewer on foot; E or Space takes off again; walking out of
     // one's depth becomes swimming.
-    const k = 1 - exp(-dt * 4.5), mf = tId >= 0 ? 0.7 : kf - kb, mr = kr - kl, mu = ku - kd, cp = cos(pitch), sy = sin(yaw), cw = cos(yaw), fast = ks || tN > 1;
+    const k = 1 - exp(-dt * 4.5), mf = tN ? 0.7 : kf - kb, mr = kr - kl, mu = ku - kd, cp = cos(pitch), sy = sin(yaw), cw = cos(yaw), fast = ks || tN > 1;
     let x = F[CX], y = F[CY], z = F[CZ], vx = F[VX], vy = F[VY], vz = F[VZ];
     if (walk) {
       // on foot: along the ground at a walking pace. A wall, or anything higher than a step, stops the walker.
@@ -685,7 +685,7 @@ function frame(now) {
       else { vy = 0; ft += (gr - ft) * (1 - exp(-dt * 14)); }
       F[FEET] = ft; y += (ft + TOWNR.eye - y) * (1 - exp(-dt * 12));
       // up and away (on a touch screen: look well up and keep going); or out of one's depth, and swimming
-      if (ku || (tId >= 0 && pitch > 0.6)) { walk = 0; vy = 5; } else if (hAt(x, z) < 0.3 - TOWNR.eye) { walk = 0; vy = -2.5; }
+      if (ku || (tN && pitch > 0.6)) { walk = 0; vy = 5; } else if (hAt(x, z) < 0.3 - TOWNR.eye) { walk = 0; vy = -2.5; }
     } else {
       const g0 = hAt(x, z), agl = y - (g0 > 0 ? g0 : 0), sp = (y < F[HSEA] ? 7 : 7 + min(max(agl, 0) * 0.45, 500)) * (fast ? 3.7 : 1);
       vx += ((sy * cp * mf + cw * mr) * sp - vx) * k; vy += ((sin(pitch) * mf + mu) * sp - vy) * k; vz += ((-cw * cp * mf + sy * mr) * sp - vz) * k;
@@ -830,15 +830,16 @@ addEventListener('keydown', (e) => {
   if (menu && e.code !== 'KeyH' && e.code !== 'KeyM') return; sound(); key(e, 1);
 });
 addEventListener('keyup', (e) => key(e, 0));
-const release = () => { kf = kb = kl = kr = ku = kd = ks = 0; tId = -1; tN = 0; };
+const release = () => { kf = kb = kl = kr = ku = kd = ks = 0; tId = NaN; tN = 0; };
 const capture = () => { if (mst > 1) return; sound(); const p = canvas.requestPointerLock({ unadjustedMovement: true }); if (p && p.catch) p.catch(() => canvas.requestPointerLock()).catch(() => 0); };
 canvas.addEventListener('click', capture);
 addEventListener('mousemove', (e) => { if (document.pointerLockElement === canvas) { mdx += e.movementX; mdy += e.movementY; } });
 addEventListener('blur', release);
+// (Safari numbers a finger with any whole number, below zero too: whether one is down is tN, never the sign of tId)
 const touch = (e) => {
   e.preventDefault(); if (mst > 1) return; sound(); tN = e.touches.length;
   let f = null, first = false; for (let i = 0; i < tN; i++) if (e.touches[i].identifier === tId) f = e.touches[i];
-  if (!f) { tId = -1; if (tN) { f = e.touches[0]; tId = f.identifier; first = true; } }
+  if (!f) { tId = NaN; if (tN) { f = e.touches[0]; tId = f.identifier; first = true; } }
   if (f) {
     // the touch axes turn with the page when it lies on its side
     const x = rot.matches ? f.clientY : f.clientX, y = rot.matches ? -f.clientX : f.clientY, s = 1100 / min(innerWidth, innerHeight);
