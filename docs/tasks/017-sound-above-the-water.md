@@ -5,7 +5,7 @@ Written on 2026-12-11 by a fork of the session Chad asked for the next work orde
 
 **D82, in short.** Above the water the land sounds of wind and birdsong, not quiet. The birds are kinds that research has checked for Thera, and every sound is made in code (D11). Upstream's underwater drone and chimes stay for now, are to be replaced by a later order, and are recorded as liberty L2 in the standard's §6. Opening the menu does not change the sound. The draft's Part C (sounds of creatures that are not drawn) is dropped. The About text says the underwater sound is the original engine's. **Music is not this order's:** it is open question O35.
 
-**What it waits for.** Parts 0, A and B need no new research and can start in their turn. **Part C, the birdsong, still waits for research:** lane T11 has run and is checked (`docs/research/verification/T11.md`, read against this order by the integrator on 2026-12-26), and no bird in it passes Part C's rule, because no checked row describes the call of a bird that is placed on Thera (Part C has the table). If a checked description is not there when the lane runs, Part C stops and the rest is complete without it. **Its run place (D71):** builds run one at a time; 017 comes after 022 and before 015.
+**What it waits for.** Parts 0, A and B need no new research and can start in their turn. **Part C, the birdsong, can now start too, with one bird:** the barn swallow, whose song was looked up at Chad's word on 2026-12-26 (`docs/research/verification/T11.md`, rows T11-S1 to S6; one reader only). No other bird passes Part C's rule. **Its run place (D71):** builds run one at a time; 017 comes after 022 and before 015.
 
 It runs as **Lane 017** on Claude Fable 5.2 at effort high (D14), and its branch is reviewed by another maker's model, **Astra 6.3 at effort high**, before the integrator checks it (D72; unghost's `ROUTING.md` §4). The first review confirms the model's exact name when it starts (D72).
 
@@ -96,7 +96,7 @@ A visitor who flies over the island, walks the town or stands in a field hears n
 
 1. **The sea is heard from above and from the shore,** and **the wind is heard on the land and in the air.** Both follow values the page already has: where the coast is, how high the viewer is, and the one wind that already drives the sea. The land is alive to the ear, not quiet (D82).
 2. **Going under and coming up changes the sound without a click, a gap or a flutter,** by any way the viewer can cross: swimming, flying down, walking into the sea, and a jump to a viewpoint.
-3. **Birdsong** (D82), of kinds that research has checked for Thera, in their checked months, made in code. It waits for that research (Part C).
+3. **Birdsong** (D82), of kinds that research has checked for Thera, in their checked months, made in code: the barn swallow's song, the one that passes (Part C).
 4. **A visitor on a touch device can turn the sound off.** Today only the key `M` does.
 
 **What this order claims about the past.** The sea and the wind claim nothing new: they are physics of the place, and take their strength from the wind the page already draws, which is today's summer wind carried back (liberty T-L10; T1#50, grade C). Their loudness and tone are chosen by ear and written down as one liberty. **The birdsong does claim something:** that a kind of bird was on Thera, and in which months. Each kind needs a checked row and grade for that, and its call a checked description (Part C).
@@ -131,7 +131,7 @@ A visitor who flies over the island, walks the town or stands in a field hears n
 - `docs/STANDARDS_AUDIT.md`: the summary and §5. Clause 4.11 of the London Charter names audio among the media of documentation. This order adds sound to the experience and no documentation; do not claim the clause.
 - `docs/layers/README.md` §1: what is in which layer, and the sentence quoted above.
 - `docs/terrain/README.md`: liberty T-L10 (`WIND` in `world.js`).
-- `docs/research/verification/T1.md`, row 50 (the wind). `docs/research/verification/T3.md`, whole, and `docs/research/verification/T11.md` (rows 4, 37 to 44, 50 and 51, its Gaps, and the added rows T11-F1 to F6) before Part C. T11's report itself is read only through that check (law 6).
+- `docs/research/verification/T1.md`, row 50 (the wind). `docs/research/verification/T3.md`, whole, and `docs/research/verification/T11.md` (rows 4, 37 to 44, 50 and 51, its Gaps, and the added rows T11-F1 to F6 and T11-S1 to S6) before Part C. T11's report itself is read only through that check (law 6).
 - `docs/tasks/001-terrain-and-sea.md`, its Result: "Upstream's whale calls are removed (no animals in this order). The sound is silent above the water."
 - `source/src/audio.js` (all of it; 67 lines on 2026-12-11), `source/src/main.js` (the camera in `frame()`, `render`, the key handler, `capture`, the touch handler, the button that enters the world), `source/src/world.js` (`WIND`, `windAt`, `seaAt`, `hAt`), `source/src/dev.js` (`dev.state`), `source/template.html` (the key list, the menu rows, the about text `#x`).
 - `source/build.mjs`, line 17: the fixed list `FILES`. A new file in `source/src/` is not bundled unless it is named there, and this order does not own that file. **Keep the sound in `audio.js`** and in files the list already holds. If the work cannot be done that way, stop and write it under Spec conflict.
@@ -230,21 +230,29 @@ unghost's `~/Developer/agent-lab/unghost/docs/harness/CONTRACTS.md` §1.4 holds 
 | A change of layer or of the dig's year | no change to the sea and the wind (birdsong: as Part C's layer is answered) | — | — | no change |
 | A touch device, silent switch on | **not known**: read the browser maker's own page, or leave it as a question for a device | — | the control works whatever the switch does | — |
 
-### Part C: birdsong (D82; waits for research, and stops without it)
+### Part C: birdsong (D82): the barn swallow's song
 
 **The draft's Part C, sounds of creatures that are not drawn, is dropped** (D82: no research supports them). This part is the birdsong D82 asks for instead.
 
 - **The rule.** A bird is heard only if a checked row (in `docs/research/verification/`) places its kind on Thera in the window, with its grade, **and** a checked source gives the months it is there **and** a checked source describes its call well enough to make it in code. The sound then plays only in the months the check gives, by the page's own day, and at the hours the check gives if it gives any. Name every row and its grade. Its liberty says the call is made in code from a description, with the description's source, place and date (a living bird's call is grade C for 1628 BCE).
-- **What the records hold on 2026-12-26** (T3 and T11, both checked). No bird passes the rule:
+- **What the records hold on 2026-12-26** (T3 and T11, both checked). One bird passes the rule:
 
   | Bird | On Thera in the window | Months | Its call | Passes |
   |---|---|---|---|---|
   | Birds, kind not named | 24 remains at Akrotiri (T11#4, A [verify]). This corrects the T3 check's Gaps, which say no bird bones are reported in the sources opened | none | none | no: the kind is not known |
-  | Barn swallow | painted at Akrotiri, nesting on rocks (T11#37 to #39, B) | April to August, the integrator's ruling in order 016; no source gives the months for Greece | nothing checked | no: the call is missing |
+  | Barn swallow | painted at Akrotiri, nesting on rocks (T11#37 to #39, B) | April to August, the integrator's ruling in order 016; no source gives the months for Greece | its song: order, pitch, lengths and rate (T11-S1 to S5, C) | **yes, by the integrator's ruling below** |
   | Eleonora's falcon | painted on a Theran ship; that it is this kind is one scholar's reading, and others saw a dove or a swallow (T11#41, B) | May to October (T11#43, #44, C) | nothing checked | no: the call is missing |
   | Scops owl | **not attested**: T11#50 says its presence then is assumed | summer nights (T11#50, C) | one hoot every 2 to 3 seconds, for up to an hour (T11#50, C); its pitch was not found | no: neither its presence nor its pitch is checked |
 
-- **So Part C waits** for a checked description of a call: its pitch, its shape and its timing, from a source that could be opened. The barn swallow comes first, since it is the best placed on Thera and is there when the world opens in late May. **If no such row is in T11's check when the lane reaches this part, Part C stops,** and the Result names what is missing for each kind. Parts 0, A and B are complete without it, and nothing in them waits for it. The integrator then decides whether the birdsong is built by a resumed session of this order or by an order of its own.
+- **So Part C is built with the barn swallow alone.** The integrator's rulings (2026-12-26), each written into its liberty:
+  1. **The months are April to August,** as in order 016 (its ruling 5). No source gives them for Greece; the birds measured were singing in late April and in June (T11-S6).
+  2. **The song is built from T11-S1 to S5:** the warble, the buzzy note, the rattle, in that order. Pitches, lengths and rates vary from song to song inside the ranges given there, so that no two songs are the same. The order of the warble's notes is invented, and the liberty says so.
+  3. **By day only,** from sunrise to sunset by the page's own hour. No source read here gives the hours, or how often a song comes. Both are choices, kept as parameters.
+  4. **Over the land, not at sea, and from no named place.** The paintings show nests on rocks (T11#38), and nothing says where on the island. Its loudness falls with distance as any other sound's does.
+  5. **Only the song.** The contact and alarm calls have no checked description and are not made.
+  6. **No recording and no table from the dataset enters the repository or the page:** it states no licence. The rows are cited, and the sound is made in code (D11).
+  7. **The review also opens T11-S1 to S6,** which one reader found and read, as order 016 asks for the falcon's rows.
+  If the song cannot be made to follow the rows, Part C stops and the Result says why. Parts 0, A and B are complete without it.
 - **The Scops owl is not built on its timing alone.** It is the one bird whose call is partly described, and the only one no source places on Thera.
 - **Both questions this part had are answered** (D73: in words, no chooser):
   - **Which layer birdsong is heard in: every layer, Found included** (D91 (3)). The kinds and months still come only from T11's checked rows; the song as made in code is a liberty.
@@ -291,7 +299,7 @@ Every figure is this Mac's. Take the baseline in the same run, before any change
 - **The surf is one rule for the whole coast.** A cliff, a beach and the sheltered bay sound the same at the same distance and wind. No source in hand says how any of them sounded.
 - **The wind follows the hour only,** as the drawn wind does. It is today's summer wind carried back (T-L10) on every day of the year.
 - **The underwater sound is upstream's,** music included (L2), until an order replaces it (D82). What replaces it, and whether the page has music, is O35.
-- **The birdsong waits for research:** T11 asked for birds' calls and found the timing of one, the Scops owl's, and no pitch for any (Part C).
+- **The birdsong is one bird's.** The swallow's song rests on living birds in Turkey and Romania and on one reader. When in the day it sang, and how often, no source read here says (Part C).
 - **The cliff form of the restored southern wall** was noted with the sound by work order 001. It is work order 023's, not this one's.
 
 ## Done when
