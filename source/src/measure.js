@@ -1,7 +1,7 @@
 // ============================================================================
 // #measure: the page takes a reading of the device it is on (work order 010; docs/measure/README.md)
 // ============================================================================
-// Opened with #measure after its address, the page says so beside the button that enters the world. After that one press
+// Opened with #measure after its address, the page says so in one line beside the button that enters the world. After that one press
 // it flies a fixed tour by itself: its nine viewpoints, then one change of layer and one play of the excavation at the
 // ninth. It ends on one still screen of plain text that a visitor can screenshot or copy. The rules are those Chad set for
 // the visitor's position (D45): only when asked for, nothing sent, nothing stored, and it says how sure it is: a run that
@@ -100,7 +100,11 @@ function meEnd(why) {
 // the largest lettering at which the whole of the last screen is in the window
 function meFit() { const el = $('ms'); let f = 19; do el.style.fontSize = --f + 'px'; while (f > 5 && (el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth)); }
 if (MS) {
-  mst = 1; $('mn').hidden = false;
+  mst = 1;
+  // the one line beside the button that enters the world (made here: the template holds only the last screen)
+  const mn = document.createElement('p'); mn.id = 'mn'; mn.style.cssText = 'padding:.6em .8em;border-left:3px solid var(--dt);background:var(--hv)';
+  mn.textContent = 'This address ends in #measure, so the page will measure itself on this device. Press “Enter 1628 BCE” once and leave it alone for about a minute and a half: it flies to its nine viewpoints by itself and ends on one screen of figures. Nothing is sent and nothing is stored.';
+  bDive.before(mn);
   // Copy: the same text, onto the clipboard; where the browser will not, the text is left selected for the visitor to copy
   $('mc').onclick = () => {
     const say = (ok) => { $('mc').textContent = ok ? 'Copied' : 'Not copied: the text is selected'; };
