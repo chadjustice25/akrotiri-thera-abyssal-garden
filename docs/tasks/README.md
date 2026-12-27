@@ -31,7 +31,7 @@ Orders 018 to 025 were written the same day in a second sitting of a few minutes
 | # | Order | Status |
 |---|---|---|
 | 030 | `030-the-peoples-data.md`: the people's data file, copied from the T4 check and later T14, written by Gemini 4 Neon and checked cell by cell by a Claude agent (D84, as 008) | draft, written 2026-12-17 from 019's Part A; not started. Before it starts the integrator writes `tools/people/check.mjs` (its rules are in the order) |
-| 029 | `029-the-eruption.md`: the eruption shown phase by phase, every phase graded (Fable 5.2, effort xhigh; D83) | draft, written 2026-12-17; not started. **Waits for research lane T13 and its check, and for 018** |
+| 029 | `029-the-eruption.md`: the eruption shown phase by phase, every phase graded (Fable 5.2, effort xhigh; D83) | draft, written 2026-12-17; not started. Read against T13's check 2026-12-26: the research is enough. **Waits for 018 and for 028's Part B** |
 | 028 | `028-the-damaged-town-and-the-island-after.md`: the damaged town and the island after the eruption (D83) | draft, written 2026-12-17 from 018's Parts B and C; not started. Read against T12's check 2026-12-26: **the island after can start in its turn; the damaged town is held until an excavators' report is read** |
 | 027 | `027-the-painted-plants.md`: the four painted plants, the first content of Imagined (Fable 5.2, effort high; D60, D79) | draft, written 2026-12-17 from 014's Part C; not started. Runs after 015 (D71) |
 | 026 | `026-the-air.md`: the air, the light and the readable night, after the sky (Fable 5.2, effort high; D76) | draft, written 2026-12-17 from 011's Part C; read against T9's check 2026-12-26 (no research lane of its own is wanted); not started. Waits for 011 |
