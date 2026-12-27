@@ -4915,5 +4915,5 @@
  },
  "page": "bee8ed86",
  "when": "2026-12-27T08:47:29.921Z",
- "note": "Written by tools/measure/states.mjs. Every device here is this Mac: a touch device is emulated in headless Chrome."
+ "note": "Written by tools/measure/states.mjs. Every device here is this Mac: a touch device is emulated in headless Chrome. These runs show what the page does; their frame rates and GPU figures are not a reading of anything. Run again on page bee8ed86 (2026-12-27, one at a time): s1, s4-touch, s5-hidden, s10 and s12. The others are of page 037e6b56 (2026-12-26, four at a time)."
 }
