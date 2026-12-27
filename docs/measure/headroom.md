@@ -12,85 +12,85 @@ For each detail level and layer: the engine's own GPU figure with the frame rate
 
 | view | figure, full size | left | cost, full size | figure, 60% | left | cost, 60% | 13.6 less the figure at 60% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 12.9 ±0.6 | 3.7 | 6.7 ±0.1 | 6.5 ±0.5 | 10.1 | 3.9 ±0.1 | 7.1 |
-| 2 | 9.3 ±0.7 | 7.4 | 5.0 ±0.4 | 5.2 ±0.3 | 11.4 | 2.9 ±0.1 | 8.4 |
-| 3 | 11.1 ±0.3 | 5.5 | 5.9 ±0.1 | 5.7 ±0.3 | 11.0 | 3.3 ±0.1 | 7.9 |
-| 4 | 8.9 ±0.2 | 7.7 | 5.0 ±0.0 | 5.3 ±0.4 | 11.4 | 2.8 ±0.1 | 8.3 |
-| 5 | 12.4 ±0.4 | 4.3 | 6.7 ±0.3 | 6.7 ±0.4 | 10.0 | 3.6 ±0.1 | 6.9 |
-| 6 | 10.5 ±0.3 | 6.2 | 6.5 ±0.4 | 5.7 ±0.1 | 11.0 | 3.2 ±0.1 | 7.9 |
-| 7 | 5.1 ±0.2 | 11.6 | 3.2 ±0.0 | 4.1 ±0.1 | 12.5 | 2.2 ±0.0 | 9.5 |
-| 8 | 4.7 ±0.1 | 12.0 | 3.0 ±0.2 | 4.1 ±0.2 | 12.6 | 2.1 ±0.0 | 9.5 |
-| 9 | 7.7 ±0.5 | 8.9 | 4.6 ±0.1 | 5.8 ±0.2 | 10.8 | 3.0 ±0.0 | 7.8 |
+| 1 | 12.9 ±0.6 | 3.7 | 7.0 ±0.1 | 6.5 ±0.5 | 10.1 | 4.0 ±0.1 | 7.1 |
+| 2 | 9.3 ±0.7 | 7.4 | 5.3 ±0.5 | 5.2 ±0.3 | 11.4 | 2.9 ±0.0 | 8.4 |
+| 3 | 11.1 ±0.3 | 5.5 | 6.2 ±0.4 | 5.7 ±0.3 | 11.0 | 3.4 ±0.1 | 7.9 |
+| 4 | 8.9 ±0.2 | 7.7 | 5.3 ±0.1 | 5.3 ±0.4 | 11.4 | 2.9 ±0.1 | 8.3 |
+| 5 | 12.4 ±0.4 | 4.3 | 6.8 ±0.3 | 6.7 ±0.4 | 10.0 | 3.7 ±0.1 | 6.9 |
+| 6 | 10.5 ±0.3 | 6.2 | 6.5 ±0.7 | 5.7 ±0.1 | 11.0 | 3.2 ±0.1 | 7.9 |
+| 7 | 5.1 ±0.2 | 11.6 | 3.4 ±0.3 | 4.1 ±0.1 | 12.5 | 2.3 ±0.0 | 9.5 |
+| 8 | 4.7 ±0.1 | 12.0 | 3.1 ±0.1 | 4.1 ±0.2 | 12.6 | 2.2 ±0.0 | 9.5 |
+| 9 | 7.7 ±0.5 | 8.9 | 4.7 ±0.2 | 5.8 ±0.2 | 10.8 | 3.1 ±0.1 | 7.8 |
 
 **High, Found**
 
 | view | figure, full size | left | cost, full size | figure, 60% | left | cost, 60% | 13.6 less the figure at 60% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 12.0 ±0.9 | 4.7 | 7.1 ±0.4 | 6.6 ±0.2 | 10.1 | 3.7 ±0.1 | 7.0 |
-| 2 | 8.4 ±0.7 | 8.3 | 5.1 ±0.3 | 4.4 ±0.3 | 12.3 | 2.5 ±0.1 | 9.2 |
-| 3 | 10.4 ±0.4 | 6.2 | 6.8 ±0.3 | 5.2 ±0.2 | 11.4 | 3.0 ±0.1 | 8.4 |
-| 4 | 7.8 ±0.1 | 8.9 | 6.1 ±0.5 | 4.4 ±0.2 | 12.3 | 2.5 ±0.1 | 9.2 |
-| 5 | 11.6 ±0.1 | 5.1 | 7.4 ±0.5 | 6.1 ±0.3 | 10.6 | 3.3 ±0.0 | 7.5 |
-| 6 | 9.5 ±0.2 | 7.2 | 6.5 ±0.3 | 5.0 ±0.1 | 11.7 | 2.9 ±0.1 | 8.6 |
-| 7 | 5.1 ±0.2 | 11.6 | 3.2 ±0.1 | 3.7 ±0.0 | 13.0 | 2.0 ±0.0 | 9.9 |
-| 8 | 5.0 ±0.3 | 11.7 | 2.9 ±0.1 | 3.6 ±0.1 | 13.1 | 1.9 ±0.1 | 10.0 |
-| 9 | 9.9 ±0.4 | 6.7 | 5.3 ±0.4 | 5.4 ±0.2 | 11.2 | 3.1 ±0.1 | 8.2 |
+| 1 | 12.0 ±0.9 | 4.7 | 7.4 ±0.3 | 6.6 ±0.2 | 10.1 | 3.8 ±0.1 | 7.0 |
+| 2 | 8.4 ±0.7 | 8.3 | 5.2 ±0.2 | 4.4 ±0.3 | 12.3 | 2.6 ±0.0 | 9.2 |
+| 3 | 10.4 ±0.4 | 6.2 | 6.9 ±0.5 | 5.2 ±0.2 | 11.4 | 3.0 ±0.1 | 8.4 |
+| 4 | 7.8 ±0.1 | 8.9 | 5.8 ±0.6 | 4.4 ±0.2 | 12.3 | 2.6 ±0.1 | 9.2 |
+| 5 | 11.6 ±0.1 | 5.1 | 7.6 ±1.3 | 6.1 ±0.3 | 10.6 | 3.3 ±0.1 | 7.5 |
+| 6 | 9.5 ±0.2 | 7.2 | 6.2 ±0.4 | 5.0 ±0.1 | 11.7 | 3.0 ±0.0 | 8.6 |
+| 7 | 5.1 ±0.2 | 11.6 | 3.4 ±0.2 | 3.7 ±0.0 | 13.0 | 2.0 ±0.0 | 9.9 |
+| 8 | 5.0 ±0.3 | 11.7 | 3.1 ±0.2 | 3.6 ±0.1 | 13.1 | 2.0 ±0.0 | 10.0 |
+| 9 | 9.9 ±0.4 | 6.7 | 5.3 ±0.3 | 5.4 ±0.2 | 11.2 | 3.2 ±0.1 | 8.2 |
 
 **Medium, Inferred**
 
 | view | figure, full size | left | cost, full size | figure, 60% | left | cost, 60% | 13.6 less the figure at 60% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 10.9 ±1.5 | 5.8 | 6.4 ±1.5 | 7.3 ±0.4 | 9.4 | 3.9 ±4.9 | 6.3 |
-| 2 | 9.2 ±2.4 | 7.5 | 4.7 ±3.0 | 5.5 ±0.3 | 11.2 | 3.2 ±0.3 | 8.1 |
-| 3 | 11.3 ±2.3 | 5.3 | 5.7 ±0.7 | 5.9 ±0.6 | 10.8 | 3.2 ±0.9 | 7.7 |
-| 4 | 9.3 ±0.6 | 7.4 | 4.9 ±1.2 | 5.5 ±0.6 | 11.1 | 3.0 ±0.9 | 8.1 |
-| 5 | 10.8 ±0.8 | 5.8 | 6.5 ±3.5 | 6.7 ±0.4 | 10.0 | 3.7 ±0.2 | 6.9 |
-| 6 | 10.0 ±0.7 | 6.6 | 6.2 ±4.5 | 6.0 ±0.3 | 10.7 | 3.2 ±0.1 | 7.6 |
-| 7 | 5.5 ±0.4 | 11.1 | 3.3 ±4.7 | 4.1 ±0.6 | 12.5 | 2.2 ±0.0 | 9.5 |
-| 8 | 5.3 ±0.3 | 11.4 | 3.1 ±0.3 | 4.2 ±4.4 | 12.5 | 2.2 ±0.1 | 9.4 |
-| 9 | 8.6 ±0.3 | 8.0 | 4.6 ±3.8 | 5.7 ±0.1 | 11.0 | 3.0 ±0.1 | 7.9 |
+| 1 | 10.9 ±1.5 | 5.8 | 6.6 ±1.6 | 7.3 ±0.4 | 9.4 | 4.8 ±3.9 | 6.3 |
+| 2 | 9.2 ±2.4 | 7.5 | 5.1 ±6.1 | 5.5 ±0.3 | 11.2 | 4.2 ±1.0 | 8.1 |
+| 3 | 11.3 ±2.3 | 5.3 | 5.9 ±0.3 | 5.9 ±0.6 | 10.8 | 3.5 ±1.4 | 7.7 |
+| 4 | 9.3 ±0.6 | 7.4 | 5.2 ±3.0 | 5.5 ±0.6 | 11.1 | 3.1 ±1.2 | 8.1 |
+| 5 | 10.8 ±0.8 | 5.8 | 6.8 ±2.1 | 6.7 ±0.4 | 10.0 | 3.9 ±0.9 | 6.9 |
+| 6 | 10.0 ±0.7 | 6.6 | 6.2 ±3.9 | 6.0 ±0.3 | 10.7 | 3.3 ±0.1 | 7.6 |
+| 7 | 5.5 ±0.4 | 11.1 | 3.8 ±4.4 | 4.1 ±0.6 | 12.5 | 2.3 ±0.1 | 9.5 |
+| 8 | 5.3 ±0.3 | 11.4 | 3.2 ±1.6 | 4.2 ±4.4 | 12.5 | 2.3 ±0.0 | 9.4 |
+| 9 | 8.6 ±0.3 | 8.0 | 4.8 ±2.9 | 5.7 ±0.1 | 11.0 | 3.1 ±0.1 | 7.9 |
 
 **Medium, Found**
 
 | view | figure, full size | left | cost, full size | figure, 60% | left | cost, 60% | 13.6 less the figure at 60% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 11.0 ±2.2 | 5.6 | 6.7 ±0.1 | 6.4 ±0.3 | 10.3 | 3.9 ±0.9 | 7.2 |
-| 2 | 8.4 ±2.3 | 8.3 | 4.8 ±4.2 | 4.5 ±0.3 | 12.2 | 2.6 ±1.0 | 9.1 |
-| 3 | 10.5 ±2.1 | 6.2 | 6.2 ±3.5 | 5.0 ±0.4 | 11.6 | 3.0 ±1.0 | 8.6 |
-| 4 | 8.5 ±0.5 | 8.2 | 5.0 ±3.7 | 4.6 ±0.3 | 12.1 | 2.6 ±1.8 | 9.0 |
-| 5 | 11.4 ±2.3 | 5.2 | 6.9 ±4.4 | 6.1 ±2.4 | 10.6 | 3.5 ±0.1 | 7.5 |
-| 6 | 8.8 ±1.2 | 7.9 | 6.1 ±2.7 | 5.3 ±2.3 | 11.3 | 3.0 ±0.2 | 8.3 |
-| 7 | 5.7 ±1.1 | 10.9 | 3.4 ±0.6 | 3.6 ±3.2 | 13.0 | 2.0 ±0.1 | 10.0 |
-| 8 | 4.9 ±0.6 | 11.8 | 3.0 ±0.7 | 3.5 ±1.2 | 13.2 | 2.0 ±1.3 | 10.1 |
-| 9 | 10.7 ±1.2 | 6.0 | 4.9 ±0.8 | 5.6 ±2.3 | 11.1 | 3.1 ±0.9 | 8.0 |
+| 1 | 11.0 ±2.2 | 5.6 | 7.9 ±1.1 | 6.4 ±0.3 | 10.3 | 5.4 ±2.5 | 7.2 |
+| 2 | 8.4 ±2.3 | 8.3 | 4.8 ±4.0 | 4.5 ±0.3 | 12.2 | 2.9 ±1.5 | 9.1 |
+| 3 | 10.5 ±2.1 | 6.2 | 6.7 ±3.0 | 5.0 ±0.4 | 11.6 | 3.0 ±1.4 | 8.6 |
+| 4 | 8.5 ±0.5 | 8.2 | 5.1 ±3.8 | 4.6 ±0.3 | 12.1 | 2.7 ±2.1 | 9.0 |
+| 5 | 11.4 ±2.3 | 5.2 | 7.2 ±4.2 | 6.1 ±2.4 | 10.6 | 3.5 ±0.1 | 7.5 |
+| 6 | 8.8 ±1.2 | 7.9 | 6.2 ±3.1 | 5.3 ±2.3 | 11.3 | 3.0 ±0.2 | 8.3 |
+| 7 | 5.7 ±1.1 | 10.9 | 3.5 ±2.5 | 3.6 ±3.2 | 13.0 | 2.1 ±0.1 | 10.0 |
+| 8 | 4.9 ±0.6 | 11.8 | 3.1 ±1.8 | 3.5 ±1.2 | 13.2 | 2.0 ±1.6 | 10.1 |
+| 9 | 10.7 ±1.2 | 6.0 | 5.3 ±1.3 | 5.6 ±2.3 | 11.1 | 3.1 ±1.0 | 8.0 |
 
 **Low, Inferred**
 
 | view | figure, full size | left | cost, full size | figure, 60% | left | cost, 60% | 13.6 less the figure at 60% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 5.5 ±0.3 | 11.2 | 2.9 ±0.0 | 3.4 ±0.1 | 13.3 | 1.9 ±0.1 | 10.2 |
-| 2 | 5.1 ±0.1 | 11.5 | 2.7 ±0.0 | 3.3 ±0.0 | 13.3 | 1.8 ±0.1 | 10.3 |
-| 3 | 6.7 ±0.1 | 10.0 | 3.5 ±0.2 | 3.4 ±0.1 | 13.2 | 2.0 ±0.0 | 10.2 |
-| 4 | 4.7 ±0.0 | 11.9 | 2.6 ±0.1 | 3.2 ±0.4 | 13.5 | 1.7 ±0.1 | 10.4 |
-| 5 | 5.1 ±0.1 | 11.6 | 3.0 ±0.1 | 3.2 ±0.1 | 13.5 | 1.8 ±0.0 | 10.4 |
-| 6 | 5.4 ±0.2 | 11.2 | 3.0 ±0.1 | 3.2 ±0.1 | 13.4 | 1.8 ±0.1 | 10.4 |
-| 7 | 3.8 ±0.1 | 12.9 | 2.1 ±0.1 | 2.5 ±0.0 | 14.2 | 1.4 ±0.1 | 11.1 |
-| 8 | 3.2 ±0.1 | 13.5 | 1.9 ±0.0 | 2.5 ±0.0 | 14.1 | 1.4 ±0.0 | 11.1 |
+| 1 | 5.5 ±0.3 | 11.2 | 3.0 ±0.1 | 3.4 ±0.1 | 13.3 | 1.9 ±0.0 | 10.2 |
+| 2 | 5.1 ±0.1 | 11.5 | 2.8 ±0.2 | 3.3 ±0.0 | 13.3 | 1.8 ±0.1 | 10.3 |
+| 3 | 6.7 ±0.1 | 10.0 | 3.7 ±0.2 | 3.4 ±0.1 | 13.2 | 2.0 ±0.0 | 10.2 |
+| 4 | 4.7 ±0.0 | 11.9 | 2.7 ±0.1 | 3.2 ±0.4 | 13.5 | 1.7 ±0.1 | 10.4 |
+| 5 | 5.1 ±0.1 | 11.6 | 3.0 ±0.1 | 3.2 ±0.1 | 13.5 | 1.8 ±0.1 | 10.4 |
+| 6 | 5.4 ±0.2 | 11.2 | 3.1 ±0.0 | 3.2 ±0.1 | 13.4 | 1.8 ±0.0 | 10.4 |
+| 7 | 3.8 ±0.1 | 12.9 | 2.2 ±0.1 | 2.5 ±0.0 | 14.2 | 1.4 ±0.1 | 11.1 |
+| 8 | 3.2 ±0.1 | 13.5 | 1.9 ±0.1 | 2.5 ±0.0 | 14.1 | 1.5 ±0.1 | 11.1 |
 | 9 | 4.5 ±0.2 | 12.2 | 2.5 ±0.1 | 3.2 ±0.1 | 13.5 | 1.7 ±0.1 | 10.4 |
 
 **Low, Found**
 
 | view | figure, full size | left | cost, full size | figure, 60% | left | cost, 60% | 13.6 less the figure at 60% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 4.9 ±0.1 | 11.7 | 2.6 ±0.1 | 2.7 ±0.4 | 13.9 | 1.5 ±0.1 | 10.9 |
-| 2 | 3.8 ±0.1 | 12.9 | 2.1 ±0.1 | 2.2 ±0.0 | 14.4 | 1.2 ±0.1 | 11.4 |
-| 3 | 5.9 ±0.3 | 10.7 | 3.4 ±0.1 | 3.0 ±0.1 | 13.7 | 1.7 ±0.0 | 10.6 |
-| 4 | 3.4 ±0.1 | 13.2 | 2.1 ±0.1 | 2.2 ±0.4 | 14.5 | 1.2 ±0.0 | 11.4 |
-| 5 | 4.6 ±0.0 | 12.1 | 2.8 ±0.1 | 2.6 ±0.1 | 14.0 | 1.5 ±0.0 | 10.9 |
-| 6 | 4.8 ±0.1 | 11.9 | 2.7 ±0.1 | 2.6 ±0.0 | 14.1 | 1.4 ±0.1 | 11.0 |
-| 7 | 3.0 ±0.0 | 13.6 | 1.9 ±0.1 | 2.0 ±0.0 | 14.7 | 1.1 ±0.0 | 11.6 |
-| 8 | 2.7 ±0.1 | 13.9 | 1.6 ±0.0 | 1.8 ±0.1 | 14.9 | 1.0 ±0.1 | 11.8 |
-| 9 | 4.4 ±0.1 | 12.3 | 2.6 ±0.1 | 2.5 ±0.1 | 14.2 | 1.4 ±0.0 | 11.1 |
+| 1 | 4.9 ±0.1 | 11.7 | 2.7 ±0.2 | 2.7 ±0.4 | 13.9 | 1.6 ±0.0 | 10.9 |
+| 2 | 3.8 ±0.1 | 12.9 | 2.2 ±0.2 | 2.2 ±0.0 | 14.4 | 1.3 ±0.0 | 11.4 |
+| 3 | 5.9 ±0.3 | 10.7 | 3.5 ±0.2 | 3.0 ±0.1 | 13.7 | 1.8 ±0.0 | 10.6 |
+| 4 | 3.4 ±0.1 | 13.2 | 2.2 ±0.1 | 2.2 ±0.4 | 14.5 | 1.3 ±0.1 | 11.4 |
+| 5 | 4.6 ±0.0 | 12.1 | 2.7 ±0.0 | 2.6 ±0.1 | 14.0 | 1.6 ±0.0 | 10.9 |
+| 6 | 4.8 ±0.1 | 11.9 | 2.8 ±0.0 | 2.6 ±0.0 | 14.1 | 1.5 ±0.1 | 11.0 |
+| 7 | 3.0 ±0.0 | 13.6 | 1.9 ±0.1 | 2.0 ±0.0 | 14.7 | 1.2 ±0.0 | 11.6 |
+| 8 | 2.7 ±0.1 | 13.9 | 1.7 ±0.0 | 1.8 ±0.1 | 14.9 | 1.2 ±0.0 | 11.8 |
+| 9 | 4.4 ±0.1 | 12.3 | 2.7 ±0.0 | 2.5 ±0.1 | 14.2 | 1.5 ±0.0 | 11.1 |
 
 ## High detail
 
@@ -112,23 +112,23 @@ What the stats line shows as "GPU", measured with the frame rate at the display'
 
 ### High: what a frame costs, the frame rate uncapped
 
-The length of a frame when the browser draws as fast as it can (the median frame of each run). "left" is 16.7 ms less it.
+The length of a frame when the browser draws as fast as it can (the mean frame of each run). "left" is 16.7 ms less it.
 
 | view | Inferred, full size | left | Inferred, 60% | left | Found, full size | left | Found, 60% | left |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 6.7 ±0.1 | 10.0 | 3.9 ±0.1 | 12.8 | 7.1 ±0.4 | 9.6 | 3.7 ±0.1 | 13.0 |
-| 2 | 5.0 ±0.4 | 11.7 | 2.9 ±0.1 | 13.8 | 5.1 ±0.3 | 11.6 | 2.5 ±0.1 | 14.2 |
-| 3 | 5.9 ±0.1 | 10.8 | 3.3 ±0.1 | 13.4 | 6.8 ±0.3 | 9.9 | 3.0 ±0.1 | 13.7 |
-| 4 | 5.0 ±0.0 | 11.7 | 2.8 ±0.1 | 13.9 | 6.1 ±0.5 | 10.6 | 2.5 ±0.1 | 14.2 |
-| 5 | 6.7 ±0.3 | 10.0 | 3.6 ±0.1 | 13.1 | 7.4 ±0.5 | 9.3 | 3.3 ±0.0 | 13.4 |
-| 6 | 6.5 ±0.4 | 10.2 | 3.2 ±0.1 | 13.5 | 6.5 ±0.3 | 10.2 | 2.9 ±0.1 | 13.8 |
-| 7 | 3.2 ±0.0 | 13.5 | 2.2 ±0.0 | 14.5 | 3.2 ±0.1 | 13.5 | 2.0 ±0.0 | 14.7 |
-| 8 | 3.0 ±0.2 | 13.7 | 2.1 ±0.0 | 14.6 | 2.9 ±0.1 | 13.8 | 1.9 ±0.1 | 14.8 |
-| 9 | 4.6 ±0.1 | 12.1 | 3.0 ±0.0 | 13.7 | 5.3 ±0.4 | 11.4 | 3.1 ±0.1 | 13.6 |
+| 1 | 7.0 ±0.1 | 9.7 | 4.0 ±0.1 | 12.7 | 7.4 ±0.3 | 9.3 | 3.8 ±0.1 | 12.9 |
+| 2 | 5.3 ±0.5 | 11.4 | 2.9 ±0.0 | 13.8 | 5.2 ±0.2 | 11.5 | 2.6 ±0.0 | 14.1 |
+| 3 | 6.2 ±0.4 | 10.5 | 3.4 ±0.1 | 13.3 | 6.9 ±0.5 | 9.8 | 3.0 ±0.1 | 13.7 |
+| 4 | 5.3 ±0.1 | 11.4 | 2.9 ±0.1 | 13.8 | 5.8 ±0.6 | 10.9 | 2.6 ±0.1 | 14.1 |
+| 5 | 6.8 ±0.3 | 9.8 | 3.7 ±0.1 | 13.0 | 7.6 ±1.3 | 9.1 | 3.3 ±0.1 | 13.4 |
+| 6 | 6.5 ±0.7 | 10.1 | 3.2 ±0.1 | 13.5 | 6.2 ±0.4 | 10.5 | 3.0 ±0.0 | 13.7 |
+| 7 | 3.4 ±0.3 | 13.3 | 2.3 ±0.0 | 14.4 | 3.4 ±0.2 | 13.2 | 2.0 ±0.0 | 14.6 |
+| 8 | 3.1 ±0.1 | 13.6 | 2.2 ±0.0 | 14.5 | 3.1 ±0.2 | 13.6 | 2.0 ±0.0 | 14.7 |
+| 9 | 4.7 ±0.2 | 12.0 | 3.1 ±0.1 | 13.6 | 5.3 ±0.3 | 11.3 | 3.2 ±0.1 | 13.5 |
 
 ### High: pass by pass at the display's pace, Inferred, full size
 
-Each column is what the group adds to the frame: its finish less the finish of the group before it, counted from the frame's beginning. "before the scene" is the water texture, the sky table and the placing of the plants together. "whole" is the frame from its first timestamp to its last; "less the engine's" is that whole less the engine's own figure for the same cell, measured just before it with the engine's two timestamps: the columns before it add up to the whole by construction, so this is the check that the wider timestamps measure the same frame. "own times added" is the sum of every group's own time from its beginning to its end, which is not the whole (see the record). A share at or under 0.10 ms is at or under the step Chrome rounds a timestamp to, and is marked "≤ step".
+Each column is what the group adds to the frame: its finish less the finish of the group before it, counted from the frame's beginning. "before the scene" is the water texture, the sky table and the placing of the plants together. "whole" is the frame from its first timestamp to its last; "less the engine's" is that whole less the engine's own figure for the same cell, measured just before it with the engine's two timestamps: in each run the columns before it add up to the whole by construction (their medians over the runs, shown here, need not quite), so this is the check that the wider timestamps measure the same frame. "own times added" is the sum of every group's own time from its beginning to its end, which is not the whole (see the record). A share at or under 0.10 ms is at or under the step Chrome rounds a timestamp to, and is marked "≤ step".
 
 | view | before the scene | scene | light shafts | bloom | composite | whole | less the engine's | own times added |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -144,13 +144,13 @@ Each column is what the group adds to the frame: its finish less the finish of t
 
 ### High: pass by pass at the display's pace, Inferred, 60%
 
-Each column is what the group adds to the frame: its finish less the finish of the group before it, counted from the frame's beginning. "before the scene" is the water texture, the sky table and the placing of the plants together. "whole" is the frame from its first timestamp to its last; "less the engine's" is that whole less the engine's own figure for the same cell, measured just before it with the engine's two timestamps: the columns before it add up to the whole by construction, so this is the check that the wider timestamps measure the same frame. "own times added" is the sum of every group's own time from its beginning to its end, which is not the whole (see the record). A share at or under 0.10 ms is at or under the step Chrome rounds a timestamp to, and is marked "≤ step".
+Each column is what the group adds to the frame: its finish less the finish of the group before it, counted from the frame's beginning. "before the scene" is the water texture, the sky table and the placing of the plants together. "whole" is the frame from its first timestamp to its last; "less the engine's" is that whole less the engine's own figure for the same cell, measured just before it with the engine's two timestamps: in each run the columns before it add up to the whole by construction (their medians over the runs, shown here, need not quite), so this is the check that the wider timestamps measure the same frame. "own times added" is the sum of every group's own time from its beginning to its end, which is not the whole (see the record). A share at or under 0.10 ms is at or under the step Chrome rounds a timestamp to, and is marked "≤ step".
 
 | view | before the scene | scene | light shafts | bloom | composite | whole | less the engine's | own times added |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 0.50 | 6.15 | ≤ step | 0.13 | 0.10 | 6.94 ±0.4 | +0.41 | 21.79 |
+| 1 | 0.50 | 6.15 | ≤ step | 0.13 | ≤ step | 6.94 ±0.4 | +0.41 | 21.79 |
 | 2 | 0.52 | 4.44 | ≤ step | 0.13 | 0.12 | 5.26 ±0.2 | +0.03 | 14.07 |
-| 3 | 0.50 | 4.85 | ≤ step | 0.12 | 0.10 | 5.64 ±0.3 | -0.02 | 17.86 |
+| 3 | 0.50 | 4.85 | ≤ step | 0.12 | ≤ step | 5.64 ±0.3 | -0.02 | 17.86 |
 | 4 | 0.53 | 4.44 | ≤ step | 0.13 | ≤ step | 5.26 ±0.3 | 0.00 | 14.12 |
 | 5 | 0.53 | 5.90 | 0.11 | 0.17 | 0.17 | 6.68 ±0.2 | -0.02 | 19.75 |
 | 6 | 0.52 | 4.20 | 0.75 | 0.15 | 0.14 | 5.76 ±0.1 | +0.06 | 15.07 |
@@ -164,15 +164,15 @@ Each column is what the group adds to the frame: its finish less the finish of t
 
 | view | frame | town | plants | sea | land | sky | twice | shadow maps |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 6.55 | inside the noise | inside the noise | inside the noise | +1.80 | +3.45 | -0.30 | inside the noise |
-| 2 | 5.05 | inside the noise | inside the noise | inside the noise | +1.25 | +0.95 | -0.90 | inside the noise |
-| 3 | 6.10 | inside the noise | inside the noise | inside the noise | +2.20 | +2.45 | +0.40 | inside the noise |
-| 4 | 5.10 | inside the noise | inside the noise | -0.25 | +0.45 | +0.85 | +0.20 | inside the noise |
-| 5 | 6.70 | inside the noise | inside the noise | inside the noise | +1.90 | +3.30 | +0.10 | inside the noise |
-| 6 | 6.15 | inside the noise | inside the noise | inside the noise | +1.45 | +1.35 | -0.70 | inside the noise |
-| 7 | 3.20 | -0.25 | -1.80 | +0.20 | +0.70 | +0.10 | -0.10 | +0.40 |
-| 8 | 2.95 | -0.40 | -1.65 | inside the noise | +0.55 | inside the noise | +0.20 | +0.55 |
-| 9 | 4.60 | inside the noise | -1.90 | inside the noise | +0.95 | +0.85 | -0.30 | inside the noise |
+| 1 | 6.76 | inside the noise | inside the noise | inside the noise | +2.28 | +2.15 | -0.56 | inside the noise |
+| 2 | 5.08 | inside the noise | inside the noise | inside the noise | +1.55 | inside the noise | -1.40 | inside the noise |
+| 3 | 6.26 | inside the noise | -0.74 | -1.16 | +2.26 | +1.57 | +0.67 | inside the noise |
+| 4 | 5.34 | inside the noise | inside the noise | inside the noise | +0.57 | +1.01 | -0.76 | inside the noise |
+| 5 | 6.88 | -0.17 | inside the noise | inside the noise | +2.02 | +2.27 | +0.15 | inside the noise |
+| 6 | 6.24 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | -1.19 | inside the noise |
+| 7 | 3.28 | -0.53 | -1.35 | inside the noise | +0.73 | +0.33 | -0.21 | inside the noise |
+| 8 | 3.04 | -0.98 | -1.39 | +0.25 | +0.60 | inside the noise | +0.19 | +0.46 |
+| 9 | 4.51 | -0.47 | -2.07 | inside the noise | +0.71 | +0.51 | -0.41 | inside the noise |
 
 ### High: inside the scene pass by difference, Inferred, 60%, uncapped
 
@@ -180,26 +180,26 @@ Each column is what the group adds to the frame: its finish less the finish of t
 
 | view | frame | town | plants | sea | land | sky | twice |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 3.90 | inside the noise | +0.15 | +0.50 | +1.95 | inside the noise | +0.20 |
-| 2 | 2.90 | +0.20 | +0.20 | +0.30 | +0.80 | inside the noise | -0.10 |
-| 3 | 3.20 | inside the noise | inside the noise | +0.90 | +1.25 | inside the noise | -0.20 |
-| 4 | 2.85 | +0.15 | inside the noise | +0.30 | +0.90 | inside the noise | +0.10 |
-| 5 | 3.55 | inside the noise | inside the noise | +0.95 | +1.75 | inside the noise | -0.20 |
-| 6 | 3.20 | +0.20 | inside the noise | +0.60 | +0.50 | inside the noise | +0.10 |
-| 7 | 2.20 | -0.40 | inside the noise | +0.30 | +0.70 | inside the noise | 0.00 |
-| 8 | 2.10 | -0.50 | -0.10 | +0.20 | +0.70 | inside the noise | 0.00 |
-| 9 | 3.05 | -0.35 | -0.20 | +0.35 | +0.95 | inside the noise | +0.10 |
+| 1 | 3.97 | inside the noise | +0.12 | +0.57 | +1.79 | +0.29 | +0.16 |
+| 2 | 2.92 | inside the noise | inside the noise | +0.25 | +0.67 | inside the noise | -0.16 |
+| 3 | 3.21 | inside the noise | inside the noise | +0.69 | +1.22 | inside the noise | -0.34 |
+| 4 | 2.94 | inside the noise | inside the noise | +0.24 | +0.81 | inside the noise | +0.11 |
+| 5 | 3.64 | inside the noise | inside the noise | +0.68 | +1.67 | inside the noise | -0.34 |
+| 6 | 3.22 | inside the noise | inside the noise | +0.36 | +0.48 | +0.15 | +0.17 |
+| 7 | 2.32 | -0.37 | inside the noise | +0.31 | +0.79 | inside the noise | -0.07 |
+| 8 | 2.18 | -0.45 | -0.16 | +0.23 | +0.71 | inside the noise | +0.06 |
+| 9 | 3.09 | inside the noise | -0.18 | inside the noise | +0.84 | inside the noise | +0.28 |
 
 ### High: the cost against the pixel count, views 1 and 9, Inferred
 
-The render scale held at 40%, 60%, 80% and 100% of the canvas's width: 207,360, 468,480, 831,350 and 1,299,200 pixels.
+The render scale held at 40%, 60%, 80% and 100% of the canvas's width: 207,360, 468,480, 832,000 and 1,299,200 pixels.
 
 | view | reading | 40% | 60% | 80% | 100% |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1 | the engine's whole frame, paced | 4.91 ±0.1 | 6.88 ±0.2 | 9.41 ±0.2 | 10.65 ±0.8 |
-| 1 | a frame, uncapped | 2.80 ±0.1 | 3.80 ±0.0 | 4.90 ±0.1 | 5.10 ±0.3 |
+| 1 | a frame, uncapped | 2.97 ±0.1 | 3.84 ±0.0 | 4.75 ±0.1 | 5.64 ±0.1 |
 | 9 | the engine's whole frame, paced | 5.11 ±0.1 | 5.80 ±0.1 | 7.05 ±0.2 | 8.33 ±0.1 |
-| 9 | a frame, uncapped | 4.30 ±0.1 | 3.00 ±0.0 | 3.60 ±0.1 | 4.30 ±0.1 |
+| 9 | a frame, uncapped | 4.17 ±0.2 | 3.06 ±0.1 | 3.67 ±0.1 | 4.25 ±0.1 |
 
 ### High: the JavaScript's own time for a frame
 
@@ -230,23 +230,23 @@ What the stats line shows as "GPU", measured with the frame rate at the display'
 
 ### Medium: what a frame costs, the frame rate uncapped
 
-The length of a frame when the browser draws as fast as it can (the median frame of each run). "left" is 16.7 ms less it.
+The length of a frame when the browser draws as fast as it can (the mean frame of each run). "left" is 16.7 ms less it.
 
 | view | Inferred, full size | left | Inferred, 60% | left | Found, full size | left | Found, 60% | left |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 6.4 ±1.5 | 10.3 | 3.9 ±4.9 | 12.8 | 6.7 ±0.1 | 10.0 | 3.9 ±0.9 | 12.8 |
-| 2 | 4.7 ±3.0 | 12.0 | 3.2 ±0.3 | 13.5 | 4.8 ±4.2 | 11.9 | 2.6 ±1.0 | 14.1 |
-| 3 | 5.7 ±0.7 | 11.0 | 3.2 ±0.9 | 13.5 | 6.2 ±3.5 | 10.5 | 3.0 ±1.0 | 13.7 |
-| 4 | 4.9 ±1.2 | 11.8 | 3.0 ±0.9 | 13.7 | 5.0 ±3.7 | 11.7 | 2.6 ±1.8 | 14.1 |
-| 5 | 6.5 ±3.5 | 10.2 | 3.7 ±0.2 | 13.0 | 6.9 ±4.4 | 9.8 | 3.5 ±0.1 | 13.2 |
-| 6 | 6.2 ±4.5 | 10.5 | 3.2 ±0.1 | 13.5 | 6.1 ±2.7 | 10.6 | 3.0 ±0.2 | 13.7 |
-| 7 | 3.3 ±4.7 | 13.4 | 2.2 ±0.0 | 14.5 | 3.4 ±0.6 | 13.3 | 2.0 ±0.1 | 14.7 |
-| 8 | 3.1 ±0.3 | 13.6 | 2.2 ±0.1 | 14.5 | 3.0 ±0.7 | 13.7 | 2.0 ±1.3 | 14.7 |
-| 9 | 4.6 ±3.8 | 12.1 | 3.0 ±0.1 | 13.7 | 4.9 ±0.8 | 11.8 | 3.1 ±0.9 | 13.6 |
+| 1 | 6.6 ±1.6 | 10.1 | 4.8 ±3.9 | 11.8 | 7.9 ±1.1 | 8.8 | 5.4 ±2.5 | 11.3 |
+| 2 | 5.1 ±6.1 | 11.6 | 4.2 ±1.0 | 12.5 | 4.8 ±4.0 | 11.9 | 2.9 ±1.5 | 13.7 |
+| 3 | 5.9 ±0.3 | 10.8 | 3.5 ±1.4 | 13.2 | 6.7 ±3.0 | 10.0 | 3.0 ±1.4 | 13.6 |
+| 4 | 5.2 ±3.0 | 11.5 | 3.1 ±1.2 | 13.6 | 5.1 ±3.8 | 11.6 | 2.7 ±2.1 | 14.0 |
+| 5 | 6.8 ±2.1 | 9.9 | 3.9 ±0.9 | 12.8 | 7.2 ±4.2 | 9.5 | 3.5 ±0.1 | 13.2 |
+| 6 | 6.2 ±3.9 | 10.4 | 3.3 ±0.1 | 13.4 | 6.2 ±3.1 | 10.5 | 3.0 ±0.2 | 13.6 |
+| 7 | 3.8 ±4.4 | 12.9 | 2.3 ±0.1 | 14.4 | 3.5 ±2.5 | 13.1 | 2.1 ±0.1 | 14.6 |
+| 8 | 3.2 ±1.6 | 13.5 | 2.3 ±0.0 | 14.4 | 3.1 ±1.8 | 13.5 | 2.0 ±1.6 | 14.6 |
+| 9 | 4.8 ±2.9 | 11.9 | 3.1 ±0.1 | 13.5 | 5.3 ±1.3 | 11.4 | 3.1 ±1.0 | 13.5 |
 
 ### Medium: pass by pass at the display's pace, Inferred, full size
 
-Each column is what the group adds to the frame: its finish less the finish of the group before it, counted from the frame's beginning. "before the scene" is the water texture, the sky table and the placing of the plants together. "whole" is the frame from its first timestamp to its last; "less the engine's" is that whole less the engine's own figure for the same cell, measured just before it with the engine's two timestamps: the columns before it add up to the whole by construction, so this is the check that the wider timestamps measure the same frame. "own times added" is the sum of every group's own time from its beginning to its end, which is not the whole (see the record). A share at or under 0.10 ms is at or under the step Chrome rounds a timestamp to, and is marked "≤ step".
+Each column is what the group adds to the frame: its finish less the finish of the group before it, counted from the frame's beginning. "before the scene" is the water texture, the sky table and the placing of the plants together. "whole" is the frame from its first timestamp to its last; "less the engine's" is that whole less the engine's own figure for the same cell, measured just before it with the engine's two timestamps: in each run the columns before it add up to the whole by construction (their medians over the runs, shown here, need not quite), so this is the check that the wider timestamps measure the same frame. "own times added" is the sum of every group's own time from its beginning to its end, which is not the whole (see the record). A share at or under 0.10 ms is at or under the step Chrome rounds a timestamp to, and is marked "≤ step".
 
 | view | before the scene | scene | light shafts | bloom | composite | whole | less the engine's | own times added |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -262,14 +262,14 @@ Each column is what the group adds to the frame: its finish less the finish of t
 
 ### Medium: pass by pass at the display's pace, Inferred, 60%
 
-Each column is what the group adds to the frame: its finish less the finish of the group before it, counted from the frame's beginning. "before the scene" is the water texture, the sky table and the placing of the plants together. "whole" is the frame from its first timestamp to its last; "less the engine's" is that whole less the engine's own figure for the same cell, measured just before it with the engine's two timestamps: the columns before it add up to the whole by construction, so this is the check that the wider timestamps measure the same frame. "own times added" is the sum of every group's own time from its beginning to its end, which is not the whole (see the record). A share at or under 0.10 ms is at or under the step Chrome rounds a timestamp to, and is marked "≤ step".
+Each column is what the group adds to the frame: its finish less the finish of the group before it, counted from the frame's beginning. "before the scene" is the water texture, the sky table and the placing of the plants together. "whole" is the frame from its first timestamp to its last; "less the engine's" is that whole less the engine's own figure for the same cell, measured just before it with the engine's two timestamps: in each run the columns before it add up to the whole by construction (their medians over the runs, shown here, need not quite), so this is the check that the wider timestamps measure the same frame. "own times added" is the sum of every group's own time from its beginning to its end, which is not the whole (see the record). A share at or under 0.10 ms is at or under the step Chrome rounds a timestamp to, and is marked "≤ step".
 
 | view | before the scene | scene | light shafts | bloom | composite | whole | less the engine's | own times added |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | 0.54 | 6.29 | 0.11 | 0.16 | 0.16 | 7.41 ±0.3 | +0.12 | 22.07 |
 | 2 | 0.54 | 4.55 | 0.12 | 0.17 | 0.16 | 5.53 ±0.6 | +0.03 | 13.97 |
 | 3 | 0.52 | 4.85 | 0.15 | 0.16 | 0.14 | 5.89 ±0.6 | 0.00 | 17.93 |
-| 4 | 0.54 | 4.40 | 0.10 | 0.16 | 0.14 | 5.30 ±0.3 | -0.25 | 14.00 |
+| 4 | 0.54 | 4.40 | ≤ step | 0.16 | 0.14 | 5.30 ±0.3 | -0.25 | 14.00 |
 | 5 | 0.53 | 5.69 | 0.12 | 0.19 | 0.16 | 6.69 ±0.2 | +0.04 | 19.93 |
 | 6 | 0.53 | 4.23 | 0.78 | 0.19 | 0.22 | 5.99 ±1.1 | +0.01 | 16.38 |
 | 7 | 0.55 | 3.07 | 0.13 | 0.16 | 0.18 | 4.11 ±3.0 | -0.01 | 9.47 |
@@ -282,15 +282,15 @@ Each column is what the group adds to the frame: its finish less the finish of t
 
 | view | frame | town | plants | sea | land | sky | twice | shadow maps |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 6.40 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | +2.20 | inside the noise |
-| 2 | 4.65 | inside the noise | +0.25 | inside the noise | +1.15 | +1.45 | +4.80 | inside the noise |
-| 3 | 5.80 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | +8.30 | inside the noise |
-| 4 | 4.85 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | +5.50 | inside the noise |
-| 5 | 6.50 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | +1.90 | inside the noise |
-| 6 | 5.90 | inside the noise | inside the noise | inside the noise | inside the noise | +1.30 | -1.60 | inside the noise |
-| 7 | 3.35 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | -4.60 | inside the noise |
-| 8 | 3.05 | inside the noise | -1.80 | inside the noise | inside the noise | inside the noise | -0.20 | inside the noise |
-| 9 | 4.60 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | -7.10 | inside the noise |
+| 1 | 6.55 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | +1.46 | inside the noise |
+| 2 | 4.90 | inside the noise | inside the noise | inside the noise | +1.41 | +1.04 | -5.23 | inside the noise |
+| 3 | 5.96 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | +6.84 | inside the noise |
+| 4 | 5.27 | inside the noise | inside the noise | inside the noise | inside the noise | +1.30 | +2.13 | inside the noise |
+| 5 | 6.78 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | +2.35 | inside the noise |
+| 6 | 6.05 | inside the noise | inside the noise | inside the noise | inside the noise | +1.18 | -0.52 | inside the noise |
+| 7 | 3.64 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | -4.42 | inside the noise |
+| 8 | 3.13 | inside the noise | -1.68 | inside the noise | inside the noise | inside the noise | +1.22 | inside the noise |
+| 9 | 5.03 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | -3.60 | inside the noise |
 
 ### Medium: inside the scene pass by difference, Inferred, 60%, uncapped
 
@@ -298,26 +298,26 @@ Each column is what the group adds to the frame: its finish less the finish of t
 
 | view | frame | town | plants | sea | land | sky | twice |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 4.00 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | -9.60 |
-| 2 | 3.05 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | +2.10 |
-| 3 | 3.20 | inside the noise | inside the noise | inside the noise | +1.20 | inside the noise | -0.10 |
-| 4 | 3.00 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | -1.80 |
-| 5 | 3.70 | inside the noise | inside the noise | +0.90 | +1.80 | inside the noise | -0.60 |
-| 6 | 3.20 | +0.10 | +0.10 | +0.60 | +0.50 | +0.20 | 0.00 |
-| 7 | 2.25 | -0.40 | inside the noise | +0.25 | +0.75 | inside the noise | -0.10 |
-| 8 | 2.20 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | +0.70 |
-| 9 | 3.10 | inside the noise | inside the noise | +0.40 | +1.00 | inside the noise | +0.20 |
+| 1 | 4.64 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | -6.59 |
+| 2 | 3.89 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | -2.02 |
+| 3 | 3.38 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | -0.29 |
+| 4 | 3.12 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | -2.44 |
+| 5 | 3.95 | inside the noise | inside the noise | inside the noise | +1.85 | inside the noise | -1.84 |
+| 6 | 3.28 | inside the noise | inside the noise | +0.48 | +0.42 | inside the noise | -0.20 |
+| 7 | 2.32 | -0.38 | inside the noise | +0.24 | +0.72 | inside the noise | +0.08 |
+| 8 | 2.30 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | +1.76 |
+| 9 | 3.21 | inside the noise | inside the noise | inside the noise | +0.95 | inside the noise | +1.35 |
 
 ### Medium: the cost against the pixel count, views 1 and 9, Inferred
 
-The render scale held at 40%, 60%, 80% and 100% of the canvas's width: 207,360, 468,480, 831,350 and 1,299,200 pixels.
+The render scale held at 40%, 60%, 80% and 100% of the canvas's width: 207,360, 468,480, 832,000 and 1,299,200 pixels.
 
 | view | reading | 40% | 60% | 80% | 100% |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1 | the engine's whole frame, paced | 5.01 ±0.4 | 7.04 ±0.3 | 9.48 ±0.3 | 11.63 ±1.0 |
-| 1 | a frame, uncapped | 2.80 ±1.6 | 3.80 ±0.5 | 4.80 ±0.9 | 5.40 ±1.6 |
+| 1 | a frame, uncapped | 3.06 ±1.7 | 3.88 ±0.9 | 4.82 ±1.1 | 5.40 ±2.1 |
 | 9 | the engine's whole frame, paced | 5.14 ±0.3 | 5.72 ±2.1 | 6.87 ±2.1 | 8.10 ±0.5 |
-| 9 | a frame, uncapped | 4.60 ±3.5 | 3.20 ±0.8 | 3.70 ±0.1 | 4.30 ±0.1 |
+| 9 | a frame, uncapped | 4.87 ±3.8 | 3.27 ±1.2 | 3.79 ±0.7 | 4.42 ±0.2 |
 
 ### Medium: the JavaScript's own time for a frame
 
@@ -348,23 +348,23 @@ What the stats line shows as "GPU", measured with the frame rate at the display'
 
 ### Low: what a frame costs, the frame rate uncapped
 
-The length of a frame when the browser draws as fast as it can (the median frame of each run). "left" is 16.7 ms less it.
+The length of a frame when the browser draws as fast as it can (the mean frame of each run). "left" is 16.7 ms less it.
 
 | view | Inferred, full size | left | Inferred, 60% | left | Found, full size | left | Found, 60% | left |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 2.9 ±0.0 | 13.8 | 1.9 ±0.1 | 14.8 | 2.6 ±0.1 | 14.1 | 1.5 ±0.1 | 15.2 |
-| 2 | 2.7 ±0.0 | 14.0 | 1.8 ±0.1 | 14.9 | 2.1 ±0.1 | 14.6 | 1.2 ±0.1 | 15.5 |
-| 3 | 3.5 ±0.2 | 13.2 | 2.0 ±0.0 | 14.7 | 3.4 ±0.1 | 13.3 | 1.7 ±0.0 | 15.0 |
-| 4 | 2.6 ±0.1 | 14.1 | 1.7 ±0.1 | 15.0 | 2.1 ±0.1 | 14.6 | 1.2 ±0.0 | 15.5 |
-| 5 | 3.0 ±0.1 | 13.7 | 1.8 ±0.0 | 14.9 | 2.8 ±0.1 | 13.9 | 1.5 ±0.0 | 15.2 |
-| 6 | 3.0 ±0.1 | 13.7 | 1.8 ±0.1 | 14.9 | 2.7 ±0.1 | 14.0 | 1.4 ±0.1 | 15.3 |
-| 7 | 2.1 ±0.1 | 14.6 | 1.4 ±0.1 | 15.3 | 1.9 ±0.1 | 14.8 | 1.1 ±0.0 | 15.6 |
-| 8 | 1.9 ±0.0 | 14.8 | 1.4 ±0.0 | 15.3 | 1.6 ±0.0 | 15.1 | 1.0 ±0.1 | 15.7 |
-| 9 | 2.5 ±0.1 | 14.2 | 1.7 ±0.1 | 15.0 | 2.6 ±0.1 | 14.1 | 1.4 ±0.0 | 15.3 |
+| 1 | 3.0 ±0.1 | 13.7 | 1.9 ±0.0 | 14.7 | 2.7 ±0.2 | 13.9 | 1.6 ±0.0 | 15.1 |
+| 2 | 2.8 ±0.2 | 13.9 | 1.8 ±0.1 | 14.9 | 2.2 ±0.2 | 14.5 | 1.3 ±0.0 | 15.4 |
+| 3 | 3.7 ±0.2 | 13.0 | 2.0 ±0.0 | 14.7 | 3.5 ±0.2 | 13.2 | 1.8 ±0.0 | 14.9 |
+| 4 | 2.7 ±0.1 | 13.9 | 1.7 ±0.1 | 14.9 | 2.2 ±0.1 | 14.4 | 1.3 ±0.1 | 15.4 |
+| 5 | 3.0 ±0.1 | 13.7 | 1.8 ±0.1 | 14.8 | 2.7 ±0.0 | 13.9 | 1.6 ±0.0 | 15.1 |
+| 6 | 3.1 ±0.0 | 13.6 | 1.8 ±0.0 | 14.8 | 2.8 ±0.0 | 13.8 | 1.5 ±0.1 | 15.2 |
+| 7 | 2.2 ±0.1 | 14.5 | 1.4 ±0.1 | 15.2 | 1.9 ±0.1 | 14.7 | 1.2 ±0.0 | 15.5 |
+| 8 | 1.9 ±0.1 | 14.7 | 1.5 ±0.1 | 15.2 | 1.7 ±0.0 | 15.0 | 1.2 ±0.0 | 15.5 |
+| 9 | 2.5 ±0.1 | 14.1 | 1.7 ±0.1 | 14.9 | 2.7 ±0.0 | 14.0 | 1.5 ±0.0 | 15.2 |
 
 ### Low: pass by pass at the display's pace, Inferred, full size
 
-Each column is what the group adds to the frame: its finish less the finish of the group before it, counted from the frame's beginning. "before the scene" is the water texture, the sky table and the placing of the plants together. "whole" is the frame from its first timestamp to its last; "less the engine's" is that whole less the engine's own figure for the same cell, measured just before it with the engine's two timestamps: the columns before it add up to the whole by construction, so this is the check that the wider timestamps measure the same frame. "own times added" is the sum of every group's own time from its beginning to its end, which is not the whole (see the record). A share at or under 0.10 ms is at or under the step Chrome rounds a timestamp to, and is marked "≤ step".
+Each column is what the group adds to the frame: its finish less the finish of the group before it, counted from the frame's beginning. "before the scene" is the water texture, the sky table and the placing of the plants together. "whole" is the frame from its first timestamp to its last; "less the engine's" is that whole less the engine's own figure for the same cell, measured just before it with the engine's two timestamps: in each run the columns before it add up to the whole by construction (their medians over the runs, shown here, need not quite), so this is the check that the wider timestamps measure the same frame. "own times added" is the sum of every group's own time from its beginning to its end, which is not the whole (see the record). A share at or under 0.10 ms is at or under the step Chrome rounds a timestamp to, and is marked "≤ step".
 
 | view | before the scene | scene | light shafts | bloom | composite | whole | less the engine's | own times added |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -374,13 +374,13 @@ Each column is what the group adds to the frame: its finish less the finish of t
 | 4 | 0.52 | 3.67 | ≤ step | 0.22 | 0.23 | 4.74 ±0.1 | +0.01 | 12.17 |
 | 5 | 0.51 | 4.07 | ≤ step | 0.22 | 0.23 | 5.12 ±0.1 | +0.01 | 14.15 |
 | 6 | 0.54 | 3.74 | 0.53 | 0.31 | 0.33 | 5.46 ±0.2 | +0.02 | 14.28 |
-| 7 | 0.54 | 2.53 | 0.10 | 0.24 | 0.26 | 3.67 ±0.1 | -0.12 | 8.58 |
+| 7 | 0.54 | 2.53 | ≤ step | 0.24 | 0.26 | 3.67 ±0.1 | -0.12 | 8.58 |
 | 8 | 0.55 | 2.14 | ≤ step | 0.25 | 0.26 | 3.30 ±0.1 | +0.13 | 6.74 |
 | 9 | 0.53 | 3.15 | ≤ step | 0.24 | 0.26 | 4.28 ±0.2 | -0.20 | 10.29 |
 
 ### Low: pass by pass at the display's pace, Inferred, 60%
 
-Each column is what the group adds to the frame: its finish less the finish of the group before it, counted from the frame's beginning. "before the scene" is the water texture, the sky table and the placing of the plants together. "whole" is the frame from its first timestamp to its last; "less the engine's" is that whole less the engine's own figure for the same cell, measured just before it with the engine's two timestamps: the columns before it add up to the whole by construction, so this is the check that the wider timestamps measure the same frame. "own times added" is the sum of every group's own time from its beginning to its end, which is not the whole (see the record). A share at or under 0.10 ms is at or under the step Chrome rounds a timestamp to, and is marked "≤ step".
+Each column is what the group adds to the frame: its finish less the finish of the group before it, counted from the frame's beginning. "before the scene" is the water texture, the sky table and the placing of the plants together. "whole" is the frame from its first timestamp to its last; "less the engine's" is that whole less the engine's own figure for the same cell, measured just before it with the engine's two timestamps: in each run the columns before it add up to the whole by construction (their medians over the runs, shown here, need not quite), so this is the check that the wider timestamps measure the same frame. "own times added" is the sum of every group's own time from its beginning to its end, which is not the whole (see the record). A share at or under 0.10 ms is at or under the step Chrome rounds a timestamp to, and is marked "≤ step".
 
 | view | before the scene | scene | light shafts | bloom | composite | whole | less the engine's | own times added |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -388,11 +388,11 @@ Each column is what the group adds to the frame: its finish less the finish of t
 | 2 | 0.55 | 2.46 | ≤ step | 0.15 | 0.11 | 3.34 ±0.0 | +0.01 | 6.80 |
 | 3 | 0.53 | 2.65 | ≤ step | 0.14 | ≤ step | 3.49 ±0.1 | +0.07 | 9.05 |
 | 4 | 0.54 | 2.26 | ≤ step | 0.16 | ≤ step | 3.11 ±0.0 | -0.06 | 6.41 |
-| 5 | 0.56 | 2.32 | ≤ step | 0.16 | 0.10 | 3.19 ±0.2 | +0.01 | 7.20 |
+| 5 | 0.56 | 2.32 | ≤ step | 0.16 | ≤ step | 3.19 ±0.2 | +0.01 | 7.20 |
 | 6 | 0.55 | 2.16 | 0.23 | 0.17 | 0.13 | 3.25 ±0.0 | +0.01 | 6.78 |
 | 7 | 0.57 | 1.67 | ≤ step | 0.13 | ≤ step | 2.52 ±0.0 | +0.01 | 4.63 |
 | 8 | 0.55 | 1.67 | ≤ step | 0.14 | ≤ step | 2.50 ±0.1 | -0.02 | 4.50 |
-| 9 | 0.57 | 2.28 | ≤ step | 0.16 | 0.10 | 3.17 ±0.1 | -0.01 | 6.59 |
+| 9 | 0.57 | 2.28 | ≤ step | 0.16 | ≤ step | 3.17 ±0.1 | -0.01 | 6.59 |
 
 ### Low: inside the scene pass by difference, Inferred, full size, uncapped
 
@@ -400,15 +400,15 @@ Each column is what the group adds to the frame: its finish less the finish of t
 
 | view | frame | town | plants | sea | land | sky | twice | shadow maps |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 2.90 | inside the noise | inside the noise | +0.70 | +1.10 | inside the noise | +0.50 | inside the noise |
-| 2 | 2.65 | +0.25 | +0.15 | +0.25 | +0.55 | +0.15 | -0.10 | +0.25 |
-| 3 | 3.50 | +0.15 | inside the noise | +0.90 | +1.25 | inside the noise | +0.10 | inside the noise |
-| 4 | 2.65 | inside the noise | inside the noise | +0.15 | +0.55 | inside the noise | +0.10 | +0.30 |
-| 5 | 3.00 | +0.20 | inside the noise | +0.65 | +1.10 | inside the noise | -0.10 | +0.20 |
-| 6 | 3.00 | +0.15 | inside the noise | +0.60 | +0.70 | +0.10 | -0.10 | +0.20 |
-| 7 | 2.10 | -0.60 | -0.10 | +0.10 | +0.30 | inside the noise | -0.10 | +0.30 |
-| 8 | 1.90 | -0.60 | inside the noise | +0.10 | +0.20 | inside the noise | 0.00 | +0.20 |
-| 9 | 2.50 | -0.70 | -0.20 | +0.20 | +0.50 | +0.10 | +0.10 | +0.20 |
+| 1 | 2.96 | inside the noise | inside the noise | +0.54 | +1.14 | inside the noise | +0.37 | +0.18 |
+| 2 | 2.68 | inside the noise | inside the noise | inside the noise | +0.58 | inside the noise | -0.27 | inside the noise |
+| 3 | 3.60 | +0.22 | inside the noise | +0.59 | +1.25 | inside the noise | -0.17 | inside the noise |
+| 4 | 2.71 | inside the noise | inside the noise | +0.16 | +0.55 | +0.14 | -0.12 | inside the noise |
+| 5 | 3.01 | +0.18 | +0.06 | +0.50 | +1.11 | +0.18 | -0.01 | +0.19 |
+| 6 | 3.04 | +0.15 | +0.09 | +0.48 | +0.66 | +0.17 | -0.04 | +0.18 |
+| 7 | 2.17 | -0.51 | -0.15 | inside the noise | +0.31 | inside the noise | -0.10 | +0.25 |
+| 8 | 1.92 | -0.61 | inside the noise | inside the noise | +0.22 | inside the noise | +0.08 | +0.28 |
+| 9 | 2.53 | -0.58 | -0.29 | +0.20 | +0.43 | inside the noise | +0.17 | +0.26 |
 
 ### Low: inside the scene pass by difference, Inferred, 60%, uncapped
 
@@ -416,26 +416,26 @@ Each column is what the group adds to the frame: its finish less the finish of t
 
 | view | frame | town | plants | sea | land | sky | twice |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 1.85 | +0.15 | inside the noise | +0.45 | +0.65 | inside the noise | -0.10 |
-| 2 | 1.75 | +0.25 | +0.20 | +0.15 | +0.30 | inside the noise | -0.10 |
-| 3 | 2.00 | +0.30 | inside the noise | +0.55 | +0.70 | inside the noise | +0.10 |
-| 4 | 1.70 | +0.20 | +0.10 | +0.10 | +0.40 | inside the noise | 0.00 |
-| 5 | 1.80 | +0.20 | inside the noise | +0.50 | +0.60 | inside the noise | 0.00 |
-| 6 | 1.80 | +0.20 | inside the noise | +0.40 | +0.30 | inside the noise | 0.00 |
-| 7 | 1.40 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | +0.20 |
-| 8 | 1.40 | -0.10 | +0.20 | +0.20 | +0.20 | inside the noise | 0.00 |
-| 9 | 1.70 | -0.10 | inside the noise | +0.20 | +0.40 | inside the noise | 0.00 |
+| 1 | 1.92 | +0.18 | inside the noise | +0.46 | +0.56 | inside the noise | -0.10 |
+| 2 | 1.79 | +0.22 | +0.20 | +0.17 | +0.35 | inside the noise | -0.07 |
+| 3 | 2.00 | +0.21 | inside the noise | +0.52 | +0.67 | inside the noise | +0.12 |
+| 4 | 1.74 | +0.26 | +0.11 | inside the noise | +0.38 | inside the noise | +0.10 |
+| 5 | 1.82 | +0.24 | inside the noise | +0.40 | +0.48 | inside the noise | +0.06 |
+| 6 | 1.83 | +0.20 | inside the noise | +0.35 | +0.33 | inside the noise | -0.09 |
+| 7 | 1.45 | inside the noise | inside the noise | inside the noise | inside the noise | inside the noise | +0.20 |
+| 8 | 1.45 | inside the noise | +0.13 | +0.14 | +0.13 | inside the noise | -0.17 |
+| 9 | 1.76 | inside the noise | inside the noise | +0.17 | +0.36 | inside the noise | +0.08 |
 
 ### Low: the cost against the pixel count, views 1 and 9, Inferred
 
-The render scale held at 40%, 60%, 80% and 100% of the canvas's width: 207,360, 468,480, 831,350 and 1,299,200 pixels.
+The render scale held at 40%, 60%, 80% and 100% of the canvas's width: 207,360, 468,480, 832,000 and 1,299,200 pixels.
 
 | view | reading | 40% | 60% | 80% | 100% |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1 | the engine's whole frame, paced | 2.66 ±0.0 | 3.44 ±0.0 | 4.33 ±0.0 | 5.68 ±0.5 |
-| 1 | a frame, uncapped | 1.40 ±0.1 | 1.80 ±0.0 | 2.40 ±0.1 | 3.10 ±0.1 |
+| 1 | a frame, uncapped | 1.47 ±0.0 | 1.89 ±0.1 | 2.41 ±0.1 | 3.19 ±0.0 |
 | 9 | the engine's whole frame, paced | 2.72 ±0.0 | 3.15 ±0.0 | 3.85 ±0.0 | 4.53 ±0.0 |
-| 9 | a frame, uncapped | 1.40 ±0.0 | 1.70 ±0.0 | 2.00 ±0.1 | 2.40 ±0.1 |
+| 9 | a frame, uncapped | 1.49 ±0.0 | 1.72 ±0.0 | 2.03 ±0.1 | 2.42 ±0.1 |
 
 ### Low: the JavaScript's own time for a frame
 
@@ -448,11 +448,16 @@ The page's frame() from its first line to its last, at the display's pace, full 
 
 ## Cells whose runs are more than a millisecond apart
 
+Whole-frame cells only: the engine's figure, the whole frame by the wider timestamps, the uncapped frame and the sweeps. The shares of single passes and the cells with a kind left out are not checked here.
+
 - High, paced v1 s1 Inferred engine, engine GPU: 12.93, 13.20, 11.95 ms
 - High, paced v1 s1 Found engine, engine GPU: 12.01, 13.12, 11.25 ms
 - High, paced v2 s1 Inferred engine, engine GPU: 9.26, 9.87, 8.41 ms
 - High, paced v2 s1 Found engine, engine GPU: 8.40, 9.28, 7.78 ms
 - High, paced v9 s1 Inferred engine, engine GPU: 7.73, 8.13, 7.08 ms
+- High, uncapped v4 s1 Found passes, uncapped frame: 5.79, 6.29, 5.15 ms
+- High, uncapped v5 s1 Found passes, uncapped frame: 7.61, 9.74, 7.15 ms
+- High, uncapped v6 s1 Inferred passes, uncapped frame: 6.53, 6.84, 5.36 ms
 - High, paced v1 s1 Inferred passes, whole frame by the wider timestamps: 12.86, 13.23, 11.13 ms
 - High, paced v2 s1 Inferred passes, whole frame by the wider timestamps: 9.25, 10.29, 8.48 ms
 - High, paced v3 s1 Inferred passes, whole frame by the wider timestamps: 11.54, 12.10, 10.76 ms
@@ -483,31 +488,34 @@ The page's frame() from its first line to its last, at the display's pace, full 
 - Medium, paced v8 s0.6 Found engine, engine GPU: 5.83, 3.47, 3.44, 3.36, 3.48 ms
 - Medium, paced v9 s1 Found engine, engine GPU: 10.81, 10.77, 10.70, 10.03, 8.35 ms
 - Medium, paced v9 s0.6 Found engine, engine GPU: 10.23, 5.60, 5.58, 5.56, 5.58 ms
-- Medium, uncapped v1 s1 Inferred passes, uncapped frame: 7.40, 4.40, 6.50, 6.30, 6.40 ms
-- Medium, uncapped v1 s0.6 Inferred passes, uncapped frame: 13.70, 4.20, 3.90, 3.90, 3.90 ms
-- Medium, uncapped v1 s0.6 Found passes, uncapped frame: 5.40, 3.90, 3.70, 4.30, 3.80 ms
-- Medium, uncapped v2 s1 Inferred passes, uncapped frame: 8.00, 10.60, 4.70, 4.70, 4.60 ms
-- Medium, uncapped v2 s1 Found passes, uncapped frame: 12.90, 10.10, 4.80, 4.80, 4.60 ms
-- Medium, uncapped v2 s0.6 Found passes, uncapped frame: 2.90, 2.50, 2.60, 4.40, 2.60 ms
-- Medium, uncapped v3 s1 Inferred passes, uncapped frame: 4.90, 4.40, 5.70, 5.80, 5.80 ms
-- Medium, uncapped v3 s0.6 Inferred passes, uncapped frame: 3.10, 3.10, 3.20, 5.00, 3.30 ms
-- Medium, uncapped v3 s1 Found passes, uncapped frame: 6.70, 13.00, 6.20, 6.00, 6.10 ms
-- Medium, uncapped v3 s0.6 Found passes, uncapped frame: 2.80, 2.90, 3.00, 4.80, 3.00 ms
-- Medium, uncapped v4 s1 Inferred passes, uncapped frame: 7.10, 6.80, 4.90, 4.70, 4.80 ms
-- Medium, uncapped v4 s0.6 Inferred passes, uncapped frame: 2.90, 2.90, 3.00, 4.70, 3.00 ms
-- Medium, uncapped v4 s1 Found passes, uncapped frame: 12.20, 5.60, 4.90, 4.70, 5.00 ms
-- Medium, uncapped v4 s0.6 Found passes, uncapped frame: 2.50, 2.50, 2.60, 6.00, 2.60 ms
-- Medium, uncapped v5 s1 Inferred passes, uncapped frame: 5.40, 12.40, 6.50, 6.30, 6.60 ms
-- Medium, uncapped v5 s1 Found passes, uncapped frame: 7.10, 15.70, 6.90, 6.90, 6.90 ms
-- Medium, uncapped v6 s1 Inferred passes, uncapped frame: 14.90, 7.10, 5.90, 6.20, 6.10 ms
-- Medium, uncapped v6 s1 Found passes, uncapped frame: 11.40, 6.10, 6.00, 6.00, 6.10 ms
-- Medium, uncapped v7 s1 Inferred passes, uncapped frame: 5.50, 12.70, 3.30, 3.30, 3.30 ms
-- Medium, uncapped v7 s1 Found passes, uncapped frame: 3.80, 4.50, 3.30, 3.40, 3.30 ms
-- Medium, uncapped v8 s1 Found passes, uncapped frame: 4.40, 3.20, 3.00, 3.00, 3.00 ms
-- Medium, uncapped v8 s0.6 Found passes, uncapped frame: 1.90, 1.90, 2.00, 4.40, 2.00 ms
-- Medium, uncapped v9 s1 Inferred passes, uncapped frame: 4.70, 12.20, 4.60, 4.50, 4.60 ms
-- Medium, uncapped v9 s1 Found passes, uncapped frame: 4.80, 5.80, 4.90, 4.20, 5.00 ms
-- Medium, uncapped v9 s0.6 Found passes, uncapped frame: 3.10, 3.00, 3.10, 4.80, 3.10 ms
+- Medium, uncapped v1 s1 Inferred passes, uncapped frame: 8.97, 5.82, 6.90, 6.35, 6.56 ms
+- Medium, uncapped v1 s0.6 Inferred passes, uncapped frame: 11.81, 5.45, 4.02, 4.83, 3.96 ms
+- Medium, uncapped v1 s1 Found passes, uncapped frame: 8.06, 9.09, 7.86, 6.84, 6.88 ms
+- Medium, uncapped v1 s0.6 Found passes, uncapped frame: 8.79, 5.38, 3.87, 5.39, 3.80 ms
+- Medium, uncapped v2 s1 Inferred passes, uncapped frame: 16.88, 13.04, 4.73, 5.03, 5.06 ms
+- Medium, uncapped v2 s0.6 Inferred passes, uncapped frame: 4.58, 5.02, 3.14, 4.17, 3.10 ms
+- Medium, uncapped v2 s1 Found passes, uncapped frame: 12.48, 11.42, 4.78, 4.79, 4.39 ms
+- Medium, uncapped v2 s0.6 Found passes, uncapped frame: 4.64, 2.60, 2.92, 5.61, 2.69 ms
+- Medium, uncapped v3 s0.6 Inferred passes, uncapped frame: 3.56, 3.27, 3.50, 6.05, 3.40 ms
+- Medium, uncapped v3 s1 Found passes, uncapped frame: 9.88, 11.57, 6.71, 5.51, 5.59 ms
+- Medium, uncapped v3 s0.6 Found passes, uncapped frame: 2.98, 3.05, 3.08, 5.71, 3.04 ms
+- Medium, uncapped v4 s1 Inferred passes, uncapped frame: 10.84, 9.64, 5.17, 4.94, 5.15 ms
+- Medium, uncapped v4 s0.6 Inferred passes, uncapped frame: 2.96, 2.96, 3.07, 5.42, 3.15 ms
+- Medium, uncapped v4 s1 Found passes, uncapped frame: 11.93, 6.94, 5.02, 4.38, 5.10 ms
+- Medium, uncapped v4 s0.6 Found passes, uncapped frame: 2.60, 2.63, 2.68, 6.75, 2.75 ms
+- Medium, uncapped v5 s1 Inferred passes, uncapped frame: 6.99, 10.05, 5.92, 6.43, 6.76 ms
+- Medium, uncapped v5 s0.6 Inferred passes, uncapped frame: 3.66, 3.68, 3.85, 5.40, 4.11 ms
+- Medium, uncapped v5 s1 Found passes, uncapped frame: 7.54, 15.44, 7.05, 7.12, 7.16 ms
+- Medium, uncapped v6 s1 Inferred passes, uncapped frame: 13.36, 8.90, 5.59, 6.20, 6.22 ms
+- Medium, uncapped v6 s1 Found passes, uncapped frame: 11.52, 6.76, 5.42, 6.13, 6.18 ms
+- Medium, uncapped v7 s1 Inferred passes, uncapped frame: 5.74, 12.44, 3.80, 3.55, 3.70 ms
+- Medium, uncapped v7 s1 Found passes, uncapped frame: 5.09, 8.44, 3.44, 3.52, 3.45 ms
+- Medium, uncapped v8 s1 Inferred passes, uncapped frame: 6.21, 3.43, 3.21, 3.13, 3.11 ms
+- Medium, uncapped v8 s1 Found passes, uncapped frame: 6.62, 3.76, 3.13, 3.04, 2.93 ms
+- Medium, uncapped v8 s0.6 Found passes, uncapped frame: 1.98, 1.98, 2.02, 5.22, 2.05 ms
+- Medium, uncapped v9 s1 Inferred passes, uncapped frame: 4.74, 10.35, 5.27, 4.56, 4.77 ms
+- Medium, uncapped v9 s1 Found passes, uncapped frame: 5.43, 7.73, 5.28, 5.07, 5.24 ms
+- Medium, uncapped v9 s0.6 Found passes, uncapped frame: 3.12, 3.07, 3.04, 5.10, 3.23 ms
 - Medium, paced v1 s1 Inferred passes, whole frame by the wider timestamps: 12.31, 12.01, 11.18, 9.27, 11.50 ms
 - Medium, paced v2 s1 Inferred passes, whole frame by the wider timestamps: 9.22, 10.26, 9.44, 4.95, 9.19 ms
 - Medium, paced v3 s1 Inferred passes, whole frame by the wider timestamps: 11.16, 10.86, 11.44, 8.37, 11.19 ms
@@ -520,14 +528,15 @@ The page's frame() from its first line to its last, at the display's pace, full 
 - Medium, paced v8 s0.6 Inferred passes, whole frame by the wider timestamps: 8.47, 4.28, 3.62, 4.21, 4.07 ms
 - Medium, paced v9 s0.6 Inferred passes, whole frame by the wider timestamps: 10.57, 5.67, 5.51, 5.65, 5.71 ms
 - Medium, paced sweep v1 s1, whole frame (sweep): 11.63, 11.83, 12.61, 10.65, 10.95 ms
-- Medium, uncapped sweep v1 s0.4, uncapped frame (sweep): 2.70, 2.70, 2.80, 5.90, 2.80 ms
-- Medium, uncapped sweep v1 s0.6, uncapped frame (sweep): 3.80, 3.70, 3.80, 4.80, 3.90 ms
-- Medium, uncapped sweep v1 s0.8, uncapped frame (sweep): 4.50, 4.70, 4.90, 6.30, 4.80 ms
-- Medium, uncapped sweep v1 s1, uncapped frame (sweep): 5.40, 5.10, 5.50, 8.30, 5.40 ms
+- Medium, uncapped sweep v1 s0.4, uncapped frame (sweep): 2.72, 2.90, 3.06, 6.14, 3.06 ms
+- Medium, uncapped sweep v1 s0.6, uncapped frame (sweep): 3.88, 3.83, 3.87, 5.56, 3.98 ms
+- Medium, uncapped sweep v1 s0.8, uncapped frame (sweep): 4.80, 4.67, 5.06, 6.93, 4.82 ms
+- Medium, uncapped sweep v1 s1, uncapped frame (sweep): 5.39, 5.08, 5.40, 9.26, 5.85 ms
 - Medium, paced sweep v9 s0.6, whole frame (sweep): 5.80, 9.88, 5.68, 5.62, 5.72 ms
 - Medium, paced sweep v9 s0.8, whole frame (sweep): 7.05, 10.91, 6.87, 6.77, 6.84 ms
-- Medium, uncapped sweep v9 s0.4, uncapped frame (sweep): 4.00, 4.20, 4.70, 11.00, 4.60 ms
-- Medium, uncapped sweep v9 s0.6, uncapped frame (sweep): 3.00, 3.00, 3.20, 4.60, 3.20 ms
+- Medium, uncapped sweep v9 s0.4, uncapped frame (sweep): 4.57, 4.43, 5.26, 11.96, 4.87 ms
+- Medium, uncapped sweep v9 s0.6, uncapped frame (sweep): 3.30, 3.07, 3.27, 5.42, 3.20 ms
+- Medium, uncapped sweep v9 s0.8, uncapped frame (sweep): 3.68, 3.70, 3.83, 5.00, 3.79 ms
 - Low, paced v1 s0.6 Inferred passes, whole frame by the wider timestamps: 3.42, 3.33, 6.03 ms
 - Low, paced sweep v1 s1, whole frame (sweep): 5.68, 4.61, 5.70 ms
 

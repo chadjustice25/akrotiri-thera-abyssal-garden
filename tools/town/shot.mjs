@@ -55,6 +55,7 @@ const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--
   '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', ...(arg('chrome') ? arg('chrome').split(' ') : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 const cleanup = () => { try { chrome.kill(); } catch {} server.close(); try { rmSync(profile, { recursive: true, force: true }); } catch {} };
 process.on('exit', cleanup);
+for (const s of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(s, () => process.exit(143)); // (stopped from outside: 'exit' does not fire by itself, and the browser would go on drawing)
 setTimeout(() => { console.error('timed out'); process.exit(3); }, Number(arg('timeout', '300')) * 1e3).unref();
 const wsUrl = await new Promise((res) => { let buf = ''; chrome.stderr.on('data', (d) => { buf += d; const m = buf.match(/DevTools listening on (ws:\S+)/); if (m) res(m[1]); }); chrome.on('exit', () => res(null)); });
 if (!wsUrl) { console.error('Chrome did not start'); process.exit(3); }

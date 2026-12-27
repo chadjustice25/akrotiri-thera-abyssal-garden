@@ -27,7 +27,9 @@ export function readScreen(text) {
       if (c === '') out.problems.push(`row ${label}: ${name} is empty`);
       else if (name === 'drawnAt') { if (!/^\d+x\d+ \((\d+-)?\d+%\)$/.test(c)) out.problems.push(`row ${label}: drawn at "${c}"`); }
       else if (name === 'gpu' && c === 'not offered') { if (out.timing !== 'not offered') out.problems.push(`row ${label}: GPU "not offered", but the screen says timing is ${out.timing}`); }
+      else if (name === 'gpu' && out.timing === 'not offered') out.problems.push(`row ${label}: GPU "${c}", but the screen says timing is not offered`);
       else if (!/^\d+(\.\d+)?$/.test(c) || !Number.isFinite(+c)) out.problems.push(`row ${label}: ${name} "${c}" is not a number`);
+      else if (+c === 0 && !name.startsWith('over')) out.problems.push(`row ${label}: ${name} is 0`);
       else row[name] = +c;
     }
     out.rows.push(row);

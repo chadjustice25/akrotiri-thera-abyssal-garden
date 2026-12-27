@@ -55,7 +55,7 @@ device.addEventListener('uncapturederror', (e) => { console.error('GPU: ' + e.er
 device.lost.then((l) => {
   if (l.reason === 'destroyed') return; // the page is closing
   if (mst > 1) { meEnd(3); return; } // a reading under way is ended as interrupted; one already shown stays as it is
-  if (LV < 2) { keep('abyssal', LV + 1); location.reload(); }
+  if (LV < 2 && !MS) { keep('abyssal', LV + 1); location.reload(); } // (a page opened to measure stores no lower level: it says what happened)
   dead = body.className = 'l e'; $('s').textContent = 'The graphics device was lost. Reload the page to try again.';
 });
 const ctx = canvas.getContext('webgpu'), FMT = navigator.gpu.getPreferredCanvasFormat();
@@ -180,7 +180,7 @@ const passTownSh = { colorAttachments: [], depthStencilAttachment: { view: tTown
 // ---------------------------------------------------------------- the island: read the data, bake it into textures
 await say('Reading the island…', 0.3, 700);
 // marks a load in progress (quality.js); leaving the page before it ends is not a crash
-keep('abyssalLoad', 1);
+if (!MS) keep('abyssalLoad', 1); // (a page opened to measure leaves no mark: were it to crash, the next ordinary visit is as it was)
 addEventListener('pagehide', () => keep('abyssalLoad', ''));
 const HN = 2048, HG = new Float32Array(HN * HN), HP = []; // heights on the CPU, for the camera: a 12.5 m grid, and its maxima at 200 m, 400 m ...
 {

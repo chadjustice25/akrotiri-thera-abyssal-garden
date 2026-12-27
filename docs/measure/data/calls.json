@@ -1,9 +1,9 @@
 {
  "note": "Written by tools/measure/calls.mjs (work order 010): WebGPU calls of the ordinary page over 300 frames, before the order and after it.",
- "when": "2026-12-27T02:09:48.640Z",
+ "when": "2026-12-27T07:06:02.397Z",
  "frames": 300,
  "pages": {
-  "before (750f5bd)": {
+  "before (cd9d3b4)": {
    "view 1": {
     "GPUBuffer.getMappedRange": 300,
     "GPUBuffer.unmap": 300,
@@ -32,6 +32,8 @@
     "GPUBuffer.mapAsync": 300
    },
    "view 9": {
+    "GPUBuffer.getMappedRange": 300,
+    "GPUBuffer.unmap": 300,
     "GPUQueue.writeBuffer": 1500,
     "GPUDevice.createCommandEncoder": 300,
     "GPUCommandEncoder.beginRenderPass": 6300,
@@ -54,12 +56,10 @@
     "GPUCommandEncoder.copyBufferToBuffer": 300,
     "GPUCommandEncoder.finish": 300,
     "GPUQueue.submit": 300,
-    "GPUBuffer.mapAsync": 300,
-    "GPUBuffer.getMappedRange": 299,
-    "GPUBuffer.unmap": 299
+    "GPUBuffer.mapAsync": 300
    },
-   "heapBefore": 1365188,
-   "heapAfter": 1362548,
+   "heapBefore": 1365024,
+   "heapAfter": 1363360,
    "problems": []
   },
   "after (index.html)": {
@@ -117,8 +117,8 @@
     "GPUQueue.submit": 300,
     "GPUBuffer.mapAsync": 300
    },
-   "heapBefore": 1372728,
-   "heapAfter": 1370076,
+   "heapBefore": 1372868,
+   "heapAfter": 1371204,
    "problems": []
   }
  }

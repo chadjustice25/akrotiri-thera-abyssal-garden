@@ -64,4 +64,4 @@ function sound() {
   if (AC.state === 'suspended' && !document.hidden) AC.resume();
 }
 const mute = () => { muted = !muted; };
-document.addEventListener('visibilitychange', () => { if (AC) document.hidden ? AC.suspend() : AC.resume(); });
+document.addEventListener('visibilitychange', () => { if (AC && mst < 3) document.hidden ? AC.suspend() : AC.resume(); });
