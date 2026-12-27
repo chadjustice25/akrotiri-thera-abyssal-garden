@@ -1,0 +1,1179 @@
+{
+ "when": "2026-12-27T09:43:59.255Z",
+ "plan": [
+  {
+   "year": 1628,
+   "season": "summer",
+   "solstice": 94,
+   "noonSun": 77.53,
+   "fullMoon": 109,
+   "fullLit": 0.999,
+   "fullMoonUp": 26.3,
+   "noMoon": 94,
+   "noLit": 0.003,
+   "noMoonUp": -29.5,
+   "twilight": 20.175
+  },
+  {
+   "year": 1628,
+   "season": "winter",
+   "solstice": 274,
+   "noonSun": 29.76,
+   "fullMoon": 287,
+   "fullLit": 0.998,
+   "fullMoonUp": 75.5,
+   "noMoon": 271,
+   "noLit": 0.002,
+   "noMoonUp": -79.4,
+   "twilight": 17.57
+  },
+  {
+   "year": 1800,
+   "season": "summer",
+   "solstice": 95,
+   "noonSun": 77.55,
+   "fullMoon": 90,
+   "fullLit": 0.998,
+   "fullMoonUp": 33.7,
+   "noMoon": 104,
+   "noLit": 0.003,
+   "noMoonUp": -34.9,
+   "twilight": 20.175
+  },
+  {
+   "year": 1500,
+   "season": "winter",
+   "solstice": 274,
+   "noonSun": 29.78,
+   "fullMoon": 282,
+   "fullLit": 0.999,
+   "fullMoonUp": 76.2,
+   "noMoon": 268,
+   "noLit": 0,
+   "noMoonUp": -74.1,
+   "twilight": 17.57
+  }
+ ],
+ "stills": [
+  {
+   "picture": "1628-summer-view9-noon.jpg",
+   "julian": "1628 BCE 07-07 20:39 TT",
+   "seasonal": "day 94 from the spring equinox (22 Jun), 12 h local solar time",
+   "sun": {
+    "alt": 77.536,
+    "az": 180
+   },
+   "moon": {
+    "lit": 0.013,
+    "age": 28.41,
+    "waxing": false,
+    "elongation": 12.85,
+    "halfWidth": 0.2809,
+    "alt": 72.318,
+    "az": 228.057
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-summer-view9-golden.jpg",
+   "julian": "1628 BCE 07-08 03:08 TT",
+   "seasonal": "day 94 from the spring equinox (22 Jun), 18.481 h local solar time",
+   "sun": {
+    "alt": 8.586,
+    "az": 293.485
+   },
+   "moon": {
+    "lit": 0.006,
+    "age": 28.68,
+    "waxing": false,
+    "elongation": 9.11,
+    "halfWidth": 0.2769,
+    "alt": 1.12,
+    "az": 299.647
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-summer-view9-dusk.jpg",
+   "julian": "1628 BCE 07-08 04:22 TT",
+   "seasonal": "day 94 from the spring equinox (22 Jun), 19.717 h local solar time",
+   "sun": {
+    "alt": -3.94,
+    "az": 304.289
+   },
+   "moon": {
+    "lit": 0.005,
+    "age": 28.73,
+    "waxing": false,
+    "elongation": 8.4,
+    "halfWidth": 0.276,
+    "alt": -10.195,
+    "az": 310.896
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-summer-view9-twilight.jpg",
+   "julian": "1628 BCE 07-08 04:49 TT",
+   "seasonal": "day 94 from the spring equinox (22 Jun), 20.175 h local solar time",
+   "sun": {
+    "alt": -8.39,
+    "az": 308.761
+   },
+   "moon": {
+    "lit": 0.005,
+    "age": 28.75,
+    "waxing": false,
+    "elongation": 8.14,
+    "halfWidth": 0.2757,
+    "alt": -14.009,
+    "az": 315.586
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-summer-view9-night-full-moon.jpg",
+   "julian": "1628 BCE 07-23 08:13 TT",
+   "seasonal": "day 109 from the spring equinox (7 Jul), 23.5 h local solar time",
+   "sun": {
+    "alt": -29.508,
+    "az": 352.017
+   },
+   "moon": {
+    "lit": 0.999,
+    "age": 14.57,
+    "waxing": false,
+    "elongation": 176.99,
+    "halfWidth": 0.2468,
+    "alt": 26.37,
+    "az": 171.995
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-summer-view9-night-no-moon.jpg",
+   "julian": "1628 BCE 07-08 08:09 TT",
+   "seasonal": "day 94 from the spring equinox (22 Jun), 23.5 h local solar time",
+   "sun": {
+    "alt": -28.704,
+    "az": 352.13
+   },
+   "moon": {
+    "lit": 0.003,
+    "age": 28.89,
+    "waxing": false,
+    "elongation": 6.25,
+    "halfWidth": 0.2748,
+    "alt": -28.818,
+    "az": 359.222
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-summer-view9-dawn.jpg",
+   "julian": "1628 BCE 07-07 13:30 TT",
+   "seasonal": "day 94 from the spring equinox (22 Jun), 4.852 h local solar time",
+   "sun": {
+    "alt": 1.594,
+    "az": 60.878
+   },
+   "moon": {
+    "lit": 0.022,
+    "age": 28.11,
+    "waxing": false,
+    "elongation": 16.99,
+    "halfWidth": 0.2766,
+    "alt": 13.427,
+    "az": 71.838
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-summer-view3-noon.jpg",
+   "julian": "1628 BCE 07-07 20:39 TT",
+   "seasonal": "day 94 from the spring equinox (22 Jun), 12 h local solar time",
+   "sun": {
+    "alt": 77.536,
+    "az": 180
+   },
+   "moon": {
+    "lit": 0.013,
+    "age": 28.41,
+    "waxing": false,
+    "elongation": 12.85,
+    "halfWidth": 0.2809,
+    "alt": 72.318,
+    "az": 228.057
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-summer-view3-golden.jpg",
+   "julian": "1628 BCE 07-08 03:08 TT",
+   "seasonal": "day 94 from the spring equinox (22 Jun), 18.481 h local solar time",
+   "sun": {
+    "alt": 8.586,
+    "az": 293.485
+   },
+   "moon": {
+    "lit": 0.006,
+    "age": 28.68,
+    "waxing": false,
+    "elongation": 9.11,
+    "halfWidth": 0.2769,
+    "alt": 1.12,
+    "az": 299.647
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-summer-view3-dusk.jpg",
+   "julian": "1628 BCE 07-08 04:22 TT",
+   "seasonal": "day 94 from the spring equinox (22 Jun), 19.717 h local solar time",
+   "sun": {
+    "alt": -3.94,
+    "az": 304.289
+   },
+   "moon": {
+    "lit": 0.005,
+    "age": 28.73,
+    "waxing": false,
+    "elongation": 8.4,
+    "halfWidth": 0.276,
+    "alt": -10.195,
+    "az": 310.896
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-summer-view3-twilight.jpg",
+   "julian": "1628 BCE 07-08 04:49 TT",
+   "seasonal": "day 94 from the spring equinox (22 Jun), 20.175 h local solar time",
+   "sun": {
+    "alt": -8.39,
+    "az": 308.761
+   },
+   "moon": {
+    "lit": 0.005,
+    "age": 28.75,
+    "waxing": false,
+    "elongation": 8.14,
+    "halfWidth": 0.2757,
+    "alt": -14.009,
+    "az": 315.586
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-summer-view3-night-full-moon.jpg",
+   "julian": "1628 BCE 07-23 08:13 TT",
+   "seasonal": "day 109 from the spring equinox (7 Jul), 23.5 h local solar time",
+   "sun": {
+    "alt": -29.508,
+    "az": 352.017
+   },
+   "moon": {
+    "lit": 0.999,
+    "age": 14.57,
+    "waxing": false,
+    "elongation": 176.99,
+    "halfWidth": 0.2468,
+    "alt": 26.37,
+    "az": 171.995
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-summer-view3-night-no-moon.jpg",
+   "julian": "1628 BCE 07-08 08:09 TT",
+   "seasonal": "day 94 from the spring equinox (22 Jun), 23.5 h local solar time",
+   "sun": {
+    "alt": -28.704,
+    "az": 352.13
+   },
+   "moon": {
+    "lit": 0.003,
+    "age": 28.89,
+    "waxing": false,
+    "elongation": 6.25,
+    "halfWidth": 0.2748,
+    "alt": -28.818,
+    "az": 359.222
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-summer-view3-dawn.jpg",
+   "julian": "1628 BCE 07-07 13:30 TT",
+   "seasonal": "day 94 from the spring equinox (22 Jun), 4.852 h local solar time",
+   "sun": {
+    "alt": 1.594,
+    "az": 60.878
+   },
+   "moon": {
+    "lit": 0.022,
+    "age": 28.11,
+    "waxing": false,
+    "elongation": 16.99,
+    "halfWidth": 0.2766,
+    "alt": 13.427,
+    "az": 71.838
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-winter-view9-noon.jpg",
+   "julian": "1627 BCE 01-03 20:51 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 12 h local solar time",
+   "sun": {
+    "alt": 29.79,
+    "az": 180
+   },
+   "moon": {
+    "lit": 0.04,
+    "age": 2.05,
+    "waxing": true,
+    "elongation": 22.99,
+    "halfWidth": 0.2478,
+    "alt": 22.444,
+    "az": 155.306
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-winter-view9-golden.jpg",
+   "julian": "1627 BCE 01-04 00:44 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 15.883 h local solar time",
+   "sun": {
+    "alt": 8.586,
+    "az": 231.823
+   },
+   "moon": {
+    "lit": 0.046,
+    "age": 2.21,
+    "waxing": true,
+    "elongation": 24.75,
+    "halfWidth": 0.2475,
+    "alt": 20.548,
+    "az": 209.881
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-winter-view9-dusk.jpg",
+   "julian": "1627 BCE 01-04 02:01 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 17.163 h local solar time",
+   "sun": {
+    "alt": -3.94,
+    "az": 243.555
+   },
+   "moon": {
+    "lit": 0.048,
+    "age": 2.26,
+    "waxing": true,
+    "elongation": 25.33,
+    "halfWidth": 0.2468,
+    "alt": 11.549,
+    "az": 224.614
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-winter-view9-twilight.jpg",
+   "julian": "1627 BCE 01-04 02:25 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 17.57 h local solar time",
+   "sun": {
+    "alt": -8.405,
+    "az": 246.929
+   },
+   "moon": {
+    "lit": 0.049,
+    "age": 2.28,
+    "waxing": true,
+    "elongation": 25.51,
+    "halfWidth": 0.2466,
+    "alt": 8.134,
+    "az": 228.745
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-winter-view9-night-full-moon.jpg",
+   "julian": "1627 BCE 01-17 08:27 TT",
+   "seasonal": "day 287 from the spring equinox (1 Jan), 23.5 h local solar time",
+   "sun": {
+    "alt": -74.663,
+    "az": 331.76
+   },
+   "moon": {
+    "lit": 0.998,
+    "age": 15.53,
+    "waxing": false,
+    "elongation": 174.62,
+    "halfWidth": 0.2822,
+    "alt": 75.482,
+    "az": 130.162
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-winter-view9-night-no-moon.jpg",
+   "julian": "1627 BCE 01-01 08:20 TT",
+   "seasonal": "day 271 from the spring equinox (16 Dec), 23.5 h local solar time",
+   "sun": {
+    "alt": -75.292,
+    "az": 330.574
+   },
+   "moon": {
+    "lit": 0.002,
+    "age": 29.25,
+    "waxing": false,
+    "elongation": 5.69,
+    "halfWidth": 0.2459,
+    "alt": -78.706,
+    "az": 352.56
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-winter-view9-dawn.jpg",
+   "julian": "1627 BCE 01-03 16:14 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 7.389 h local solar time",
+   "sun": {
+    "alt": 1.594,
+    "az": 121.267
+   },
+   "moon": {
+    "lit": 0.033,
+    "age": 1.85,
+    "waxing": true,
+    "elongation": 20.9,
+    "halfWidth": 0.2453,
+    "alt": -17.011,
+    "az": 110.592
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-winter-view3-noon.jpg",
+   "julian": "1627 BCE 01-03 20:51 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 12 h local solar time",
+   "sun": {
+    "alt": 29.79,
+    "az": 180
+   },
+   "moon": {
+    "lit": 0.04,
+    "age": 2.05,
+    "waxing": true,
+    "elongation": 22.99,
+    "halfWidth": 0.2478,
+    "alt": 22.444,
+    "az": 155.306
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-winter-view3-golden.jpg",
+   "julian": "1627 BCE 01-04 00:44 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 15.883 h local solar time",
+   "sun": {
+    "alt": 8.586,
+    "az": 231.823
+   },
+   "moon": {
+    "lit": 0.046,
+    "age": 2.21,
+    "waxing": true,
+    "elongation": 24.75,
+    "halfWidth": 0.2475,
+    "alt": 20.548,
+    "az": 209.881
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-winter-view3-dusk.jpg",
+   "julian": "1627 BCE 01-04 02:01 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 17.163 h local solar time",
+   "sun": {
+    "alt": -3.94,
+    "az": 243.555
+   },
+   "moon": {
+    "lit": 0.048,
+    "age": 2.26,
+    "waxing": true,
+    "elongation": 25.33,
+    "halfWidth": 0.2468,
+    "alt": 11.549,
+    "az": 224.614
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-winter-view3-twilight.jpg",
+   "julian": "1627 BCE 01-04 02:25 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 17.57 h local solar time",
+   "sun": {
+    "alt": -8.405,
+    "az": 246.929
+   },
+   "moon": {
+    "lit": 0.049,
+    "age": 2.28,
+    "waxing": true,
+    "elongation": 25.51,
+    "halfWidth": 0.2466,
+    "alt": 8.134,
+    "az": 228.745
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-winter-view3-night-full-moon.jpg",
+   "julian": "1627 BCE 01-17 08:27 TT",
+   "seasonal": "day 287 from the spring equinox (1 Jan), 23.5 h local solar time",
+   "sun": {
+    "alt": -74.663,
+    "az": 331.76
+   },
+   "moon": {
+    "lit": 0.998,
+    "age": 15.53,
+    "waxing": false,
+    "elongation": 174.62,
+    "halfWidth": 0.2822,
+    "alt": 75.482,
+    "az": 130.162
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-winter-view3-night-no-moon.jpg",
+   "julian": "1627 BCE 01-01 08:20 TT",
+   "seasonal": "day 271 from the spring equinox (16 Dec), 23.5 h local solar time",
+   "sun": {
+    "alt": -75.292,
+    "az": 330.574
+   },
+   "moon": {
+    "lit": 0.002,
+    "age": 29.25,
+    "waxing": false,
+    "elongation": 5.69,
+    "halfWidth": 0.2459,
+    "alt": -78.706,
+    "az": 352.56
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1628-winter-view3-dawn.jpg",
+   "julian": "1627 BCE 01-03 16:14 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 7.389 h local solar time",
+   "sun": {
+    "alt": 1.594,
+    "az": 121.267
+   },
+   "moon": {
+    "lit": 0.033,
+    "age": 1.85,
+    "waxing": true,
+    "elongation": 20.9,
+    "halfWidth": 0.2453,
+    "alt": -17.011,
+    "az": 110.592
+   },
+   "year": 1628,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1800-summer-view9-noon.jpg",
+   "julian": "1800 BCE 07-09 21:42 TT",
+   "seasonal": "day 95 from the spring equinox (23 Jun), 12 h local solar time",
+   "sun": {
+    "alt": 77.551,
+    "az": 180
+   },
+   "moon": {
+    "lit": 0.753,
+    "age": 19.65,
+    "waxing": false,
+    "elongation": 120.28,
+    "halfWidth": 0.2696,
+    "alt": -29.606,
+    "az": 277.665
+   },
+   "year": 1800,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1800-summer-view9-golden.jpg",
+   "julian": "1800 BCE 07-10 04:11 TT",
+   "seasonal": "day 95 from the spring equinox (23 Jun), 18.482 h local solar time",
+   "sun": {
+    "alt": 8.586,
+    "az": 293.503
+   },
+   "moon": {
+    "lit": 0.725,
+    "age": 19.92,
+    "waxing": false,
+    "elongation": 116.66,
+    "halfWidth": 0.2676,
+    "alt": -51.07,
+    "az": 56.015
+   },
+   "year": 1800,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1800-summer-view9-dusk.jpg",
+   "julian": "1800 BCE 07-10 05:26 TT",
+   "seasonal": "day 95 from the spring equinox (23 Jun), 19.718 h local solar time",
+   "sun": {
+    "alt": -3.94,
+    "az": 304.308
+   },
+   "moon": {
+    "lit": 0.72,
+    "age": 19.98,
+    "waxing": false,
+    "elongation": 115.97,
+    "halfWidth": 0.2682,
+    "alt": -38.101,
+    "az": 72.61
+   },
+   "year": 1800,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1800-summer-view9-twilight.jpg",
+   "julian": "1800 BCE 07-10 05:53 TT",
+   "seasonal": "day 95 from the spring equinox (23 Jun), 20.175 h local solar time",
+   "sun": {
+    "alt": -8.38,
+    "az": 308.771
+   },
+   "moon": {
+    "lit": 0.718,
+    "age": 19.99,
+    "waxing": false,
+    "elongation": 115.71,
+    "halfWidth": 0.2685,
+    "alt": -32.959,
+    "az": 77.435
+   },
+   "year": 1800,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1800-summer-view9-night-full-moon.jpg",
+   "julian": "1800 BCE 07-05 09:11 TT",
+   "seasonal": "day 90 from the spring equinox (18 Jun), 23.5 h local solar time",
+   "sun": {
+    "alt": -28.754,
+    "az": 352.123
+   },
+   "moon": {
+    "lit": 0.998,
+    "age": 15.13,
+    "waxing": true,
+    "elongation": 174.41,
+    "halfWidth": 0.2763,
+    "alt": 33.737,
+    "az": 174.703
+   },
+   "year": 1800,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1800-summer-view9-night-no-moon.jpg",
+   "julian": "1800 BCE 07-19 09:15 TT",
+   "seasonal": "day 104 from the spring equinox (2 Jul), 23.5 h local solar time",
+   "sun": {
+    "alt": -29.026,
+    "az": 352.085
+   },
+   "moon": {
+    "lit": 0.003,
+    "age": 29.13,
+    "waxing": false,
+    "elongation": 6.69,
+    "halfWidth": 0.2455,
+    "alt": -34.251,
+    "az": 357.934
+   },
+   "year": 1800,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1800-summer-view9-dawn.jpg",
+   "julian": "1800 BCE 07-09 14:33 TT",
+   "seasonal": "day 95 from the spring equinox (23 Jun), 4.851 h local solar time",
+   "sun": {
+    "alt": 1.594,
+    "az": 60.856
+   },
+   "moon": {
+    "lit": 0.783,
+    "age": 19.36,
+    "waxing": false,
+    "elongation": 124.3,
+    "halfWidth": 0.2757,
+    "alt": 38.353,
+    "az": 198.966
+   },
+   "year": 1800,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1800-summer-view3-noon.jpg",
+   "julian": "1800 BCE 07-09 21:42 TT",
+   "seasonal": "day 95 from the spring equinox (23 Jun), 12 h local solar time",
+   "sun": {
+    "alt": 77.551,
+    "az": 180
+   },
+   "moon": {
+    "lit": 0.753,
+    "age": 19.65,
+    "waxing": false,
+    "elongation": 120.28,
+    "halfWidth": 0.2696,
+    "alt": -29.606,
+    "az": 277.665
+   },
+   "year": 1800,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1800-summer-view3-golden.jpg",
+   "julian": "1800 BCE 07-10 04:11 TT",
+   "seasonal": "day 95 from the spring equinox (23 Jun), 18.482 h local solar time",
+   "sun": {
+    "alt": 8.586,
+    "az": 293.503
+   },
+   "moon": {
+    "lit": 0.725,
+    "age": 19.92,
+    "waxing": false,
+    "elongation": 116.66,
+    "halfWidth": 0.2676,
+    "alt": -51.07,
+    "az": 56.015
+   },
+   "year": 1800,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1800-summer-view3-dusk.jpg",
+   "julian": "1800 BCE 07-10 05:26 TT",
+   "seasonal": "day 95 from the spring equinox (23 Jun), 19.718 h local solar time",
+   "sun": {
+    "alt": -3.94,
+    "az": 304.308
+   },
+   "moon": {
+    "lit": 0.72,
+    "age": 19.98,
+    "waxing": false,
+    "elongation": 115.97,
+    "halfWidth": 0.2682,
+    "alt": -38.101,
+    "az": 72.61
+   },
+   "year": 1800,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1800-summer-view3-twilight.jpg",
+   "julian": "1800 BCE 07-10 05:53 TT",
+   "seasonal": "day 95 from the spring equinox (23 Jun), 20.175 h local solar time",
+   "sun": {
+    "alt": -8.38,
+    "az": 308.771
+   },
+   "moon": {
+    "lit": 0.718,
+    "age": 19.99,
+    "waxing": false,
+    "elongation": 115.71,
+    "halfWidth": 0.2685,
+    "alt": -32.959,
+    "az": 77.435
+   },
+   "year": 1800,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1800-summer-view3-night-full-moon.jpg",
+   "julian": "1800 BCE 07-05 09:11 TT",
+   "seasonal": "day 90 from the spring equinox (18 Jun), 23.5 h local solar time",
+   "sun": {
+    "alt": -28.754,
+    "az": 352.123
+   },
+   "moon": {
+    "lit": 0.998,
+    "age": 15.13,
+    "waxing": true,
+    "elongation": 174.41,
+    "halfWidth": 0.2763,
+    "alt": 33.737,
+    "az": 174.703
+   },
+   "year": 1800,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1800-summer-view3-night-no-moon.jpg",
+   "julian": "1800 BCE 07-19 09:15 TT",
+   "seasonal": "day 104 from the spring equinox (2 Jul), 23.5 h local solar time",
+   "sun": {
+    "alt": -29.026,
+    "az": 352.085
+   },
+   "moon": {
+    "lit": 0.003,
+    "age": 29.13,
+    "waxing": false,
+    "elongation": 6.69,
+    "halfWidth": 0.2455,
+    "alt": -34.251,
+    "az": 357.934
+   },
+   "year": 1800,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1800-summer-view3-dawn.jpg",
+   "julian": "1800 BCE 07-09 14:33 TT",
+   "seasonal": "day 95 from the spring equinox (23 Jun), 4.851 h local solar time",
+   "sun": {
+    "alt": 1.594,
+    "az": 60.856
+   },
+   "moon": {
+    "lit": 0.783,
+    "age": 19.36,
+    "waxing": false,
+    "elongation": 124.3,
+    "halfWidth": 0.2757,
+    "alt": 38.353,
+    "az": 198.966
+   },
+   "year": 1800,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1500-winter-view9-noon.jpg",
+   "julian": "1499 BCE 01-02 20:05 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 12 h local solar time",
+   "sun": {
+    "alt": 29.806,
+    "az": 180
+   },
+   "moon": {
+    "lit": 0.39,
+    "age": 5.64,
+    "waxing": true,
+    "elongation": 77.17,
+    "halfWidth": 0.267,
+    "alt": 1.53,
+    "az": 103.553
+   },
+   "year": 1500,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1500-winter-view9-golden.jpg",
+   "julian": "1499 BCE 01-02 23:58 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 15.884 h local solar time",
+   "sun": {
+    "alt": 8.586,
+    "az": 231.846
+   },
+   "moon": {
+    "lit": 0.408,
+    "age": 5.8,
+    "waxing": true,
+    "elongation": 79.26,
+    "halfWidth": 0.2692,
+    "alt": 38.923,
+    "az": 148.804
+   },
+   "year": 1500,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1500-winter-view9-dusk.jpg",
+   "julian": "1499 BCE 01-03 01:15 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 17.164 h local solar time",
+   "sun": {
+    "alt": -3.94,
+    "az": 243.575
+   },
+   "moon": {
+    "lit": 0.414,
+    "age": 5.85,
+    "waxing": true,
+    "elongation": 79.94,
+    "halfWidth": 0.2694,
+    "alt": 44.226,
+    "az": 172.681
+   },
+   "year": 1500,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1500-winter-view9-twilight.jpg",
+   "julian": "1499 BCE 01-03 01:40 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 17.57 h local solar time",
+   "sun": {
+    "alt": -8.396,
+    "az": 246.942
+   },
+   "moon": {
+    "lit": 0.416,
+    "age": 5.87,
+    "waxing": true,
+    "elongation": 80.16,
+    "halfWidth": 0.2693,
+    "alt": 44.582,
+    "az": 180.924
+   },
+   "year": 1500,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1500-winter-view9-night-full-moon.jpg",
+   "julian": "1499 BCE 01-11 07:39 TT",
+   "seasonal": "day 282 from the spring equinox (27 Dec), 23.5 h local solar time",
+   "sun": {
+    "alt": -75.044,
+    "az": 331.055
+   },
+   "moon": {
+    "lit": 0.999,
+    "age": 14.12,
+    "waxing": true,
+    "elongation": 176.55,
+    "halfWidth": 0.2502,
+    "alt": 76.172,
+    "az": 165.11
+   },
+   "year": 1500,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1500-winter-view9-night-no-moon.jpg",
+   "julian": "1500 BCE 12-28 07:33 TT",
+   "seasonal": "day 268 from the spring equinox (13 Dec), 23.5 h local solar time",
+   "sun": {
+    "alt": -75.19,
+    "az": 330.775
+   },
+   "moon": {
+    "lit": 0,
+    "age": 0.12,
+    "waxing": true,
+    "elongation": 2.17,
+    "halfWidth": 0.2714,
+    "alt": -73.466,
+    "az": 327.523
+   },
+   "year": 1500,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1500-winter-view9-dawn.jpg",
+   "julian": "1499 BCE 01-02 15:28 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 7.388 h local solar time",
+   "sun": {
+    "alt": 1.594,
+    "az": 121.246
+   },
+   "moon": {
+    "lit": 0.369,
+    "age": 5.44,
+    "waxing": true,
+    "elongation": 74.68,
+    "halfWidth": 0.264,
+    "alt": -50.522,
+    "az": 57.509
+   },
+   "year": 1500,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1500-winter-view3-noon.jpg",
+   "julian": "1499 BCE 01-02 20:05 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 12 h local solar time",
+   "sun": {
+    "alt": 29.806,
+    "az": 180
+   },
+   "moon": {
+    "lit": 0.39,
+    "age": 5.64,
+    "waxing": true,
+    "elongation": 77.17,
+    "halfWidth": 0.267,
+    "alt": 1.53,
+    "az": 103.553
+   },
+   "year": 1500,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1500-winter-view3-golden.jpg",
+   "julian": "1499 BCE 01-02 23:58 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 15.884 h local solar time",
+   "sun": {
+    "alt": 8.586,
+    "az": 231.846
+   },
+   "moon": {
+    "lit": 0.408,
+    "age": 5.8,
+    "waxing": true,
+    "elongation": 79.26,
+    "halfWidth": 0.2692,
+    "alt": 38.923,
+    "az": 148.804
+   },
+   "year": 1500,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1500-winter-view3-dusk.jpg",
+   "julian": "1499 BCE 01-03 01:15 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 17.164 h local solar time",
+   "sun": {
+    "alt": -3.94,
+    "az": 243.575
+   },
+   "moon": {
+    "lit": 0.414,
+    "age": 5.85,
+    "waxing": true,
+    "elongation": 79.94,
+    "halfWidth": 0.2694,
+    "alt": 44.226,
+    "az": 172.681
+   },
+   "year": 1500,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1500-winter-view3-twilight.jpg",
+   "julian": "1499 BCE 01-03 01:40 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 17.57 h local solar time",
+   "sun": {
+    "alt": -8.396,
+    "az": 246.942
+   },
+   "moon": {
+    "lit": 0.416,
+    "age": 5.87,
+    "waxing": true,
+    "elongation": 80.16,
+    "halfWidth": 0.2693,
+    "alt": 44.582,
+    "az": 180.924
+   },
+   "year": 1500,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1500-winter-view3-night-full-moon.jpg",
+   "julian": "1499 BCE 01-11 07:39 TT",
+   "seasonal": "day 282 from the spring equinox (27 Dec), 23.5 h local solar time",
+   "sun": {
+    "alt": -75.044,
+    "az": 331.055
+   },
+   "moon": {
+    "lit": 0.999,
+    "age": 14.12,
+    "waxing": true,
+    "elongation": 176.55,
+    "halfWidth": 0.2502,
+    "alt": 76.172,
+    "az": 165.11
+   },
+   "year": 1500,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1500-winter-view3-night-no-moon.jpg",
+   "julian": "1500 BCE 12-28 07:33 TT",
+   "seasonal": "day 268 from the spring equinox (13 Dec), 23.5 h local solar time",
+   "sun": {
+    "alt": -75.19,
+    "az": 330.775
+   },
+   "moon": {
+    "lit": 0,
+    "age": 0.12,
+    "waxing": true,
+    "elongation": 2.17,
+    "halfWidth": 0.2714,
+    "alt": -73.466,
+    "az": 327.523
+   },
+   "year": 1500,
+   "run": "no problem logged"
+  },
+  {
+   "picture": "1500-winter-view3-dawn.jpg",
+   "julian": "1499 BCE 01-02 15:28 TT",
+   "seasonal": "day 274 from the spring equinox (19 Dec), 7.388 h local solar time",
+   "sun": {
+    "alt": 1.594,
+    "az": 121.246
+   },
+   "moon": {
+    "lit": 0.369,
+    "age": 5.44,
+    "waxing": true,
+    "elongation": 74.68,
+    "halfWidth": 0.264,
+    "alt": -50.522,
+    "az": 57.509
+   },
+   "year": 1500,
+   "run": "no problem logged"
+  }
+ ]
+}

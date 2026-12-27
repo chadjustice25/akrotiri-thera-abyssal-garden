@@ -1,0 +1,170 @@
+{
+ "page": "dev.html",
+ "level": "high",
+ "size": "1600x900",
+ "results": [
+  {
+   "step": null,
+   "run": "dev.day(80,1);dev.hour(18.4);1",
+   "value": 1
+  },
+  {
+   "step": "sunset and moonrise 1: day 80, Golden to Night, view 9",
+   "run": "document.querySelectorAll('#t button')[5].click();dev.time(7000,0).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,slowestFrameMs:r.slowestFrameMs,framesOver33Ms:r.framesOver33Ms,framesOver25Ms:r.framesOver25Ms,fps:r.fps,gpuMs:r.gpuMs}))",
+   "value": {
+    "frames": 420,
+    "meanFrameMs": 16.67,
+    "slowestFrameMs": 18.7,
+    "framesOver33Ms": 0,
+    "framesOver25Ms": 0,
+    "fps": 60,
+    "gpuMs": 7.61
+   }
+  },
+  {
+   "step": null,
+   "run": "dev.day(87,1);dev.hour(23.5);1",
+   "value": 1
+  },
+  {
+   "step": "moonrise 1: day 87, Night to Dawn, view 9",
+   "run": "document.querySelectorAll('#t button')[0].click();dev.time(7000,0).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,slowestFrameMs:r.slowestFrameMs,framesOver33Ms:r.framesOver33Ms,framesOver25Ms:r.framesOver25Ms,fps:r.fps,gpuMs:r.gpuMs}))",
+   "value": {
+    "frames": 420,
+    "meanFrameMs": 16.67,
+    "slowestFrameMs": 18.9,
+    "framesOver33Ms": 0,
+    "framesOver25Ms": 0,
+    "fps": 60,
+    "gpuMs": 7.63
+   }
+  },
+  {
+   "step": null,
+   "run": "dev.day(80,1);dev.hour(12);1",
+   "value": 1
+  },
+  {
+   "step": "no rising or setting 1: day 80, Noon to Afternoon, view 9",
+   "run": "document.querySelectorAll('#t button')[2].click();dev.time(7000,0).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,slowestFrameMs:r.slowestFrameMs,framesOver33Ms:r.framesOver33Ms,framesOver25Ms:r.framesOver25Ms,fps:r.fps,gpuMs:r.gpuMs}))",
+   "value": {
+    "frames": 420,
+    "meanFrameMs": 16.66,
+    "slowestFrameMs": 18.7,
+    "framesOver33Ms": 0,
+    "framesOver25Ms": 0,
+    "fps": 60,
+    "gpuMs": 7.7
+   }
+  },
+  {
+   "step": null,
+   "run": "dev.day(80,1);dev.hour(18.4);1",
+   "value": 1
+  },
+  {
+   "step": "sunset and moonrise 2: day 80, Golden to Night, view 9",
+   "run": "document.querySelectorAll('#t button')[5].click();dev.time(7000,0).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,slowestFrameMs:r.slowestFrameMs,framesOver33Ms:r.framesOver33Ms,framesOver25Ms:r.framesOver25Ms,fps:r.fps,gpuMs:r.gpuMs}))",
+   "value": {
+    "frames": 420,
+    "meanFrameMs": 16.67,
+    "slowestFrameMs": 18.7,
+    "framesOver33Ms": 0,
+    "framesOver25Ms": 0,
+    "fps": 60,
+    "gpuMs": 7.86
+   }
+  },
+  {
+   "step": null,
+   "run": "dev.day(87,1);dev.hour(23.5);1",
+   "value": 1
+  },
+  {
+   "step": "moonrise 2: day 87, Night to Dawn, view 9",
+   "run": "document.querySelectorAll('#t button')[0].click();dev.time(7000,0).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,slowestFrameMs:r.slowestFrameMs,framesOver33Ms:r.framesOver33Ms,framesOver25Ms:r.framesOver25Ms,fps:r.fps,gpuMs:r.gpuMs}))",
+   "value": {
+    "frames": 420,
+    "meanFrameMs": 16.67,
+    "slowestFrameMs": 17.7,
+    "framesOver33Ms": 0,
+    "framesOver25Ms": 0,
+    "fps": 60,
+    "gpuMs": 7.78
+   }
+  },
+  {
+   "step": null,
+   "run": "dev.day(80,1);dev.hour(12);1",
+   "value": 1
+  },
+  {
+   "step": "no rising or setting 2: day 80, Noon to Afternoon, view 9",
+   "run": "document.querySelectorAll('#t button')[2].click();dev.time(7000,0).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,slowestFrameMs:r.slowestFrameMs,framesOver33Ms:r.framesOver33Ms,framesOver25Ms:r.framesOver25Ms,fps:r.fps,gpuMs:r.gpuMs}))",
+   "value": {
+    "frames": 420,
+    "meanFrameMs": 16.67,
+    "slowestFrameMs": 17.6,
+    "framesOver33Ms": 0,
+    "framesOver25Ms": 0,
+    "fps": 60,
+    "gpuMs": 7.68
+   }
+  },
+  {
+   "step": null,
+   "run": "dev.day(80,1);dev.hour(18.4);1",
+   "value": 1
+  },
+  {
+   "step": "sunset and moonrise 3: day 80, Golden to Night, view 9",
+   "run": "document.querySelectorAll('#t button')[5].click();dev.time(7000,0).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,slowestFrameMs:r.slowestFrameMs,framesOver33Ms:r.framesOver33Ms,framesOver25Ms:r.framesOver25Ms,fps:r.fps,gpuMs:r.gpuMs}))",
+   "value": {
+    "frames": 420,
+    "meanFrameMs": 16.67,
+    "slowestFrameMs": 17.7,
+    "framesOver33Ms": 0,
+    "framesOver25Ms": 0,
+    "fps": 60,
+    "gpuMs": 7.73
+   }
+  },
+  {
+   "step": null,
+   "run": "dev.day(87,1);dev.hour(23.5);1",
+   "value": 1
+  },
+  {
+   "step": "moonrise 3: day 87, Night to Dawn, view 9",
+   "run": "document.querySelectorAll('#t button')[0].click();dev.time(7000,0).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,slowestFrameMs:r.slowestFrameMs,framesOver33Ms:r.framesOver33Ms,framesOver25Ms:r.framesOver25Ms,fps:r.fps,gpuMs:r.gpuMs}))",
+   "value": {
+    "frames": 420,
+    "meanFrameMs": 16.67,
+    "slowestFrameMs": 17.7,
+    "framesOver33Ms": 0,
+    "framesOver25Ms": 0,
+    "fps": 60,
+    "gpuMs": 7.83
+   }
+  },
+  {
+   "step": null,
+   "run": "dev.day(80,1);dev.hour(12);1",
+   "value": 1
+  },
+  {
+   "step": "no rising or setting 3: day 80, Noon to Afternoon, view 9",
+   "run": "document.querySelectorAll('#t button')[2].click();dev.time(7000,0).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,slowestFrameMs:r.slowestFrameMs,framesOver33Ms:r.framesOver33Ms,framesOver25Ms:r.framesOver25Ms,fps:r.fps,gpuMs:r.gpuMs}))",
+   "value": {
+    "frames": 420,
+    "meanFrameMs": 16.66,
+    "slowestFrameMs": 17.7,
+    "framesOver33Ms": 0,
+    "framesOver25Ms": 0,
+    "fps": 60,
+    "gpuMs": 7.92
+   }
+  }
+ ],
+ "problems": []
+}
