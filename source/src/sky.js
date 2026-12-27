@@ -11,7 +11,7 @@
 // (ΔT) is needed only to say which instant an hour of a date is, and so how far the moon, the planets and the sun have
 // gone along their paths by then. Nothing here allocates: every function fills arrays made once, below.
 const SK_LON = 25.40345 * PI / 180, SK_LAT = 36.35170 * PI / 180, SK_H = 0.02; // the town's centre; km above the ellipsoid
-const AS = PI / 648000, EPS0 = 84381.406 * AS, AU_KM = 149597870.7, LT = 499.004783836 / 86400 / 36525; // light's time over one au, in centuries
+const SK_AS = PI / 648000, SK_EPS0 = 84381.406 * SK_AS, SK_AU = 149597870.7, SK_LT = 499.004783836 / 86400 / 36525; // light's time over one au, in centuries
 const SK_Y0 = 1800, SK_Y1 = 1500; // the years BCE the model is fitted and checked for; a year outside them is held at the nearer end
 // the fundamental arguments of the series, by their place in SKM.arg: the mean longitudes of Mercury to Neptune (0-7),
 // then the moon's: its elongation from the sun D, the sun's anomaly, the moon's anomaly, its distance from its node F,
@@ -40,8 +40,8 @@ function skPrec(t) { // t: centuries of TT from J2000. Fills SKP and SKE and ret
   for (let i = 0; i < 40; i += 5) { const a = w / LTP_E[i], s = sin(a), c = cos(a); p += c * LTP_E[i + 1] + s * LTP_E[i + 3]; q += c * LTP_E[i + 2] + s * LTP_E[i + 4]; }
   for (let i = 0; i < 70; i += 5) { const a = w / LTP_Q[i], s = sin(a), c = cos(a); x += c * LTP_Q[i + 1] + s * LTP_Q[i + 3]; y += c * LTP_Q[i + 2] + s * LTP_Q[i + 4]; }
   for (let i = 0; i < 4; i++) { p += LTP_EP[i] * u; q += LTP_EP[4 + i] * u; x += LTP_QP[i] * u; y += LTP_QP[4 + i] * u; u *= t; }
-  p *= AS; q *= AS; x *= AS; y *= AS;
-  const z = sqrt(max(1 - x * x - y * y, 0)), wq = sqrt(max(1 - p * p - q * q, 0)), s0 = sin(EPS0), c0 = cos(EPS0), ex = p, ey = -q * c0 - wq * s0, ez = -q * s0 + wq * c0;
+  p *= SK_AS; q *= SK_AS; x *= SK_AS; y *= SK_AS;
+  const z = sqrt(max(1 - x * x - y * y, 0)), wq = sqrt(max(1 - p * p - q * q, 0)), s0 = sin(SK_EPS0), c0 = cos(SK_EPS0), ex = p, ey = -q * c0 - wq * s0, ez = -q * s0 + wq * c0;
   let qx = y * ez - z * ey, qy = z * ex - x * ez, qz = x * ey - y * ex; const n = hypot(qx, qy, qz); qx /= n; qy /= n; qz /= n; // the equinox: where the ecliptic climbs through the equator
   SKP[0] = qx; SKP[1] = qy; SKP[2] = qz; SKP[3] = y * qz - z * qy; SKP[4] = z * qx - x * qz; SKP[5] = x * qy - y * qx; SKP[6] = x; SKP[7] = y; SKP[8] = z;
   SKE[0] = ex; SKE[1] = ey; SKE[2] = ez;
@@ -81,7 +81,7 @@ function skBody(b, T, o) {
 const SKEQ = new Float64Array(21), SKW = new Float64Array(21), SKALT = new Float64Array(7), SKAZ = new Float64Array(7), SKD = new Float64Array(7), SKR = new Float64Array(7), SKGEO = new Float64Array(7); // SKGEO: the height without the air
 const SKNP = new Float64Array(9), SKS = new Float64Array(9); // the equator of J2000 to the true equator of the date; the same to the world's frame at the instant (for the stars)
 const skA = new Float64Array(9), skB = new Float64Array(9), skC = new Float64Array(9), skV = new Float64Array(3), skU = new Float64Array(3), skX = new Float64Array(3);
-const SK = { jd: 0, eps: 0, dpsi: 0, lst: 0, year: 0, eq: 0, mid: 0, held: 0, elong: 0, lit: 0, age: 0, wax: 1, y: NaN, d: NaN, h: NaN };
+const SK = { jd: 0, eps: 0, dpsi: 0, lst: 0, year: 0, eq: 0, mid: 0, held: 0, elong: 0, lit: 0, age: 0, wax: 1, ph: 0, y: NaN, d: NaN, h: NaN };
 // Everything about an instant that does not depend on the turn of the Earth. jd: a Julian date of TT. upTo: the last
 // body wanted (0 the sun alone, 1 the sun and the moon, 6 all).
 function skyBodies(jd, upTo) {
@@ -89,18 +89,18 @@ function skyBodies(jd, upTo) {
   skArgs(T);
   // nutation: the four largest terms of the IAU 1980 series (ERFA's nut80.c), from the moon's node and the sun's and the moon's longitudes
   const om = SKA[A_LM] - SKA[A_F], f2 = 2 * (SKA[A_F] + om), d2 = 2 * SKA[A_D];
-  const dpsi = (-171996 * sin(om) - 13187 * sin(f2 - d2) - 2274 * sin(f2) + 2062 * sin(2 * om)) * 1e-4 * AS, deps = (92025 * cos(om) + 5736 * cos(f2 - d2) + 977 * cos(f2) - 895 * cos(2 * om)) * 1e-4 * AS;
+  const dpsi = (-171996 * sin(om) - 13187 * sin(f2 - d2) - 2274 * sin(f2) + 2062 * sin(2 * om)) * 1e-4 * SK_AS, deps = (92025 * cos(om) + 5736 * cos(f2 - d2) + 977 * cos(f2) - 895 * cos(2 * om)) * 1e-4 * SK_AS;
   SK.jd = jd; SK.eps = eps + deps; SK.dpsi = dpsi;
   skR1(-(eps + deps), skA); skR3(-dpsi, skB); skMul(skA, skB, skC); // skC: the mean ecliptic of the date to the true equator
   skR1(eps, skA); skMul(skC, skA, skB); skMul(skB, SKP, SKNP);        // SKNP: nutation after precession
-  skR1(-EPS0, skA); skMul(SKNP, skA, skB);                            // skB: the ecliptic of J2000 to the true equator of the date
+  skR1(-SK_EPS0, skA); skMul(SKNP, skA, skB);                            // skB: the ecliptic of J2000 to the true equator of the date
   // the sun, where its light left it: that is also the shift of its place by the Earth's own speed (aberration)
-  skBody(0, T, skV); const rs = hypot(skV[0], skV[1], skV[2]); skBody(0, T - rs * LT, skV); skApply(skB, skV, 0, SKEQ, 0); SKR[0] = rs;
+  skBody(0, T, skV); const rs = hypot(skV[0], skV[1], skV[2]); skBody(0, T - rs * SK_LT, skV); skApply(skB, skV, 0, SKEQ, 0); SKR[0] = rs;
   if (upTo < 1) return;
   skBody(1, T, skV); skApply(skC, skV, 0, SKEQ, 3);
   for (let b = 2; b <= upTo; b++) {
     skBody(b, T, skU); skBody(0, T, skX);
-    const tr = T - hypot(skU[0] + skX[0], skU[1] + skX[1], skU[2] + skX[2]) * LT; // the planet where its light left it, and the Earth then: light's time and aberration together
+    const tr = T - hypot(skU[0] + skX[0], skU[1] + skX[1], skU[2] + skX[2]) * SK_LT; // the planet where its light left it, and the Earth then: light's time and aberration together
     skBody(b, tr, skU); skBody(0, tr, skX); SKR[b] = hypot(skU[0], skU[1], skU[2]);
     skU[0] += skX[0]; skU[1] += skX[1]; skU[2] += skX[2]; skApply(skB, skU, 0, SKEQ, b * 3);
   }
@@ -110,7 +110,7 @@ function skyBodies(jd, upTo) {
 // made for; what that costs is measured in docs/sky/README.md §5). Used to find which instant an hour of a date is.
 function skLst() {
   const t = (SK.jd - 2451545) / 36525, du = SK.jd - skDeltaT(SK.jd) / 86400 - 2451545;
-  return TAU * ((du % 1) + 0.7790572732640 + 0.00273781191135448 * du) + (0.014506 + (4612.156534 + (1.3915817 + (-0.00000044 + (-0.000029956 - 0.0000000368 * t) * t) * t) * t) * t) * AS + SK.dpsi * cos(SK.eps) + SK_LON;
+  return TAU * ((du % 1) + 0.7790572732640 + 0.00273781191135448 * du) + (0.014506 + (4612.156534 + (1.3915817 + (-0.00000044 + (-0.000029956 - 0.0000000368 * t) * t) * t) * t) * t) * SK_AS + SK.dpsi * cos(SK.eps) + SK_LON;
 }
 // The air lifts what is near the horizon: Sæmundsson's formula (1986), for a true height h in radians; the lift is
 // returned in radians. Below one degree under the horizon the lift is held at its value there.
@@ -119,7 +119,7 @@ function skRefr(h) { const d = max(h * 180 / PI, -1); return 1.02 / Math.tan((d 
 // observer's latitude (the page always gives SK_LAT; the check gives a wrong one on purpose).
 function skyHorizon(lst, upTo, lat) {
   const cl = cos(lst), sl = sin(lst), sp = sin(lat), cp = cos(lat), fl = (1 - 1 / 298.257223563) ** 2, C = 1 / sqrt(cp * cp + fl * sp * sp);
-  const ox = (6378.137 * C + SK_H) * cp / AU_KM, oz = (6378.137 * C * fl + SK_H) * sp / AU_KM; // the observer from the Earth's centre (WGS 84)
+  const ox = (6378.137 * C + SK_H) * cp / SK_AU, oz = (6378.137 * C * fl + SK_H) * sp / SK_AU; // the observer from the Earth's centre (WGS 84)
   SK.lst = lst;
   for (let b = 0; b <= upTo; b++) {
     const x = SKEQ[b * 3] - ox * cl, y = SKEQ[b * 3 + 1] - ox * sl, z = SKEQ[b * 3 + 2] - oz;
@@ -156,7 +156,7 @@ function skySet(y, day, hour) {
   // the moon's age: the time since the new moon before, found on the model
   let e = ((skElong(t) % TAU) + TAU) % TAU, tn = t - e * 29.530589 / TAU;
   for (let i = 0; i < 3; i++) tn -= skWrap(skElong(tn)) * 29.530589 / TAU;
-  SK.age = t - tn; SK.wax = e < PI ? 1 : -1;
+  SK.age = t - tn; SK.wax = e < PI ? 1 : -1; SK.ph = e;
   skyBodies(t, 6);
   skyHorizon(atan2(SKEQ[1], SKEQ[0]) + (hour - 12) * PI / 12, 6, SK_LAT);
   // the moon's lit share, from the angle at the moon between the town and the sun

@@ -43,7 +43,7 @@ let dgNote;
 if (DG) {
   const st = 'position:fixed;left:0;right:0;z-index:9;pointer-events:none;font:11px/1.3 monospace;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;';
   const top = body.appendChild(document.createElement('div')); top.style = st + 'top:0;display:flex;text-align:center';
-  ['1 as it was', '2 as it is now', '3 scene alone', '4 sky painted pink', '5 sky colours only', '6 faults: red scene, green shafts, blue glow']
+  ['1 as it was', '2 as it is now', '3 scene alone', '4 sky painted pink', '5 sky colours only', '6 faults: red scene, green shafts, blue glow', '7 moon, stars, planets, Milky Way alone']
     .forEach((t) => { top.appendChild(document.createElement('div')).textContent = t; top.lastChild.style = 'flex:1;padding:3em 2px 0' });
   dgNote = body.appendChild(document.createElement('div')); dgNote.style = st + 'bottom:0;padding:4px;white-space:pre-wrap;background:#0009';
   const ai = adapter.info || {};
@@ -81,8 +81,8 @@ const tSky = tex(SKYW, SKYH, HDR, RT);
 const TMM = log2(TMAPN) + 1, tTownSh = tex(TSH, TSH, 'depth16unorm', RT), tTown = tex(TMAPN, TMAPN, 'rgba8unorm', RT | TU.COPY_DST, TMM), tTown2 = tex(TMAPN, TMAPN, 'rgba8unorm', RT | TU.COPY_DST, TMM);
 
 // the per-frame block (struct G in shaders.js): one for the scene, one each for drawing the island's and the town's shadow map
-const UB = new Float32Array(96), UBS = new Float32Array(96), UBT = new Float32Array(96);
-const ubo = device.createBuffer({ size: 384, usage: BU.UNIFORM | BU.COPY_DST }), uboS = device.createBuffer({ size: 384, usage: BU.UNIFORM | BU.COPY_DST }), uboT = device.createBuffer({ size: 384, usage: BU.UNIFORM | BU.COPY_DST });
+const UB = new Float32Array(128), UBS = new Float32Array(128), UBT = new Float32Array(128);
+const ubo = device.createBuffer({ size: 512, usage: BU.UNIFORM | BU.COPY_DST }), uboS = device.createBuffer({ size: 512, usage: BU.UNIFORM | BU.COPY_DST }), uboT = device.createBuffer({ size: 512, usage: BU.UNIFORM | BU.COPY_DST });
 // the table of the town's buildings (struct TB): a row each, its layer, its turn in the wave, the first and last year it stands for;
 // then the dig's own numbers (TBU[2048], the step of the excavation shown: work order 009) and each building's window in
 // the dig's steps (two numbers a building from TBU[2052]). Only the dig's 16 bytes are written again when the dig moves.
@@ -370,12 +370,26 @@ function flyAt() {
 // ---------------------------------------------------------------- the sun, the time of day and the day of the year
 // The hour moves towards hourTo (always forwards, as the sun does), and the day towards dayTo (the short way round the
 // year). While either moves, and whenever the sun has moved since the shadow map was drawn, the map is drawn again from
-// the new direction. Only the sun follows the date: the wind, the haze and the sea do not, and the ground is bare all year.
-let hourTo = TIMES[2][1], tIdx = 2, shadowAt = -1, shDay = -1, shLay = -1, shYear = 0, shDig = -1, expo = 1, wet = 0; // wet: 0 in the air to 1 under water, following the camera with a short delay, as eyes do
+// the new direction. The sun, the moon, the planets and the stars follow the date, the hour and the year (sky.js); the
+// ground and the plants follow the date (plantsAt, season). The wind, the haze and the sea do not.
+let hourTo = hourOf(2, dayTo, yearTo), tIdx = 2, shSky = 0, moonK = -1, shadowAt = -1, shDay = -1, shLay = -1, shYear = 0, shDig = -1, expo = 1, wet = 0; // wet: 0 in the air to 1 under water, following the camera with a short delay, as eyes do
 F[HOUR] = hourTo;
+const MOONS = ['new moon', 'waxing crescent', 'first quarter', 'waxing gibbous', 'full moon', 'waning gibbous', 'last quarter', 'waning crescent'];
 function setSun() {
-  const el = sunAt(F[HOUR], declAt(F[DAY]), V3);
-  UB[48] = V3[0]; UB[49] = V3[1]; UB[50] = V3[2]; UB[51] = windAt(F[HOUR]);
+  skySet(F[YEAR], F[DAY], F[HOUR]);
+  const el = SKALT[0], S = SKS;
+  UB[48] = SKW[0]; UB[49] = SKW[1]; UB[50] = SKW[2]; UB[51] = windAt(F[HOUR]);
+  // the sky's own numbers (struct G, s0 to ep): the turn from the stars' frame to the world's; the moon's direction and
+  // the half-width of its disc; its colour through the air (it is sunlit rock: a fifth of the sunlight, reddened and
+  // dimmed near the horizon as the sun is) and its lit share; the way from the moon to the sun, which gives its phase;
+  // and the pole of the ecliptic, which turns its face the right way up
+  for (let i = 0; i < 3; i++) { UB[96 + i * 4] = S[i * 3]; UB[97 + i * 4] = S[i * 3 + 1]; UB[98 + i * 4] = S[i * 3 + 2]; UB[120 + i] = S[i * 3] * SKE[0] + S[i * 3 + 1] * SKE[1] + S[i * 3 + 2] * SKE[2]; }
+  UB[108] = SKW[3]; UB[109] = SKW[4]; UB[110] = SKW[5]; UB[111] = 1737.4 / (SKD[1] * SK_AU);
+  sunLight(SKALT[1], V3); UB[112] = V3[0] * 0.2; UB[113] = V3[1] * 0.2; UB[114] = V3[2] * 0.2; UB[115] = SK.lit;
+  // the Date row's moon: its phase and its age in whole days, in the interface's own words (docs/WORLD_CLOCK.md §6 allows
+  // the season and the moon's phase and no more). Written when a glide has ended, and only when it has changed.
+  if (F[HOUR] === hourTo && F[DAY] === dayTo) { const k = (round(SK.ph * 4 / PI) % 8) * 100 + round(SK.age); if (k !== moonK) { moonK = k; $('zm').textContent = 'Moon: ' + MOONS[floor(k / 100)] + ', ' + k % 100 + (k % 100 === 1 ? ' day old' : ' days old'); } }
+  { const x = SKW[0] * SKD[0] - SKW[3] * SKD[1], y = SKW[1] * SKD[0] - SKW[4] * SKD[1], z = SKW[2] * SKD[0] - SKW[5] * SKD[1], l = hypot(x, y, z); UB[116] = x / l; UB[117] = y / l; UB[118] = z / l; }
   sunLight(el, V3); UB[60] = V3[0]; UB[61] = V3[1]; UB[62] = V3[2];
   const deg = el * 180 / PI, nt = sstep(-3, -11, deg);
   UB[63] = nt;
@@ -540,8 +554,8 @@ function render() {
   m[57] = RAYS; m[58] = show; m[59] = F[HSEA];
   m[80] = F[LAY]; m[81] = F[YEAR]; m[82] = F[DAY]; m[83] = WAVE; m[84] = TONE[0]; m[85] = TONE[1]; m[86] = TONE[2]; m[87] = fading; m[88] = TONEB[0]; m[89] = TONEB[1]; m[90] = TONEB[2]; m[91] = +DG;
   season(F[DAY]); plantsAt(F[DAY]);
-  const moved = shadowAt !== F[HOUR] || shDay !== F[DAY];
-  if (moved) { setSun(); Q.writeBuffer(uboS, 0, UBS); shadowAt = F[HOUR]; shDay = F[DAY]; }
+  const moved = shadowAt !== F[HOUR] || shDay !== F[DAY] || shSky !== F[YEAR];
+  if (moved) { setSun(); Q.writeBuffer(uboS, 0, UBS); shadowAt = F[HOUR]; shDay = F[DAY]; shSky = F[YEAR]; }
   // the town's shadow map is drawn again while its owners change: when the sun moves, and on every frame of a fade
   // (the dig's step lives in the town's table, which every pass reads: written only when it has moved)
   if (TBU[2048] !== F[DIG]) { TBU[2048] = F[DIG]; Q.writeBuffer(uboTab, 8192, TBU, 2048, 4); }
@@ -647,9 +661,9 @@ function frame(now) {
   // The day glides to the one chosen, the short way round the year. A named moment follows the sun: if the hour is at
   // one (or on its way to one), it stays with it as the day moves, so Golden stays golden from midsummer to midwinter.
   if (F[DAY] !== dayTo) {
-    const was = hourOf(tIdx, F[DAY]), gap = ((dayTo - F[DAY]) % 365 + 547.5) % 365 - 182.5, st = max(abs(gap) * 2.5, 25) * dt;
+    const was = hourOf(tIdx, F[DAY], F[YEAR]), gap = ((dayTo - F[DAY]) % 365 + 547.5) % 365 - 182.5, st = max(abs(gap) * 2.5, 25) * dt;
     F[DAY] = st >= abs(gap) ? dayTo : (F[DAY] + (gap < 0 ? -st : st) + 365) % 365;
-    if (hourTo === was) { const h = hourOf(tIdx, F[DAY]); if (F[HOUR] === hourTo) F[HOUR] = h; hourTo = h; }
+    if (hourTo === was) { const h = hourOf(tIdx, F[DAY], F[YEAR]); if (F[HOUR] === hourTo) F[HOUR] = h; hourTo = h; }
   }
   // the hour glides to the chosen moment, forwards through the day
   if (F[HOUR] !== hourTo) { const gap = (hourTo - F[HOUR] + 24) % 24, st = max(gap * 2.2, 1.5) * dt; F[HOUR] = st >= gap ? hourTo : (F[HOUR] + st) % 24; }
@@ -719,7 +733,7 @@ render = () => { F[HSEA] = seaAt(F[CX], F[CZ], F[TIME], max(-hAt(F[CX], F[CZ]), 
 
 // ---------------------------------------------------------------- input
 const bTime = $('t').querySelectorAll('button');
-const setTime = (i) => { tIdx = i; hourTo = hourOf(i, F[DAY]); bTime.forEach((b, j) => { b.className = i === j ? 'on' : ''; }); };
+const setTime = (i) => { tIdx = i; hourTo = hourOf(i, F[DAY], F[YEAR]); bTime.forEach((b, j) => { b.className = i === j ? 'on' : ''; }); };
 bTime.forEach((b, i) => { b.onclick = () => setTime(i); });
 setTime(2);
 // the edge of the excavated walls, drawn on the ground on request (key L, or the menu): beyond it the town is reconstruction

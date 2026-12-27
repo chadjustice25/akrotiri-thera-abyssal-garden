@@ -134,7 +134,7 @@ const WK = array<vec3f, 10>(vec3f(1., 2., 1.), vec3f(-2., 1., .9), vec3f(3., 1.,
 // a colour from the data, as WGSL
 const v3 = (c) => `vec3f(${c})`;
 const S_G = /*wgsl*/`
-struct G { vp: mat4x4f, sm: mat4x4f, cam: vec4f, right: vec4f, up: vec4f, fwd: vec4f, sun: vec4f, res: vec4f, mis: vec4f, sunc: vec4f, tm: mat4x4f, ly: vec4f, pt: vec4f, pb: vec4f, se: vec4f };
+struct G { vp: mat4x4f, sm: mat4x4f, cam: vec4f, right: vec4f, up: vec4f, fwd: vec4f, sun: vec4f, res: vec4f, mis: vec4f, sunc: vec4f, tm: mat4x4f, ly: vec4f, pt: vec4f, pb: vec4f, se: vec4f, s0: vec4f, s1: vec4f, s2: vec4f, mo: vec4f, mc: vec4f, ms: vec4f, ep: vec4f, x1: vec4f };
 const TAU = 6.2831853;
 const ZFAR = 6e4;
 const LOW = ${LV > 1};
@@ -297,9 +297,9 @@ fn tsh(p: vec3f) -> f32 {
 // where a point of the ground is on the town's plan (0-1 inside the square the plan covers)
 fn tnuv(p: vec2f) -> vec2f { return (p - vec2f(${TNX}., ${TNZ}.)) / ${TNS}. + .5; }
 // ---- air
-// DIAGNOSIS (the page opened with #diag, see main.js): the screen is cut into six upright bands, each drawn another way,
+// DIAGNOSIS (the page opened with #diag, see main.js): the screen is cut into seven upright bands, each drawn another way,
 // to find on a device what cannot be seen from the Mac. In ordinary use band() is 0 everywhere and changes nothing.
-fn band(x: f32) -> i32 { return i32(g.pb.w) * (1 + i32(clamp(x, 0., .999) * 6.)); }
+fn band(x: f32) -> i32 { return i32(g.pb.w) * (1 + i32(clamp(x, 0., .999) * 7.)); }
 fn skyUV(d: vec3f) -> vec2f {
   let el = asin(clamp(d.y, -1., 1.));
   return vec2f((atan2(d.z, d.x) - atan2(g.sun.z, g.sun.x)) / TAU, clamp(.5 + .5 * sign(el) * sqrt(abs(el) / 1.5708), .006, .994));
@@ -839,16 +839,34 @@ struct VO { @builtin(position) cp: vec4f, @location(0) rd: vec3f };
   o.cp = vec4f(p, .5, 1.);
   return o;
 }
+// THE MOON: a ball lit by the sun, at its true size, where the model puts it (sky.js; docs/sky/README.md). g.mo: its
+// direction and the half-width of its disc; g.ms: the way from it to the sun; g.mc: sunlit rock seen through the air;
+// g.ep: the pole of the ecliptic, which its own north lies near. Its dark plains are eleven soft patches placed by eye
+// where the large ones lie, from no map (liberty S-L5). It is never brighter than a fifth of the sunlight (0.66), far
+// under the 16-bit ceiling. It lights nothing here: that is work order 026.
+const MARE = array<vec4f, 11>(${[[-17, 34, 17], [18, 27, 10.5], [30, 8, 12.5], [59, 17, 7.5], [51, -5, 10], [34, -16, 5.5], [-16, -21, 10.5], [-39, -24, 6.5], [-55, 25, 15], [-47, 3, 15], [0, 57, 7]].map(([lo, la, r]) => { const d = Math.PI / 180, c = (v) => v.toFixed(4); return `vec4f(${c(Math.cos(la * d) * Math.sin(lo * d))}, ${c(Math.sin(la * d))}, ${c(Math.cos(la * d) * Math.cos(lo * d))}, ${c(Math.cos(r * d))})`; }).join(', ')});
+fn moon(rd: vec3f) -> vec3f {
+  let m = g.mo.xyz; let q = (rd - m * dot(rd, m)) / g.mo.w; let r2 = dot(q, q);
+  if (r2 >= 1.) { return vec3f(0.); }
+  let mu = sqrt(1. - r2); let n = q - m * mu; let mu0 = max(dot(n, g.ms.xyz), 0.);
+  let nn = normalize(g.ep.xyz - m * dot(g.ep.xyz, m)); let p = vec3f(-dot(n, cross(nn, m)), dot(n, nn), mu); // on the moon: east, north, towards us
+  var dk = 0.;
+  for (var k = 0; k < 11; k++) { let c = MARE[k]; dk = max(dk, ss(c.w - .03, c.w + .03, dot(p, c.xyz))); }
+  // the full moon is as bright at its edge as at its middle (the law of Lommel and Seeliger); the edge is softened over a pixel
+  return g.mc.rgb * mix(1., .5, dk) * (2. * mu0 / (mu0 + mu + 1e-4)) * ss(1., 1. - 3. * g.up.w * g.res.w / g.mo.w, sqrt(r2));
+}
 @fragment fn fs(i: VO) -> @location(0) vec4f {
   let rd = normalize(i.rd);
   let bd = band(i.cp.x * g.res.z);
   if (bd == 4) { return vec4f(1., 0., 1., 1.); } // diagnosis: does this draw land at all
   if (bd == 5) { return fin(skyL(rd)); } // diagnosis: the sky's colours alone, no sun and no stars
+  if (bd == 7) { return fin(moon(rd)); } // diagnosis: the moon alone on black (the stars and the planets are drawn after it)
   // under water with nothing in the way: just the water
   if (g.cam.y < g.mis.w) { return fin(fogIn(g.cam.xyz, rd, 1e5)); }
   var c = skyL(rd);
   let q = rd - g.sun.xyz;
   c += g.sunc.rgb * ss(2.3e-5, 1.8e-5, dot(q, q)) * 45.;
+  c += moon(rd);
   // stars: a random field, not the sky of 1628 BCE (T-L12)
   let sv = rd * 190.; let id = floor(sv); let hh = fract(sin(vec3f(dot(id, vec3f(12.99, 78.23, 37.72)), dot(id, vec3f(39.35, 11.14, 83.16)), dot(id, vec3f(73.16, 52.24, 9.15)))) * 43758.5453);
   let sd = length(fract(sv) - .5 - (hh - .5) * .7);
@@ -881,9 +899,9 @@ const W_RAYS = S_G + W_FS + /*wgsl*/`
 @group(0) @binding(3) var tSh: texture_depth_2d;
 @group(0) @binding(4) var tW: texture_2d<f32>;
 @group(0) @binding(5) var tDp: texture_depth${AA > 1 ? '_multisampled' : ''}_2d;
-// DIAGNOSIS (the page opened with #diag, see main.js): the screen is cut into six upright bands, each drawn another way,
+// DIAGNOSIS (the page opened with #diag, see main.js): the screen is cut into seven upright bands, each drawn another way,
 // to find on a device what cannot be seen from the Mac. In ordinary use band() is 0 everywhere and changes nothing.
-fn band(x: f32) -> i32 { return i32(g.pb.w) * (1 + i32(clamp(x, 0., .999) * 6.)); }
+fn band(x: f32) -> i32 { return i32(g.pb.w) * (1 + i32(clamp(x, 0., .999) * 7.)); }
 @fragment fn fs(@builtin(position) fc: vec4f) -> @location(0) vec4f {
   let dp = textureLoad(tDp, vec2i(fc.xy) * 2, 0);
   // The distance goes into a 16-bit float, which holds nothing above 65504: where nothing was drawn (the sky) it came to
@@ -938,9 +956,9 @@ const W_POST = S_G + W_FS + /*wgsl*/`
 @group(0) @binding(5) var tDp: texture_depth${AA > 1 ? '_multisampled' : ''}_2d;
 fn tmap(x: vec3f) -> vec3f { return sat3((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14)); }
 fn sat3(x: vec3f) -> vec3f { return clamp(x, vec3f(0.), vec3f(1.)); }
-// DIAGNOSIS (the page opened with #diag, see main.js): the screen is cut into six upright bands, each drawn another way,
+// DIAGNOSIS (the page opened with #diag, see main.js): the screen is cut into seven upright bands, each drawn another way,
 // to find on a device what cannot be seen from the Mac. In ordinary use band() is 0 everywhere and changes nothing.
-fn band(x: f32) -> i32 { return i32(g.pb.w) * (1 + i32(clamp(x, 0., .999) * 6.)); }
+fn band(x: f32) -> i32 { return i32(g.pb.w) * (1 + i32(clamp(x, 0., .999) * 7.)); }
 // 1 where a number is infinite or not a number (read from its bits: a comparison may be optimised away)
 fn bad(x: f32) -> f32 { return f32((bitcast<u32>(x) & 0x7f800000u) == 0x7f800000u); }
 fn bad3(v: vec3f) -> f32 { return max(bad(v.x), max(bad(v.y), bad(v.z))); }

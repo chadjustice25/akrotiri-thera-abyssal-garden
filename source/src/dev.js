@@ -5,6 +5,8 @@
 //   B    the same flight as a benchmark: the resolution stays fixed, every frame is timed, the result is shown at the end
 //   F, B or 1-9 during a flight stop it
 //   dev.look(x, y, z, tx, ty, tz), dev.hour(h), dev.day(d, now), dev.F: for scripts that take pictures (y is an absolute height)
+//   dev.sky(): the instant in both forms of the date and where the sun, the moon and the planets stand; dev.lookAt(name, zoom):
+//   turn the camera to one of them
 //   dev.layer(n, now), dev.year(y), dev.pick(choice, option): the layer, the year and the chooser, for scripts;
 //   dev.at(0.4) holds the layer part of the way through a change, for a still picture of a fade
 //   dev.hold(1) keeps the resolution full, so that a slower state shows as more milliseconds and not as fewer pixels;
@@ -239,6 +241,19 @@
   });
   // (the dev page's own line of work order 003 sits at the bottom right: its caption of the dig goes just above it)
   $('dc').style.bottom = '3.2em';
-  window.dev = { counts: readPlants, look: lookAt, hour: (h) => { hourTo = F[HOUR] = h; }, F, hAt, solid, pick, tone: (land, bld) => { TONE = land; TONEB = bld || land; return 1; }, year: setYear, day: (d, now) => { setDay(d); if (now) { const w = hourTo === hourOf(tIdx, F[DAY]); F[DAY] = dayTo; if (w) hourTo = F[HOUR] = hourOf(tIdx, dayTo); } return $('z').textContent; }, time, change, hold: (on) => { held = on; pix = DW * DH; resize(); return `${W}x${H}`; }, layer: (n, now) => { setLayer(n, 1); if (now) { F[LAY] = n; showAll(); } return n; }, passes, leave, shadows: (on) => { forceSh = on ? 1 : 0; return forceSh; }, groups: GROUPS, dig: (y, now) => { const k = digStep(y); if (!(k >= 0 && k <= DTODAY)) return 'no such step: ' + y; setDig(k); if (now) { digWait = -1; F[DIG] = digTo = k; showAll(); } return k; }, play: playTimed, at: (v) => { layTo = F[LAY] = v; showAll(); return v; },
-    state: () => ({ walk, show, yaw: +F[YAW].toFixed(4), pitch: +F[PIT].toFixed(4), x: F[CX], y: F[CY], z: F[CZ], feet: F[FEET], sea: F[HSEA], ground: hAt(F[CX], F[CZ]), top: tAt(F[CX], F[CZ]), layer: +F[LAY].toFixed(3), dig: +F[DIG].toFixed(3), digShown: capAt >= DTODAY ? 'today' : capAt === 0 ? 'before' : capAt === DND ? 'not dated' : TOWND.years[capAt - 1], caption: capOn, waiting: digWait, playing, fading, year: F[YEAR], day: +F[DAY].toFixed(2), hour: +F[HOUR].toFixed(3), building: ((i, j) => (i < 0 || j < 0 || i >= TGW || j >= TGH ? 0 : TGRID[j * TGW + i]))(floor((F[CX] - TGX) / TCELL), floor((F[CZ] - TGZ) / TCELL)), inside: ghost }) };
+  window.dev = { counts: readPlants, look: lookAt, hour: (h) => { hourTo = F[HOUR] = h; }, F, hAt, solid, pick, tone: (land, bld) => { TONE = land; TONEB = bld || land; return 1; }, year: setYear, day: (d, now) => { setDay(d); if (now) { const w = hourTo === hourOf(tIdx, F[DAY], F[YEAR]); F[DAY] = dayTo; if (w) hourTo = F[HOUR] = hourOf(tIdx, dayTo, F[YEAR]); } return $('z').textContent; }, time, change, hold: (on) => { held = on; pix = DW * DH; resize(); return `${W}x${H}`; }, layer: (n, now) => { setLayer(n, 1); if (now) { F[LAY] = n; showAll(); } return n; }, passes, leave, shadows: (on) => { forceSh = on ? 1 : 0; return forceSh; }, groups: GROUPS, dig: (y, now) => { const k = digStep(y); if (!(k >= 0 && k <= DTODAY)) return 'no such step: ' + y; setDig(k); if (now) { digWait = -1; F[DIG] = digTo = k; showAll(); } return k; }, play: playTimed, at: (v) => { layTo = F[LAY] = v; showAll(); return v; },
+    state: () => ({ walk, show, yaw: +F[YAW].toFixed(4), pitch: +F[PIT].toFixed(4), x: F[CX], y: F[CY], z: F[CZ], feet: F[FEET], sea: F[HSEA], ground: hAt(F[CX], F[CZ]), top: tAt(F[CX], F[CZ]), layer: +F[LAY].toFixed(3), dig: +F[DIG].toFixed(3), digShown: capAt >= DTODAY ? 'today' : capAt === 0 ? 'before' : capAt === DND ? 'not dated' : TOWND.years[capAt - 1], caption: capOn, waiting: digWait, playing, fading, year: F[YEAR], day: +F[DAY].toFixed(2), hour: +F[HOUR].toFixed(3), building: ((i, j) => (i < 0 || j < 0 || i >= TGW || j >= TGH ? 0 : TGRID[j * TGW + i]))(floor((F[CX] - TGX) / TCELL), floor((F[CZ] - TGZ) / TCELL)), inside: ghost, sky: dev.sky() }),
+    // THE SKY at the instant shown (work order 011): the instant in both forms of the date, and where each body stands.
+    // year: the year BCE the sky is computed for (held: the page's year is outside 1800 to 1500 BCE and the sky is held
+    // at the nearer end). julian: the date in the Julian calendar carried backwards, in dynamical time (TT) and in
+    // universal time by the page's clock error; seasonal: the page's own date. Heights are as drawn (lifted by the air),
+    // in degrees; compass directions run from north through east.
+    lookAt: (n) => { const k = dev.sky()[n], a = k.az * PI / 180, h = max(k.alt, -5) * PI / 180; lookAt(F[CX], F[CY], F[CZ], F[CX] + 1000 * sin(a) * cos(h), F[CY] + 1000 * sin(h), F[CZ] - 1000 * cos(a) * cos(h)); return k; },
+    sky: () => {
+      skySet(F[YEAR], F[DAY], F[HOUR]);
+      const c = [0, 0, 0], two = (v) => String(v).padStart(2, '0'), fmt = (jd) => { skCal(jd, c); const d = floor(c[2]), h = (c[2] - d) * 24, m = floor((h % 1) * 60 + 1e-6); return `${c[0] <= 0 ? 1 - c[0] + ' BCE' : c[0] + ' CE'} ${two(c[1])}-${two(d)} ${two(floor(h))}:${two(m)}`; };
+      const o = { year: SK.year, held: SK.held, jd: +SK.jd.toFixed(5), julian: fmt(SK.jd) + ' TT', julianUT: fmt(SK.jd - skDeltaT(SK.jd) / 86400) + ' UT', deltaT: round(skDeltaT(SK.jd)), seasonal: `day ${+F[DAY].toFixed(2)} from the spring equinox (${$('z').textContent}), ${+F[HOUR].toFixed(3)} h local solar time`, equinox: fmt(SK.eq) + ' TT', moon: { lit: +SK.lit.toFixed(3), age: +SK.age.toFixed(2), waxing: SK.wax > 0, elongation: +(SK.elong * 180 / PI).toFixed(2), halfWidth: +(asin(1737.4 / (SKD[1] * SK_AU)) * 180 / PI).toFixed(4) } };
+      ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'].forEach((n, b) => { o[n] = Object.assign(o[n] || {}, { alt: +(SKALT[b] * 180 / PI).toFixed(3), az: +(SKAZ[b] * 180 / PI).toFixed(3) }); });
+      return o;
+    } };
 }

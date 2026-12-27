@@ -114,9 +114,10 @@ button:active { transform: translateY(.1em); filter: brightness(.9); }
 /* (a label is set at .7em, so 7.7em of its own size is the 5.4em column the layer and date rows use) */
 #q span, #t span, #n span, #v span, #lk span { flex: 0 0 7.7em; }
 #q button, #t button, #v button, #lk button { flex: 1 1 auto; margin-left: -1px; }
-/* the date: a slider a finger can drag, the date it stands at, and under them the four marks of the sun's year */
+/* the date: a slider a finger can drag, the date it stands at, and under them the moon of that date and hour and the four marks of the sun's year */
 #n input { flex: 1; min-width: 0; height: 2.2em; margin: 0; accent-color: var(--ac); touch-action: none; }
 #n b { width: 4.6em; font: 600 .9em/1 var(--d); text-align: right; }
+#n em { flex: 0 0 100%; box-sizing: border-box; padding-left: 5.4em; font-style: normal; font-size: .82em; color: var(--so); }
 #n i { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 0 1.1em; box-sizing: border-box; padding-left: 5.4em; font-style: normal; }
 #pl #n button { padding: .2em 0 .3em; border: 0; font-size: .74em; color: var(--lk); }
 /* the layers: each with what it shows, so the choice explains itself */
@@ -209,7 +210,7 @@ body:not(.g) #dc { display: none; }
         <p id=dg><span>Excavation</span><i><button>Play</button></i></p>
         <p id=q><span>Detail</span><button>Low</button><button>Medium</button><button>High</button></p>
         <p id=t><span>Time</span><button>Dawn</button><button>Noon</button><button>Afternoon</button><button>Golden</button><button>Dusk</button><button>Night</button></p>
-        <p id=n><span>Date</span><input id=f type=range max=364 aria-label="Day of the year"><b id=z></b><i><button>Spring equinox</button><button>Summer solstice</button><button>Autumn equinox</button><button>Winter solstice</button></i></p>
+        <p id=n><span>Date</span><input id=f type=range max=364 aria-label="Day of the year"><b id=z></b><em id=zm></em><i><button>Spring equinox</button><button>Summer solstice</button><button>Autumn equinox</button><button>Winter solstice</button></i></p>
         <p id=v><span>Excavated edge</span><button>Hidden</button><button>Shown</button></p>
         <p id=lk><span>Look</span><button>Plaster</button><button>Dark</button><button>Red ochre</button></p>
         <p id=k>
