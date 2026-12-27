@@ -5,7 +5,7 @@ Written on 2026-12-11 by a fork of the session Chad asked for the next work orde
 
 **Corrected again on 2026-12-26 from the checked research.** Both things this order waited for are done: lane T11 is checked (`docs/research/verification/T11.md`, re-checked by Astra 6.3 on 2026-12-19) and the second T3 report is compared (`docs/research/verification/T3_Neon.md`). **What they change:** four herd animals now have a form that may be built from (sheep, goat, pig, cattle), each borrowed from a living Greek breed, grade C; and the bones of the whole town, not of one kitchen, stand behind them. Dog and one small equid are now attested by bones, and neither has a form. The section "What the checks passed, animal by animal" is the reading to build from.
 
-**What still stands before it:** its turn among the builds, and `tools/animals/check.mjs`, which is written before Part A (below). **Its run place (D71):** builds run one at a time; 016 comes among the orders that wait for research, after the air (D76), the damaged town, the island after the eruption and the eruption itself (D83), and before 019, 020 and 021. It reads the records of the orders before it that change what it builds on: 010 (the frame budget the number of animals is held to), 013 and 014 (the ground and the plants the animals stand among) and the order for the painted plants (D79), which opens the Imagined layer before this one (D71).
+**What still stands before it:** its turn among the builds. (`tools/animals/check.mjs`, which Part A needs first, was written on 2026-12-26.) **Its run place (D71):** builds run one at a time; 016 comes among the orders that wait for research, after the air (D76), the damaged town, the island after the eruption and the eruption itself (D83), and before 019, 020 and 021. It reads the records of the orders before it that change what it builds on: 010 (the frame budget the number of animals is held to), 013 and 014 (the ground and the plants the animals stand among) and the order for the painted plants (D79), which opens the Imagined layer before this one (D71).
 
 **Who does what.** Part A, the data file, is written by a Gemini 4 model and checked cell by cell by a Claude agent before anything is built from it, as work order 008 was for the plants (D81, which amends D14 for that part only; D61). Parts B and C run as **Lane 016** on Claude Fable 5.2 at effort high (D14), and the branch is reviewed by another maker's model, **Astra 6.3 at effort high**, before the integrator checks it (D72). The first review confirms the model's exact name when it starts (D72).
 
@@ -136,7 +136,13 @@ The island has land, a town, soil and plants, and no living creature. The page s
 
 **2. The second T3 report is compared** (`docs/research/verification/T3_Neon.md`). Its table "Animal by animal" was made for this order. It overturns no row of T3, and its livestock heights are not to be used (D2: medieval Cyprus and Iron Age Romania given as "Greek").
 
-**3. `tools/animals/check.mjs`, the shape check, is not written** (2026-12-26). It comes before Part A.
+**3. `tools/animals/check.mjs`, the shape check, is written** (2026-12-26, by a Claude agent; the integrator reran its 38 tests and added five wrong inputs of its own). **Its opening comment fixes the names of the data file's fields: whoever writes the file reads it first.** Where this order left a choice, the check takes the stricter reading, and the integrator confirms these:
+   - one record for each animal, 28 in all, also where a table row names several;
+   - a figure with only an upper end ("up to 122 cm") is stored as the kind `upTo`;
+   - in Part A the pig's height is `inferred` and names the 50–100 kg it comes from; its figure may wait for Part B, and must then show its sum;
+   - a month known from living animals today is `inferred`, never `sourced`;
+   - T3_Neon A2, A3 and A5 may be cited in the list of refused animals and nowhere else (ruling 6);
+   - the camel's list of claims is empty.
 
 Nothing in Part A, B or C fills a form cell from a model's own knowledge, from a report its check does not pass, or from a painting.
 
