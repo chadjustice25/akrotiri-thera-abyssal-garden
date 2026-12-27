@@ -7,7 +7,7 @@
 //   Credit: ESA, Gaia DPAC      Gaia: radial velocities only, for the stars listed in tools/sky/stars-extra.json.
 // Radial velocities that Gaia does not have are from the papers named in tools/sky/stars-extra.json.
 // CHANGED from the sources: cut to V 6.5 (8872 stars); each star carried through space in a straight line from
-// J1991.25 to the two ends of the span below, and stored as the direction midway (ICRS, right ascension and declination
+// its own epoch (J1991.25; J2000 for the Tycho-2 stars; J2019.5 for Alpha Centauri) to the two ends of the span below, and stored as the direction midway (ICRS, right ascension and declination
 // in 24 bits each) with, for the 7127 that move 4" or more in the span, the step between the ends (0.1" units);
 // V in hundredths; B-V in fiftieths; Alpha Centauri's two stars made one point at their centre of mass with their
 // joined light. 3 stars for which the Hipparcos Catalogue gives no place or motion are placed from the Tycho-2 Catalogue

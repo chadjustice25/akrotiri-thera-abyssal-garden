@@ -378,7 +378,7 @@ function flyAt() {
 // year). While either moves, and whenever the sun has moved since the shadow map was drawn, the map is drawn again from
 // the new direction. The sun, the moon, the planets and the stars follow the date, the hour and the year (sky.js); the
 // ground and the plants follow the date (plantsAt, season). The wind, the haze and the sea do not.
-let hourTo = hourOf(2, dayTo, yearTo), tIdx = 2, shSky = 0, moonK = -1, shadowAt = -1, shDay = -1, shLay = -1, shYear = 0, shDig = -1, expo = 1, wet = 0; // wet: 0 in the air to 1 under water, following the camera with a short delay, as eyes do
+let hourTo = hourOf(2, dayTo, yearTo), tIdx = 2, named = 1, shSky = 0, moonK = -1, shadowAt = -1, shDay = -1, shLay = -1, shYear = 0, shDig = -1, expo = 1, wet = 0; // wet: 0 in the air to 1 under water, following the camera with a short delay, as eyes do
 F[HOUR] = hourTo;
 const STAR_M = 6.5, STAR_D = 0.03, MILKY = 0.05;
 // the planets' colours, chosen by eye (liberty S-L7): Mercury, Venus, Mars, Jupiter, Saturn; red, green, blue with green at 1
@@ -397,7 +397,7 @@ function setSun() {
   sunLight(SKALT[1], V3); UB[112] = V3[0] * 0.2; UB[113] = V3[1] * 0.2; UB[114] = V3[2] * 0.2; UB[115] = SK.lit;
   // the Date row's moon: its phase and its age in whole days, in the interface's own words (docs/WORLD_CLOCK.md §6 allows
   // the season and the moon's phase and no more). Written when a glide has ended, and only when it has changed.
-  if (F[HOUR] === hourTo && F[DAY] === dayTo) { const k = (round(SK.ph * 4 / PI) % 8) * 100 + round(SK.age); if (k !== moonK) { moonK = k; $('zm').textContent = 'Moon: ' + MOONS[floor(k / 100)] + ', ' + k % 100 + (k % 100 === 1 ? ' day old' : ' days old'); } }
+  if (F[HOUR] === hourTo && F[DAY] === dayTo && F[YEAR] === yearTo) { const k = (round(SK.ph * 4 / PI) % 8) * 100 + round(SK.age); if (k !== moonK) { moonK = k; $('zm').textContent = 'Moon: ' + MOONS[floor(k / 100)] + ', ' + k % 100 + (k % 100 === 1 ? ' day old' : ' days old'); } }
   { const x = SKW[0] * SKD[0] - SKW[3] * SKD[1], y = SKW[1] * SKD[0] - SKW[4] * SKD[1], z = SKW[2] * SKD[0] - SKW[5] * SKD[1], l = hypot(x, y, z); UB[116] = x / l; UB[117] = y / l; UB[118] = z / l; }
   sunLight(el, V3); UB[60] = V3[0]; UB[61] = V3[1]; UB[62] = V3[2];
   const deg = el * 180 / PI, nt = sstep(-3, -11, deg);
@@ -678,12 +678,13 @@ function frame(now) {
   // (with LIFT 0: a viewer standing where a house is appearing is inside it, and it is not solid for them until they leave)
   if (!LIFT) { const i = floor((F[CX] - TGX) / TCELL), j = floor((F[CZ] - TGZ) / TCELL), id = i < 0 || j < 0 || i >= TGW || j >= TGH ? 0 : TGRID[j * TGW + i]; if (id && SHOWN[id] < 1 && (layTo > F[LAY] || digTo > F[DIG])) ghost = id; else if (id !== ghost) ghost = 0; } else ghost = 0;
   // The day glides to the one chosen, the short way round the year. A named moment follows the sun: if the hour is at
-  // one (or on its way to one), it stays with it as the day moves, so Golden stays golden from midsummer to midwinter.
+  // one (or on its way to one: named), it stays with it as the day or the year moves, so Golden stays golden from
+  // midsummer to midwinter. (hourOf keeps its last answer, so this costs nothing while neither moves.)
   if (F[DAY] !== dayTo) {
-    const was = hourOf(tIdx, F[DAY], F[YEAR]), gap = ((dayTo - F[DAY]) % 365 + 547.5) % 365 - 182.5, st = max(abs(gap) * 2.5, 25) * dt;
+    const gap = ((dayTo - F[DAY]) % 365 + 547.5) % 365 - 182.5, st = max(abs(gap) * 2.5, 25) * dt;
     F[DAY] = st >= abs(gap) ? dayTo : (F[DAY] + (gap < 0 ? -st : st) + 365) % 365;
-    if (hourTo === was) { const h = hourOf(tIdx, F[DAY], F[YEAR]); if (F[HOUR] === hourTo) F[HOUR] = h; hourTo = h; }
   }
+  if (named) { const h = hourOf(tIdx, F[DAY], F[YEAR]); if (F[HOUR] === hourTo) F[HOUR] = h; hourTo = h; }
   // the hour glides to the chosen moment, forwards through the day
   if (F[HOUR] !== hourTo) { const gap = (hourTo - F[HOUR] + 24) % 24, st = max(gap * 2.2, 1.5) * dt; F[HOUR] = st >= gap ? hourTo : (F[HOUR] + st) % 24; }
   {
@@ -752,7 +753,7 @@ render = () => { F[HSEA] = seaAt(F[CX], F[CZ], F[TIME], max(-hAt(F[CX], F[CZ]), 
 
 // ---------------------------------------------------------------- input
 const bTime = $('t').querySelectorAll('button');
-const setTime = (i) => { tIdx = i; hourTo = hourOf(i, F[DAY], F[YEAR]); bTime.forEach((b, j) => { b.className = i === j ? 'on' : ''; }); };
+const setTime = (i) => { tIdx = i; named = 1; hourTo = hourOf(i, F[DAY], F[YEAR]); bTime.forEach((b, j) => { b.className = i === j ? 'on' : ''; }); };
 bTime.forEach((b, i) => { b.onclick = () => setTime(i); });
 setTime(2);
 // the edge of the excavated walls, drawn on the ground on request (key L, or the menu): beyond it the town is reconstruction
@@ -831,7 +832,7 @@ const setDay = (d) => {
   sDay.value = round(dayTo) % 365; $('z').textContent = (n + 1) + ' ' + 'MarAprMayJunJulAugSepOctNovDecJanFeb'.substr(m % 12 * 3, 3); // (days 346 to 364 are 1 to 19 March again)
 };
 sDay.oninput = () => setDay(+sDay.value);
-$('n').querySelectorAll('button').forEach((b, i) => { b.onclick = () => setDay(round(i * 91.25)); });
+$('n').querySelectorAll('button').forEach((b, i) => { b.onclick = () => setDay(skySeason(F[YEAR], i)); }); // the day the model has the sun there, in the year shown
 setDay(dayTo);
 // the stats line: key H, or the menu's Stats button on a touch screen
 const stat = () => { hud = !hud; hTot = 0; hPer = 1e9; info.textContent = ''; };

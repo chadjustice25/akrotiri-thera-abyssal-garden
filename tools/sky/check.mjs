@@ -18,7 +18,7 @@ import { page, REF, ASEC, DEG, angle, SRC } from './lib.mjs';
 const WRONG = process.argv.includes('--wrong') ? process.argv[process.argv.indexOf('--wrong') + 1] : '';
 const STARS = existsSync(path.join(SRC, 'stars-data.js')), P = page({ withStars: STARS });
 const { sin, cos, atan2, hypot, asin, acos, abs, max, PI, floor, round, sqrt } = Math, TAU = 2 * PI;
-const LAT = P.SK_LAT + (WRONG === 'lat' ? DEG : 0), yearBCE = (y) => (WRONG === 'year' ? y - 1 : y); // 'year': the BCE count taken for the astronomical one
+const LAT = P.SK_LAT + (WRONG === 'lat' ? DEG : 0), yearBCE = (y) => (WRONG === 'year' ? y + 1 : y); // 'year': 1628 BCE taken as the astronomical year -1628, which is 1629 BCE
 if (WRONG === 'clock') P.setClock(0);
 const ref = (f) => JSON.parse(readFileSync(path.join(REF, f), 'utf8')), NAMES = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'];
 let bad = 0; const lines = [];
@@ -66,6 +66,19 @@ head('2. Against JPL Horizons: as seen from Akrotiri at 120 instants of UT (the 
   row('the clock error ΔT: the page\'s curve against Horizons\' own', dclock, 1, 'seconds');
   NAMES.forEach((name, b) => row(`${name}: height and compass direction without the air, worst`, worst[b][0], b === 1 ? 2.0 : 1.5, 'arcmin'));
   row('moon: its place among the stars as seen from the town, worst', moonSite, 40, 'arcsec');
+  // The page's own way in, whole: skySet(year, day, hour), which turns the Earth by the hour and not by a clock. The hour
+  // and the day are worked out from Horizons alone (the sun's place in the town's sky gives its hour angle).
+  let n = 0, late = 0; const set = NAMES.map(() => 0);
+  S.jd.forEach((ut, i) => {
+    const s = S.bodies.sun[i], tt = ut + s.dT / 86400, el = s.el * DEG, az = s.az * DEG, hour = 12 + atan2(-cos(el) * sin(az), sin(el) * cos(P.SK_LAT) - cos(el) * cos(az) * sin(P.SK_LAT)) * 12 / PI;
+    P.skCal(tt, cal); let y = 1 - cal[0]; P.skyYear(yearBCE(y)); if (tt < P.SK.mid) P.skyYear(yearBCE(++y));
+    const day = round(tt - P.SK.mid - hour / 24); if (WRONG !== 'year' && (P.SK.held || day < 0 || day > 364)) return; // (the page's year has 365 days)
+    P.skySet(yearBCE(y), day, hour); n++; late = max(late, abs(P.SK.jd - tt) * 86400);
+    NAMES.forEach((name, b) => { const h = S.bodies[name][i], e = h.el * DEG; set[b] = max(set[b], acos(Math.min(1, sin(e) * sin(P.SKGEO[b]) + cos(e) * cos(P.SKGEO[b]) * cos(h.az * DEG - P.SKAZ[b]))) / ASEC / 60); });
+  });
+  row(`the page's year, day and hour set whole (skySet), at ${n} of them: the instant`, late, 15, 'seconds');
+  NAMES.forEach((name, b) => row(`${name}: where skySet puts it over the town, worst`, set[b], 1.5, 'arcmin'));
+  row('of the 120 instants, those the page has no day for', S.jd.length - n, 3, '');
 }
 
 // ---- 3. the year: the spring equinox, the seasons, the calendar -------------------------------------------------------
@@ -92,7 +105,7 @@ const season = (y, k, mean = 0) => { // the instant of TT when the sun's apparen
   for (const [name, k, mo, d, h, mi] of T9) { const y = yearBCE(1628), t = season(y, k, 1); row(`T9: ${name} ${MON[mo]} ${d} ${h}:${String(mi).padStart(2, '0')} UT; the model ${date(t - CANON).slice(9)} (with nutation ${date(season(y, k) - CANON).slice(-5)})`, abs(t - CANON - P.skJd(-1627, mo, d + (h + mi / 60) / 24)) * 1440, 1.5, 'minutes'); }
   // the calendar: a date both ways, and Horizons' own date for a Julian date
   P.skCal(Sn.calendar.jd, cal); const hz = /B\.C\. (\d+)-(\w+)-(\d+)/.exec(Sn.calendar.horizons);
-  row(`the calendar: JD ${Sn.calendar.jd} is ${date(Sn.calendar.jd)}; Horizons: ${hz[0]}`, abs(1 - cal[0] - (WRONG === 'year' ? 1 : 0) - hz[1]) + abs(cal[1] - MON.indexOf(hz[2])) + abs(cal[2] - hz[3]), 0, 'days');
+  row(`the calendar: JD ${Sn.calendar.jd} is ${date(Sn.calendar.jd)}; Horizons: ${hz[0]}`, abs((WRONG === 'year' ? -cal[0] : 1 - cal[0]) - hz[1]) + abs(cal[1] - MON.indexOf(hz[2])) + abs(cal[2] - hz[3]), 0, 'days');
   let rt = 0; for (let jd = 1063000.5; jd < 1175000; jd += 137.3) { P.skCal(jd, cal); rt = max(rt, abs(P.skJd(cal[0], cal[1], cal[2]) - jd)); }
   row('the calendar: a Julian date to a date and back, worst over the span', rt * 86400, 0.001, 'seconds');
   // the seasonal date: day 0 is the local day of the equinox, and noon of it is within half a day of the equinox
@@ -100,6 +113,7 @@ const season = (y, k, mean = 0) => { // the instant of TT when the sun's apparen
   // the hour: at the instant the page gives for an hour, a clock-driven Earth has the sun at that hour
   let hw = 0; for (const [d, h] of [[0, 6], [91, 12], [182.5, 18], [300, 3.3], [364, 23.9]]) { const t = P.skyInstant(yearBCE(1628), d, h); P.skyBodies(t, 0); hw = max(hw, abs(wrap(P.skLst() - atan2(P.SKEQ[1], P.SKEQ[0]) - (h - 12) * PI / 12 - TAU * (d % 1))) * 86400 / TAU); }
   row('the hour: the sun\'s hour angle at the instant given for an hour, worst', hw, 5, 'seconds');
+  for (const y of [1800, 1628, 1500]) { const D = [0, 1, 2, 3].map((k) => P.skySeason(yearBCE(y), k)); let w = 0; D.forEach((d, k) => { P.skyBodies(P.skyInstant(yearBCE(y), d, 12), 0); w = max(w, abs(wrap(atan2(P.SKEQ[1] * cos(P.SK.eps) + P.SKEQ[2] * sin(P.SK.eps), P.SKEQ[0]) - k * PI / 2)) / DEG); }); row(`the menu's four marks in ${y} BCE, days ${D.join(', ')}: the sun at noon from the mark`, w, 0.52, 'degrees', '(half a day of its path)'); }
   const day0 = +/const DAY0 = ([\d.]+);/.exec(readFileSync(path.join(SRC, 'world.js'), 'utf8'))[1]; // on a fraction of a day the moon and the planets stand as at another moment than the sun
   row(`the day the world opens on (${day0}): how far from a whole day`, abs(day0 - round(day0)), 0, 'days');
 }
@@ -127,7 +141,7 @@ head('4. Against T9\'s checked numbers (docs/research/verification/T9.md §3), w
     row(`T9: sunrise at the spring equinox: ${az.toFixed(2)}° from north (T9: 89.39°)`, abs(az - 89.39), 0.03, 'degrees'); }
   // the total eclipse of the moon of 9 January 1629 BCE, greatest at 08:05:14 TD (NASA's canon): the moon must stand
   // opposite the sun then, and nearest to that point at that minute. It needs no clock error.
-  { const t0 = P.skJd(-1628 + (WRONG === 'year' ? 1 : 0), 1, 9 + (8 + 5 / 60 + 14 / 3600) / 24), sep = (t) => { P.skyBodies(t, 1); u[0] = -P.SKEQ[0]; u[1] = -P.SKEQ[1]; u[2] = -P.SKEQ[2]; v[0] = P.SKEQ[3]; v[1] = P.SKEQ[4]; v[2] = P.SKEQ[5]; return angle(u, v) / DEG; };
+  { const t0 = P.skJd(-1628 - (WRONG === 'year' ? 1 : 0), 1, 9 + (8 + 5 / 60 + 14 / 3600) / 24), sep = (t) => { P.skyBodies(t, 1); u[0] = -P.SKEQ[0]; u[1] = -P.SKEQ[1]; u[2] = -P.SKEQ[2]; v[0] = P.SKEQ[3]; v[1] = P.SKEQ[4]; v[2] = P.SKEQ[5]; return angle(u, v) / DEG; };
     const near = (f) => { let best = 0, bs = 1e9; for (let m = -15; m <= 15; m += 0.05) { const q = f(m); if (q < bs) { bs = q; best = m; } } return best; };
     // DE441's own nearest approach, from Horizons' places a minute apart (a parabola through the three nearest)
     const E = ref('seasons.json').eclipse, hs = E.jd.map((_, i) => angle(E.sun[i].map((x) => -x), E.moon[i]) / DEG); let im = hs.indexOf(Math.min(...hs)); im = Math.min(Math.max(im, 1), hs.length - 2);

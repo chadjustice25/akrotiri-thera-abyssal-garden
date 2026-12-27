@@ -15,7 +15,7 @@ Written for work order 011 (`docs/tasks/011-the-sky.md`) on 2026-12-27, by the l
 | The place | 36.35170° N, 25.40345° E: the centre of the excavated plan (§4) |
 | The hour | Local solar time: the sun is due south at 12 (D91 (4)) |
 | The clock error | About 37,555 s in 1628 BCE, known to about 2,314 s (39 minutes). At a given hour it moves the moon about 20′, two thirds of its own width, and the stars and planets 1′ to 2′ (§5) |
-| The check | `node tools/sky/check.mjs`: 85 lines, every one inside its tolerance; it fails on each of three wrong inputs (§6) |
+| The check | `node tools/sky/check.mjs`: 97 lines, every one inside its tolerance; it fails on each of three wrong inputs (§6) |
 | In the page | `source/src/sky.js` (the model), `sky-model.js` (the fitted numbers), `stars-data.js` (the stars), and the drawing in `shaders.js` and `main.js` |
 
 ## 2. What is computed, and how
@@ -35,7 +35,7 @@ Written for work order 011 (`docs/tasks/011-the-sky.md`) on 2026-12-27, by the l
 5. The Earth's turning: taken from the sun, not from a clock (§4).
 6. The air's lift near the horizon: Sæmundsson's formula. Below 1° under the horizon the lift is held at its value there.
 
-**The moon's phase and age.** The lit share comes from the angle at the moon between the town and the sun. The age is the time since the new moon before, found on the model itself. The Date row's words are fixed words of the interface: "new moon", "waxing crescent", "first quarter", "waxing gibbous", "full moon", "waning gibbous", "last quarter", "waning crescent", and "n days old".
+**The moon's phase and age.** The lit share comes from the angle at the moon between the town and the sun, both as the town sees them without the air. (The disc is shaded from the directions as drawn, lifted by the air, so near the horizon the two differ by a trace.) The age is the time since the new moon before, found on the model itself. The Date row's words are fixed words of the interface: "new moon", "waxing crescent", "first quarter", "waxing gibbous", "full moon", "waning gibbous", "last quarter", "waning crescent", and "n days old".
 
 **Nothing allocates in a frame.** Every function fills arrays made once. The sky is computed again only when the year, the day or the hour has moved; the stars' own motion is redone only when the instant has moved by more than 90 days.
 
@@ -125,7 +125,9 @@ How far the Earth had turned by a given instant 3,600 years ago is not known exa
 | Saturn | 1.94′, 2.28′ | 1.46′, 1.70′ | 1.14′, 1.43′ |
 | the stars | 2.01′, 2.25′ | 1.59′, 1.78′ | 1.30′, 1.46′ |
 
-Two standard errors move the moon 49.9′, 39.6′ and 32.4′ in the three years. The moon's disc is about 31′ wide. The sun's own small figure is the change of its declination in those minutes. These agree with the integrator's estimate in the order (the moon about 20′ and the stars about 1.6′ in 1628 BCE).
+Two standard errors, taken as twice the mean, move the moon 49.9′, 39.6′ and 32.4′ in the three years. The moon's disc is about 31′ wide. The sun's own small figure is the change of its declination in those minutes. These agree with the integrator's estimate in the order (the moon about 20′ and the stars about 1.6′ in 1628 BCE).
+
+**The day the count begins on.** In a few years the spring equinox falls close to a local midnight, and there the clock error can also carry day 0, and every date counted from it, to the calendar day before or after. The same tool counts them: one standard error does it in 9 of the 301 years one way and 7 the other, two in 19 and 16 (`docs/sky/data/clock.txt` lists them). In such a year the moon of a date moves by a day of its path, 10° to 13°. **1628 BCE is not one of them,** at one or at two standard errors. For the others, the grades below hold for the day as the page counts it.
 
 **The Earth's turning used far from its own years.** To find which instant an hour is, the page uses today's formula for the Earth's rotation with a precession polynomial made for the present. Against Horizons, which carries the Earth's axis back another way, every body's height and compass direction from the town differ by about 1.0′ (§6, part 2), the same for all. Because the hour is tied to the sun, this moves nothing a viewer sees but the instant, by about 4 seconds, in which the moon goes about 2″.
 
@@ -137,8 +139,8 @@ Two standard errors move the moon 49.9′, 39.6′ and 32.4′ in the three year
 | The moon's phase and age on a day | A | One standard error of ΔT is 39 minutes of the moon's month: 0.03 of a day of age |
 | The moon's place at an hour | **B** | One standard error moves it two thirds of its own width; the eye sees that |
 | The stars' pattern, the pole, which stars rise at all | A | They do not depend on ΔT. The stars' own motions are measured (§7) |
-| The stars and planets against the horizon at an hour | A, with the figure stated | 1′ to 2′ (Mercury up to 4.6′): about what the sharpest eye can tell, and less than one pixel of this page (about 3′) |
-| The planets' places among the stars on a day | A | Within 14″ of DE441. ΔT moves them among the stars far less than it moves the moon: by the table's figures less the stars' own, which is under 3′ for Mercury at most and under 1′ for the others on an average day |
+| The stars and planets against the horizon at an hour | A, with the figure stated | 1′ to 2′ (Mercury up to 4.6′): about what the sharpest eye can tell; on a screen 800 pixels high one pixel is about 3′, so only Mercury at its worst passes one |
+| The planets' places among the stars on a day | A | Within 14″ of DE441. ΔT moves them among the stars far less than it moves the moon: under 1′ for each on an average day, by the table's figures; Mercury at its worst by up to 4.3′ in 1800 BCE (Astra 6.3's review compared the directions) |
 | Every colour, brightness and size; the Milky Way; the moon's markings; the air | C | Made by eye (§12) |
 
 **One thing the rule's words do not fit.** Grade A asks for "a published model whose stated error for the date is below what the eye can tell". The model here is the lane's own fit to DE441, and neither JPL's manual nor the DE441 paper states an error for these years (§3, rows 2 and 3). What can be stated is how far the fit is from DE441 (14″ at worst), not how far DE441 is from the true sky of 1628 BCE. For the moon, the position along its path in antiquity is tied to the same tidal slowing that ΔT comes from, so the moon's B covers it. **For the moon a source does state an error:** JPL's report on DE430 and DE431 (Folkner et al. 2014, IPN Progress Report 42-196, p. 3) gives a "28 m/century² along-track uncertainty", about 37 km or 20″ along its path by 1628 BCE. That is DE431's figure; none was found for DE441, and none in figures for the planets. **Ruled by the integrator, 2026-12-27: the A grades above stand,** because the one stated error is a third of what the eye can tell, and the fit is within 14″ of DE441; that no figure is published for the planets is said here.
@@ -147,7 +149,7 @@ Two standard errors move the moon 49.9′, 39.6′ and 32.4′ in the three year
 
 ## 6. The check
 
-`node tools/sky/check.mjs` imports the page's own source files and runs their functions. It exits 0 only when every line is inside its tolerance. Its whole output is `docs/sky/data/check.txt` (85 lines, all "ok"). The reference answers are in `tools/sky/reference/` (from `tools/sky/fetch.mjs`).
+`node tools/sky/check.mjs` imports the page's own source files and runs their functions. It exits 0 only when every line is inside its tolerance. Its whole output is `docs/sky/data/check.txt` (97 lines, all "ok"). The reference answers are in `tools/sky/reference/` (from `tools/sky/fetch.mjs`).
 
 **1. Against JPL Horizons (DE441): the direction from the Earth's centre, at 400 instants across 1800 to 1499 BCE that the fit never sampled.**
 
@@ -202,21 +204,21 @@ So the star data is for non-commercial use, and the rest of the repository is no
 | V no fainter than | Stars | Bytes packed | Bytes in the page (base64) |
 |---|---|---|---|
 | 4.0 | 518 | 6,474 | 8,632 |
-| 4.5 | 919 | 11,483 | 15,312 |
-| 5.0 | 1,625 | 20,161 | 26,884 |
-| 5.5 | 2,848 | 35,188 | 46,920 |
-| 6.0 | 5,041 | 61,993 | 82,660 |
-| **6.5** | **8,870** | **108,330** | **144,440** |
-| 7.0 | 15,537 | 188,405 | 251,208 |
-| 7.5 | 25,713 | 309,137 | 412,184 |
-| 8.0 | 41,394 | 494,106 | 658,808 |
-| 9 | 83,337 | | |
-| 10 | 107,883 | | |
-| 11 | 115,279 | | |
-| 12 | 117,462 | | |
-| 14.08 (the catalogue's end) | 117,955 | 1,388,947 | |
+| 4.5 | 920 | 11,496 | 15,328 |
+| 5.0 | 1,626 | 20,174 | 26,900 |
+| 5.5 | 2,849 | 35,201 | 46,936 |
+| 6.0 | 5,042 | 62,006 | 82,676 |
+| **6.5** | **8,872** | **108,356** | **144,476** |
+| 7.0 | 15,539 | 188,431 | 251,244 |
+| 7.5 | 25,715 | 309,163 | 412,220 |
+| 8.0 | 41,396 | 494,132 | 658,844 |
+| 9 | 83,339 | 981,979 | 1,309,308 |
+| 10 | 107,885 | 1,268,449 | 1,691,268 |
+| 11 | 115,281 | 1,356,237 | 1,808,316 |
+| 12 | 117,464 | 1,382,936 | 1,843,916 |
+| 14.08 (the catalogue's end) | 117,957 | 1,388,973 | 1,851,964 |
 
-(The table counts Hipparcos stars with a place and a motion: 117,955 of the catalogue's 118,218 entries.) **The limit built is 6.5**, the usual figure for the faintest star the eye sees under a dark sky; it is one number, `--limit`, and the lane proposes it. With α Centauri as one point and three stars added, the page has **8,872 stars**: 108,356 bytes packed, 144,476 in the page. The tool writes the same file twice (`shasum -a 256`: `68f1366be132c3445c5f148ddf015b85750d19171e304b5b2ebe2959eeec6d96` both times).
+(The table counts the Hipparcos stars with a place and a motion, 117,955 of the catalogue's 118,218 entries, with α Centauri as one point and the three Tycho-2 stars added.) **The limit built is 6.5**, the usual figure for the faintest star the eye sees under a dark sky; it is one number, `--limit`, and the lane proposes it. The page has **8,872 stars**: 108,356 bytes packed, 144,476 in the page. The tool writes the same file twice (`shasum -a 256`: `1fbce024cc222011bb0304a8e32a0840de08ebd562f4668aa08b63d7777eec6d` both times).
 
 **How a star gets to the year shown**, and what each step is worth:
 
@@ -318,7 +320,7 @@ It turns with the stars, is dimmed by the air toward the horizon, is not drawn b
 | What | Where it is held |
 |---|---|
 | The sky, with the sun's disc, the moon and the Milky Way | `fin()` in `shaders.js` holds every colour the sky pass writes at 60 |
-| The moon | Never brighter than 0.66 (a fifth of the sunlight) before the exposure |
+| The moon | 0.66 (a fifth of the sunlight) at the middle of the full disc, and at most twice that at a lit edge, before the exposure |
 | A star or a planet | Held under 30 in `vsS`; one brighter grows in size instead |
 | The Milky Way | Its brightness is `MILKY` (0.05) over the exposure, far under the ceiling, and inside `fin()` |
 
@@ -333,7 +335,7 @@ It turns with the stars, is dimmed by the air toward the horizon, is not drawn b
 **The sentences of the page this order added or changed**, word for word (`source/template.html`, the about text `#x`):
 
 1. Changed. Before: "The date is a seasonal one: a day counted from the spring equinox and named as today's calendar names that time of year, not a date in any calendar of the time; the sun, the ground and the plants follow it." Now: "The date is a seasonal one: a day counted from the spring equinox and named as today's calendar names that time of year, not a date in any calendar of the time; the sun, the moon, the planets, the stars, the ground and the plants follow it."
-2. New: "The sky is computed, not observed: a model puts the sun, the moon, the five planets the eye can see and 8,872 stars where they stood for this place, year, day and hour."
+2. New: "The sky is computed, not observed: a model works out where the sun, the moon, the five planets the eye can see and 8,872 stars stood for this place, year, day and hour."
 3. New: "For the sun, the moon and the planets its answers lie within about an arcminute of NASA JPL's (the DE441 ephemeris), about as fine as the eye can tell, and the stars are carried back from the Hipparcos catalogue by their own measured motions (three it gives no motion for, from the Tycho-2 catalogue)."
 4. New: "How far the Earth had turned by a given moment that long ago is known only to about forty minutes of time: the sun keeps its hour here whatever that is, but the moon could stand two thirds of its own width from where it is drawn, and the stars and planets a few arcminutes."
 5. New: "The moon's markings, the Milky Way's clouds, the colours, size and twinkle of the stars and planets, and a night far brighter than the eye would see it are made by eye; the moon lights nothing yet, and an eclipse the model computes is not shown."
@@ -346,18 +348,30 @@ No other sentence of the page was changed. The key list `#k` is unchanged: this 
 
 **In the development page:** `dev.sky()` returns the instant in both forms of the date, the clock error, the place, the height and compass direction of the sun, the moon and each planet, each planet's magnitude, the moon's lit share and age, and the number of stars; `dev.state()` shows it. `dev.year(y)`, `dev.day(d, now)` and `dev.hour(h)` pin an instant; `dev.gaze(compass, height)` and `dev.lookAt('moon')` turn the camera.
 
-**The table of states.** Every cell was scripted (`tools/sky/states-steps.json`, run by `tools/town/shot.mjs`; what the page answered is `docs/sky/data/states.json`, and the pictures are in `.harness/views/011/states/`). The pictures were looked at by the building agent only, and not every one of them: the cells marked ◦ were read from the page's answers alone.
+**The table of states.** Forty cells: eight states of the page by five ways the sky can be asked to change. `node tools/sky/states.mjs` drives every one in the development page (about a minute; the change is made by its key, or by its button or slider when the menu is open) and judges the page's answers before, during and after; it exits 0 only if all forty hold, and writes them to `docs/sky/data/states.json`. **It reads numbers and looks at no picture.** (The lane's first script, `tools/sky/states-steps.json`, took the pictures its agent looked at, but tried only some of the cells, though this record said all: Astra 6.3's review found that, and the integrator wrote this script on 2026-12-27.)
 
-| | the hour changes (T, the menu) | the date changes (slider, marks, `[` `]`) | the year changes (`dev.year` only) | the layer changes | the dig plays |
-|---|---|---|---|---|---|
-| **by day, in the air** | The sun glides to the new moment, forwards in time. The moon, if up, moves with it; no star shows | The sun's height changes; the moon's phase and place jump to the new day's (full moon on day 80, last quarter on day 87); the Date row's moon text follows | ◦ The year glides at 12 years a second and the sky is computed for each whole year it passes, so the moon and the planets jump from year to year until it stops. A year outside 1800 to 1500 BCE is held at the end, and `held` says so | ◦ Nothing in the sky changes | ◦ Nothing in the sky changes |
-| **at night, in the air** | The stars, the moon and the planets turn about the pole with the hour. The glide always runs forwards in time, so from Night to Dawn the sky turns through the rest of the night | The stars step on by about a degree a day; the moon jumps to its new phase and place | ◦ As by day; the stars' own motion is redone and the pole shifts by a little for each year | ◦ Nothing in the sky changes | ◦ Nothing in the sky changes |
-| **on foot in the town** | As in the air; the walls and roofs hide what is behind them | As in the air | ◦ As in the air | ◦ Nothing in the sky changes | ◦ Nothing in the sky changes |
-| **under water** | The stars and the planets are not drawn. Looking up at night, the moon shows through the surface as a blurred light; the water is as dark as it was | ◦ As above; no star | ◦ As above; no star | ◦ Nothing | ◦ Nothing |
-| **the menu open** | The world goes on behind the menu and the sky follows | The slider moves the date and the sky follows; the Date row's moon text is written when the glide ends (it showed the old text 0.3 s after the slider, and the new one once the glide ended) | ◦ As in the air | ◦ Nothing | ◦ Nothing |
-| **while a glide of the hour or the date is still running** | ◦ The sky is computed for every frame's hour; the Date row's moon text waits for the end of the glide | ◦ The day is a fraction while it glides: the instant moves evenly and the sun stays at its hour. The moon text waits | ◦ The sky steps a whole year at a time | ◦ Nothing | ◦ Nothing |
-| **at the seam of the year (day 364 to day 0)** | ◦ As on any day | ◦ The date's name runs on (19 March, 20 March). The sky steps back a year: the moon goes from four days old to 23 days old, and the planets jump (§4). A glide across it passes the jump in under a quarter of a second | ◦ As on any day | ◦ Nothing | ◦ Nothing |
-| **at an hour when the sun or the moon is on the horizon** | The sun, lifted by the air, sinks behind the land's or the sea's edge; no star is seen yet (they fade in between the sun 1° up and 9° down). On day 80 the full moon comes up opposite twenty minutes later | ◦ The named moments keep their sun heights, so Dawn and Dusk stay at the same light | ◦ As on any day | ◦ Nothing | ◦ Nothing |
+What each way of changing must hold, in every row: 
+
+| The change | What must hold |
+|---|---|
+| the hour (T, the menu) | The hour glides, forwards in time, and comes to rest at the named moment asked for |
+| the date (`]`, the slider, the four marks) | The day asked for, that many days on; the Date row's moon follows; the hour stays at its named moment. The four marks come to days 0, 94, 186 and 274 in 1628 BCE |
+| the year (`dev.year` only) | The sky of twelve years before; the hour stays at its named moment; on the way back, the same sky to the last figure |
+| the layer (K, the menu) | Nothing in the sky moves |
+| the dig (R, the menu) | Nothing in the sky moves. Asked for behind the menu, the dig waits until the viewer is back |
+
+| The state | What is its own |
+|---|---|
+| by day, in the air | No star shows |
+| at night, in the air | The sky turns about the pole with the hour |
+| on foot in the town | As in the air; the walls and roofs hide what is behind them |
+| under water | No star, planet or moon is drawn: the water's own shader has no moon in it |
+| the menu open | The world goes on behind the menu. The moon's words are written when a glide ends |
+| while a glide of the hour is running | The sky is computed for every frame's hour, and the second change is taken up on the way |
+| at the seam of the year (day 364) | The sky steps back a year (§4) |
+| the sun or the moon on the horizon | The sun or the moon within 0.05° of it at the start |
+
+**The seam at midnight.** The hour runs from 24 to 0 and the date does not go on by a day. So when a glide passes midnight (Night to Dawn), the sky steps back to the morning of the same date: the stars by about a degree, the moon by about a day of its path, 10° to 13°, for the remaining second or so of the glide. Each end of the glide is right for its own date and hour. This is part of liberty S-L3.
 
 **Two faults the script found, mended:** the missing month name above, and `dev.sky().held`, which stayed false for a year outside the span.
 
@@ -441,7 +455,7 @@ Against 010's headroom: 010 measured the afternoon only and gives no figure for 
 | 9 (the town) | 4.53, 4.59, 4.68 (mean 4.60) | 4.67, 4.70, 4.60 (mean 4.66) | 4.56, 4.59, 4.61 (mean 4.59) |
 | 1 (from the sea) | 6.86, 6.74, 6.76 (mean 6.79) | 6.96, 6.74, 7.06 (mean 6.92) | 6.71, 7.01, 6.69 (mean 6.80) |
 
-The three columns differ by less than one run differs from the next (about 0.1 to 0.3 ms). So the stars' pass (up to 8,877 small squares in one call) and the Milky Way cost less than this measure can resolve: under about 0.1 ms a frame. The timestamp queries give no figure for the stars' pass by itself, because it is drawn inside the scene's pass; at the display's pace the engine's GPU figure for the whole frame was 8.1 ms with the whole sky, 8.1 ms without the stars and 7.8 ms without the stars and the Milky Way at view 9, and 11.5, 11.6 and 11.5 ms at view 1 (the mean of three runs each), again inside its own wander. The moon and the sun's disc are part of the sky's own shader and were not switched off.
+The three columns differ by less than one run differs from the next (about 0.1 to 0.3 ms). So the stars' pass (up to 8,877 small squares in one call) and the Milky Way cost less than this measure can resolve. That is no upper bound on the cost: only that it is lost in a wander of 0.1 to 0.3 ms. The timestamp queries give no figure for the stars' pass by itself, because it is drawn inside the scene's pass; at the display's pace the engine's GPU figure for the whole frame was 8.1 ms with the whole sky, 8.1 ms without the stars and 7.8 ms without the stars and the Milky Way at view 9, and 11.5, 11.6 and 11.5 ms at view 1 (the mean of three runs each), again inside its own wander. The moon and the sun's disc are part of the sky's own shader and were not switched off.
 
 **What the model costs the processor** (`tools/sky/model-cost-steps.json`; `docs/sky/data/model-cost.json`): `setSun()` called over and over on the development page, timed with the page's clock. Setting the whole sky again for a new hour (the sun, the moon and the five planets from the model, the light, the shadow's matrices): 0.079, 0.075 and 0.072 ms a call (300 calls each). Setting it for a date half a year away, which also redoes the own motion of 7,127 stars and sends them to the GPU: 0.88, 0.85 and 0.83 ms a call (40 calls each). In a glide of the hour the first happens once a frame; the second happens only when the date has moved by more than 90 days since the stars were last placed.
 
@@ -505,11 +519,13 @@ The catalogue alone: 8,872 stars in 108,356 bytes packed, 144,476 characters in 
 **Tested by script.**
 
 - The model against JPL Horizons: `node tools/sky/check.mjs` (§6), PASS, and FAIL on each of three wrong inputs.
-- The stars: the same check's fifth section (`tools/sky/stars-check.mjs`, §7), and the star tool run twice to the same checksum (`68f1366b…6d96`), again on the last state of the branch.
+- The stars: the same check's fifth section (`tools/sky/stars-check.mjs`, §7), and the star tool run twice to the same checksum (`1fbce024…ec6d` since the integrator's mends), again on the last state of the branch.
 - The gate, `checks/build.sh`: PASS at 405,318 bytes.
 - The views check: PASS before (twice) and after each part.
-- The states of §11 by `tools/sky/states-steps.json`; the cells marked ◦ there were read from the page's answers only.
+- The forty states of §11: `node tools/sky/states.mjs`, PASS.
 - The timings of §14.
+
+**The cross-maker review** (Astra 6.3 at high, 2026-12-27, of the lane's last commit) asked for changes before the merge and the integrator made them: the four marks of the Date row now stand on the days the model has the sun there; a named moment stays with the sun when the year changes; the moon was also drawn at the point of the sky opposite to it; the check now sets the page's year, day and hour whole against Horizons (it could not have noticed noon drawn as midnight); the wrong-year run now makes the mistake it names; the lit share is the town's; `dev.leave('sky')` leaves the stars out too; and ERFA's notice is carried (`docs/sky/ERFA-LICENSE.txt`, and at the head of the page). Ruled, not changed: during a glide of the date the day is a fraction (§4), and the seam at midnight (§11).
 
 **Who looked at the pictures.** Only the agent that built this (Claude Fable 5.2, in the lane's session). Chad has not looked, and nobody has looked on a phone or an iPad. The agent looked at:
 

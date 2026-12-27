@@ -22,7 +22,7 @@ export function page({ model = null, withStars = false } = {}) {
   let src = read('math.js');
   src += model ? '\nconst SKM = __model;\n' : read('sky-model.js');
   if (withStars) src += read('stars-data.js');
-  src += read('sky.js') + '\n;({ SKM, SKA, SK, SKEQ, SKW, SKALT, SKGEO, SKAZ, SKD, SKR, SKNP, SKS, SKP, SKE, skPrec, skBody, skArgs, skSer, skyBodies, skyHorizon, skLst, skRefr, skyYear, skyInstant, skySet, skySun, skElong, skJd, skCal, skDeltaT, skMul, skR1, skR3, skApply, skWrap, skyStars, skMag, skRing, skMags, SKMAG, setClock: (v) => { SK_CLOCK = v; }, SK_LON, SK_LAT, EPS0: SK_EPS0, AS: SK_AS, LT: SK_LT' + (withStars ? ', STARS' : '') + ' })';
+  src += read('sky.js') + '\n;({ SKM, SKA, SK, SKEQ, SKW, SKALT, SKGEO, SKAZ, SKD, SKR, SKNP, SKS, SKP, SKE, skPrec, skBody, skArgs, skSer, skyBodies, skyHorizon, skLst, skRefr, skyYear, skyInstant, skySeason, skySet, skySun, skElong, skJd, skCal, skDeltaT, skMul, skR1, skR3, skApply, skWrap, skyStars, skMag, skRing, skMags, SKMAG, setClock: (v) => { SK_CLOCK = v; }, SK_LON, SK_LAT, EPS0: SK_EPS0, AS: SK_AS, LT: SK_LT' + (withStars ? ', STARS' : '') + ' })';
   return vm.runInNewContext(src, { __model: model, Math, Float64Array, Float32Array, Int8Array, Int16Array, Uint8Array, Uint16Array, atob, console }, { filename: 'sky.js' });
 }
 

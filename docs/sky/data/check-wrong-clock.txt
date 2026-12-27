@@ -24,6 +24,15 @@ FAIL mars: height and compass direction without the air, worst       21.6 arcmin
 FAIL jupiter: height and compass direction without the air, worst     5.861 arcmin  (allowed 1.5)
 FAIL saturn: height and compass direction without the air, worst     3.343 arcmin  (allowed 1.5)
 FAIL moon: its place among the stars as seen from the town, worst   26030.5 arcsec  (allowed 40)
+FAIL the page's year, day and hour set whole (skySet), at 118 of them: the instant   41461.2 seconds (allowed 15)
+FAIL sun: where skySet puts it over the town, worst                  11.6 arcmin  (allowed 1.5)
+FAIL moon: where skySet puts it over the town, worst                409.0 arcmin  (allowed 1.5)
+FAIL mercury: where skySet puts it over the town, worst              57.8 arcmin  (allowed 1.5)
+FAIL venus: where skySet puts it over the town, worst                44.6 arcmin  (allowed 1.5)
+FAIL mars: where skySet puts it over the town, worst                 32.3 arcmin  (allowed 1.5)
+FAIL jupiter: where skySet puts it over the town, worst              32.3 arcmin  (allowed 1.5)
+FAIL saturn: where skySet puts it over the town, worst               30.9 arcmin  (allowed 1.5)
+ok   of the 120 instants, those the page has no day for             2.000         (allowed 3)
 
 3. The year and the calendar
 ok   spring equinox of 1800 BCE (1800 BCE Apr 6 08:57 TT) against Horizons     0.326 minutes (allowed 3)
@@ -39,6 +48,9 @@ ok   day 0, hour 12 of 1800 BCE is 1800 BCE Apr 6 10:23 TT: from the equinox    
 ok   day 0, hour 12 of 1628 BCE is 1628 BCE Apr 5 10:23 TT: from the equinox      10.4 hours   (allowed 12)
 ok   day 0, hour 12 of 1500 BCE is 1500 BCE Apr 4 10:23 TT: from the equinox      11.2 hours   (allowed 12)
 ok   the hour: the sun's hour angle at the instant given for an hour, worst     0.138 seconds (allowed 5)
+ok   the menu's four marks in 1800 BCE, days 0, 94, 185, 274: the sun at noon from the mark     0.446 degrees (allowed 0.52)  (half a day of its path)
+ok   the menu's four marks in 1628 BCE, days 0, 94, 185, 273: the sun at noon from the mark     0.416 degrees (allowed 0.52)  (half a day of its path)
+ok   the menu's four marks in 1500 BCE, days 0, 94, 185, 273: the sun at noon from the mark     0.447 degrees (allowed 0.52)  (half a day of its path)
 ok   the day the world opens on (66): how far from a whole day      0.000 days    (allowed 0)
 
 4. Against T9's checked numbers (docs/research/verification/T9.md §3), which do not come from Horizons
@@ -95,4 +107,4 @@ ok   Jupiter: the same                                              0.001 mag   
 ok   Saturn: the same, with the tilt of its rings worked out as the page does     0.001 mag     (allowed 0.03)
 ok   Saturn's pole: the page's two numbers and their yearly change against Horizons, 2000 to 2032     0.000 degrees (allowed 0.001)
 
-FAIL sky: 9 line(s) outside tolerance (run with a wrong input on purpose: clock)
+FAIL sky: 17 line(s) outside tolerance (run with a wrong input on purpose: clock)

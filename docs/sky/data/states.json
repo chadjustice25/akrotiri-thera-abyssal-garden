@@ -1,223 +1,3245 @@
 {
- "page": "dev.html",
- "level": "high",
- "size": "1600x900",
- "results": [
-  {
-   "step": null,
-   "run": "document.querySelectorAll('body div').forEach(d=>{if(/^Choices for Chad|^work order 003/.test(d.textContent))d.style.visibility='hidden'});dev.day(80,1);dev.hour(12);'A by day, in the air'",
-   "value": "A by day, in the air"
-  },
-  {
-   "step": "s-day",
-   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
-   "value": "day 80 from the spring equinox (8 Jun), 12 h local solar time 1628 BCE 06-23 20:35 TT sun 76.8 180 moon -77.197 351.164 lit 1 row:Moon: full moon, 14 days old year 1628 held false layer 1 dig today"
-  },
-  {
-   "step": null,
-   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (0.3 s into the glide of the hour)'",
-   "value": "day 80 from the spring equinox (8 Jun), 15.275 h local solar time 1628 BCE 06-23 23:52 TT sun 45.882 266.72 moon -49.377 85.961 lit 0.999 row:Moon: full moon, 14 days old year 1628 held false layer 1 dig today (0.3 s into the glide of the hour)"
-  },
-  {
-   "step": "s-day-hour",
-   "run": "new Promise(r=>setTimeout(r,6000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
-   "value": "day 80 from the spring equinox (8 Jun), 18.443 h local solar time 1628 BCE 06-24 03:02 TT sun 8.586 292.598 moon -13.533 111.024 lit 0.998 row:Moon: full moon, 15 days old year 1628 held false layer 1 dig today"
-  },
-  {
-   "step": null,
-   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (0.3 s into the glide of the date)'",
-   "value": "day 87 from the spring equinox (15 Jun), 18.471 h local solar time 1628 BCE 07-01 03:05 TT sun 8.586 293.256 moon -62.314 24.442 lit 0.571 row:Moon: last quarter, 22 days old year 1628 held false layer 1 dig today (0.3 s into the glide of the date)"
-  },
-  {
-   "step": "s-day-date",
-   "run": "new Promise(r=>setTimeout(r,5000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
-   "value": "day 87 from the spring equinox (15 Jun), 18.471 h local solar time 1628 BCE 07-01 03:05 TT sun 8.586 293.256 moon -62.314 24.442 lit 0.571 row:Moon: last quarter, 22 days old year 1628 held false layer 1 dig today"
-  },
-  {
-   "step": "s-day-year",
-   "run": "dev.year(1700);new Promise(r=>setTimeout(r,8000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
-   "value": "day 87 from the spring equinox (15 Jun), 18.471 h local solar time 1700 BCE 07-02 03:31 TT sun 8.604 293.282 moon 55.646 180.939 lit 0.545 row:Moon: first quarter, 7 days old year 1700 held false layer 1 dig today"
-  },
-  {
-   "step": null,
-   "run": "dev.year(1810);new Promise(r=>setTimeout(r,11000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (a year outside the span)')",
-   "value": "day 87 from the spring equinox (15 Jun), 18.471 h local solar time 1800 BCE 07-02 04:09 TT sun 8.585 293.254 moon 31.134 135.423 lit 0.85 row:Moon: waxing gibbous, 12 days old year 1800 held true layer 1 dig today (a year outside the span)"
-  },
-  {
-   "step": null,
-   "run": "dev.year(1628);new Promise(r=>setTimeout(r,17000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
-   "value": "day 87 from the spring equinox (15 Jun), 18.471 h local solar time 1628 BCE 07-01 03:05 TT sun 8.586 293.256 moon -62.314 24.442 lit 0.571 row:Moon: last quarter, 22 days old year 1628 held false layer 1 dig today"
-  },
-  {
-   "step": "s-day-layer",
-   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (after the layer key)'",
-   "value": "day 87 from the spring equinox (15 Jun), 18.471 h local solar time 1628 BCE 07-01 03:05 TT sun 8.586 293.256 moon -62.314 24.442 lit 0.571 row:Moon: last quarter, 22 days old year 1628 held false layer 0 dig today (after the layer key)"
-  },
-  {
-   "step": "s-day-dig",
-   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (the dig playing)'",
-   "value": "day 87 from the spring equinox (15 Jun), 18.471 h local solar time 1628 BCE 07-01 03:05 TT sun 8.586 293.256 moon -62.314 24.442 lit 0.571 row:Moon: last quarter, 22 days old year 1628 held false layer 0 dig 1969 (the dig playing)"
-  },
-  {
-   "step": null,
-   "run": "new Promise(r=>setTimeout(r,6000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
-   "value": "day 87 from the spring equinox (15 Jun), 18.471 h local solar time 1628 BCE 07-01 03:05 TT sun 8.586 293.256 moon -62.314 24.442 lit 0.571 row:Moon: last quarter, 22 days old year 1628 held false layer 0 dig today"
-  },
-  {
-   "step": null,
-   "run": "dev.day(80,1);dev.hour(23.5);'B at night, in the air'",
-   "value": "B at night, in the air"
-  },
-  {
-   "step": "s-night",
-   "run": "dev.gaze(160,25);(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
-   "value": "day 80 from the spring equinox (8 Jun), 23.5 h local solar time 1628 BCE 06-24 08:05 TT sun -29.388 352.034 moon 26.138 164.425 lit 0.996 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today"
-  },
-  {
-   "step": null,
-   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (0.3 s into the glide from Night to Dawn)'",
-   "value": "day 80 from the spring equinox (8 Jun), 9.373 h local solar time 1628 BCE 06-23 17:58 TT sun 53.637 100.167 moon -53.287 278.494 lit 1 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today (0.3 s into the glide from Night to Dawn)"
-  },
-  {
-   "step": "s-night-hour",
-   "run": "new Promise(r=>setTimeout(r,7000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
-   "value": "day 80 from the spring equinox (8 Jun), 19.669 h local solar time 1628 BCE 06-24 04:15 TT sun -3.94 303.32 moon -0.759 120.924 lit 0.998 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today"
-  },
-  {
-   "step": null,
-   "run": "dev.hour(23.5);1",
-   "value": 1
-  },
-  {
-   "step": "s-night-date",
-   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
-   "value": "day 87 from the spring equinox (15 Jun), 23.5 h local solar time 1628 BCE 07-01 08:07 TT sun -28.875 352.106 moon -10.471 94.675 lit 0.551 row:Moon: last quarter, 22 days old year 1628 held false layer 0 dig today"
-  },
-  {
-   "step": "s-night-year",
-   "run": "dev.year(1500);new Promise(r=>setTimeout(r,12000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
-   "value": "day 87 from the spring equinox (15 Jun), 23.5 h local solar time 1500 BCE 06-30 07:22 TT sun -28.89 352.104 moon -34.023 33.252 lit 0.091 row:Moon: waning crescent, 26 days old year 1500 held false layer 0 dig today"
-  },
-  {
-   "step": null,
-   "run": "dev.year(1628);dev.day(80,1);dev.hour(23.5);1",
-   "value": 1
-  },
-  {
-   "step": "s-night-layer",
-   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
-   "value": "day 80 from the spring equinox (8 Jun), 23.5 h local solar time 1628 BCE 06-24 08:05 TT sun -29.388 352.034 moon 26.138 164.425 lit 0.996 row:Moon: full moon, 15 days old year 1628 held false layer 1 dig today"
-  },
-  {
-   "step": "s-night-dig",
-   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
-   "value": "day 80 from the spring equinox (8 Jun), 23.5 h local solar time 1628 BCE 06-24 08:05 TT sun -29.388 352.034 moon 26.138 164.425 lit 0.996 row:Moon: full moon, 15 days old year 1628 held false layer 0.497 dig today"
-  },
-  {
-   "step": null,
-   "run": "new Promise(r=>setTimeout(r,6000)).then(()=>1)",
-   "value": 1
-  },
-  {
-   "step": "s-foot-night",
-   "run": "'C on foot in the town: '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
-   "value": "C on foot in the town: day 80 from the spring equinox (8 Jun), 23.5 h local solar time 1628 BCE 06-24 08:05 TT sun -29.388 352.034 moon 26.138 164.425 lit 0.996 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today"
-  },
-  {
-   "step": "s-foot-day",
-   "run": "dev.hour(12);1",
-   "value": 1
-  },
-  {
-   "step": null,
-   "run": "dev.hour(23.5);1",
-   "value": 1
-  },
-  {
-   "step": "s-water-night",
-   "run": "'D under water: '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
-   "value": "D under water: day 80 from the spring equinox (8 Jun), 23.5 h local solar time 1628 BCE 06-24 08:05 TT sun -29.388 352.034 moon 26.138 164.425 lit 0.996 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today"
-  },
-  {
-   "step": "s-water-day",
-   "run": "dev.hour(12);1",
-   "value": 1
-  },
-  {
-   "step": null,
-   "run": "dev.hour(23.5);1",
-   "value": 1
-  },
-  {
-   "step": "s-menu",
-   "run": "'E the menu open: '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
-   "value": "E the menu open: day 80 from the spring equinox (8 Jun), 23.5 h local solar time 1628 BCE 06-24 08:05 TT sun -29.388 352.034 moon 26.138 164.425 lit 0.996 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today"
-  },
-  {
-   "step": null,
-   "run": "(()=>{const f=document.getElementById('f');f.value=200;f.oninput();return 'slider to 200: '+document.getElementById('z').textContent})()",
-   "value": "slider to 200: 6 Oct"
-  },
-  {
-   "step": null,
-   "run": "'0.3 s after the slider: row '+document.getElementById('zm').textContent",
-   "value": "0.3 s after the slider: row Moon: full moon, 15 days old"
-  },
-  {
-   "step": "s-menu-date",
-   "run": "new Promise(r=>setTimeout(r,6000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
-   "value": "day 200 from the spring equinox (6 Oct), 23.5 h local solar time 1628 BCE 10-22 08:06 TT sun -58.326 345.417 moon 53.545 123.513 lit 0.96 row:Moon: waning gibbous, 17 days old year 1628 held false layer 0 dig today"
-  },
-  {
-   "step": null,
-   "run": "dev.day(364,1);dev.hour(23.5);new Promise(r=>setTimeout(r,600)).then(()=>'G the seam: day 364 '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
-   "value": "G the seam: day 364 day 364 from the spring equinox (19 Mar), 23.5 h local solar time 1627 BCE 04-04 08:21 TT sun -52.68 347.377 moon -25.298 311.324 lit 0.112 row:Moon: waxing crescent, 3 days old year 1628 held false layer 0 dig today"
-  },
-  {
-   "step": null,
-   "run": "dev.day(364.99,1);new Promise(r=>setTimeout(r,600)).then(()=>'day 364.99 '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
-   "value": "day 364.99 day 364.99 from the spring equinox (20 Mar), 23.5 h local solar time 1627 BCE 04-05 08:06 TT sun -52.301 347.489 moon -14.569 305.949 lit 0.184 row:Moon: waxing crescent, 4 days old year 1628 held false layer 0 dig today"
-  },
-  {
-   "step": null,
-   "run": "dev.day(0,1);new Promise(r=>setTimeout(r,600)).then(()=>'day 0 '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
-   "value": "day 0 day 0 from the spring equinox (20 Mar), 23.5 h local solar time 1628 BCE 04-05 08:20 TT sun -52.209 347.517 moon -35.228 97.98 lit 0.358 row:Moon: last quarter, 23 days old year 1628 held false layer 0 dig today"
-  },
-  {
-   "step": null,
-   "run": "dev.day(364,1);1",
-   "value": 1
-  },
-  {
-   "step": null,
-   "run": "'0.25 s into the glide across the seam '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
-   "value": "0.25 s into the glide across the seam day 5.25 from the spring equinox (26 Mar), 23.5 h local solar time 1628 BCE 04-10 14:18 TT sun -50.204 348.077 moon -61.161 5.908 lit 0.016 row:Moon: waxing crescent, 3 days old year 1628 held false layer 0 dig today"
-  },
-  {
-   "step": null,
-   "run": "new Promise(r=>setTimeout(r,700)).then(()=>'0.95 s '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
-   "value": "0.95 s day 6 from the spring equinox (26 Mar), 23.5 h local solar time 1628 BCE 04-11 08:18 TT sun -49.919 348.153 moon -56.768 350.041 lit 0.003 row:Moon: new moon, 29 days old year 1628 held false layer 0 dig today"
-  },
-  {
-   "step": null,
-   "run": "new Promise(r=>setTimeout(r,5000)).then(()=>'after '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
-   "value": "after day 6 from the spring equinox (26 Mar), 23.5 h local solar time 1628 BCE 04-11 08:18 TT sun -49.919 348.153 moon -56.768 350.041 lit 0.003 row:Moon: new moon, 29 days old year 1628 held false layer 0 dig today"
-  },
-  {
-   "step": "s-sunset",
-   "run": "dev.day(80,1);dev.hour(19.18);dev.lookAt('sun');new Promise(r=>setTimeout(r,600)).then(()=>'H the sun on the horizon '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
-   "value": "H the sun on the horizon day 80 from the spring equinox (8 Jun), 19.18 h local solar time 1628 BCE 06-24 03:46 TT sun 0.888 298.861 moon -5.727 116.836 lit 0.998 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today"
-  },
-  {
-   "step": "s-moonrise",
-   "run": "dev.lookAt('moon');'the moon near the horizon '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
-   "value": "the moon near the horizon day 80 from the spring equinox (8 Jun), 19.18 h local solar time 1628 BCE 06-24 03:46 TT sun 0.888 298.861 moon -5.727 116.836 lit 0.998 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today"
-  },
-  {
-   "step": "s-moonrise-2",
-   "run": "dev.hour(19.4);dev.lookAt('moon');(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
-   "value": "day 80 from the spring equinox (8 Jun), 19.4 h local solar time 1628 BCE 06-24 03:59 TT sun -1.191 300.834 moon -3.467 118.65 lit 0.998 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today"
-  }
+ "note": "Written by tools/sky/states.mjs: each cell before the change, while it moved and at rest.",
+ "rows": [
+  "by day, in the air",
+  "at night, in the air",
+  "on foot in the town",
+  "under water",
+  "the menu open",
+  "while a glide of the hour is running",
+  "at the seam of the year",
+  "the sun or the moon on the horizon"
  ],
- "problems": []
+ "columns": [
+  "the hour",
+  "the date",
+  "the year",
+  "the layer",
+  "the dig"
+ ],
+ "cells": [
+  {
+   "r": 0,
+   "c": 0,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 12.524,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.38,
+    "sun": [
+     75.158,
+     209.387
+    ],
+    "moon": [
+     -76.486,
+     22.9
+    ],
+    "lit": 1,
+    "age": 14.43,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 15.779,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.51562,
+    "sun": [
+     39.805,
+     271.302
+    ],
+    "moon": [
+     -43.586,
+     90.538
+    ],
+    "lit": 0.998,
+    "age": 14.56,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "named": 2,
+   "faults": []
+  },
+  {
+   "r": 0,
+   "c": 1,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 12,
+    "day": 81.67,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126972.0259,
+    "sun": [
+     76.959,
+     180
+    ],
+    "moon": [
+     -68.148,
+     291.956
+    ],
+    "lit": 0.97,
+    "age": 16.07,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 12,
+    "day": 87,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126977.35923,
+    "sun": [
+     77.339,
+     180
+    ],
+    "moon": [
+     -12.96,
+     264.143
+    ],
+    "lit": 0.605,
+    "age": 21.41,
+    "row": "Moon: last quarter, 21 days old"
+   },
+   "want": {
+    "day": 87
+   },
+   "marks": null,
+   "back": null,
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 0,
+   "c": 2,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628.8003999999999,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126605.35845,
+    "sun": [
+     76.824,
+     180
+    ],
+    "moon": [
+     33.913,
+     88.428
+    ],
+    "lit": 0.232,
+    "age": 4.12,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 12,
+    "day": 80,
+    "year": 1640,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1122587.36117,
+    "sun": [
+     76.794,
+     180
+    ],
+    "moon": [
+     57.095,
+     103.165
+    ],
+    "lit": 0.078,
+    "age": 2.66,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "want": {
+    "year": 1640
+   },
+   "marks": null,
+   "back": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 0,
+   "c": 3,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 0.987,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 5.278,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "want": {
+    "layer": 0
+   },
+   "marks": null,
+   "back": null,
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 0,
+   "c": 4,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 0.85,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 0.85,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 1,
+   "c": 0,
+   "from": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "mid": {
+    "hour": 0.248,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126969.86845,
+    "sun": [
+     -29.801,
+     3.977
+    ],
+    "moon": [
+     29.537,
+     187.98
+    ],
+    "lit": 0.999,
+    "age": 13.92,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "to": {
+    "hour": 4.898,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.0622,
+    "sun": [
+     1.594,
+     61.871
+    ],
+    "moon": [
+     -2.76,
+     242.472
+    ],
+    "lit": 1,
+    "age": 14.11,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "named": 0,
+   "faults": []
+  },
+  {
+   "r": 1,
+   "c": 1,
+   "from": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "mid": {
+    "hour": 23.5,
+    "day": 81.67,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126972.50263,
+    "sun": [
+     -29.236,
+     352.056
+    ],
+    "moon": [
+     18.281,
+     146.426
+    ],
+    "lit": 0.949,
+    "age": 16.55,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "to": {
+    "hour": 23.5,
+    "day": 87,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126977.83848,
+    "sun": [
+     -28.875,
+     352.106
+    ],
+    "moon": [
+     -10.471,
+     94.675
+    ],
+    "lit": 0.547,
+    "age": 21.89,
+    "row": "Moon: last quarter, 22 days old"
+   },
+   "want": {
+    "day": 87
+   },
+   "marks": null,
+   "back": null,
+   "named": 5,
+   "faults": []
+  },
+  {
+   "r": 1,
+   "c": 2,
+   "from": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "mid": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628.8004,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126605.83769,
+    "sun": [
+     -29.365,
+     352.038
+    ],
+    "moon": [
+     -0.21,
+     293.922
+    ],
+    "lit": 0.269,
+    "age": 4.59,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "to": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1640,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1122587.84041,
+    "sun": [
+     -29.394,
+     352.033
+    ],
+    "moon": [
+     -16.126,
+     314.288
+    ],
+    "lit": 0.101,
+    "age": 3.14,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "want": {
+    "year": 1640
+   },
+   "marks": null,
+   "back": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "named": 5,
+   "faults": []
+  },
+  {
+   "r": 1,
+   "c": 3,
+   "from": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "mid": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 0.987,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "to": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "want": {
+    "layer": 0
+   },
+   "marks": null,
+   "back": null,
+   "named": 5,
+   "faults": []
+  },
+  {
+   "r": 1,
+   "c": 4,
+   "from": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "mid": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 0.8,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "to": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 0.8,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "named": 5,
+   "faults": []
+  },
+  {
+   "r": 2,
+   "c": 0,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 36.9,
+    "walk": true,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 12.525,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 38.2,
+    "walk": true,
+    "menu": false,
+    "jd": 1126970.38003,
+    "sun": [
+     75.154,
+     209.424
+    ],
+    "moon": [
+     -76.482,
+     22.941
+    ],
+    "lit": 1,
+    "age": 14.43,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 15.779,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 39.4,
+    "walk": true,
+    "menu": false,
+    "jd": 1126970.51562,
+    "sun": [
+     39.805,
+     271.302
+    ],
+    "moon": [
+     -43.586,
+     90.538
+    ],
+    "lit": 0.998,
+    "age": 14.56,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "named": 2,
+   "faults": []
+  },
+  {
+   "r": 2,
+   "c": 1,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 36.9,
+    "walk": true,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 12,
+    "day": 81.25,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 37.9,
+    "walk": true,
+    "menu": false,
+    "jd": 1126971.60834,
+    "sun": [
+     76.921,
+     180
+    ],
+    "moon": [
+     -71.665,
+     300.498
+    ],
+    "lit": 0.982,
+    "age": 15.66,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 12,
+    "day": 87,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 39.4,
+    "walk": true,
+    "menu": false,
+    "jd": 1126977.35923,
+    "sun": [
+     77.339,
+     180
+    ],
+    "moon": [
+     -12.96,
+     264.143
+    ],
+    "lit": 0.605,
+    "age": 21.41,
+    "row": "Moon: last quarter, 21 days old"
+   },
+   "want": {
+    "day": 87
+   },
+   "marks": null,
+   "back": null,
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 2,
+   "c": 2,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 36.4,
+    "walk": true,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628.8003999999999,
+    "layer": 1,
+    "dig": 10,
+    "y": 37.9,
+    "walk": true,
+    "menu": false,
+    "jd": 1126605.35845,
+    "sun": [
+     76.824,
+     180
+    ],
+    "moon": [
+     33.913,
+     88.428
+    ],
+    "lit": 0.232,
+    "age": 4.12,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 12,
+    "day": 80,
+    "year": 1640,
+    "layer": 1,
+    "dig": 10,
+    "y": 39.4,
+    "walk": true,
+    "menu": false,
+    "jd": 1122587.36117,
+    "sun": [
+     76.794,
+     180
+    ],
+    "moon": [
+     57.095,
+     103.165
+    ],
+    "lit": 0.078,
+    "age": 2.66,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "want": {
+    "year": 1640
+   },
+   "marks": null,
+   "back": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 39.4,
+    "walk": true,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 2,
+   "c": 3,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 36.4,
+    "walk": true,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 0.987,
+    "dig": 10,
+    "y": 37.9,
+    "walk": true,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 5.833,
+    "y": 33.7,
+    "walk": true,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "want": {
+    "layer": 0
+   },
+   "marks": null,
+   "back": null,
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 2,
+   "c": 4,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 10,
+    "y": 31.6,
+    "walk": true,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 0.85,
+    "y": 33.7,
+    "walk": true,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 0.85,
+    "y": 33.7,
+    "walk": true,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 3,
+   "c": 0,
+   "from": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "mid": {
+    "hour": 0.072,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126969.86111,
+    "sun": [
+     -29.897,
+     1.158
+    ],
+    "moon": [
+     29.797,
+     185.265
+    ],
+    "lit": 0.999,
+    "age": 13.91,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "to": {
+    "hour": 4.898,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.0622,
+    "sun": [
+     1.594,
+     61.871
+    ],
+    "moon": [
+     -2.76,
+     242.472
+    ],
+    "lit": 1,
+    "age": 14.11,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "named": 0,
+   "faults": []
+  },
+  {
+   "r": 3,
+   "c": 1,
+   "from": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "mid": {
+    "hour": 23.5,
+    "day": 81.25,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126972.08757,
+    "sun": [
+     -29.272,
+     352.051
+    ],
+    "moon": [
+     20.369,
+     150.722
+    ],
+    "lit": 0.965,
+    "age": 16.14,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "to": {
+    "hour": 23.5,
+    "day": 87,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126977.83848,
+    "sun": [
+     -28.875,
+     352.106
+    ],
+    "moon": [
+     -10.471,
+     94.675
+    ],
+    "lit": 0.547,
+    "age": 21.89,
+    "row": "Moon: last quarter, 22 days old"
+   },
+   "want": {
+    "day": 87
+   },
+   "marks": null,
+   "back": null,
+   "named": 5,
+   "faults": []
+  },
+  {
+   "r": 3,
+   "c": 2,
+   "from": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "mid": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628.8003999999999,
+    "layer": 1,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126605.83769,
+    "sun": [
+     -29.365,
+     352.038
+    ],
+    "moon": [
+     -0.21,
+     293.922
+    ],
+    "lit": 0.269,
+    "age": 4.59,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "to": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1640,
+    "layer": 1,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1122587.84041,
+    "sun": [
+     -29.394,
+     352.033
+    ],
+    "moon": [
+     -16.126,
+     314.288
+    ],
+    "lit": 0.101,
+    "age": 3.14,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "want": {
+    "year": 1640
+   },
+   "marks": null,
+   "back": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "named": 5,
+   "faults": []
+  },
+  {
+   "r": 3,
+   "c": 3,
+   "from": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "mid": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 0.987,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "to": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "want": {
+    "layer": 0
+   },
+   "marks": null,
+   "back": null,
+   "named": 5,
+   "faults": []
+  },
+  {
+   "r": 3,
+   "c": 4,
+   "from": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "mid": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 0.8,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "to": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 0.8,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "named": 5,
+   "faults": []
+  },
+  {
+   "r": 4,
+   "c": 0,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 12.893,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1126970.39539,
+    "sun": [
+     72.447,
+     224.948
+    ],
+    "moon": [
+     -74.257,
+     40.68
+    ],
+    "lit": 0.999,
+    "age": 14.44,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 18.443,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1126970.62667,
+    "sun": [
+     8.586,
+     292.598
+    ],
+    "moon": [
+     -13.533,
+     111.024
+    ],
+    "lit": 0.997,
+    "age": 14.67,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "named": 3,
+   "faults": []
+  },
+  {
+   "r": 4,
+   "c": 1,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 12,
+    "day": 98.77,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1126989.12816,
+    "sun": [
+     77.469,
+     180
+    ],
+    "moon": [
+     34.966,
+     94.578
+    ],
+    "lit": 0.214,
+    "age": 3.86,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 12,
+    "day": 200,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1127090.35896,
+    "sun": [
+     47.76,
+     180
+    ],
+    "moon": [
+     -40.966,
+     337.498
+    ],
+    "lit": 0.978,
+    "age": 16.95,
+    "row": "Moon: full moon, 17 days old"
+   },
+   "want": {
+    "day": 200
+   },
+   "marks": [
+    0,
+    94,
+    186,
+    274
+   ],
+   "back": null,
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 4,
+   "c": 2,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628.8003999999999,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1126605.35845,
+    "sun": [
+     76.824,
+     180
+    ],
+    "moon": [
+     33.913,
+     88.428
+    ],
+    "lit": 0.232,
+    "age": 4.12,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 12,
+    "day": 80,
+    "year": 1640,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1122587.36117,
+    "sun": [
+     76.794,
+     180
+    ],
+    "moon": [
+     57.095,
+     103.165
+    ],
+    "lit": 0.078,
+    "age": 2.66,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "want": {
+    "year": 1640
+   },
+   "marks": null,
+   "back": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 4,
+   "c": 3,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 0.987,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "want": {
+    "layer": 0
+   },
+   "marks": null,
+   "back": null,
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 4,
+   "c": 4,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 0.8,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 0.8,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "want": {
+    "waits": true
+   },
+   "marks": null,
+   "back": null,
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 5,
+   "c": 0,
+   "from": {
+    "hour": 13.665,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.42756,
+    "sun": [
+     64.741,
+     245.454
+    ],
+    "moon": [
+     -67.218,
+     63.689
+    ],
+    "lit": 0.999,
+    "age": 14.48,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 14.302,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.45408,
+    "sun": [
+     57.488,
+     255.758
+    ],
+    "moon": [
+     -60.391,
+     74.707
+    ],
+    "lit": 0.999,
+    "age": 14.5,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 19.669,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.67773,
+    "sun": [
+     -3.94,
+     303.32
+    ],
+    "moon": [
+     -0.759,
+     120.924
+    ],
+    "lit": 0.997,
+    "age": 14.73,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "named": 4,
+   "faults": []
+  },
+  {
+   "r": 5,
+   "c": 1,
+   "from": {
+    "hour": 13.483,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.41996,
+    "sun": [
+     66.711,
+     241.658
+    ],
+    "moon": [
+     -69.053,
+     59.525
+    ],
+    "lit": 0.999,
+    "age": 14.47,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 14.172,
+    "day": 81.67,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126972.11643,
+    "sun": [
+     59.078,
+     254.209
+    ],
+    "moon": [
+     -76.705,
+     40.174
+    ],
+    "lit": 0.965,
+    "age": 16.16,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 18.471,
+    "day": 87,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126977.62891,
+    "sun": [
+     8.586,
+     293.256
+    ],
+    "moon": [
+     -62.314,
+     24.442
+    ],
+    "lit": 0.572,
+    "age": 21.68,
+    "row": "Moon: last quarter, 22 days old"
+   },
+   "want": {
+    "day": 87
+   },
+   "marks": null,
+   "back": null,
+   "named": 3,
+   "faults": []
+  },
+  {
+   "r": 5,
+   "c": 2,
+   "from": {
+    "hour": 13.664,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.42751,
+    "sun": [
+     64.753,
+     245.433
+    ],
+    "moon": [
+     -67.229,
+     63.666
+    ],
+    "lit": 0.999,
+    "age": 14.48,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 14.171,
+    "day": 80,
+    "year": 1628.6,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126605.44892,
+    "sun": [
+     59.025,
+     253.965
+    ],
+    "moon": [
+     58.785,
+     112.711
+    ],
+    "lit": 0.238,
+    "age": 4.21,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 18.443,
+    "day": 80,
+    "year": 1640,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1122587.62967,
+    "sun": [
+     8.586,
+     292.59
+    ],
+    "moon": [
+     37.397,
+     272.135
+    ],
+    "lit": 0.087,
+    "age": 2.93,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "want": {
+    "year": 1640
+   },
+   "marks": null,
+   "back": {
+    "hour": 18.443,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.62667,
+    "sun": [
+     8.586,
+     292.598
+    ],
+    "moon": [
+     -13.533,
+     111.024
+    ],
+    "lit": 0.997,
+    "age": 14.67,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "named": 3,
+   "faults": []
+  },
+  {
+   "r": 5,
+   "c": 3,
+   "from": {
+    "hour": 13.482,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.41991,
+    "sun": [
+     66.723,
+     241.633
+    ],
+    "moon": [
+     -69.064,
+     59.497
+    ],
+    "lit": 0.999,
+    "age": 14.47,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 14.17,
+    "day": 80,
+    "year": 1628,
+    "layer": 0.987,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.44858,
+    "sun": [
+     59.024,
+     253.912
+    ],
+    "moon": [
+     -61.843,
+     72.764
+    ],
+    "lit": 0.999,
+    "age": 14.5,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 18.443,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.62667,
+    "sun": [
+     8.586,
+     292.598
+    ],
+    "moon": [
+     -13.533,
+     111.024
+    ],
+    "lit": 0.997,
+    "age": 14.67,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "want": {
+    "layer": 0
+   },
+   "marks": null,
+   "back": null,
+   "named": 3,
+   "faults": []
+  },
+  {
+   "r": 5,
+   "c": 4,
+   "from": {
+    "hour": 13.664,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.42751,
+    "sun": [
+     64.753,
+     245.433
+    ],
+    "moon": [
+     -67.229,
+     63.666
+    ],
+    "lit": 0.999,
+    "age": 14.48,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "mid": {
+    "hour": 17.808,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 0.8,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.6002,
+    "sun": [
+     15.745,
+     287.504
+    ],
+    "moon": [
+     -20.498,
+     106.23
+    ],
+    "lit": 0.998,
+    "age": 14.65,
+    "row": "Moon: full moon, 14 days old"
+   },
+   "to": {
+    "hour": 18.443,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 3,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.62667,
+    "sun": [
+     8.586,
+     292.598
+    ],
+    "moon": [
+     -13.533,
+     111.024
+    ],
+    "lit": 0.997,
+    "age": 14.67,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "named": 3,
+   "faults": []
+  },
+  {
+   "r": 6,
+   "c": 0,
+   "from": {
+    "hour": 12,
+    "day": 364,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1127254.36899,
+    "sun": [
+     53.13,
+     180
+    ],
+    "moon": [
+     51.109,
+     123.848
+    ],
+    "lit": 0.084,
+    "age": 2.93,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "mid": {
+    "hour": 12.434,
+    "day": 364,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1127254.38708,
+    "sun": [
+     52.643,
+     190.776
+    ],
+    "moon": [
+     55.261,
+     131.746
+    ],
+    "lit": 0.085,
+    "age": 2.95,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "to": {
+    "hour": 15.128,
+    "day": 364,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1127254.49929,
+    "sun": [
+     33.055,
+     240.602
+    ],
+    "moon": [
+     61.701,
+     210.256
+    ],
+    "lit": 0.089,
+    "age": 3.06,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "named": 2,
+   "faults": []
+  },
+  {
+   "r": 6,
+   "c": 1,
+   "from": {
+    "hour": 12,
+    "day": 364,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1127254.36899,
+    "sun": [
+     53.13,
+     180
+    ],
+    "moon": [
+     51.109,
+     123.848
+    ],
+    "lit": 0.084,
+    "age": 2.93,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "mid": {
+    "hour": 12,
+    "day": 0.67,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126891.03614,
+    "sun": [
+     53.868,
+     180
+    ],
+    "moon": [
+     -0.079,
+     237.506
+    ],
+    "lit": 0.348,
+    "age": 23.34,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "to": {
+    "hour": 12,
+    "day": 6,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126896.36703,
+    "sun": [
+     55.933,
+     180
+    ],
+    "moon": [
+     46.112,
+     190.715
+    ],
+    "lit": 0.011,
+    "age": 28.67,
+    "row": "Moon: new moon, 29 days old"
+   },
+   "want": {
+    "day": 6
+   },
+   "marks": null,
+   "back": null,
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 6,
+   "c": 2,
+   "from": {
+    "hour": 12,
+    "day": 364,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1127254.36899,
+    "sun": [
+     53.13,
+     180
+    ],
+    "moon": [
+     51.109,
+     123.848
+    ],
+    "lit": 0.084,
+    "age": 2.93,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "mid": {
+    "hour": 12,
+    "day": 364,
+    "year": 1628.8003999999999,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126889.36914,
+    "sun": [
+     53.22,
+     180
+    ],
+    "moon": [
+     -14.608,
+     248.868
+    ],
+    "lit": 0.503,
+    "age": 21.67,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "to": {
+    "hour": 12,
+    "day": 364,
+    "year": 1640,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1122871.37201,
+    "sun": [
+     53.094,
+     180
+    ],
+    "moon": [
+     -39.156,
+     266.861
+    ],
+    "lit": 0.744,
+    "age": 20,
+    "row": "Moon: waning gibbous, 20 days old"
+   },
+   "want": {
+    "year": 1640
+   },
+   "marks": null,
+   "back": {
+    "hour": 12,
+    "day": 364,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1127254.36899,
+    "sun": [
+     53.13,
+     180
+    ],
+    "moon": [
+     51.109,
+     123.848
+    ],
+    "lit": 0.084,
+    "age": 2.93,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 6,
+   "c": 3,
+   "from": {
+    "hour": 12,
+    "day": 364,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1127254.36899,
+    "sun": [
+     53.13,
+     180
+    ],
+    "moon": [
+     51.109,
+     123.848
+    ],
+    "lit": 0.084,
+    "age": 2.93,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "mid": {
+    "hour": 12,
+    "day": 364,
+    "year": 1628,
+    "layer": 0.99,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1127254.36899,
+    "sun": [
+     53.13,
+     180
+    ],
+    "moon": [
+     51.109,
+     123.848
+    ],
+    "lit": 0.084,
+    "age": 2.93,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "to": {
+    "hour": 12,
+    "day": 364,
+    "year": 1628,
+    "layer": 0,
+    "dig": 6.112,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1127254.36899,
+    "sun": [
+     53.13,
+     180
+    ],
+    "moon": [
+     51.109,
+     123.848
+    ],
+    "lit": 0.084,
+    "age": 2.93,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "want": {
+    "layer": 0
+   },
+   "marks": null,
+   "back": null,
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 6,
+   "c": 4,
+   "from": {
+    "hour": 12,
+    "day": 364,
+    "year": 1628,
+    "layer": 0,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1127254.36899,
+    "sun": [
+     53.13,
+     180
+    ],
+    "moon": [
+     51.109,
+     123.848
+    ],
+    "lit": 0.084,
+    "age": 2.93,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "mid": {
+    "hour": 12,
+    "day": 364,
+    "year": 1628,
+    "layer": 0,
+    "dig": 0.8,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1127254.36899,
+    "sun": [
+     53.13,
+     180
+    ],
+    "moon": [
+     51.109,
+     123.848
+    ],
+    "lit": 0.084,
+    "age": 2.93,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "to": {
+    "hour": 12,
+    "day": 364,
+    "year": 1628,
+    "layer": 0,
+    "dig": 0.8,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1127254.36899,
+    "sun": [
+     53.13,
+     180
+    ],
+    "moon": [
+     51.109,
+     123.848
+    ],
+    "lit": 0.084,
+    "age": 2.93,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 7,
+   "c": 0,
+   "from": {
+    "hour": 19.279,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.66149,
+    "sun": [
+     0,
+     299.74
+    ],
+    "moon": [
+     -4.707,
+     117.646
+    ],
+    "lit": 0.997,
+    "age": 14.71,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "mid": {
+    "hour": 21.452,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.75205,
+    "sun": [
+     -19.737,
+     322.651
+    ],
+    "moon": [
+     14.659,
+     138.272
+    ],
+    "lit": 0.996,
+    "age": 14.8,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "to": {
+    "hour": 15.779,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.51562,
+    "sun": [
+     39.805,
+     271.302
+    ],
+    "moon": [
+     -43.586,
+     90.538
+    ],
+    "lit": 0.998,
+    "age": 14.56,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "named": 2,
+   "faults": []
+  },
+  {
+   "r": 7,
+   "c": 1,
+   "from": {
+    "hour": 19.753,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.68123,
+    "sun": [
+     -4.783,
+     304.116
+    ],
+    "moon": [
+     0,
+     121.649
+    ],
+    "lit": 0.997,
+    "age": 14.73,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "mid": {
+    "hour": 19.753,
+    "day": 81.66,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126972.34647,
+    "sun": [
+     -4.676,
+     304.229
+    ],
+    "moon": [
+     -15.303,
+     111.636
+    ],
+    "lit": 0.955,
+    "age": 16.39,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "to": {
+    "hour": 19.753,
+    "day": 87,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126977.68231,
+    "sun": [
+     -4.422,
+     304.497
+    ],
+    "moon": [
+     -52.583,
+     53.845
+    ],
+    "lit": 0.565,
+    "age": 21.73,
+    "row": "Moon: last quarter, 22 days old"
+   },
+   "want": {
+    "day": 87
+   },
+   "marks": null,
+   "back": null,
+   "named": -1,
+   "faults": []
+  },
+  {
+   "r": 7,
+   "c": 2,
+   "from": {
+    "hour": 19.279,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.66149,
+    "sun": [
+     0,
+     299.74
+    ],
+    "moon": [
+     -4.707,
+     117.646
+    ],
+    "lit": 0.997,
+    "age": 14.71,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "mid": {
+    "hour": 19.279,
+    "day": 80,
+    "year": 1628.7992,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126605.66178,
+    "sun": [
+     0.013,
+     299.758
+    ],
+    "moon": [
+     47.92,
+     258.567
+    ],
+    "lit": 0.252,
+    "age": 4.42,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "to": {
+    "hour": 19.279,
+    "day": 80,
+    "year": 1640,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1122587.6645,
+    "sun": [
+     -0.003,
+     299.735
+    ],
+    "moon": [
+     27.56,
+     278.622
+    ],
+    "lit": 0.089,
+    "age": 2.96,
+    "row": "Moon: waxing crescent, 3 days old"
+   },
+   "want": {
+    "year": 1640
+   },
+   "marks": null,
+   "back": {
+    "hour": 19.279,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.66149,
+    "sun": [
+     0,
+     299.74
+    ],
+    "moon": [
+     -4.707,
+     117.646
+    ],
+    "lit": 0.997,
+    "age": 14.71,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "named": -1,
+   "faults": []
+  },
+  {
+   "r": 7,
+   "c": 3,
+   "from": {
+    "hour": 19.753,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.68123,
+    "sun": [
+     -4.783,
+     304.116
+    ],
+    "moon": [
+     0,
+     121.649
+    ],
+    "lit": 0.997,
+    "age": 14.73,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "mid": {
+    "hour": 19.753,
+    "day": 80,
+    "year": 1628,
+    "layer": 0.99,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.68123,
+    "sun": [
+     -4.783,
+     304.116
+    ],
+    "moon": [
+     0,
+     121.649
+    ],
+    "lit": 0.997,
+    "age": 14.73,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "to": {
+    "hour": 19.753,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.68123,
+    "sun": [
+     -4.783,
+     304.116
+    ],
+    "moon": [
+     0,
+     121.649
+    ],
+    "lit": 0.997,
+    "age": 14.73,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "want": {
+    "layer": 0
+   },
+   "marks": null,
+   "back": null,
+   "named": -1,
+   "faults": []
+  },
+  {
+   "r": 7,
+   "c": 4,
+   "from": {
+    "hour": 19.279,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.66149,
+    "sun": [
+     0,
+     299.74
+    ],
+    "moon": [
+     -4.707,
+     117.646
+    ],
+    "lit": 0.997,
+    "age": 14.71,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "mid": {
+    "hour": 19.279,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 0.85,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.66149,
+    "sun": [
+     0,
+     299.74
+    ],
+    "moon": [
+     -4.707,
+     117.646
+    ],
+    "lit": 0.997,
+    "age": 14.71,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "to": {
+    "hour": 19.279,
+    "day": 80,
+    "year": 1628,
+    "layer": 0,
+    "dig": 0.85,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.66149,
+    "sun": [
+     0,
+     299.74
+    ],
+    "moon": [
+     -4.707,
+     117.646
+    ],
+    "lit": 0.997,
+    "age": 14.71,
+    "row": "Moon: full moon, 15 days old"
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "named": -1,
+   "faults": []
+  }
+ ]
 }

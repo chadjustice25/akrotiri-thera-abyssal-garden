@@ -4,7 +4,8 @@
 // A model, not an observation. The sun, the moon and the five planets come from series fitted to NASA's JPL DE441
 // ephemeris for 1850 to 1450 BCE (tools/sky/fit.mjs writes them into sky-model.js; tools/sky/check.mjs measures them
 // against answers from JPL Horizons). The sky of the date is reached by the long-term precession of Vondrák, Capitaine
-// and Wallace (2011), with the numbers of ERFA's code of it. The observer stands at the centre of the town's plan.
+// and Wallace (2011), with the numbers of ERFA's code of it (Copyright (C) 2013-2023, NumFOCUS Foundation; derived, with
+// permission, from the SOFA library; its terms are in docs/sky/ERFA-LICENSE.txt and at the head of the page). The observer stands at the centre of the town's plan.
 //
 // The page's hour is local solar time: the sun is due south at 12. So the turn of the Earth is not taken from a clock
 // but from the sun itself: the local sidereal time is the sun's right ascension plus the hour's angle. The clock error
@@ -147,6 +148,15 @@ function skyInstant(y, day, hour) {
   const t = SK.mid + day + hour / 24; skyBodies(t, 0);
   return t - skWrap(skLst() - atan2(SKEQ[1], SKEQ[0]) - (hour - 12) * PI / 12 - TAU * (day % 1)) / TAU;
 }
+// The day of the page's year that the mark k falls on: 0 the spring equinox, 1 the summer solstice, 2 the autumn equinox,
+// 3 the winter solstice: the local day of the instant the sun's apparent longitude of the date is k quarter turns. The
+// seasons are not of one length, so the marks are not evenly spaced (in 1628 BCE: 0, 94, 186, 274).
+function skySeason(y, k) {
+  skyYear(y); let t = SK.eq + k * 91.3;
+  for (let i = 0; i < 6; i++) { skyBodies(t, 0); t -= skWrap(atan2(SKEQ[1] * cos(SK.eps) + SKEQ[2] * sin(SK.eps), SKEQ[0]) - k * PI / 2) * 365.2422 / TAU; }
+  SK.y = NaN; // the arrays now hold the sun alone
+  return floor(t - SK.mid);
+}
 // How far the moon is ahead of the sun along the ecliptic at a Julian date of TT, in radians (0 at new moon)
 function skElong(jd) { skyBodies(jd, 1); const ce = cos(SK.eps), se = sin(SK.eps); return atan2(SKEQ[4] * ce + SKEQ[5] * se, SKEQ[3]) - atan2(SKEQ[1] * ce + SKEQ[2] * se, SKEQ[0]); }
 // The whole sky for a year, a day and an hour of the page. Does nothing when none of the three has moved.
@@ -156,12 +166,12 @@ function skySet(y, day, hour) {
   const t = skyInstant(y, day, hour);
   // the moon's age: the time since the new moon before, found on the model
   let e = ((skElong(t) % TAU) + TAU) % TAU, tn = t - e * 29.530589 / TAU;
-  for (let i = 0; i < 3; i++) tn -= skWrap(skElong(tn)) * 29.530589 / TAU;
+  for (let i = 0, s = 1; i < 12 && abs(s) > 1e-6; i++) { s = skWrap(skElong(tn)) * 29.530589 / TAU; tn -= s; }
   SK.age = t - tn; SK.wax = e < PI ? 1 : -1; SK.ph = e;
   skyBodies(t, 6); skMags();
   skyHorizon(atan2(SKEQ[1], SKEQ[0]) + (hour - 12) * PI / 12, 6, SK_LAT);
-  // the moon's lit share, from the angle between the moon and the sun as the Earth's centre has it (within 0.01 of the share the town sees)
-  const cs = (SKEQ[0] * SKEQ[3] + SKEQ[1] * SKEQ[4] + SKEQ[2] * SKEQ[5]) / (hypot(SKEQ[0], SKEQ[1], SKEQ[2]) * hypot(SKEQ[3], SKEQ[4], SKEQ[5]));
+  // the moon's lit share, from the angle between the moon and the sun as the town sees them, without the air
+  const cs = sin(SKGEO[0]) * sin(SKGEO[1]) + cos(SKGEO[0]) * cos(SKGEO[1]) * cos(SKAZ[0] - SKAZ[1]);
   SK.elong = acos(clamp(cs, -1, 1)); SK.lit = (1 + cos(atan2(SKD[0] * sin(SK.elong), SKD[1] - SKD[0] * cs))) / 2;
 }
 // The sun alone, for finding the hour of a named moment: its height as drawn (radians) at an hour of a day; `o` takes its direction

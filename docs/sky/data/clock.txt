@@ -1,0 +1,36 @@
+One standard error of the clock error, at the same year, day and hour of the page: how far each body moves
+against the horizon, in arcminutes (mean over the year, and the most), over 365 days x 8 hours.
+
+1800 BCE: the clock error 41384 s, one standard error 2931 s
+  sun        mean   0.53'   most   0.84'
+  moon       mean  24.97'   most  29.75'   (0.80 of its own disc of 31.1'; two standard errors 49.9')
+  Mercury    mean   1.78'   most   4.63'
+  Venus      mean   0.85'   most   1.17'
+  Mars       mean   0.66'   most   0.99'
+  Jupiter    mean   1.66'   most   2.22'
+  Saturn     mean   1.94'   most   2.28'
+  the stars  mean   2.01'   most   2.25'
+1628 BCE: the clock error 37555 s, one standard error 2314 s
+  sun        mean   0.42'   most   0.66'
+  moon       mean  19.78'   most  23.64'   (0.64 of its own disc of 31.1'; two standard errors 39.6')
+  Mercury    mean   1.47'   most   3.71'
+  Venus      mean   0.83'   most   2.34'
+  Mars       mean   0.94'   most   1.90'
+  Jupiter    mean   1.33'   most   1.82'
+  Saturn     mean   1.46'   most   1.70'
+  the stars  mean   1.59'   most   1.78'
+1500 BCE: the clock error 34826 s, one standard error 1897 s
+  sun        mean   0.35'   most   0.54'
+  moon       mean  16.21'   most  19.11'   (0.52 of its own disc of 31.1'; two standard errors 32.4')
+  Mercury    mean   1.20'   most   2.92'
+  Venus      mean   0.67'   most   2.03'
+  Mars       mean   0.87'   most   1.67'
+  Jupiter    mean   1.20'   most   1.49'
+  Saturn     mean   1.14'   most   1.43'
+  the stars  mean   1.30'   most   1.46'
+
+Years in which the clock error carries day 0 over a midnight (of the 301 years, 1800 to 1500 BCE):
+  -2 standard errors: 19 years (1800, 1796, 1771, 1767, 1738, 1734, 1705, 1701, 1676, 1672, 1643, 1639, 1610, 1606, 1577, 1548, 1544, 1515, 1511); the moon of day 80, 21 h, moves 10.1 to 13.1 degrees
+  -1 standard error: 9 years (1771, 1738, 1705, 1676, 1643, 1610, 1577, 1548, 1515); the moon of day 80, 21 h, moves 10.7 to 13.4 degrees
+  +1 standard error: 7 years (1775, 1742, 1709, 1680, 1647, 1614, 1581); the moon of day 80, 21 h, moves 10.5 to 13.4 degrees
+  +2 standard errors: 16 years (1779, 1775, 1750, 1746, 1742, 1713, 1709, 1680, 1651, 1647, 1618, 1614, 1585, 1581, 1552, 1519); the moon of day 80, 21 h, moves 10.3 to 12.9 degrees

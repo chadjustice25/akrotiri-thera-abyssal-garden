@@ -30,3 +30,20 @@ for (const y of [1800, 1628, 1500]) {
   [...NAMES, 'the stars'].forEach((nm, i) => console.log(`  ${nm.padEnd(10)} mean ${(sum[i] / n).toFixed(2).padStart(6)}'   most ${most[i].toFixed(2).padStart(6)}'${i === 1 ? `   (${(sum[i] / n / disc).toFixed(2)} of its own disc of ${disc.toFixed(1)}'; two standard errors ${(2 * sum[i] / n).toFixed(1)}')` : ''}`));
 }
 P.setClock(1);
+// The other way a clock error can act: it can carry the spring equinox over a local midnight, and then the page's day 0,
+// and every date counted from it, is the next or the last calendar day. Every year of the span, one and two standard
+// errors either way: which years are carried over, and what that does to the moon.
+{
+  const at = (y) => (y >= 1628 ? SIGMA[1628] + (SIGMA[1800] - SIGMA[1628]) * (y - 1628) / 172 : SIGMA[1500] + (SIGMA[1628] - SIGMA[1500]) * (y - 1500) / 128);
+  console.log('\nYears in which the clock error carries day 0 over a midnight (of the 301 years, 1800 to 1500 BCE):');
+  for (const n of [-2, -1, 1, 2]) {
+    const over = []; let lo = 999, hi = 0;
+    for (let y = 1800; y >= 1500; y--) {
+      P.setClock(1); P.SK.year = NaN; P.skyYear(y); const m = P.SK.mid, dT = P.skDeltaT(P.SK.eq); set(1, y, 80, 21); const a = dirs()[1];
+      const k = 1 + n * at(y) / dT; P.setClock(k); P.SK.year = NaN; P.skyYear(y); if (Math.abs(P.SK.mid - m - n * at(y) / 86400) < 0.5) continue;
+      over.push(y); set(k, y, 80, 21); const s = sep(a, dirs()[1]) / DEG; lo = min(lo, s); hi = max(hi, s);
+    }
+    console.log(`  ${n > 0 ? '+' : ''}${n} standard error${Math.abs(n) > 1 ? 's' : ''}: ${over.length} years${over.length ? ` (${over.join(', ')}); the moon of day 80, 21 h, moves ${lo.toFixed(1)} to ${hi.toFixed(1)} degrees` : ''}`);
+  }
+  P.setClock(1);
+}

@@ -842,8 +842,8 @@ struct VO { @builtin(position) cp: vec4f, @location(0) rd: vec3f };
 // THE MOON: a ball lit by the sun, at its true size, where the model puts it (sky.js; docs/sky/README.md). g.mo: its
 // direction and the half-width of its disc; g.ms: the way from it to the sun; g.mc: sunlit rock seen through the air;
 // g.ep: the pole of the ecliptic, which its own north lies near. Its dark plains are eleven soft patches placed by eye
-// where the large ones lie, from no map (liberty S-L5). It is never brighter than a fifth of the sunlight (0.66), far
-// under the 16-bit ceiling. It lights nothing here: that is work order 026.
+// where the large ones lie, from no map (liberty S-L5). Its middle is a fifth of the sunlight (0.66) and
+// a lit edge at most twice that, far under the 16-bit ceiling. It lights nothing here: that is work order 026.
 const MARE = array<vec4f, 11>(${[[-17, 34, 17], [18, 27, 10.5], [30, 8, 12.5], [59, 17, 7.5], [51, -5, 10], [34, -16, 5.5], [-16, -21, 10.5], [-39, -24, 6.5], [-55, 25, 15], [-47, 3, 15], [0, 57, 7]].map(([lo, la, r]) => { const d = Math.PI / 180, c = (v) => v.toFixed(4); return `vec4f(${c(Math.cos(la * d) * Math.sin(lo * d))}, ${c(Math.sin(la * d))}, ${c(Math.cos(la * d) * Math.cos(lo * d))}, ${c(Math.cos(r * d))})`; }).join(', ')});
 // The disc is only some eight pixels wide on a screen 800 high, and a young moon's lit edge is thinner than one, so each
 // pixel is the mean of sixteen points: a thin crescent keeps its light, and the edge is smooth without being cut back.

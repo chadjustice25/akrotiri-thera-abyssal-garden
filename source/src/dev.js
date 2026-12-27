@@ -117,7 +117,7 @@
   // times the whole frame (docs/measure/README.md). So each group's finish is kept as well, counted from the frame's
   // beginning: what a group adds to the frame is its finish less the finish of the group before it.
   // Three groups are not drawn in every frame: the sun's shadow map (only
-  // while the hour or the date moves), the town's (then, and in every frame of a fade) and the placing of the plants (not
+  // while the hour, the date or the year moves), the town's (then, and in every frame of a fade) and the placing of the plants (not
   // in Found): a frame's figure for one is kept only if render() drew it, by render()'s own rule, worked out again below.
   const GROUPS = ['water', 'sky table', 'sun shadow', 'town shadow', 'plant placing', 'scene', 'light shafts', 'bloom', 'composite'], NQ = 18, PN = 4096;
   const ppT = new Float32Array(10 * PN), ppE = new Float32Array(9 * PN), ppF = new Float32Array(4 * PN), q2Read = []; let pp = 0, ppN = -1, ppBad = 0, forceSh = 0, ppGen = 0, qs2 = null, q2Res = null, jsOn = 0, jsS = 0, jsN = 0, jsL = 0;
@@ -191,7 +191,7 @@
       RP.drawIndexed = function (a, b, c, d, e) { if (!skip || !skip.has(cur)) return d1.call(this, a, b, c, d, e); };
       RP.drawIndirect = function (a, b) { if (!skip || !skip.has(cur)) return d2.call(this, a, b); };
     }
-    const K = { town: [pTown, pTownF], plants: [...pPl, ...pPlF, pPlS], sea: [pSea], land: [pTerrain], sky: [pSky] };
+    const K = { town: [pTown, pTownF], plants: [...pPl, ...pPlF, pPlS], sea: [pSea], land: [pTerrain], sky: [pSky, pStar] };
     if (kind && !K[kind]) return 'no such kind: ' + kind;
     leftOut = kind || ''; skip = kind ? new Set(K[kind]) : null; return leftOut || 'nothing';
   };
@@ -202,7 +202,7 @@
     if (forceSh) shadowAt = -1;
     if (pp) {
       passScene.timestampWrites = TW.scene; passRays.timestampWrites = TW.rays; passBlur.timestampWrites = TW.blur; bloomPass[0].timestampWrites = TW.b0; bloomPass[bloomPass.length - 1].timestampWrites = TW.b1;
-      const mv = shadowAt !== F[HOUR] || shDay !== F[DAY], ran = (mv ? 1 : 0) | (mv || shLay !== Math.fround(F[LAY]) || shYear !== Math.fround(F[YEAR]) || shDig !== F[DIG] ? 2 : 0) | (F[LAY] > 0 ? 4 : 0);
+      const mv = shadowAt !== F[HOUR] || shDay !== F[DAY] || shSky !== F[YEAR], ran = (mv ? 1 : 0) | (mv || shLay !== Math.fround(F[LAY]) || shYear !== Math.fround(F[YEAR]) || shDig !== F[DIG] ? 2 : 0) | (F[LAY] > 0 ? 4 : 0);
       // (only in a frame where the engine writes its two timestamps: it leaves them out when its own read-backs are all busy)
       if (qRead.some((o) => !o.busy)) for (const o of q2Read) if (!o.busy) { slot = o; o.ran = ran; o.gen = ppGen; break; }
     }
@@ -241,7 +241,7 @@
   });
   // (the dev page's own line of work order 003 sits at the bottom right: its caption of the dig goes just above it)
   $('dc').style.bottom = '3.2em';
-  window.dev = { counts: readPlants, look: lookAt, hour: (h) => { hourTo = F[HOUR] = h; }, F, hAt, solid, pick, tone: (land, bld) => { TONE = land; TONEB = bld || land; return 1; }, year: setYear, day: (d, now) => { setDay(d); if (now) { const w = hourTo === hourOf(tIdx, F[DAY], F[YEAR]); F[DAY] = dayTo; if (w) hourTo = F[HOUR] = hourOf(tIdx, dayTo, F[YEAR]); } return $('z').textContent; }, time, change, hold: (on) => { held = on; pix = DW * DH; resize(); return `${W}x${H}`; }, layer: (n, now) => { setLayer(n, 1); if (now) { F[LAY] = n; showAll(); } return n; }, passes, leave, shadows: (on) => { forceSh = on ? 1 : 0; return forceSh; }, groups: GROUPS, dig: (y, now) => { const k = digStep(y); if (!(k >= 0 && k <= DTODAY)) return 'no such step: ' + y; setDig(k); if (now) { digWait = -1; F[DIG] = digTo = k; showAll(); } return k; }, play: playTimed, at: (v) => { layTo = F[LAY] = v; showAll(); return v; },
+  window.dev = { counts: readPlants, look: lookAt, hour: (h) => { named = 0; hourTo = F[HOUR] = h; }, F, hAt, solid, pick, tone: (land, bld) => { TONE = land; TONEB = bld || land; return 1; }, year: setYear, day: (d, now) => { setDay(d); if (now) { F[DAY] = dayTo; if (named) hourTo = F[HOUR] = hourOf(tIdx, dayTo, F[YEAR]); } return $('z').textContent; }, time, change, hold: (on) => { held = on; pix = DW * DH; resize(); return `${W}x${H}`; }, layer: (n, now) => { setLayer(n, 1); if (now) { F[LAY] = n; showAll(); } return n; }, passes, leave, shadows: (on) => { forceSh = on ? 1 : 0; return forceSh; }, groups: GROUPS, dig: (y, now) => { const k = digStep(y); if (!(k >= 0 && k <= DTODAY)) return 'no such step: ' + y; setDig(k); if (now) { digWait = -1; F[DIG] = digTo = k; showAll(); } return k; }, play: playTimed, at: (v) => { layTo = F[LAY] = v; showAll(); return v; },
     state: () => ({ walk, show, yaw: +F[YAW].toFixed(4), pitch: +F[PIT].toFixed(4), x: F[CX], y: F[CY], z: F[CZ], feet: F[FEET], sea: F[HSEA], ground: hAt(F[CX], F[CZ]), top: tAt(F[CX], F[CZ]), layer: +F[LAY].toFixed(3), dig: +F[DIG].toFixed(3), digShown: capAt >= DTODAY ? 'today' : capAt === 0 ? 'before' : capAt === DND ? 'not dated' : TOWND.years[capAt - 1], caption: capOn, waiting: digWait, playing, fading, year: F[YEAR], day: +F[DAY].toFixed(2), hour: +F[HOUR].toFixed(3), building: ((i, j) => (i < 0 || j < 0 || i >= TGW || j >= TGH ? 0 : TGRID[j * TGW + i]))(floor((F[CX] - TGX) / TCELL), floor((F[CZ] - TGZ) / TCELL)), inside: ghost, sky: dev.sky() }),
     // THE SKY at the instant shown (work order 011): the instant in both forms of the date, and where each body stands.
     // year: the year BCE the sky is computed for (held: the page's year is outside 1800 to 1500 BCE and the sky is held
@@ -255,8 +255,8 @@
     lookAt: (n) => { const k = dev.sky()[n]; dev.gaze(k.az, max(k.alt, -5)); return k; },
     sky: () => {
       skySet(F[YEAR], F[DAY], F[HOUR]);
-      const c = [0, 0, 0], two = (v) => String(v).padStart(2, '0'), fmt = (jd) => { skCal(jd, c); const d = floor(c[2]), h = (c[2] - d) * 24, m = floor((h % 1) * 60 + 1e-6); return `${c[0] <= 0 ? 1 - c[0] + ' BCE' : c[0] + ' CE'} ${two(c[1])}-${two(d)} ${two(floor(h))}:${two(m)}`; };
-      const o = { year: SK.year, held: SK.held, jd: +SK.jd.toFixed(5), julian: fmt(SK.jd) + ' TT', julianUT: fmt(SK.jd - skDeltaT(SK.jd) / 86400) + ' UT', deltaT: round(skDeltaT(SK.jd)), seasonal: `day ${+F[DAY].toFixed(2)} from the spring equinox (${$('z').textContent}), ${+F[HOUR].toFixed(3)} h local solar time`, equinox: fmt(SK.eq) + ' TT', moon: { lit: +SK.lit.toFixed(3), age: +SK.age.toFixed(2), waxing: SK.wax > 0, elongation: +(SK.elong * 180 / PI).toFixed(2), halfWidth: +(asin(1737.4 / (SKD[1] * SK_AU)) * 180 / PI).toFixed(4) } };
+      const c = [0, 0, 0], two = (v) => String(v).padStart(2, '0'), fmt = (jd) => { skCal(jd, c); const d = floor(c[2]), h = (c[2] - d) * 24, m = floor((h % 1) * 60 + 1e-6); return `${c[0]}-${two(c[1])}-${two(d)} (${c[0] <= 0 ? 1 - c[0] + ' BCE' : c[0] + ' CE'}) ${two(floor(h))}:${two(m)}`; }; // astronomical year numbers: 1628 BCE is -1627
+      const o = { year: SK.year, held: SK.held, jd: +SK.jd.toFixed(5), julian: fmt(SK.jd) + ' TT', julianUT: fmt(SK.jd - skDeltaT(SK.jd) / 86400) + ' UT', deltaT: round(skDeltaT(SK.jd)), seasonal: `day ${+F[DAY].toFixed(2)} from the spring equinox (${F[DAY] === dayTo ? $('z').textContent : 'on its way to ' + $('z').textContent}), ${+F[HOUR].toFixed(3)} h local solar time`, equinox: fmt(SK.eq) + ' TT', moon: { lit: +SK.lit.toFixed(3), age: +SK.age.toFixed(2), waxing: SK.wax > 0, elongation: +(SK.elong * 180 / PI).toFixed(2), halfWidth: +(asin(1737.4 / (SKD[1] * SK_AU)) * 180 / PI).toFixed(4) } };
       ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'].forEach((n, b) => { o[n] = Object.assign(o[n] || {}, { alt: +(SKALT[b] * 180 / PI).toFixed(3), az: +(SKAZ[b] * 180 / PI).toFixed(3) }); if (b > 1) o[n].mag = +SKMAG[b].toFixed(2); });
       // the place the sky is computed for, and the town's centre as the world has it (TNX, TNZ, by the four numbers of tools/terrain/lib.mjs)
       o.place = { lat: +(SK_LAT * 180 / PI).toFixed(5), lon: +(SK_LON * 180 / PI).toFixed(5), town: [TNX, TNZ], townLat: +(36.405 - TNZ / 110966).toFixed(5), townLon: +(25.405 + TNX / 89706).toFixed(5) }; o.stars = nStar;
