@@ -855,22 +855,92 @@ fn moon(rd: vec3f) -> vec3f {
   // the full moon is as bright at its edge as at its middle (the law of Lommel and Seeliger); the edge is softened over a pixel
   return g.mc.rgb * mix(1., .5, dk) * (2. * mu0 / (mu0 + mu + 1e-4)) * ss(1., 1. - 3. * g.up.w * g.res.w / g.mo.w, sqrt(r2));
 }
+// THE AIR OVER A STAR: what is left of its light at a height h (radians) above the horizon, through the page's own air
+// taken as three even layers over a round Earth (the molecules HR deep, the haze HM deep, the ozone thin and 25 km up).
+// It dims and reddens a star near the horizon as the sun is dimmed and reddened there (world.js, sunLight).
+fn airS(h: f32) -> vec3f {
+  let s = max(sin(h), 0.); let a = RE / HR; let b = RE / HM; let c = RE / (RE + 25000.);
+  let xr = (2. * a + 1.) / (sqrt(a * a * s * s + 2. * a + 1.) + a * s);
+  let xm = (2. * b + 1.) / (sqrt(b * b * s * s + 2. * b + 1.) + b * s);
+  let xo = 1. / sqrt(1. - c * c * (1. - s * s));
+  return exp(-(BR * (HR * xr) + vec3f(BME * HM * xm) + BO * (15000. * xo)));
+}
+// THE MILKY WAY: a band made here, not a photograph of the sky (liberty S-L10, grade C). It lies along the galactic
+// equator and is brightest and widest toward the galactic centre; its clouds and its dark lane are noise. GX, GY, GZ
+// turn ICRS into galactic coordinates (ERFA's icrs2g.c: the galactic pole at 192.85948, +27.12825 degrees and the
+// longitude of the ascending node of the galactic plane on the equator 32.93192 degrees, from the Hipparcos Catalogue,
+// vol. 1, §1.5.3): x toward the galactic centre, z toward the galactic north pole. g.s2.w: its brightness.
+const GX = vec3f(-.0548755604162154, -.873437090234885, -.483835015548713);
+const GY = vec3f(.494109427875584, -.444829629960011, .746982244497219);
+const GZ = vec3f(-.867666149019005, -.198076373431202, .455983776175067);
+fn h31(p: vec3f) -> f32 { var q = fract(p * vec3f(.1031, .1030, .0973)); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+fn n3(p: vec3f) -> f32 {
+  let i = floor(p); let f = fract(p); let u = f * f * (3. - 2. * f); let e = vec2f(0., 1.);
+  return mix(mix(mix(h31(i), h31(i + e.yxx), u.x), mix(h31(i + e.xyx), h31(i + e.yyx), u.x), u.y),
+    mix(mix(h31(i + e.xxy), h31(i + e.yxy), u.x), mix(h31(i + e.xyy), h31(i + e.yyy), u.x), u.y), u.z);
+}
+fn milky(rd: vec3f) -> vec3f {
+  if (g.s2.w <= 0. || rd.y < 0.) { return vec3f(0.); }
+  let e = g.s0.xyz * rd.x + g.s1.xyz * rd.y + g.s2.xyz * rd.z;
+  let q = vec3f(dot(GX, e), dot(GY, e), dot(GZ, e));
+  if (abs(q.z) > .5) { return vec3f(0.); }
+  let tc = ss(.1, 1., q.x / max(length(q.xy), 1e-4)); let w = mix(.075, .15, tc);
+  let n = n3(q * 7.) * .5 + n3(q * 16. + 7.1) * .3 + n3(q * 37. + 3.3) * .2;
+  let z = q.z + (n - .5) * .06;
+  var m = exp(-z * z / (w * w)) * (.22 + .78 * tc * tc) * (.4 + 1.2 * n);
+  m += exp(-(1. - q.x) * 16. - z * z * 55.) * .9; // the swelling about the centre
+  let lane = q.z - .012 - (n3(q * 5. + 31.) - .5) * .08;
+  m *= 1. - .55 * ss(.3, .75, n3(q * 11. + 17.)) * exp(-lane * lane * 300.) * ss(-.2, .5, q.x); // the dark lane
+  return vec3f(.78, .86, 1.) * airS(asin(rd.y)) * (m * g.s2.w);
+}
+// THE STARS AND THE PLANETS: points of light, one small square each (sky.js, skyStars; docs/sky/README.md §7).
+// a: a star's direction in the catalogue's frame (ICRS) at the year shown, and its light (1 for magnitude 0);
+// b: its colour and a number of its own, which is negative for a planet: a planet's direction is already the world's
+// and already lifted by the air. g.s0 to g.s2 turn the catalogue's frame into the world's at this instant (precession,
+// nutation, the Earth's turning, the latitude: one rotation for all the stars); g.s0.w is the light on the screen's
+// scale for magnitude 0, g.s1.w the exposure. A star is lifted by the air as the sun is (Saemundsson's formula),
+// dimmed and reddened by it (airS), hidden under the sea's horizon, behind the moon and under water, and twinkles more
+// the lower it stands (liberty S-L9). One brighter than the screen can show grows a little instead, never to the
+// moon's size (liberty S-L8), and is held under 30, far under the 16-bit ceiling.
+struct SO { @builtin(position) cp: vec4f, @location(0) uv: vec2f, @location(1) @interpolate(flat) c: vec3f };
+@vertex fn vsS(@builtin(vertex_index) vi: u32, @location(0) a: vec4f, @location(1) b: vec4f) -> SO {
+  var o: SO; let q = vec2f(f32(vi & 1u), f32(vi >> 1u)) * 2. - 1.;
+  var d = a.xyz; var h = asin(clamp(d.y, -1., 1.)); var tw = .25;
+  if (b.w >= 0.) {
+    d = vec3f(dot(g.s0.xyz, a.xyz), dot(g.s1.xyz, a.xyz), dot(g.s2.xyz, a.xyz));
+    let t = asin(clamp(d.y, -1., 1.)); let e = max(t * 57.29578, -1.);
+    h = t + .000296706 / tan((e + 10.3 / (e + 5.11)) * .01745329);
+    let hz = normalize(d.xz + vec2f(1e-9, 0.)) * cos(h); d = vec3f(hz.x, sin(h), hz.y); tw = 1.;
+  }
+  let sd = abs(b.w); let low = 1. - sat(sin(h));
+  tw = 1. + tw * (.06 + .34 * low * low * low) * sin(g.cam.w * (9. + 7. * sd) + sd * 600.) * sin(g.cam.w * (5.3 + 3. * sd) + sd * 90.);
+  let sc = b.rgb * airS(h) * (a.w * g.s0.w * tw); let cap = 1.2 / g.s1.w;
+  let k = max(max(sc.r, max(sc.g, sc.b)) / cap, 1.);
+  let m = d - g.mo.xyz; let z = dot(d, g.fwd.xyz);
+  let hide = h < -sqrt(2. * max(g.cam.y, 2.) / RE) || dot(m, m) < g.mo.w * g.mo.w || g.cam.y < g.mis.w || z < .05 || a.w <= 0.;
+  let c = vec2f(dot(d, g.right.xyz) / (z * g.right.w), dot(d, g.up.xyz) / (z * g.up.w));
+  o.cp = vec4f(c + q * min(2.2 * pow(k, .15), 4.5) * g.res.zw * 2., .5, 1.); o.uv = q; o.c = min(sc / pow(k, .3), vec3f(30.));
+  if (hide) { o.cp = vec4f(2., 2., 2., 1.); }
+  return o;
+}
+@fragment fn fsS(i: SO) -> @location(0) vec4f {
+  let bd = band(i.cp.x * g.res.z); let m = max(1. - dot(i.uv, i.uv), 0.);
+  if (bd == 4 || bd == 5) { return vec4f(0.); } // diagnosis: those two bands show the sky without them
+  return vec4f(i.c * (m * m * m), 0.);
+}
 @fragment fn fs(i: VO) -> @location(0) vec4f {
   let rd = normalize(i.rd);
   let bd = band(i.cp.x * g.res.z);
   if (bd == 4) { return vec4f(1., 0., 1., 1.); } // diagnosis: does this draw land at all
   if (bd == 5) { return fin(skyL(rd)); } // diagnosis: the sky's colours alone, no sun and no stars
-  if (bd == 7) { return fin(moon(rd)); } // diagnosis: the moon alone on black (the stars and the planets are drawn after it)
+  if (bd == 7) { return fin(moon(rd) + milky(rd)); } // diagnosis: the moon and the Milky Way alone on black (the stars and the planets are drawn after them)
   // under water with nothing in the way: just the water
   if (g.cam.y < g.mis.w) { return fin(fogIn(g.cam.xyz, rd, 1e5)); }
   var c = skyL(rd);
   let q = rd - g.sun.xyz;
   c += g.sunc.rgb * ss(2.3e-5, 1.8e-5, dot(q, q)) * 45.;
   c += moon(rd);
-  // stars: a random field, not the sky of 1628 BCE (T-L12)
-  let sv = rd * 190.; let id = floor(sv); let hh = fract(sin(vec3f(dot(id, vec3f(12.99, 78.23, 37.72)), dot(id, vec3f(39.35, 11.14, 83.16)), dot(id, vec3f(73.16, 52.24, 9.15)))) * 43758.5453);
-  let sd = length(fract(sv) - .5 - (hh - .5) * .7);
-  c += vec3f(.9, .95, 1.) * step(.9, hh.x) * pow(hh.y, 3.) * ss(.11, 0., sd) * ss(-.02, .25, rd.y) * g.sunc.w * (.75 + .25 * sin(g.cam.w * (2. + hh.z * 4.) + hh.x * 90.)) * .3;
+  c += milky(rd);
   return fin(c);
 }
 struct PO { @builtin(position) cp: vec4f, @location(0) uv: vec2f, @location(1) @interpolate(flat) pr: vec2f };

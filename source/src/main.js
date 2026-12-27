@@ -131,6 +131,7 @@ const A = (shaderLocation, offset, format) => ({ shaderLocation, offset, format 
 const vbGrid = { arrayStride: 4, attributes: [A(0, 0, 'sint16x2')] }, ibLevel = { arrayStride: 16, stepMode: 'instance', attributes: [A(1, 0, 'float32x4')] };
 const vbTownL = { arrayStride: 32, attributes: [A(0, 0, 'float32x3'), A(1, 12, 'float32x2'), A(2, 20, 'snorm8x4'), A(3, 24, 'uint8x4'), A(4, 28, 'uint16x2')] };
 const ibSpeck = { arrayStride: 16, stepMode: 'instance', attributes: [A(0, 0, 'float32x4')] };
+const ibStar = { arrayStride: 32, stepMode: 'instance', attributes: [A(0, 0, 'float32x4'), A(1, 16, 'float32x4')] };
 const scenePipe = (m, vsE, fsE, buffers, o = {}) => device.createRenderPipeline({ layout: o.layout || pl0,
   vertex: { module: m, entryPoint: vsE, buffers },
   fragment: { module: m, entryPoint: fsE, targets: [{ format: HDR, blend: o.blend }] },
@@ -152,6 +153,8 @@ const pSea = scenePipe(mSea, 'vs', 'fs', [vbGrid, ibLevel], { blend: BLEND, dw: 
 // ZFAR's, in shaders.js. It is kept because this order is the one seen to work on an iPad and an iPhone.)
 const pSky = scenePipe(mSky, 'vs', 'fs', [], { back: true });
 const pSpeck = scenePipe(mSky, 'vsP', 'fsP', [ibSpeck], { strip: true, blend: ADD });
+// the stars and the planets: points of light added to the sky, drawn straight after it and before the land, which hides them
+const pStar = scenePipe(mSky, 'vsS', 'fsS', [ibStar], { strip: true, blend: ADD, back: true });
 const pShadow = device.createRenderPipeline({ layout: pl0, vertex: { module: mTerr, entryPoint: 'vsS' }, primitive: { cullMode: 'none' },
   depthStencil: { format: DEPTH, depthWriteEnabled: true, depthCompare: 'less', depthBias: 2, depthBiasSlopeScale: 2 } });
 // The plants: one pass that places them, and five lists it fills (three sizes of crown, two of tuft), each drawn from
@@ -292,6 +295,9 @@ let ibShadowGrid;
   ibShadowGrid = buf(ix, BU.INDEX);
 }
 const NSPECK = 6000 >> LV, ibSpecks = buf(Float32Array.from({ length: NSPECK * 4 }, rnd), BU.VERTEX);
+// The stars' own buffer: eight numbers each (sky.js, skyStars), the five planets first. It is filled again only when the
+// instant has moved by a season, which a star's own motion needs; the planets' five are written whenever the sky moves.
+const SKI = new Float32Array((5 + STARS.n) * 8), ibStars = buf(SKI, BU.VERTEX); let nStar = 0, starJd = -1e9, starOn = 0;
 
 // ---------------------------------------------------------------- camera state, viewpoints, the scripted path
 // per-frame float state lives in one preallocated array, so the frame loop allocates no heap numbers
@@ -374,6 +380,9 @@ function flyAt() {
 // ground and the plants follow the date (plantsAt, season). The wind, the haze and the sea do not.
 let hourTo = hourOf(2, dayTo, yearTo), tIdx = 2, shSky = 0, moonK = -1, shadowAt = -1, shDay = -1, shLay = -1, shYear = 0, shDig = -1, expo = 1, wet = 0; // wet: 0 in the air to 1 under water, following the camera with a short delay, as eyes do
 F[HOUR] = hourTo;
+const STAR_M = 6.5, STAR_D = 0.03, MILKY = 0.05;
+// the planets' colours, chosen by eye (liberty S-L7): Mercury, Venus, Mars, Jupiter, Saturn; red, green, blue with green at 1
+const PLANETS = [1.08, 1, 0.86, 1.02, 1, 0.94, 1.45, 1, 0.55, 1.08, 1, 0.84, 1.14, 1, 0.74];
 const MOONS = ['new moon', 'waxing crescent', 'first quarter', 'waxing gibbous', 'full moon', 'waning gibbous', 'last quarter', 'waning crescent'];
 function setSun() {
   skySet(F[YEAR], F[DAY], F[HOUR]);
@@ -395,6 +404,15 @@ function setSun() {
   UB[63] = nt;
   // exposure: steady by day, opening up through dusk to a night lit only by stars (far brighter than the eye would see it)
   expo = 0.42 * exp(2.9 * sstep(9, -5, deg) + 2 * sstep(-3, -12, deg));
+  // The stars' light. A star of magnitude STAR_M shows at STAR_D on the screen's scale at full night, and every other in
+  // proportion to its catalogued light. This page's day is not as much brighter than its night as the real one is, so
+  // the stars are also faded out by hand as the sun comes up to the horizon (liberty S-L8); the Milky Way sooner.
+  if (abs(SK.jd - starJd) > 90) { starJd = SK.jd; nStar = skyStars(SK.jd, SKI, 40, STARS.lim); Q.writeBuffer(ibStars, 160, SKI, 40, nStar * 8); }
+  // the planets: where the model puts them (already lifted by the air), as bright as Mallama and Hilton's formulas make them (sky.js)
+  for (let b = 2; b < 7; b++) { const o = (b - 2) * 8; SKI[o] = SKW[b * 3]; SKI[o + 1] = SKW[b * 3 + 1]; SKI[o + 2] = SKW[b * 3 + 2]; SKI[o + 3] = 10 ** (-0.4 * SKMAG[b]); SKI[o + 4] = PLANETS[o / 8 * 3]; SKI[o + 5] = PLANETS[o / 8 * 3 + 1]; SKI[o + 6] = PLANETS[o / 8 * 3 + 2]; SKI[o + 7] = -b / 8; }
+  Q.writeBuffer(ibStars, 0, SKI, 0, 40);
+  starOn = sstep(1, -9, deg) ** 2;
+  UB[99] = STAR_D / 56.4 * 10 ** (0.4 * STAR_M) * starOn; UB[103] = expo; UB[107] = MILKY / 56.4 * sstep(-6, -15, deg);
   // the shadow map looks along the sun's rays at the whole island (a sun under the horizon lights nothing)
   let lx = UB[48], ly = max(UB[49], 0.03), lz = UB[50]; const ll = hypot(lx, ly, lz); lx /= ll; ly /= ll; lz /= ll;
   const rl = hypot(ly, lx), rx = ly / rl, ry = -lx / rl, ux = -lz * ry, uy = lz * rx, uz = lx * ry - ly * rx, R = 18200, D = 19000, m = UBS;
@@ -587,6 +605,7 @@ function render() {
   // scene: sky, land, sea, and specks in the water when the camera is in it
   r = e.beginRenderPass(passScene);
   r.setBindGroup(0, bg0); r.setPipeline(pSky); r.draw(3);
+  if (starOn > 0 && cy >= F[HSEA]) { r.setPipeline(pStar); r.setVertexBuffer(0, ibStars); r.draw(4, 5 + nStar); }
   r.setVertexBuffer(0, vbMesh); r.setIndexBuffer(ibMesh, 'uint16');
   r.setPipeline(pTerrain); r.setVertexBuffer(1, ibTerr);
   r.drawIndexed(GM.nFull, 1, 0, 0, 0); if (nT > 1) r.drawIndexed(GM.nRing, nT - 1, GM.nFull, 0, 1);

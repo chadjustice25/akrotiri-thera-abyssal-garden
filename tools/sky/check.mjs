@@ -147,6 +147,36 @@ head('4. Against T9\'s checked numbers (docs/research/verification/T9.md §3), w
 // ---- 5. the stars (Part B) --------------------------------------------------------------------------------------------
 if (STARS) { const { starChecks } = await import('./stars-check.mjs'); head('5. The stars'); starChecks(P, { row, LAT, yearBCE, WRONG }); }
 
+// ---- 6. the planets' light (Part D) ----------------------------------------------------------------------------------
+if (existsSync(path.join(REF, 'planets.json'))) {
+  head('6. The planets\' light: Mallama and Hilton\'s formulas as the page has them, against JPL Horizons');
+  const PL = ref('planets.json'), DG = PI / 180, ID = { 2: '199', 3: '299', 4: '4', 5: '5', 6: '6' };
+  // in the years shown: the page's own distances and angle at the planet, and for Mercury and Venus its magnitude
+  for (let b = 2; b < 7; b++) {
+    let wa = 0, wm = 0, n = 0;
+    PL.then.jd.forEach((jd, i) => {
+      const h = PL.then[ID[b]][i]; P.skyBodies(jd, 6); P.skMags();
+      const R = hypot(P.SKEQ[0], P.SKEQ[1], P.SKEQ[2]), d = hypot(P.SKEQ[b * 3], P.SKEQ[b * 3 + 1], P.SKEQ[b * 3 + 2]), r = P.SKR[b], a = acos((r * r + d * d - R * R) / (2 * r * d)) / DG;
+      wa = max(wa, abs(a - h.sto)); if (h.mag !== null && h.sto < 160) { wm = max(wm, abs(P.SKMAG[b] - h.mag)); n++; }
+    });
+    row(`${NAMES[b]}: the angle at the planet between the sun and the Earth, worst of ${PL.then.jd.length}`, wa, 0.02, 'degrees');
+    if (n) row(`${NAMES[b]}: its magnitude in the years shown, worst of ${n} (those under 160° of phase)`, wm, 0.02, 'mag');
+  }
+  // the formulas by themselves, on Horizons' own geometry of recent years (it has no magnitude for these three in the years shown)
+  { let wm = 0, wj = 0, ws = 0, wp = 0;
+    PL.now.jd.forEach((jd, i) => {
+      const m = PL.now['499'][i], j = PL.now['599'][i], q = PL.now['699'][i], T = (jd - 2451545) / 36525;
+      wm = max(wm, abs(P.skMag(4, m.r, m.d, m.sto, 0) - m.mag)); wj = max(wj, abs(P.skMag(5, j.r, j.d, j.sto, 0) - j.mag));
+      const pa = q.pole[0] * DG, pd = q.pole[1] * DG, sx = PL.now['699xyz'][i], e = PL.now.sunxyz[i];
+      ws = max(ws, abs(P.skMag(6, q.r, q.d, q.sto, P.skRing(sx[0], sx[1], sx[2], e[0], e[1], e[2], cos(pd) * cos(pa), cos(pd) * sin(pa), sin(pd))) - q.mag));
+      wp = max(wp, hypot((40.589 - 0.036 * T - q.pole[0]) * cos(pd), 83.537 - 0.004 * T - q.pole[1]));
+    });
+    row(`Mars: the formula on Horizons' geometry of 2000 to 2032, worst of ${PL.now.jd.length}`, wm, 0.2, 'mag', '(Horizons adds the planet\'s turning and its seasons, which the page leaves out)');
+    row(`Jupiter: the same`, wj, 0.01, 'mag');
+    row(`Saturn: the same, with the tilt of its rings worked out as the page does`, ws, 0.03, 'mag');
+    row(`Saturn's pole: the page's two numbers and their yearly change against Horizons, 2000 to 2032`, wp, 0.001, 'degrees'); }
+}
+
 console.log(lines.join('\n').trimStart());
 console.log(`\n${bad ? 'FAIL' : 'PASS'} sky: ${bad ? bad + ' line(s) outside tolerance' : 'every line inside its tolerance'}${WRONG ? ` (run with a wrong input on purpose: ${WRONG})` : ''}`);
 process.exit(bad ? 1 : 0);

@@ -5,8 +5,8 @@
 //   B    the same flight as a benchmark: the resolution stays fixed, every frame is timed, the result is shown at the end
 //   F, B or 1-9 during a flight stop it
 //   dev.look(x, y, z, tx, ty, tz), dev.hour(h), dev.day(d, now), dev.F: for scripts that take pictures (y is an absolute height)
-//   dev.sky(): the instant in both forms of the date and where the sun, the moon and the planets stand; dev.lookAt(name, zoom):
-//   turn the camera to one of them
+//   dev.sky(): the instant in both forms of the date and where the sun, the moon and the planets stand; dev.lookAt(name):
+//   turn the camera to one of them; dev.gaze(az, alt): turn it to a compass direction and a height, in degrees
 //   dev.layer(n, now), dev.year(y), dev.pick(choice, option): the layer, the year and the chooser, for scripts;
 //   dev.at(0.4) holds the layer part of the way through a change, for a still picture of a fade
 //   dev.hold(1) keeps the resolution full, so that a slower state shows as more milliseconds and not as fewer pixels;
@@ -248,12 +248,15 @@
     // at the nearer end). julian: the date in the Julian calendar carried backwards, in dynamical time (TT) and in
     // universal time by the page's clock error; seasonal: the page's own date. Heights are as drawn (lifted by the air),
     // in degrees; compass directions run from north through east.
-    lookAt: (n) => { const k = dev.sky()[n], a = k.az * PI / 180, h = max(k.alt, -5) * PI / 180; lookAt(F[CX], F[CY], F[CZ], F[CX] + 1000 * sin(a) * cos(h), F[CY] + 1000 * sin(h), F[CZ] - 1000 * cos(a) * cos(h)); return k; },
+    gaze: (az, alt) => { const a = az * PI / 180, h = alt * PI / 180; lookAt(F[CX], F[CY], F[CZ], F[CX] + 1000 * sin(a) * cos(h), F[CY] + 1000 * sin(h), F[CZ] - 1000 * cos(a) * cos(h)); return 1; },
+    lookAt: (n) => { const k = dev.sky()[n]; dev.gaze(k.az, max(k.alt, -5)); return k; },
     sky: () => {
       skySet(F[YEAR], F[DAY], F[HOUR]);
       const c = [0, 0, 0], two = (v) => String(v).padStart(2, '0'), fmt = (jd) => { skCal(jd, c); const d = floor(c[2]), h = (c[2] - d) * 24, m = floor((h % 1) * 60 + 1e-6); return `${c[0] <= 0 ? 1 - c[0] + ' BCE' : c[0] + ' CE'} ${two(c[1])}-${two(d)} ${two(floor(h))}:${two(m)}`; };
       const o = { year: SK.year, held: SK.held, jd: +SK.jd.toFixed(5), julian: fmt(SK.jd) + ' TT', julianUT: fmt(SK.jd - skDeltaT(SK.jd) / 86400) + ' UT', deltaT: round(skDeltaT(SK.jd)), seasonal: `day ${+F[DAY].toFixed(2)} from the spring equinox (${$('z').textContent}), ${+F[HOUR].toFixed(3)} h local solar time`, equinox: fmt(SK.eq) + ' TT', moon: { lit: +SK.lit.toFixed(3), age: +SK.age.toFixed(2), waxing: SK.wax > 0, elongation: +(SK.elong * 180 / PI).toFixed(2), halfWidth: +(asin(1737.4 / (SKD[1] * SK_AU)) * 180 / PI).toFixed(4) } };
-      ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'].forEach((n, b) => { o[n] = Object.assign(o[n] || {}, { alt: +(SKALT[b] * 180 / PI).toFixed(3), az: +(SKAZ[b] * 180 / PI).toFixed(3) }); });
+      ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'].forEach((n, b) => { o[n] = Object.assign(o[n] || {}, { alt: +(SKALT[b] * 180 / PI).toFixed(3), az: +(SKAZ[b] * 180 / PI).toFixed(3) }); if (b > 1) o[n].mag = +SKMAG[b].toFixed(2); });
+      // the place the sky is computed for, and the town's centre as the world has it (TNX, TNZ, by the four numbers of tools/terrain/lib.mjs)
+      o.place = { lat: +(SK_LAT * 180 / PI).toFixed(5), lon: +(SK_LON * 180 / PI).toFixed(5), town: [TNX, TNZ], townLat: +(36.405 - TNZ / 110966).toFixed(5), townLon: +(25.405 + TNX / 89706).toFixed(5) }; o.stars = nStar;
       return o;
     } };
 }

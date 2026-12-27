@@ -157,7 +157,7 @@ function skySet(y, day, hour) {
   let e = ((skElong(t) % TAU) + TAU) % TAU, tn = t - e * 29.530589 / TAU;
   for (let i = 0; i < 3; i++) tn -= skWrap(skElong(tn)) * 29.530589 / TAU;
   SK.age = t - tn; SK.wax = e < PI ? 1 : -1; SK.ph = e;
-  skyBodies(t, 6);
+  skyBodies(t, 6); skMags();
   skyHorizon(atan2(SKEQ[1], SKEQ[0]) + (hour - 12) * PI / 12, 6, SK_LAT);
   // the moon's lit share, from the angle at the moon between the town and the sun
   const cs = (SKEQ[0] * SKEQ[3] + SKEQ[1] * SKEQ[4] + SKEQ[2] * SKEQ[5]) / (hypot(SKEQ[0], SKEQ[1], SKEQ[2]) * hypot(SKEQ[3], SKEQ[4], SKEQ[5]));
@@ -170,4 +170,74 @@ function skySun(y, day, hour, o) {
   if (o) { o[0] = SKW[0]; o[1] = SKW[1]; o[2] = SKW[2]; }
   SK.y = NaN; // the arrays now hold the sun alone
   return SKALT[0];
+}
+
+// ---- the planets' light ------------------------------------------------------------------------------------------------
+// Each planet's V magnitude by Mallama and Hilton (2018, "Computing apparent planetary magnitudes for The Astronomical
+// Almanac", Astronomy and Computing 25, 10; their equations 2, 3, 4, 6, 8 and 10), from its distance from the sun r and
+// from the Earth d (au), the angle a at the planet between the sun and the Earth (degrees) and, for Saturn, the sine sb
+// of the tilt of its rings. Mars is given without its turning and its seasons (they are worth 0.11 and 0.15 of a
+// magnitude at most, by the same paper), and no dust storm.
+function skMag(b, r, d, a, sb) {
+  const k = 5 * Math.log10(r * d);
+  if (b === 2) return k - 0.613 + a * (6.3280e-2 + a * (-1.6336e-3 + a * (3.3644e-5 + a * (-3.4265e-7 + a * (1.6893e-9 - 3.0334e-12 * a)))));
+  if (b === 3) return a <= 163.7 ? k - 4.384 + a * (-1.044e-3 + a * (3.687e-4 + a * (-2.814e-6 + 8.938e-9 * a))) : k + 236.05828 + a * (-2.81914 + 8.39034e-3 * a);
+  if (b === 4) return k - 1.601 + a * (0.02267 - 0.0001302 * a);
+  if (b === 5) return k - 9.395 + a * (-3.7e-4 + 6.16e-4 * a);
+  return k - 8.914 - 1.825 * sb + 0.026 * a - 0.378 * sb * exp(-2.25 * a);
+}
+// The tilt of Saturn's rings: the pole of Saturn (JPL Horizons' answers for it, 40.589 and 83.537 degrees in the ICRF at
+// J2000 and 0.036 and 0.004 degrees less each century, carried back to the date: docs/sky/README.md §8) against the
+// directions from Saturn to the Earth and to the sun; the paper's "effective" tilt is the root of the two multiplied
+// when they have one sign, and nothing when they have not. s, e: Saturn and the sun from the Earth, in one frame with
+// the pole p. Returns the sine of the tilt, held at 27 degrees, where the paper's formula ends.
+function skRing(sx, sy, sz, ex, ey, ez, px, py, pz) {
+  const ds = hypot(sx, sy, sz), hx = ex - sx, hy = ey - sy, hz = ez - sz, dh = hypot(hx, hy, hz);
+  const be = asin(clamp(-(sx * px + sy * py + sz * pz) / ds, -1, 1)), bs = asin(clamp((hx * px + hy * py + hz * pz) / dh, -1, 1));
+  return be * bs > 0 ? sin(min(sqrt(be * bs), 0.4712389)) : 0;
+}
+// The five planets' magnitudes for the instant last given to skyBodies(jd, 6), into SKMAG[2..6]
+const SKMAG = new Float64Array(7);
+function skMags() {
+  const R = hypot(SKEQ[0], SKEQ[1], SKEQ[2]), T = (SK.jd - 2451545) / 36525, pa = (40.589 - 0.036 * T) * PI / 180, pd = (83.537 - 0.004 * T) * PI / 180;
+  skV[0] = cos(pd) * cos(pa); skV[1] = cos(pd) * sin(pa); skV[2] = sin(pd); skApply(SKNP, skV, 0, skV, 0); // Saturn's pole in the frame of the date
+  for (let b = 2; b < 7; b++) {
+    const x = SKEQ[b * 3], y = SKEQ[b * 3 + 1], z = SKEQ[b * 3 + 2], d = hypot(x, y, z), r = SKR[b];
+    SKMAG[b] = skMag(b, r, d, acos(clamp((r * r + d * d - R * R) / (2 * r * d), -1, 1)) * 180 / PI, b === 6 ? skRing(x, y, z, SKEQ[0], SKEQ[1], SKEQ[2], skV[0], skV[1], skV[2]) : 0);
+  }
+}
+
+// ---- the stars (stars-data.js, made by tools/sky/stars.mjs from the Hipparcos Catalogue; docs/sky/README.md §7) --------
+// Each star is held as its direction midway through the span (ICRS) and, if it moves enough to matter, the step it
+// takes from one end of the span to the other: its own motion through space, worked out by the tool. Here that step is
+// followed in a straight line to the instant asked for. Precession, nutation and the Earth's turning are one rotation
+// for all the stars together (SKS), applied where they are drawn.
+// A star's colour: its colour index B-V is the ratio of its blue light to its green, and the red follows on the same
+// slope (Wien's law, for light of 680, 550 and 440 nm, which the page's air is given for). A star of the sun's own
+// colour index (SK_BV0) is white, as sunlight is in this page. The colour is drawn at half that strength (liberty S-L7).
+const SK_BV0 = 0.65, SK_RED = (1 / 550 - 1 / 680) / (1 / 440 - 1 / 550);
+let skSB = null;
+function skStarBytes() { if (!skSB) { const s = atob(STARS.d); skSB = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) skSB[i] = s.charCodeAt(i); } return skSB; }
+// Fills out from index o with eight numbers for each star no fainter than lim: its direction at the instant jd (ICRS),
+// its light (1 for magnitude 0), its colour (red, green, blue; green is 1) and a number of its own from 0 to 1.
+// Returns how many stars it wrote. Called when the year changes, not in every frame.
+function skyStars(jd, out, o, lim) {
+  const b = skStarBytes(), u = (jd - (STARS.jd0 + STARS.jd1) / 2) / (STARS.jd1 - STARS.jd0), vm = lim * 100 + 200, k = SK_AS * 0.1 * u; let p = 0, n = 0;
+  for (let i = 0; i < STARS.n; i++) {
+    const mv = i < STARS.nm, v = b[p + 6] | b[p + 7] << 8;
+    if (v <= vm) {
+      const ra = (b[p] | b[p + 1] << 8 | b[p + 2] << 16) * (TAU / 16777216), de = ((b[p + 3] | b[p + 4] << 8 | b[p + 5] << 16) / 16777215 - 0.5) * PI;
+      const cr = cos(ra), sr = sin(ra), cd = cos(de), sd = sin(de); let x = cd * cr, y = cd * sr, z = sd;
+      if (mv) {
+        const kx = ((b[p + 9] | b[p + 10] << 8) << 16 >> 16) * k, ky = ((b[p + 11] | b[p + 12] << 8) << 16 >> 16) * k;
+        x += -sr * kx - sd * cr * ky; y += cr * kx - sd * sr * ky; z += cd * ky; const l = hypot(x, y, z); x /= l; y /= l; z /= l;
+      }
+      const c = b[p + 8] === 255 ? 0 : (b[p + 8] - 25) / 50 - SK_BV0;
+      out[o] = x; out[o + 1] = y; out[o + 2] = z; out[o + 3] = 10 ** (-0.004 * (v - 200));
+      out[o + 4] = 10 ** (0.2 * SK_RED * c); out[o + 5] = 1; out[o + 6] = 10 ** (-0.2 * c); out[o + 7] = (i * 0.61803398875) % 1;
+      o += 8; n++;
+    }
+    p += mv ? 13 : 9;
+  }
+  return n;
 }

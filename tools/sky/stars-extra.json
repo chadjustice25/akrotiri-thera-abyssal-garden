@@ -1,0 +1,1866 @@
+{
+ "note": "Radial velocities and Alpha Centauri's centre of mass, for tools/sky/stars.mjs (docs/sky/README.md §7). Read at their sources on 2026-12-27. Gaia's velocities: Credit: ESA, Gaia DPAC; CC BY-NC 3.0 IGO; only the radial velocity is taken from Gaia, never a place or a motion. 'how' says how the Gaia source was matched to the Hipparcos star. The others are from the paper named, read at the address given.",
+ "rv": [
+  {
+   "hip": 394,
+   "rv": 4.775,
+   "err": 0.39,
+   "from": "Gaia DR4",
+   "id": "2876698936572615424",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 522,
+   "rv": 5.73,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "4976894960284258048",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 544,
+   "rv": -6.834,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "2860924621205256704",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 910,
+   "rv": 15.022,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "2416611663182821120",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 1499,
+   "rv": -10.128,
+   "err": 0.125,
+   "from": "Gaia DR4",
+   "id": "2430102808294101760",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 1599,
+   "rv": 9.399,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "4900108950849461248",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 1803,
+   "rv": -2.544,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "2423493369021649920",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 2021,
+   "rv": 23.085,
+   "err": 0.0006,
+   "from": "Soubiran C., Jasniewicz G., Chemin L. et al. 2018, A&A 616, A7 (Gaia Data Release 2: The catalogue of radial velocity standard stars)",
+   "table": "J/A+A/616/A7/rvstdcat (Mean radial velocities on absolute scale); columns recno, ID, RV, eRV, s_RV, e_RV, Tbase, JDm, N, VC, Source, Flag",
+   "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2BA/616/A7&-out.all",
+   "row": "222 | HIP002021 | 23.085 | 0.0003 | 0.0033 | 0.0006 | 1401 | 53823 | 27 | VC |  | CAL3"
+  },
+  {
+   "hip": 2663,
+   "rv": 29.549,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "5005222984019085312",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 3093,
+   "rv": -33.07,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "2802397960855105920",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 3170,
+   "rv": 2.87,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "4906784051581971200",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 3185,
+   "rv": -46.021,
+   "err": 1.137,
+   "from": "Gaia DR4",
+   "id": "2347427402266219008",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 3765,
+   "rv": -10.345,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "2552925644460225152",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 3909,
+   "rv": 8.154,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "2473608009504466688",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 5336,
+   "rv": -98.353,
+   "err": 0.128,
+   "from": "Gaia DR4",
+   "id": "411413822074322432",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 5862,
+   "rv": 11.925,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "4934923028038871296",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 5896,
+   "rv": 5.769,
+   "err": 0.436,
+   "from": "Gaia DR4",
+   "id": "4692263148249862016",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 7513,
+   "rv": -28.666,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "348020482735930112",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 7751,
+   "rv": 20.052,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "4911306239828325760",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 7918,
+   "rv": 1.014,
+   "err": 1.051,
+   "from": "Gaia DR4",
+   "id": "348515297330773120",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 7981,
+   "rv": -33.726,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "96331172942614528",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 8102,
+   "rv": -16.597,
+   "err": 0.0007,
+   "from": "Soubiran C., Jasniewicz G., Chemin L. et al. 2018, A&A 616, A7 (Gaia Data Release 2: The catalogue of radial velocity standard stars)",
+   "table": "J/A+A/616/A7/rvstdcat (Mean radial velocities on absolute scale); columns recno, ID, RV, eRV, s_RV, e_RV, Tbase, JDm, N, VC, Source, Flag",
+   "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2BA/616/A7&-out.all",
+   "row": "475 | HIP008102 | -16.597 | 0.0002 | 0.0094 | 0.0007 | 4774 | 54489 | 168 | VC |  | VAL"
+  },
+  {
+   "hip": 8362,
+   "rv": 2.62,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "512167948043650816",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 9085,
+   "rv": 3.938,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "4937183864463433216",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 10138,
+   "rv": 55.079,
+   "err": 0.038,
+   "from": "Gaia DR4",
+   "id": "4937000898856156288",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 10644,
+   "rv": -6.596,
+   "err": 0.121,
+   "from": "Gaia DR4",
+   "id": "326173044957518080",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 10723,
+   "rv": 25.689,
+   "err": 0.069,
+   "from": "Gaia DR4",
+   "id": "2513664248895784192",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 10798,
+   "rv": 7.262,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "5117974602912370432",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 12114,
+   "rv": 24.822,
+   "err": 0.301,
+   "from": "Gaia DR4",
+   "id": "19316224572460416",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 12653,
+   "rv": 16.867,
+   "err": 0.017,
+   "from": "Gaia DR4",
+   "id": "4745373133284418816",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 12777,
+   "rv": 24.587,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "438829629114680704",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 12843,
+   "rv": 29.086,
+   "err": 0.348,
+   "from": "Gaia DR3",
+   "id": "5129338021224785408",
+   "how": "gaiadr3.hipparcos2_best_neighbour, confirmed by position"
+  },
+  {
+   "hip": 13402,
+   "rv": 17.772,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "5160075762132996992",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 14086,
+   "rv": 38.464,
+   "err": 0.125,
+   "from": "Gaia DR4",
+   "id": "5071514326764428544",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 14632,
+   "rv": 49.581,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "436648129327098496",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 14879,
+   "rv": -16.921,
+   "err": 0.12,
+   "from": "Gaia DR4",
+   "id": "5059348952161258624",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 15330,
+   "rv": 12.324,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "4722111590409480064",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 15371,
+   "rv": 11.911,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "4722135642226902656",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 15457,
+   "rv": 18.888,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "3269362645115584640",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 15510,
+   "rv": 87.931,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "4847957293278177024",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 16245,
+   "rv": 13.011,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "4674061076849768832",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 16537,
+   "rv": 16.376,
+   "err": 0.0019,
+   "from": "Soubiran C., Jasniewicz G., Chemin L. et al. 2018, A&A 616, A7 (Gaia Data Release 2: The catalogue of radial velocity standard stars)",
+   "table": "J/A+A/616/A7/rvstdcat (Mean radial velocities on absolute scale); columns recno, ID, RV, eRV, s_RV, e_RV, Tbase, JDm, N, VC, Source, Flag",
+   "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2BA/616/A7&-out.all",
+   "row": "823 | HIP016537 | 16.376 | 0.0001 | 0.0099 | 0.0019 | 1390 | 53596 | 26 | VC | 5164707970261630080 | VAL"
+  },
+  {
+   "hip": 16852,
+   "rv": 28.193,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "3263836568394170880",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 17651,
+   "rv": 6.899,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "5087043657197267200",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 18859,
+   "rv": 17.609,
+   "err": 0.123,
+   "from": "Gaia DR4",
+   "id": "3256786534197166208",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 19233,
+   "rv": 27.33,
+   "err": 0.03,
+   "from": "Gaia DR4",
+   "id": "4675955810263106432",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 19849,
+   "rv": -42.335,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "3195919528989223040",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 22263,
+   "rv": 21.663,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "2980492387558410112",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 22336,
+   "rv": 77.133,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "3188395880157173120",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 23311,
+   "rv": 21.421,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "3211461469444773376",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 23835,
+   "rv": 20.666,
+   "err": 0.118,
+   "from": "Gaia DR4",
+   "id": "3407611182744289152",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 24786,
+   "rv": 40.476,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "2981583790287411200",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 24813,
+   "rv": 66.59,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "188771135583573504",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 25278,
+   "rv": 37.758,
+   "err": 0.121,
+   "from": "Gaia DR4",
+   "id": "3400292798990117888",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 26394,
+   "rv": 10.628,
+   "err": 0.118,
+   "from": "Gaia DR4",
+   "id": "4623036865373793408",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 26779,
+   "rv": 0.992,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "263916708025623680",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 27072,
+   "rv": -8.966,
+   "err": 0.128,
+   "from": "Gaia DR4",
+   "id": "2964000159821218432",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 27435,
+   "rv": 31.463,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "3023711269067191296",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 27890,
+   "rv": 26.319,
+   "err": 0.12,
+   "from": "Gaia DR4",
+   "id": "4756622820871136640",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 27913,
+   "rv": -14.551,
+   "err": 0.097,
+   "from": "Gaia DR4",
+   "id": "3399063235755057792",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 29271,
+   "rv": 36.111,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "5264749303462961280",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 29525,
+   "rv": 5.819,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "3330062833797919744",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 32349,
+   "rv": -7.7,
+   "err": null,
+   "from": "Bond H.E., Schaefer G.H., Gilliland R.L. et al. 2017, ApJ 840, 70 (The Sirius System and its Astrophysical Puzzles), read as arXiv:1703.10625",
+   "table": "text, section \"Corrections to J2000\"",
+   "url": "https://arxiv.org/abs/1703.10625",
+   "row": "\"we use our relative orbit and all available RV data from 1903 to 1995 to determine a system velocity of -7.70 km/s ... To obtain the true radial component of the space motion we must correct this for the gravitational redshift of Sirius A, yielding -8.47 km/s.\""
+  },
+  {
+   "hip": 32366,
+   "rv": 28.702,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "5584019442620181760",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=false), confirmed by position"
+  },
+  {
+   "hip": 32439,
+   "rv": 15.291,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "1141280704422528128",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 32765,
+   "rv": 20.891,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "5557816190743628416",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 33094,
+   "rv": 72.423,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "5609058277323483392",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 34017,
+   "rv": 24.592,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "887822001246832384",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 34065,
+   "rv": 88.629,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "5559265690666326016",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 37279,
+   "rv": -4.115,
+   "err": null,
+   "from": "Bond H.E., Gilliland R.L., Schaefer G.H. et al. 2015, ApJ 813, 106 (Hubble Space Telescope Astrometry of the Procyon System), read as arXiv:1510.00485",
+   "table": "caption of the radial-velocity figure",
+   "url": "https://arxiv.org/abs/1510.00485",
+   "row": "\"The red line plots the radial-velocity curve of Procyon A that is predicted by our orbital elements, the semimajor axis of A's astrometric motion, and the parallax, with a center-of-mass offset of -4.115 km/s.\""
+  },
+  {
+   "hip": 37606,
+   "rv": 25.815,
+   "err": 0.907,
+   "from": "Gaia DR4",
+   "id": "5531762678610961664",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 37853,
+   "rv": 104.585,
+   "err": 0.266,
+   "from": "Gaia DR3",
+   "id": "5588607120530408832",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 38423,
+   "rv": 26.128,
+   "err": 0.127,
+   "from": "Gaia DR4",
+   "id": "5593584059914156800",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 38908,
+   "rv": 14.994,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "5291028181119851776",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 39903,
+   "rv": 25.205,
+   "err": 0.329,
+   "from": "Gaia DR4",
+   "id": "5289757523635492096",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 40693,
+   "rv": 30.028,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "5726982995343100928",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 40843,
+   "rv": 32.824,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "683184784030475520",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 41484,
+   "rv": -32.302,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "918107434852949888",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 41926,
+   "rv": 14.683,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "5640565607657897728",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 43587,
+   "rv": 27.236,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "704967037090946688",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 43726,
+   "rv": 31.932,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "5760701787150565888",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 44075,
+   "rv": 119.446,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "5730371484020807808",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 44127,
+   "rv": 11.599,
+   "err": 0.676,
+   "from": "Gaia DR4",
+   "id": "1014058103758571520",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 44248,
+   "rv": 32.346,
+   "err": 1.257,
+   "from": "Gaia DR3",
+   "id": "816649002967779584",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 45170,
+   "rv": 49.952,
+   "err": 0.296,
+   "from": "Gaia DR4",
+   "id": "607464716759460480",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 47080,
+   "rv": 14.258,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "798068905726303232",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 47592,
+   "rv": 34.785,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "5663558453071724288",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 49081,
+   "rv": 55.95,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "746545172372256384",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 49769,
+   "rv": 35.929,
+   "err": 0.024,
+   "from": "Gaia DR4",
+   "id": "5446332686714616448",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 50075,
+   "rv": 43.934,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "5459060117921483008",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 50384,
+   "rv": 37.199,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "725398123501434496",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 50564,
+   "rv": 6.568,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "624684408880100992",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 51248,
+   "rv": -7.239,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "834571523536798848",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 51459,
+   "rv": 8.628,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "853819947756949120",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 51523,
+   "rv": 21.228,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "5357075947709011456",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 51933,
+   "rv": -6.101,
+   "err": 0.119,
+   "from": "Gaia DR4",
+   "id": "3754435186374119424",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 53721,
+   "rv": 11.294,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "777254360337133312",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 55846,
+   "rv": 4.103,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "3812355328621651328",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 56242,
+   "rv": -4.797,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "3966121308211393920",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 56452,
+   "rv": -22.063,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "3478127463341507072",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=false), confirmed by position"
+  },
+  {
+   "hip": 56809,
+   "rv": -16.953,
+   "err": 0.122,
+   "from": "Gaia DR4",
+   "id": "773861404893710208",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=false), confirmed by position"
+  },
+  {
+   "hip": 56997,
+   "rv": -5.726,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "4025850731201819392",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 57443,
+   "rv": 17.016,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "5381537023379295232",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 57507,
+   "rv": 14.038,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "3480332916165099904",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 57757,
+   "rv": 4.588,
+   "err": 0.192,
+   "from": "Gaia DR4",
+   "id": "3796442680948579328",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 57939,
+   "rv": -98.045,
+   "err": 0.155,
+   "from": "Gaia DR4",
+   "id": "4034171629042489088",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 58576,
+   "rv": -0.47,
+   "err": 0.124,
+   "from": "Gaia DR4",
+   "id": "3575733210781078016",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 58803,
+   "rv": 39.444,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "6148648281576023424",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 59750,
+   "rv": 5.437,
+   "err": 1.656,
+   "from": "Gaia DR4",
+   "id": "3581001280225616128",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 60417,
+   "rv": 33.666,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "5859393710380907776",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 60729,
+   "rv": 30.531,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "6128366415218881536",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 61174,
+   "rv": -1.164,
+   "err": 0.135,
+   "from": "Gaia DR3",
+   "id": "3526420114274019456",
+   "how": "gaiadr3.hipparcos2_best_neighbour, confirmed by position"
+  },
+  {
+   "hip": 61317,
+   "rv": 6.319,
+   "err": 0.113,
+   "from": "Gaia DR4",
+   "id": "1534011998572555776",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 61941,
+   "rv": -17.4,
+   "err": 0.848,
+   "from": "Gaia DR4",
+   "id": "3683687763520080384",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 62207,
+   "rv": 80.482,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "1521686782461765888",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 62523,
+   "rv": -9.154,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "3957887649746830976",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 64241,
+   "rv": -16.73,
+   "err": 5.78,
+   "from": "Gaia DR4",
+   "id": "3937881211046686464",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 64394,
+   "rv": 5.415,
+   "err": 0.118,
+   "from": "Gaia DR4",
+   "id": "1460229442589223424",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 64408,
+   "rv": -12.92,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "6141742283401003264",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 64583,
+   "rv": -63.496,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "6062166950467100032",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 64792,
+   "rv": -27.211,
+   "err": 0.122,
+   "from": "Gaia DR4",
+   "id": "3732539683617410816",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 64797,
+   "rv": 7.528,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "3936909723803146368",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=false), confirmed by position"
+  },
+  {
+   "hip": 64924,
+   "rv": -7.772,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "3507879565090229888",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 65530,
+   "rv": -31.002,
+   "err": 0.12,
+   "from": "Gaia DR4",
+   "id": "1665517334465010432",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 65721,
+   "rv": 5.083,
+   "err": 0.022,
+   "from": "Gaia DR4",
+   "id": "3740176925743994752",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 67246,
+   "rv": -30.539,
+   "err": 0.118,
+   "from": "Gaia DR4",
+   "id": "3721126409323324416",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 67275,
+   "rv": -16.709,
+   "err": 0.048,
+   "from": "Gaia DR4",
+   "id": "1244571953471006720",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 67620,
+   "rv": 7.424,
+   "err": 1.082,
+   "from": "Gaia DR4",
+   "id": "6190970133395598208",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 68184,
+   "rv": -26.646,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "1661568850770761600",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 68682,
+   "rv": -8.097,
+   "err": 1.024,
+   "from": "Gaia DR4",
+   "id": "3724242219117947904",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 69701,
+   "rv": 11.81,
+   "err": 0.135,
+   "from": "Gaia DR4",
+   "id": "3640828731549972480",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 69965,
+   "rv": -22.328,
+   "err": 0.122,
+   "from": "Gaia DR4",
+   "id": "6270906415441316224",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 70319,
+   "rv": -19.237,
+   "err": 0.126,
+   "from": "Gaia DR4",
+   "id": "3654496279558010624",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 70497,
+   "rv": -10.799,
+   "err": 0.124,
+   "from": "Gaia DR4",
+   "id": "1604859511344724864",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 71284,
+   "rv": 0.763,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "1284257623084916480",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 71469,
+   "rv": -65.453,
+   "err": 0.281,
+   "from": "Gaia DR4",
+   "id": "6323603052823286272",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 71530,
+   "rv": -30.547,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "5848156426657892480",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 71908,
+   "rv": 5.306,
+   "err": 0.611,
+   "from": "Gaia DR4",
+   "id": "5849837854861497856",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 71957,
+   "rv": 3.477,
+   "err": 0.171,
+   "from": "Gaia DR4",
+   "id": "6337717036911729024",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 72659,
+   "rv": 1.759,
+   "err": 0.126,
+   "from": "Gaia DR4",
+   "id": "1237090738916392704",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 72848,
+   "rv": -31.687,
+   "err": 0.045,
+   "from": "Gaia DR4",
+   "id": "1236929488664453376",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 73184,
+   "rv": 26.733,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "6232511606838403968",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 73241,
+   "rv": 29.89,
+   "err": 0.274,
+   "from": "Gaia DR4",
+   "id": "5901924435040330496",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 73695,
+   "rv": -29.146,
+   "err": 15.811,
+   "from": "Gaia DR4",
+   "id": "1588936345294751872",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 74500,
+   "rv": 5.131,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "6226694571859532800",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 74605,
+   "rv": -48.064,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "1645425614893967744",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 74975,
+   "rv": 54.61,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "4421455530273900032",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 75181,
+   "rv": -68.855,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "5902750168276592256",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 76829,
+   "rv": -4.112,
+   "err": 0.131,
+   "from": "Gaia DR4",
+   "id": "5989102478619519616",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 77257,
+   "rv": -66.39,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "4430238051199001216",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 77358,
+   "rv": -6.898,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "6009538585839374336",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 77760,
+   "rv": -55.858,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "1384195086792268800",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 77801,
+   "rv": 35.112,
+   "err": 0.025,
+   "from": "Gaia DR4",
+   "id": "1191518146611956096",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 78072,
+   "rv": 6.581,
+   "err": 0.118,
+   "from": "Gaia DR4",
+   "id": "1193030490496352768",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 78400,
+   "rv": -20.795,
+   "err": 0.524,
+   "from": "Gaia DR4",
+   "id": "6250364583302109312",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 78459,
+   "rv": 17.907,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "1323427759184545536",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 78527,
+   "rv": -7.784,
+   "err": 0.036,
+   "from": "Gaia DR4",
+   "id": "1623289903206300928",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 79137,
+   "rv": -3.546,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "4450016100717738880",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 79672,
+   "rv": 11.666,
+   "err": 0.119,
+   "from": "Gaia DR4",
+   "id": "4345775217221821312",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 80686,
+   "rv": 8.195,
+   "err": 0.031,
+   "from": "Gaia DR4",
+   "id": "5808612830236138368",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 81300,
+   "rv": -13.033,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "4358031335898505472",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 82860,
+   "rv": -20.81,
+   "err": 0.078,
+   "from": "Gaia DR4",
+   "id": "1635375460142367104",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 83601,
+   "rv": -16.864,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "4381502851133968128",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 84405,
+   "rv": 0.379,
+   "err": 0.121,
+   "from": "Gaia DR4",
+   "id": "4109030160308320128",
+   "how": "position only, second-nearest source (see notes)"
+  },
+  {
+   "hip": 84478,
+   "rv": -0.037,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "4109034455276324608",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 84720,
+   "rv": 25.876,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "5951165616611763456",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 84862,
+   "rv": -78.472,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "1333760419707327744",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 84893,
+   "rv": -8.655,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "4115142207982341504",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 85235,
+   "rv": -38.621,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "1637110042813188608",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 86036,
+   "rv": -15.723,
+   "err": 0.329,
+   "from": "Gaia DR3",
+   "id": "1439121018358632832",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 86201,
+   "rv": -13.686,
+   "err": 0.042,
+   "from": "Gaia DR4",
+   "id": "1637717179389828224",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 88601,
+   "rv": -5.515,
+   "err": 0.242,
+   "from": "Gaia DR4",
+   "id": "4468557611984384512",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 88972,
+   "rv": -19.51,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "4610177733290768896",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 89042,
+   "rv": 30.449,
+   "err": 0.177,
+   "from": "Gaia DR4",
+   "id": "6634032740544236032",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 89348,
+   "rv": -36.067,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "2161275788716592256",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 89937,
+   "rv": 39.176,
+   "err": 2.678,
+   "from": "Gaia DR4",
+   "id": "2266693630693936512",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 92043,
+   "rv": 23.265,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "4530744134231683840",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 93017,
+   "rv": -42.575,
+   "err": 0.233,
+   "from": "Gaia DR3",
+   "id": "2043885295914531072",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 93858,
+   "rv": 59.991,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "6718894388002453120",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 93966,
+   "rv": 14.449,
+   "err": 0.022,
+   "from": "Gaia DR4",
+   "id": "4513165073646443008",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 94336,
+   "rv": -41.086,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "2132788541955849984",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 95447,
+   "rv": -100.281,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "4315804351350378496",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 95492,
+   "rv": -2.194,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "2023112497641814528",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 95501,
+   "rv": -29.942,
+   "err": 2.279,
+   "from": "Gaia DR4",
+   "id": "4289041379340453376",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 96100,
+   "rv": 26.678,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "2261614264931057664",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 96441,
+   "rv": -27.02,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "2135110401277424384",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 97295,
+   "rv": 4.392,
+   "err": 0.113,
+   "from": "Gaia DR4",
+   "id": "2035035223783462400",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 97675,
+   "rv": -0.041,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "4303294039306246656",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 97767,
+   "rv": -20.608,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "4303735493232528640",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 97944,
+   "rv": -5.342,
+   "err": 0.119,
+   "from": "Gaia DR4",
+   "id": "6863535898551993472",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 98470,
+   "rv": -7.849,
+   "err": 0.266,
+   "from": "Gaia DR3",
+   "id": "6698960688866464768",
+   "how": "gaiadr3.hipparcos2_best_neighbour, confirmed by position"
+  },
+  {
+   "hip": 98767,
+   "rv": -45.331,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "2029433521248546304",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 98819,
+   "rv": 5.337,
+   "err": 0.891,
+   "from": "Gaia DR4",
+   "id": "1821708351374312064",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 98921,
+   "rv": -25.49,
+   "err": 0.025,
+   "from": "Gaia DR4",
+   "id": "2061876742143320064",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=false), confirmed by position"
+  },
+  {
+   "hip": 98959,
+   "rv": -10.613,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "6427244702486210816",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 99031,
+   "rv": -33.22,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "2059103120983068160",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 99240,
+   "rv": -21.543,
+   "err": 0.0014,
+   "from": "Soubiran C., Jasniewicz G., Chemin L. et al. 2018, A&A 616, A7 (Gaia Data Release 2: The catalogue of radial velocity standard stars)",
+   "table": "J/A+A/616/A7/rvstdcat (Mean radial velocities on absolute scale); columns recno, ID, RV, eRV, s_RV, e_RV, Tbase, JDm, N, VC, Source, Flag",
+   "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2BA/616/A7&-out.all",
+   "row": "3831 | HIP099240 | -21.543 | 0.0001 | 0.0124 | 0.0014 | 2497 | 54694 | 83 | VC | 6427464325637241728 | VAL"
+  },
+  {
+   "hip": 99461,
+   "rv": -129.235,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "6697578465310949376",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 99825,
+   "rv": -54.426,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "6847167606385195648",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 100017,
+   "rv": -4.56,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "2246581329639103872",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 101983,
+   "rv": -31.872,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "6454967273273436416",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 101997,
+   "rv": -42.085,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "6854626246593473792",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 102040,
+   "rv": -35.42,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "1814241194252808704",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 102422,
+   "rv": -87.407,
+   "err": 0.004,
+   "from": "Soubiran C., Jasniewicz G., Chemin L. et al. 2018, A&A 616, A7 (Gaia Data Release 2: The catalogue of radial velocity standard stars)",
+   "table": "J/A+A/616/A7/rvstdcat (Mean radial velocities on absolute scale); columns recno, ID, RV, eRV, s_RV, e_RV, Tbase, JDm, N, VC, Source, Flag",
+   "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2BA/616/A7&-out.all",
+   "row": "3939 | HIP102422 | -87.407 | 0.0002 | 0.0243 | 0.0040 | 7293 | 53254 | 37 | VC |  | VAL"
+  },
+  {
+   "hip": 104214,
+   "rv": -65.881,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "1872046609345556480",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 104217,
+   "rv": -64.523,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "1872046574983497216",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 104440,
+   "rv": -10.608,
+   "err": 1.387,
+   "from": "Gaia DR3",
+   "id": "6371557530914670976",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 104887,
+   "rv": -20.352,
+   "err": 1.295,
+   "from": "Gaia DR4",
+   "id": "1964791583379203456",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 105858,
+   "rv": -29.625,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "6401464693867773568",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 107350,
+   "rv": -16.997,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "1772187382746856320",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 107649,
+   "rv": -7.532,
+   "err": 0.113,
+   "from": "Gaia DR4",
+   "id": "6564091190988411520",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 108870,
+   "rv": -40.172,
+   "err": 0.119,
+   "from": "Gaia DR4",
+   "id": "6412595290592307840",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 109176,
+   "rv": -4.119,
+   "err": 0.185,
+   "from": "Gaia DR4",
+   "id": "1891598193816300544",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 109422,
+   "rv": -16.353,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "6612242034982766848",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 109821,
+   "rv": -19.107,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "6569895822110445440",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 109857,
+   "rv": -1.156,
+   "err": 0.247,
+   "from": "Gaia DR4",
+   "id": "2198483880690116480",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 110109,
+   "rv": -12.573,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "6508776375901968640",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 110618,
+   "rv": 32.302,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "6382933589314905472",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 110649,
+   "rv": 14.584,
+   "err": 0.04,
+   "from": "Gaia DR4",
+   "id": "6408551802222368384",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 112117,
+   "rv": 18.682,
+   "err": 0.115,
+   "from": "Gaia DR4",
+   "id": "6519024545827374336",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 112447,
+   "rv": -5.704,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "2719475542667772416",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 112935,
+   "rv": 12.044,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "2717930312217660928",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 113283,
+   "rv": 6.793,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "6604147121141267712",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 113357,
+   "rv": -33.234,
+   "err": 0.116,
+   "from": "Gaia DR4",
+   "id": "2835207319109249920",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 113445,
+   "rv": -21.251,
+   "err": 0.137,
+   "from": "Gaia DR4",
+   "id": "2714667000362479744",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  },
+  {
+   "hip": 114622,
+   "rv": -18.648,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "2009481748875806976",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 114699,
+   "rv": -31.021,
+   "err": 0.114,
+   "from": "Gaia DR4",
+   "id": "6489771832811810432",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=false), confirmed by position"
+  },
+  {
+   "hip": 116771,
+   "rv": 5.626,
+   "err": 0.117,
+   "from": "Gaia DR4",
+   "id": "2756363608023588864",
+   "how": "gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position"
+  },
+  {
+   "hip": 117712,
+   "rv": 5.277,
+   "err": 0.047,
+   "from": "Gaia DR4",
+   "id": "2232348941893483520",
+   "how": "position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6"
+  }
+ ],
+ "alphaCen": {
+  "hip": [
+   71683,
+   71681
+  ],
+  "what": "The centre of mass of Alpha Centauri A and B, from Akeson, Beichman, Kervella, Fomalont & Benedict 2021, AJ 162, 14 (read as arXiv:2104.10086): its place, own motion, parallax and radial velocity for the epoch J2019.5 (ICRS). The tool carries it through space from that epoch; its light and colour are the two Hipparcos stars' joined.",
+  "epoch": 2458667.375,
+  "ra": 219.85892215,
+  "de": -60.83163195,
+  "pma": -3639.95,
+  "pmd": 700.4,
+  "plx": 750.81,
+  "rv": -22.3796,
+  "quotes": [
+   "RA (ICRS) 14:39:26.1413 +/- 1.50 mas; 219.85892215 +/- 8.6 10^-7 deg",
+   "Dec. (ICRS) -60:49:53.875 +/- 1.17 mas; -60.83163195 +/- 3.3 10^-7 deg",
+   "PM RA (mas yr^-1) -3639.95 +/- 0.42",
+   "PM Dec. (mas yr^-1) +700.40 +/- 0.17",
+   "Parallax (mas) 750.81 +/- 0.38"
+  ],
+  "url": "https://arxiv.org/abs/2104.10086"
+ }
+}
