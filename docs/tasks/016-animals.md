@@ -173,6 +173,7 @@ Read by the integrator on 2026-12-26 from `docs/research/verification/T3.md`, `T
 | Animal | Presence on Thera | Form that may be built from (C) | When, and doing what |
 |---|---|---|---|
 | Barn swallow | B, painted: T3#27, #28; T11#37. 24 bird bones were found, none named to a kind (T11#4) | T3_Neon A9: 14.6–19.9 cm long; metallic blue-black above, pale beige below. The painted tail is "unreal" (T3#28; T11#37) and is not copied | Nests on rocky outcrops and brings red dragonflies to its chicks (T11#38, B as painted). Months: see ruling 5 |
+| Eleonora's falcon | A falcon is painted on a ship, B: T11#41 (Harte reads this kind). Other readings: a dove (Morgan), a swallow (Wachsmann); record them. T3#68 is an earlier vase | T11-F1 to F3: 36–45.5 cm long, wingspan 84–105 cm; long narrow wings, long tail; a dark form and a pale one. Their share, 30 to 70, is from the Canary Islands (T11-F4) | May to October (T11#43, #44). Slow flight and long glides over sea and cliffs (T11-F5); until July it takes flying insects, from August small migrant birds (T11-F6) |
 | Common dolphin | B, painted: T3#66; T6#24 | T3_Neon A9: 1.5–2.4 m; an hourglass pattern on the flank. The painted colours are a convention and are not copied | Groups of 1–20 off Samos (T3#72, "use as rough") |
 | Little tunny | B, painted, one of the readings of the Fisherman's fish: T3#65 | T3_Neon A9: up to 122 cm; dark blue back with a complex striped pattern; silvery below | Nothing checked |
 
@@ -180,10 +181,9 @@ Read by the integrator on 2026-12-26 from `docs/research/verification/T3.md`, `T
 
 | Animal | Presence on Thera | Why it is not drawn |
 |---|---|---|
-| Dog | **A [verify]: 17 bones and teeth (T11#4).** This replaces T3's grade B and its correction 11, which knew of no dog bone | No form in any check |
+| Dog | **A [verify]: 17 bones and teeth (T11#4).** This replaces T3's grade B and its correction 11, which knew of no dog bone | No form in any check. It waits for the people's order (019): a dog alone on the hills would look wrong (Chad, 2026-12-26) |
 | Small equid | One bone, "possibly a donkey" (T11#5, B [verify]) | The kind is not settled and no form is checked. T11#24 (a Cretan list that names an "Akrotiri") is **not** evidence for Thera |
 | Hare | A: T3#37; 23 more, T11#4 [verify] | No form. No check says it lived wild on Thera |
-| Falcon, read as Eleonora's | B, painted on a ship: T11#41; T3#68 (an earlier vase). Other readings: a dove (Morgan), a swallow (Wachsmann); record them | Two colour forms (T11#42), but no size. Its months are checked: at the colonies from late April or May to October (T11#43, #44, C) |
 | Mouse, shrew | A: T3#42, #43; the Cretan shrew T11#53 [verify] | No form; indoors |
 | Small sea breams, picarels, bogue, stingray, dentex, red porgy | A as food remains: T3#45, #47 | No form of the living fish |
 | Tuna, probably bluefin | A as food remains, the kind B: T3#46 | One length and weight, no colour. The little tunny's look is not lent to it |
@@ -324,6 +324,7 @@ Then build:
 Only after Part B is done and holds the floor. Each is separate; leave any out with its reason. All are in Imagined (D81).
 
 - **Swallows and dolphins.** They are grade B as paintings (T3#27, T3#28, T3#66). By the standard's §4 rule 2 a painting does not place them on Thera, so they stand with "things known only from paintings" (D31). Each has a checked form (the second table above). Swallows keep to ruling 5's months and nest on rocks, not on houses (T11#38). The painted tail and the painted dolphin colours are not copied onto living animals.
+- **Eleonora's falcon** (added 2026-12-26, at Chad's word). A few birds gliding along the sea cliffs, May to October. In late May, when the world opens, they take insects in the air: show no hunting of birds before August. No nest is drawn, because no source places a colony on Thera in the period. How many there are, and the share of dark birds, are part of this kind's liberty. The lookup has had one reader only (T11's check says so), so Astra 6.3's review of this branch also opens T11-F1 to F6.
 - **The little tunny.** The only fish with a checked size and colour, and known on Thera from paint. The fish found as food (T3#45 to #47) have no checked look and are not drawn. Upstream's schools (the map above) are the nearest code: say whether any of it is reused, and credit it in the record if so.
 - **Nothing else.** No animal of the third or fourth table is drawn, in any layer, unless the integrator amends this order.
 
@@ -362,7 +363,7 @@ Every time is this Mac's. Take the baseline in the same run, before any change, 
 - **Two studies nobody on the project has read** would change most: Trantalidou 2000 on the town's animals, and Trantalidou 2021 on sheep-rearing and the horn deposit.
 - **No herder, pen, fold or trough.** People and their works are other orders, so the animals look wild where they were kept.
 - **Nearly every behaviour is invented;** one liberty a kind.
-- **The 24 bird bones are not named to a kind,** and the one equid bone is only "possibly a donkey". The dog is attested and not shown.
+- **The 24 bird bones are not named to a kind,** and the one equid bone is only "possibly a donkey". The dog is attested and not shown: it waits for the people, order 019 (Chad, 2026-12-26).
 - **No animal sound.**
 - **Nobody but an AI agent will have looked at the pictures** when the order ends, and nobody will have watched an animal move on an iPad or a phone. Every time is one Mac's.
 - **No archaeologist and no zooarchaeologist has seen any of it.**
