@@ -3,7 +3,7 @@
 
 Written on 2026-12-11 by a Claude Fable 5.2 agent. Read by the integrator on 2026-12-17 and corrected from Chad's answers of that day: **D86** governs it (the ships' layers, the coast, the ships' size, number and state), with D71 (when it runs), D72 (the reviewer), D73 (no chooser) and D74 (pausing). Its code map and its reading of the checks are an agent's claims: the worker checks each against the code and the files before relying on it.
 
-**Corrected again on 2026-12-26 from the checked research.** Lane T10 is run and checked (`docs/research/verification/T10.md`). **What it changes:** no source measures where the old shore ran, and no harbour work has been found, so **the coast stays where it is (D86)**. A second drawing of the shore exists and disagrees with the first. A small boat now has a checked size. **Part A can start in its turn. Part B changes only the records. Part C is held for Chad's answer to O-new 1, below.** The section "What the T10 check settled" is the reading to build from.
+**Corrected again on 2026-12-26 from the checked research.** Lane T10 is run and checked (`docs/research/verification/T10.md`). **What it changes:** no source measures where the old shore ran, and no harbour work has been found, so **the coast stays where it is (D86)**. A second drawing of the shore exists and disagrees with the first. A small boat now has a checked size. **Part A can start in its turn. Part B changes only the records. Part C can follow: Chad answered O-new 1 and 2 with yes on 2026-12-26 (D98).** The section "What the T10 check settled" is the reading to build from.
 
 **What it waited for is done.** T10 ran on Astra 6.3 (D93). Its report is `docs/research/astra/T10_Astra.md`, **read only through the check, whose corrections win.** The check confirmed 58 of the report's 100 rows, regraded one, and could not check 41. **A row marked "could not check" may not be used** (law 6). Where each part stands:
 
@@ -11,7 +11,7 @@ Written on 2026-12-11 by a Claude Fable 5.2 agent. Read by the integrator on 202
 |---|---|---|
 | A, measuring the coast | can start in its turn (D71) | It needs no answer from Chad and changes no byte of the page |
 | B, the shore below the town | **no change to the land;** the records are corrected | No core, survey or cliff fixes the old waterline (T10 §4: "No measured tie from a wall to an ancient waterline was found"), and D86 moves the coast only at a measured point |
-| C, the ships | **held for O-new 1** (where they may stand) and O-new 2 (small boats) | Sizes are passed at grade C. The shore they were to be drawn up on is not measured |
+| C, the ships | **can follow Parts A and B (D98):** a few ships on a low beach of the present coast, and small boats beside them | Sizes are passed at grade C. The shore they were to be drawn up on is not measured |
 | D, harbour works or a beach | **no harbour work is built** | None has been found on Thera (T10-1). The beach goes with Part C |
 
 **When it runs (D71).** Builds run one at a time, because each rebuilds `index.html`. 021 is among the orders that come after D71's sequence of builds (010, 011, 012, 013, 014, 022, 017, 015, the painted plants, 018's year control, 023), with the orders that wait for research; D71 names it last of them. It starts from the integrator's branch as it stands then, with every order merged before it.
@@ -209,9 +209,9 @@ Nothing else. The standard's liberties table is the integrator's: list every lib
 6. **The land is not changed, and `tools/terrain/edits.json` is not touched. Decided (D86): the coast moves only where a point is measured** (a core, a survey, a buried cliff: grade A or B), and only as far as that point carries it. The T10 check passes no such point (the table above). A shore that rests on a drawing alone (grade C) is not built. **What would reopen this:** the dates and heights of the Mavro Rachidi cores (T10#13). Before starting, ask the integrator whether they have been published since 2026-12-26.
 7. The town (`tools/town/town.json`) is not rebuilt, because the ground under it does not change.
 8. Correct `docs/town/README.md` §3 (its table "Beyond the edge" and its last paragraph) and the line on the old shoreline in `docs/terrain/README.md`: two drawings and not one, their distances, that they disagree, and why the coast was not moved. The integrator corrects the reason for T-L14 in the standard.
-9. **Parts C and D wait for O-new 1.** If the answer is no, they build nothing, `docs/shore/README.md` and the Result say so, and the page is left as it was. Commit Part B by path.
+9. **Parts C and D waited for O-new 1, which is answered yes (D98).** If the answer is no, they build nothing, `docs/shore/README.md` and the Result say so, and the page is left as it was. Commit Part B by path.
 
-### Part C: the ships (held for O-new 1 and O-new 2)
+### Part C: the ships (O-new 1 and 2 answered yes, D98)
 
 10. Write `tools/ships/ships.json` cell by cell from the T5 and T10 checks, each cell marked `sourced`, `inferred`, `weak` or `none` with its claim number, and `tools/ships/check.mjs` for its shape. Kinds of evidence stay apart in the file: found (a hull, a wreck, a measured remain), painted on Thera (at most grade B), painted or found elsewhere or later (grade C).
 11. Build in `source/src/` only what has a `sourced` or `inferred` cell: a plain, bare hull, by the table "What can be built of ships and boats". **Decided (D86): ships are 10–24 m long** (T5#4, T10#58, C); each ship's length is a field and the choice of the range is a liberty. The lengths of about 33 m (T5#6, T10#56) are not built. A drawn-up hull shows its whole depth, and no source gives it. Only a draught of 1.0 m for a 24 m ship is checked (T10#96, C). So the depth is a liberty, and so are the timber's look and colour. **No mast is raised:** the painting shows some masts taken down (T5#11, B), and a sail would need a colour nobody gives. No oar, paddle or anchor is drawn.
@@ -238,7 +238,7 @@ A walker must not be left inside a hull or under new water; say what stops them.
 
 ## Questions for Chad, in words (D73)
 
-The integrator puts both to him before the lane starts. Neither needs a chooser page.
+**Both are answered: yes and yes (Chad, 2026-12-26, D98).** Wherever this order says "if O-new 1 is no" or "only if O-new 2 is yes", read it by these answers.
 
 - **O-new 1: may ships be drawn up on the coast as the page has it?** D86 wants a few on the shore, and moves the coast only at a measured point. T10 found no such point. *Yes* puts a few on a low beach of the present coast. The page goes on saying that no harbour has been found, and their place is written down as a liberty. *No* leaves the shore empty until a core is published. **The integrator's advice: yes.**
 - **O-new 2: may small boats of 5.5–6 m stand beside them?** D86 allows ships of 10–24 m only. Small boats are the only craft the painting shows drawn up (T10#71, B). Their size comes from a boat found on the mainland (T10#44, C). They would go in Inferred, by D86's own reasoning, since the form is known not only from paintings. **The integrator's advice: yes.**
