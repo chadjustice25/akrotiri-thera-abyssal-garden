@@ -25,7 +25,8 @@ const cell = async (r, c) => {
   const air = () => dev.look(-30, 60, 5900, -30, 30, 5400), open = r === 4;
   // the moon's light must be the new hour's after one jump of the hour, not the last one's (a fault of D102's first trial)
   let light = null;
-  if (c === 5) { dev.day(80, 1); dev.hour(12); await W(80); dev.hour(23); await W(80); light = [dev.sky().discs.moonLight]; dev.skyParts(1, 1); light.push(dev.sky().discs.moonLight); }
+  if (c === 5) { dev.day(80, 1); dev.hour(12); await W(80); dev.hour(23); await W(80); light = [dev.sky().discs.moonLight]; dev.skyParts(1, 1); light.push(dev.sky().discs.moonLight);
+    dev.day(22, 1); dev.hour(19.92665); await W(80); const k = dev.sky(); light.push(k.moon.alt, k.discs.moonLight); }
   btn('sm', 2);
   // the same start for every cell
   for (let i = 0; i < 20 && document.body.className === 'm'; i++) { $('#d').click(); await W(150); }
@@ -75,6 +76,7 @@ function judge({ r, c, from, mid, to, want, marks, back, light, sizes, named }) 
   if (c === 5) {
     for (const [n, d, kept] of sizes) need(d.times === n && Math.abs(d.moon - n * from.wide) < 0.002 && Math.abs(d.sun / n - 0.264) < 0.006 && kept === n, `the discs are not ${n} times as wide at once, or the choice is not kept`);
     need(to.discs.times === 1, 'the discs did not stay as chosen'); need(light[0] > 0 && light[0] === light[1], `the moon's light is one change behind: ${light}`);
+    need(light[2] < -0.1 && light[2] > -0.4 && light[3] > 0, `the moon has no light although its upper half stands over the horizon: ${light}`);
   }
   if (marks) need(marks.join() === '0,94,186,274', 'the four marks: days ' + marks);
   const age = Math.round(to.age); if (c !== 4) need(to.row.endsWith(`, ${age} ${age === 1 ? 'day' : 'days'} old`), `the moon's words say "${to.row}", the model ${to.age} days`);

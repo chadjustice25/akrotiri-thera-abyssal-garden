@@ -398,11 +398,12 @@ function setSun() {
   // the sky's own numbers (struct G, s0 to ep): the turn from the stars' frame to the world's; the moon's direction and
   // the half-width of its disc as drawn; its colour through the air (it is sunlit rock: a fifth of the sunlight, reddened
   // and dimmed near the horizon as the sun is; by night it is drawn as if the exposure stopped opening at MOONL over its
-  // size, so that a large disc shows its face and a small one still outshines the stars: liberty S-L5) and its lit share; the way from the moon to the sun, which gives its phase;
+  // size, so that a large disc shows its face and a small one still outshines the stars: liberty S-L5; and, like the sun's below,
+  // it is the light of a moon no lower than the horizon, which is what hides it as it sets) and its lit share; the way from the moon to the sun, which gives its phase;
   // and the pole of the ecliptic, which turns its face the right way up
   for (let i = 0; i < 3; i++) { UB[96 + i * 4] = S[i * 3]; UB[97 + i * 4] = S[i * 3 + 1]; UB[98 + i * 4] = S[i * 3 + 2]; UB[120 + i] = S[i * 3] * SKE[0] + S[i * 3 + 1] * SKE[1] + S[i * 3 + 2] * SKE[2]; }
   UB[108] = SKW[3]; UB[109] = SKW[4]; UB[110] = SKW[5]; UB[111] = discs * 1737.4 / (SKD[1] * SK_AU);
-  sunLight(SKALT[1], V3); { const k = 0.2 * min(1, MOONL / discs / expo); UB[112] = V3[0] * k; UB[113] = V3[1] * k; UB[114] = V3[2] * k; } UB[115] = SK.lit;
+  sunLight(max(SKALT[1], 0), V3); { const k = 0.2 * min(1, MOONL / discs / expo); UB[112] = V3[0] * k; UB[113] = V3[1] * k; UB[114] = V3[2] * k; } UB[115] = SK.lit;
   // the sun's disc (x1): its half-width, by the same choice, and its light: the light of a sun standing no lower than the
   // horizon, because the sea and the land are what hide it as it sets, not a fade
   sunLight(max(el, 0), V3); UB[124] = discs * 695700 / (SKD[0] * SK_AU); for (let i = 0; i < 3; i++) UB[125 + i] = V3[i] * 45;

@@ -845,7 +845,7 @@ struct VO { @builtin(position) cp: vec4f, @location(0) rd: vec3f };
 // where the large ones lie, from no map (liberty S-L5). Its middle is a fifth of the sunlight (0.66) by day and less at
 // night (setSun), and a lit edge at most twice that, far under the 16-bit ceiling. It lights nothing here: that is work order 026.
 const MARE = array<vec4f, 11>(${[[-17, 34, 17], [18, 27, 10.5], [30, 8, 12.5], [59, 17, 7.5], [51, -5, 10], [34, -16, 5.5], [-16, -21, 10.5], [-39, -24, 6.5], [-55, 25, 15], [-47, 3, 15], [0, 57, 7]].map(([lo, la, r]) => { const d = Math.PI / 180, c = (v) => v.toFixed(4); return `vec4f(${c(Math.cos(la * d) * Math.sin(lo * d))}, ${c(Math.sin(la * d))}, ${c(Math.cos(la * d) * Math.cos(lo * d))}, ${c(Math.cos(r * d))})`; }).join(', ')});
-// At its true size the disc is only some eight pixels wide on a screen 800 high, and a young moon's lit edge is thinner than one, so each
+// At its true size the disc is only some six pixels wide on a screen 800 high, and a young moon's lit edge is thinner than one, so each
 // pixel is the mean of sixteen points: a thin crescent keeps its light, and the edge is smooth without being cut back.
 // Returns its light, and how much of the pixel its disc covers: its dark side hides the Milky Way too.
 fn moon(rd: vec3f) -> vec4f {
@@ -926,7 +926,7 @@ struct SO { @builtin(position) cp: vec4f, @location(0) uv: vec2f, @location(1) @
   let m = d - g.mo.xyz; let z = dot(d, g.fwd.xyz);
   let hide = h < -sqrt(2. * max(g.cam.y, 2.) / RE) || dot(m, m) < g.mo.w * g.mo.w || g.cam.y < g.mis.w || z < .05 || a.w <= 0.;
   let c = vec2f(dot(d, g.right.xyz) / (z * g.right.w), dot(d, g.up.xyz) / (z * g.up.w));
-  // (a light too strong for the screen grows a little and glows a little, and never as wide as the moon: Venus at its best is some 4 pixels across, the full moon 8)
+  // (a light too strong for the screen grows a little and glows a little, and on a screen 800 high stays narrower than the moon at its true size: Venus at its best is some 4 pixels across, the full moon 6)
   o.cp = vec4f(c + q * min(2.2 * pow(k, .08), 3.4) * g.res.zw * 2., .5, 1.); o.uv = q; o.c = min(sc / pow(k, .75), vec3f(30.));
   if (hide) { o.cp = vec4f(2., 2., 2., 1.); }
   return o;
@@ -985,7 +985,8 @@ fn rdg(p: vec3f) -> f32 { return 1. - abs(2. * vn(p) - 1.); }
   let z = fc.y * ${.9 / MWY} - .45; let lo = fc.x * ${2 * PI / MWX}; let q = vec3f(vec2f(cos(lo), sin(lo)) * sqrt(1. - z * z), z);
   let wp = vec3f(vn(q * 9. + 3.), vn(q * 9. + 17.), vn(q * 9. + 41.)) - .5; let wf = vec3f(vn(q * 31. + 5.), vn(q * 31. + 23.), vn(q * 31. + 57.)) - .5;
   let r = q + wp * .05 + wf * .022;
-  let l = atan2(r.y, r.x) * 57.29578; let b = r.z * 57.29578; let l0 = atan2(q.y, q.x) * 57.29578; let b0 = q.z * 57.29578;
+  let l0 = atan2(q.y, q.x) * 57.29578; let b0 = q.z * 57.29578; let b = r.z * 57.29578;
+  let l = l0 + (fract((atan2(r.y, r.x) * 57.29578 - l0) / 360. + .5) - .5) * 360.; // (the short way round, so that nothing breaks opposite the centre)
   let n = vn(q * 14. + 9.) * .5 + vn(r * 33.) * .3 + vn(r * 80.) * .2;
   // the light of the stars too faint to tell apart
   let ce = exp(-l0 * l0 / 1400.); let w = 4.6 + 3.2 * ce;

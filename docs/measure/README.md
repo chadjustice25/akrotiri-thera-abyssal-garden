@@ -27,7 +27,7 @@ They press "Enter 1628 BCE" once (a click, a tap, or the Enter key). The page th
 
 **The tour.**
 
-1. Whatever the visitor moved in the menu before the press goes back to what the world opens with: the Inferred layer, the afternoon, 25 May, the excavation at today, the excavated edge hidden. The last screen names these as fixed. The detail level is the one the page is on (Chad's answer, §8).
+1. Whatever the visitor moved in the menu before the press goes back to what the world opens with: the Inferred layer, the afternoon, 25 May, the excavation at today, the excavated edge hidden, and since 2026-12-27 the sun and the moon at 4 times their size (a size chosen in the menu is still there at the next visit). The last screen names these as fixed. The detail level is the one the page is on (Chad's answer, §8).
 2. A warm-up: 0.8 seconds at each of the nine viewpoints, not measured, because the first frames at a view compile its pipelines (the views check warms up the same way).
 3. At each of the nine viewpoints of `POSES` in order: 4 seconds to settle, not measured, then 4 seconds measured.
 4. At the ninth viewpoint, where the camera already stands: one change of layer, to Found and back, measured from its start to its end; then the layer goes to Found, which is not measured, and one play of the excavation is measured there from its start to its end. These are the two rows of Part C.

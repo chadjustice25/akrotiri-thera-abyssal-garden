@@ -47,12 +47,12 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
    "mid": {
-    "hour": 12.401,
+    "hour": 12.525,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -60,23 +60,23 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.37486,
+    "jd": 1126970.38003,
     "sun": [
-     75.817,
-     203.126
+     75.154,
+     209.424
     ],
     "moon": [
-     -76.947,
-     15.857
+     -76.482,
+     22.941
     ],
     "lit": 1,
-    "age": 14.42,
+    "age": 14.43,
     "row": "Moon: full moon, 14 days old",
     "discs": {
      "times": 4,
      "moon": 0.9736,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -105,7 +105,7 @@
      "times": 4,
      "moon": 0.9773,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2443
    },
@@ -145,38 +145,38 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
    "mid": {
     "hour": 12,
-    "day": 81.25,
+    "day": 81.67,
     "year": 1628,
     "layer": 1,
     "dig": 10,
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126971.60834,
+    "jd": 1126972.0259,
     "sun": [
-     76.921,
+     76.959,
      180
     ],
     "moon": [
-     -71.665,
-     300.498
+     -68.148,
+     291.956
     ],
-    "lit": 0.982,
-    "age": 15.66,
+    "lit": 0.97,
+    "age": 16.07,
     "row": "Moon: full moon, 14 days old",
     "discs": {
      "times": 4,
-     "moon": 0.9692,
-     "sun": 1.0507,
-     "moonLight": 0
+     "moon": 0.9684,
+     "sun": 1.0508,
+     "moonLight": 0.0003
     },
-    "wide": 0.2423
+    "wide": 0.2421
    },
    "to": {
     "hour": 12,
@@ -203,7 +203,7 @@
      "times": 4,
      "moon": 0.998,
      "sun": 1.0519,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2495
    },
@@ -245,14 +245,14 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
    "mid": {
     "hour": 12,
     "day": 80,
-    "year": 1628.7992,
+    "year": 1628.8003999999999,
     "layer": 1,
     "dig": 10,
     "y": 60,
@@ -336,7 +336,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -373,7 +373,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -402,7 +402,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -411,7 +411,7 @@
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 6.387,
+    "dig": 6.39,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -431,7 +431,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -473,7 +473,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -482,7 +482,7 @@
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.8,
+    "dig": 0.85,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -502,7 +502,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -511,7 +511,7 @@
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.8,
+    "dig": 0.85,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -531,7 +531,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -571,7 +571,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -600,7 +600,7 @@
      "times": 1,
      "moon": 0.2434,
      "sun": 0.2626,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -629,7 +629,7 @@
      "times": 1,
      "moon": 0.2434,
      "sun": 0.2626,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -638,7 +638,9 @@
    "back": null,
    "light": [
     0.6736,
-    0.6736
+    0.6736,
+    -0.2,
+    0.0011
    ],
    "sizes": [
     [
@@ -647,7 +649,7 @@
       "times": 2,
       "moon": 0.4869,
       "sun": 0.5252,
-      "moonLight": 0
+      "moonLight": 0.0003
      },
      2
     ],
@@ -657,7 +659,7 @@
       "times": 1,
       "moon": 0.2434,
       "sun": 0.2626,
-      "moonLight": 0
+      "moonLight": 0.0003
      },
      1
     ],
@@ -667,7 +669,7 @@
       "times": 4,
       "moon": 0.9737,
       "sun": 1.0505,
-      "moonLight": 0
+      "moonLight": 0.0003
      },
      4
     ],
@@ -677,7 +679,7 @@
       "times": 1,
       "moon": 0.2434,
       "sun": 0.2626,
-      "moonLight": 0
+      "moonLight": 0.0003
      },
      1
     ]
@@ -718,7 +720,7 @@
     "wide": 0.2484
    },
    "mid": {
-    "hour": 0.25,
+    "hour": 0.072,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -726,25 +728,25 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126969.86849,
+    "jd": 1126969.86111,
     "sun": [
-     -29.8,
-     3.994
+     -29.897,
+     1.158
     ],
     "moon": [
-     29.536,
-     187.996
+     29.797,
+     185.265
     ],
     "lit": 0.999,
-    "age": 13.92,
+    "age": 13.91,
     "row": "Moon: full moon, 15 days old",
     "discs": {
      "times": 4,
-     "moon": 0.9993,
+     "moon": 0.9994,
      "sun": 1.0503,
-     "moonLight": 0.7178
+     "moonLight": 0.7196
     },
-    "wide": 0.2498
+    "wide": 0.2499
    },
    "to": {
     "hour": 4.898,
@@ -771,7 +773,7 @@
      "times": 4,
      "moon": 0.9895,
      "sun": 1.0504,
-     "moonLight": 0
+     "moonLight": 0.0011
     },
     "wide": 0.2474
    },
@@ -817,32 +819,32 @@
    },
    "mid": {
     "hour": 23.5,
-    "day": 81.25,
+    "day": 81.66,
     "year": 1628,
     "layer": 1,
     "dig": 10,
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126972.08757,
+    "jd": 1126972.50263,
     "sun": [
-     -29.272,
-     352.051
+     -29.236,
+     352.056
     ],
     "moon": [
-     20.369,
-     150.722
+     18.281,
+     146.426
     ],
-    "lit": 0.965,
-    "age": 16.14,
+    "lit": 0.949,
+    "age": 16.55,
     "row": "Moon: full moon, 15 days old",
     "discs": {
      "times": 4,
-     "moon": 0.9879,
-     "sun": 1.0507,
-     "moonLight": 0.6292
+     "moon": 0.9866,
+     "sun": 1.0508,
+     "moonLight": 0.5992
     },
-    "wide": 0.247
+    "wide": 0.2467
    },
    "to": {
     "hour": 23.5,
@@ -869,7 +871,7 @@
      "times": 4,
      "moon": 1.004,
      "sun": 1.0519,
-     "moonLight": 0
+     "moonLight": 0.0011
     },
     "wide": 0.251
    },
@@ -918,7 +920,7 @@
    "mid": {
     "hour": 23.5,
     "day": 80,
-    "year": 1628.7992000000002,
+    "year": 1628.6,
     "layer": 1,
     "dig": 10,
     "y": 60,
@@ -940,7 +942,7 @@
      "times": 4,
      "moon": 1.0598,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0011
     },
     "wide": 0.265
    },
@@ -969,7 +971,7 @@
      "times": 4,
      "moon": 1.0015,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0011
     },
     "wide": 0.2504
    },
@@ -1148,7 +1150,7 @@
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.85,
+    "dig": 0.8,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -1177,7 +1179,7 @@
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.85,
+    "dig": 0.8,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -1304,7 +1306,9 @@
    "back": null,
    "light": [
     0.6736,
-    0.6736
+    0.6736,
+    -0.2,
+    0.0011
    ],
    "sizes": [
     [
@@ -1360,7 +1364,7 @@
     "year": 1628,
     "layer": 1,
     "dig": 10,
-    "y": 36.9,
+    "y": 37.5,
     "walk": true,
     "menu": false,
     "jd": 1126970.35816,
@@ -1379,36 +1383,36 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
    "mid": {
-    "hour": 12.4,
+    "hour": 12.525,
     "day": 80,
     "year": 1628,
     "layer": 1,
     "dig": 10,
-    "y": 37.9,
+    "y": 38.5,
     "walk": true,
     "menu": false,
-    "jd": 1126970.37482,
+    "jd": 1126970.38003,
     "sun": [
-     75.821,
-     203.085
+     75.154,
+     209.424
     ],
     "moon": [
-     -76.949,
-     15.812
+     -76.482,
+     22.941
     ],
     "lit": 1,
-    "age": 14.42,
+    "age": 14.43,
     "row": "Moon: full moon, 14 days old",
     "discs": {
      "times": 4,
      "moon": 0.9736,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -1437,7 +1441,7 @@
      "times": 4,
      "moon": 0.9773,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2443
    },
@@ -1477,7 +1481,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -1490,14 +1494,14 @@
     "y": 37.9,
     "walk": true,
     "menu": false,
-    "jd": 1126972.0234,
+    "jd": 1126972.0259,
     "sun": [
      76.959,
      180
     ],
     "moon": [
-     -68.171,
-     291.999
+     -68.148,
+     291.956
     ],
     "lit": 0.97,
     "age": 16.07,
@@ -1506,7 +1510,7 @@
      "times": 4,
      "moon": 0.9684,
      "sun": 1.0508,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2421
    },
@@ -1535,7 +1539,7 @@
      "times": 4,
      "moon": 0.998,
      "sun": 1.0519,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2495
    },
@@ -1558,7 +1562,7 @@
     "year": 1628,
     "layer": 1,
     "dig": 10,
-    "y": 36.4,
+    "y": 36.9,
     "walk": true,
     "menu": false,
     "jd": 1126970.35816,
@@ -1577,7 +1581,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -1587,7 +1591,7 @@
     "year": 1628.7992,
     "layer": 1,
     "dig": 10,
-    "y": 37.9,
+    "y": 38.2,
     "walk": true,
     "menu": false,
     "jd": 1126605.35845,
@@ -1668,7 +1672,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -1686,7 +1690,7 @@
     "year": 1628,
     "layer": 1,
     "dig": 10,
-    "y": 36.4,
+    "y": 36.9,
     "walk": true,
     "menu": false,
     "jd": 1126970.35816,
@@ -1705,7 +1709,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -1713,7 +1717,7 @@
     "hour": 12,
     "day": 80,
     "year": 1628,
-    "layer": 0.987,
+    "layer": 0.99,
     "dig": 10,
     "y": 37.9,
     "walk": true,
@@ -1734,7 +1738,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -1743,7 +1747,7 @@
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 6.11,
+    "dig": 5,
     "y": 33.7,
     "walk": true,
     "menu": false,
@@ -1763,7 +1767,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -1786,7 +1790,7 @@
     "year": 1628,
     "layer": 0,
     "dig": 10,
-    "y": 31.6,
+    "y": 31.2,
     "walk": true,
     "menu": false,
     "jd": 1126970.35816,
@@ -1805,7 +1809,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -1814,7 +1818,7 @@
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.8,
+    "dig": 0.85,
     "y": 33.7,
     "walk": true,
     "menu": false,
@@ -1834,7 +1838,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -1843,7 +1847,7 @@
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.8,
+    "dig": 0.85,
     "y": 33.7,
     "walk": true,
     "menu": false,
@@ -1863,7 +1867,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -1903,7 +1907,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -1932,7 +1936,7 @@
      "times": 1,
      "moon": 0.2434,
      "sun": 0.2626,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -1961,7 +1965,7 @@
      "times": 1,
      "moon": 0.2434,
      "sun": 0.2626,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -1970,7 +1974,9 @@
    "back": null,
    "light": [
     0.6736,
-    0.6736
+    0.6736,
+    -0.2,
+    0.0011
    ],
    "sizes": [
     [
@@ -1979,7 +1985,7 @@
       "times": 2,
       "moon": 0.4869,
       "sun": 0.5252,
-      "moonLight": 0
+      "moonLight": 0.0003
      },
      2
     ],
@@ -1989,7 +1995,7 @@
       "times": 1,
       "moon": 0.2434,
       "sun": 0.2626,
-      "moonLight": 0
+      "moonLight": 0.0003
      },
      1
     ],
@@ -1999,7 +2005,7 @@
       "times": 4,
       "moon": 0.9737,
       "sun": 1.0505,
-      "moonLight": 0
+      "moonLight": 0.0003
      },
      4
     ],
@@ -2009,7 +2015,7 @@
       "times": 1,
       "moon": 0.2434,
       "sun": 0.2626,
-      "moonLight": 0
+      "moonLight": 0.0003
      },
      1
     ]
@@ -2050,7 +2056,7 @@
     "wide": 0.2484
    },
    "mid": {
-    "hour": 0.25,
+    "hour": 0.073,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -2058,25 +2064,25 @@
     "y": -4,
     "walk": false,
     "menu": false,
-    "jd": 1126969.86849,
+    "jd": 1126969.86115,
     "sun": [
-     -29.8,
-     3.994
+     -29.897,
+     1.175
     ],
     "moon": [
-     29.536,
-     187.996
+     29.795,
+     185.282
     ],
     "lit": 0.999,
-    "age": 13.92,
+    "age": 13.91,
     "row": "Moon: full moon, 15 days old",
     "discs": {
      "times": 4,
-     "moon": 0.9993,
+     "moon": 0.9994,
      "sun": 1.0503,
-     "moonLight": 0.7178
+     "moonLight": 0.7196
     },
-    "wide": 0.2498
+    "wide": 0.2499
    },
    "to": {
     "hour": 4.898,
@@ -2103,7 +2109,7 @@
      "times": 4,
      "moon": 0.9895,
      "sun": 1.0504,
-     "moonLight": 0
+     "moonLight": 0.0011
     },
     "wide": 0.2474
    },
@@ -2156,25 +2162,25 @@
     "y": -4,
     "walk": false,
     "menu": false,
-    "jd": 1126972.50763,
+    "jd": 1126972.50513,
     "sun": [
      -29.235,
      352.056
     ],
     "moon": [
-     18.256,
-     146.375
+     18.269,
+     146.401
     ],
     "lit": 0.949,
-    "age": 16.56,
+    "age": 16.55,
     "row": "Moon: full moon, 15 days old",
     "discs": {
      "times": 4,
      "moon": 0.9866,
      "sun": 1.0508,
-     "moonLight": 0.5988
+     "moonLight": 0.599
     },
-    "wide": 0.2466
+    "wide": 0.2467
    },
    "to": {
     "hour": 23.5,
@@ -2201,7 +2207,7 @@
      "times": 4,
      "moon": 1.004,
      "sun": 1.0519,
-     "moonLight": 0
+     "moonLight": 0.0011
     },
     "wide": 0.251
    },
@@ -2250,7 +2256,7 @@
    "mid": {
     "hour": 23.5,
     "day": 80,
-    "year": 1628.8003999999999,
+    "year": 1628.7992,
     "layer": 1,
     "dig": 10,
     "y": -4,
@@ -2272,7 +2278,7 @@
      "times": 4,
      "moon": 1.0598,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0011
     },
     "wide": 0.265
    },
@@ -2301,7 +2307,7 @@
      "times": 4,
      "moon": 1.0015,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0011
     },
     "wide": 0.2504
    },
@@ -2480,7 +2486,7 @@
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.8,
+    "dig": 0.85,
     "y": -4,
     "walk": false,
     "menu": false,
@@ -2509,7 +2515,7 @@
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.8,
+    "dig": 0.85,
     "y": -4,
     "walk": false,
     "menu": false,
@@ -2636,7 +2642,9 @@
    "back": null,
    "light": [
     0.6736,
-    0.6736
+    0.6736,
+    -0.2,
+    0.0011
    ],
    "sizes": [
     [
@@ -2711,7 +2719,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -2740,7 +2748,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -2769,7 +2777,7 @@
      "times": 4,
      "moon": 0.9838,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.246
    },
@@ -2809,38 +2817,38 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
    "mid": {
     "hour": 12,
-    "day": 98.79,
+    "day": 94.41,
     "year": 1628,
     "layer": 1,
     "dig": 10,
     "y": 60,
     "walk": false,
     "menu": true,
-    "jd": 1126989.15456,
+    "jd": 1126984.7718,
     "sun": [
-     77.468,
+     77.537,
      180
     ],
     "moon": [
-     34.614,
-     94.492
+     76.528,
+     212.485
     ],
-    "lit": 0.217,
-    "age": 3.88,
+    "lit": 0.004,
+    "age": 28.82,
     "row": "Moon: full moon, 14 days old",
     "discs": {
      "times": 4,
-     "moon": 1.0972,
-     "sun": 1.0546,
-     "moonLight": 0.2096
+     "moon": 1.1276,
+     "sun": 1.0535,
+     "moonLight": 0.2354
     },
-    "wide": 0.2743
+    "wide": 0.2819
    },
    "to": {
     "hour": 12,
@@ -2867,7 +2875,7 @@
      "times": 4,
      "moon": 1.0271,
      "sun": 1.0834,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2568
    },
@@ -2914,14 +2922,14 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
    "mid": {
     "hour": 12,
     "day": 80,
-    "year": 1628.8003999999999,
+    "year": 1628.7992,
     "layer": 1,
     "dig": 10,
     "y": 60,
@@ -3005,7 +3013,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -3042,7 +3050,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -3071,7 +3079,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -3100,7 +3108,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -3142,7 +3150,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -3151,7 +3159,7 @@
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.8,
+    "dig": 0.85,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -3171,7 +3179,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -3180,7 +3188,7 @@
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.8,
+    "dig": 0.85,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -3200,7 +3208,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -3242,7 +3250,7 @@
      "times": 4,
      "moon": 0.9737,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -3271,7 +3279,7 @@
      "times": 1,
      "moon": 0.2434,
      "sun": 0.2626,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -3300,7 +3308,7 @@
      "times": 1,
      "moon": 0.2434,
      "sun": 0.2626,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2434
    },
@@ -3309,7 +3317,9 @@
    "back": null,
    "light": [
     0.6736,
-    0.6736
+    0.6736,
+    -0.2,
+    0.0011
    ],
    "sizes": [
     [
@@ -3318,7 +3328,7 @@
       "times": 2,
       "moon": 0.4869,
       "sun": 0.5252,
-      "moonLight": 0
+      "moonLight": 0.0003
      },
      2
     ],
@@ -3328,7 +3338,7 @@
       "times": 1,
       "moon": 0.2434,
       "sun": 0.2626,
-      "moonLight": 0
+      "moonLight": 0.0003
      },
      1
     ],
@@ -3338,7 +3348,7 @@
       "times": 4,
       "moon": 0.9737,
       "sun": 1.0505,
-      "moonLight": 0
+      "moonLight": 0.0003
      },
      4
     ],
@@ -3348,7 +3358,7 @@
       "times": 1,
       "moon": 0.2434,
       "sun": 0.2626,
-      "moonLight": 0
+      "moonLight": 0.0003
      },
      1
     ]
@@ -3360,7 +3370,7 @@
    "r": 5,
    "c": 0,
    "from": {
-    "hour": 13.483,
+    "hour": 13.482,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -3368,14 +3378,14 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.41996,
+    "jd": 1126970.41991,
     "sun": [
-     66.711,
-     241.658
+     66.723,
+     241.633
     ],
     "moon": [
-     -69.053,
-     59.525
+     -69.064,
+     59.497
     ],
     "lit": 0.999,
     "age": 14.47,
@@ -3384,7 +3394,7 @@
      "times": 4,
      "moon": 0.974,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2435
    },
@@ -3397,14 +3407,14 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.4557,
+    "jd": 1126970.45571,
     "sun": [
-     57.03,
-     256.283
+     57.028,
+     256.286
     ],
     "moon": [
-     -59.959,
-     75.256
+     -59.956,
+     75.259
     ],
     "lit": 0.999,
     "age": 14.5,
@@ -3413,7 +3423,7 @@
      "times": 4,
      "moon": 0.9749,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2437
    },
@@ -3442,7 +3452,7 @@
      "times": 4,
      "moon": 0.987,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0011
     },
     "wide": 0.2468
    },
@@ -3458,7 +3468,7 @@
    "r": 5,
    "c": 1,
    "from": {
-    "hour": 13.482,
+    "hour": 13.483,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -3466,14 +3476,14 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.41991,
+    "jd": 1126970.41996,
     "sun": [
-     66.723,
-     241.633
+     66.711,
+     241.658
     ],
     "moon": [
-     -69.064,
-     59.497
+     -69.053,
+     59.525
     ],
     "lit": 0.999,
     "age": 14.47,
@@ -3482,12 +3492,12 @@
      "times": 4,
      "moon": 0.974,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2435
    },
    "mid": {
-    "hour": 14.171,
+    "hour": 14.172,
     "day": 81.67,
     "year": 1628,
     "layer": 1,
@@ -3495,14 +3505,14 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126972.11385,
+    "jd": 1126972.11643,
     "sun": [
-     59.101,
-     254.181
+     59.078,
+     254.209
     ],
     "moon": [
-     -76.704,
-     40.181
+     -76.705,
+     40.174
     ],
     "lit": 0.965,
     "age": 16.16,
@@ -3511,7 +3521,7 @@
      "times": 4,
      "moon": 0.9675,
      "sun": 1.0508,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2419
    },
@@ -3540,7 +3550,7 @@
      "times": 4,
      "moon": 0.9904,
      "sun": 1.0519,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2476
    },
@@ -3558,7 +3568,7 @@
    "r": 5,
    "c": 2,
    "from": {
-    "hour": 13.483,
+    "hour": 13.664,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -3566,30 +3576,30 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.41996,
+    "jd": 1126970.42751,
     "sun": [
-     66.711,
-     241.658
+     64.753,
+     245.433
     ],
     "moon": [
-     -69.053,
-     59.525
+     -67.229,
+     63.666
     ],
     "lit": 0.999,
-    "age": 14.47,
+    "age": 14.48,
     "row": "Moon: full moon, 14 days old",
     "discs": {
      "times": 4,
-     "moon": 0.974,
+     "moon": 0.9742,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2435
    },
    "mid": {
     "hour": 14.171,
     "day": 80,
-    "year": 1628.7992,
+    "year": 1628.6,
     "layer": 1,
     "dig": 10,
     "y": 60,
@@ -3598,11 +3608,11 @@
     "jd": 1126605.44892,
     "sun": [
      59.025,
-     253.966
+     253.965
     ],
     "moon": [
      58.785,
-     112.712
+     112.711
     ],
     "lit": 0.238,
     "age": 4.21,
@@ -3673,7 +3683,7 @@
      "times": 4,
      "moon": 0.9838,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.246
    },
@@ -3686,7 +3696,7 @@
    "r": 5,
    "c": 3,
    "from": {
-    "hour": 13.483,
+    "hour": 13.664,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -3694,23 +3704,23 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.41996,
+    "jd": 1126970.42751,
     "sun": [
-     66.711,
-     241.658
+     64.753,
+     245.433
     ],
     "moon": [
-     -69.053,
-     59.525
+     -67.229,
+     63.666
     ],
     "lit": 0.999,
-    "age": 14.47,
+    "age": 14.48,
     "row": "Moon: full moon, 14 days old",
     "discs": {
      "times": 4,
-     "moon": 0.974,
+     "moon": 0.9742,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2435
    },
@@ -3718,7 +3728,7 @@
     "hour": 14.171,
     "day": 80,
     "year": 1628,
-    "layer": 0.987,
+    "layer": 0.99,
     "dig": 10,
     "y": 60,
     "walk": false,
@@ -3739,7 +3749,7 @@
      "times": 4,
      "moon": 0.9747,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2437
    },
@@ -3768,7 +3778,7 @@
      "times": 4,
      "moon": 0.9838,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.246
    },
@@ -3786,7 +3796,7 @@
    "r": 5,
    "c": 4,
    "from": {
-    "hour": 13.664,
+    "hour": 13.484,
     "day": 80,
     "year": 1628,
     "layer": 0,
@@ -3794,28 +3804,28 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.42751,
+    "jd": 1126970.42001,
     "sun": [
-     64.753,
-     245.433
+     66.699,
+     241.683
     ],
     "moon": [
-     -67.229,
-     63.666
+     -69.042,
+     59.553
     ],
     "lit": 0.999,
-    "age": 14.48,
+    "age": 14.47,
     "row": "Moon: full moon, 14 days old",
     "discs": {
      "times": 4,
-     "moon": 0.9742,
+     "moon": 0.974,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2435
    },
    "mid": {
-    "hour": 17.808,
+    "hour": 17.783,
     "day": 80,
     "year": 1628,
     "layer": 0,
@@ -3823,14 +3833,14 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.60021,
+    "jd": 1126970.59917,
     "sun": [
-     15.743,
-     287.506
+     16.029,
+     287.31
     ],
     "moon": [
-     -20.497,
-     106.231
+     -20.773,
+     106.045
     ],
     "lit": 0.998,
     "age": 14.65,
@@ -3839,7 +3849,7 @@
      "times": 4,
      "moon": 0.9821,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2455
    },
@@ -3868,7 +3878,7 @@
      "times": 4,
      "moon": 0.9838,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.246
    },
@@ -3908,12 +3918,12 @@
      "times": 4,
      "moon": 0.974,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2435
    },
    "mid": {
-    "hour": 14.171,
+    "hour": 14.172,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -3921,14 +3931,14 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.44862,
+    "jd": 1126970.44866,
     "sun": [
-     59.013,
-     253.926
+     59.002,
+     253.94
     ],
     "moon": [
-     -61.833,
-     72.779
+     -61.822,
+     72.794
     ],
     "lit": 0.999,
     "age": 14.5,
@@ -3937,7 +3947,7 @@
      "times": 1,
      "moon": 0.2437,
      "sun": 0.2626,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2437
    },
@@ -3966,7 +3976,7 @@
      "times": 1,
      "moon": 0.246,
      "sun": 0.2626,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.246
    },
@@ -3975,7 +3985,9 @@
    "back": null,
    "light": [
     0.6736,
-    0.6736
+    0.6736,
+    -0.2,
+    0.0011
    ],
    "sizes": [
     [
@@ -3984,7 +3996,7 @@
       "times": 2,
       "moon": 0.487,
       "sun": 0.5252,
-      "moonLight": 0
+      "moonLight": 0.0003
      },
      2
     ],
@@ -3994,7 +4006,7 @@
       "times": 1,
       "moon": 0.2435,
       "sun": 0.2626,
-      "moonLight": 0
+      "moonLight": 0.0003
      },
      1
     ],
@@ -4004,7 +4016,7 @@
       "times": 4,
       "moon": 0.974,
       "sun": 1.0505,
-      "moonLight": 0
+      "moonLight": 0.0003
      },
      4
     ],
@@ -4014,7 +4026,7 @@
       "times": 1,
       "moon": 0.2435,
       "sun": 0.2626,
-      "moonLight": 0
+      "moonLight": 0.0003
      },
      1
     ]
@@ -4154,32 +4166,32 @@
    },
    "mid": {
     "hour": 12,
-    "day": 0.67,
+    "day": 0.25,
     "year": 1628,
     "layer": 1,
     "dig": 10,
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126891.03614,
+    "jd": 1126890.61877,
     "sun": [
-     53.868,
+     53.706,
      180
     ],
     "moon": [
-     -0.079,
-     237.506
+     -3.729,
+     240.266
     ],
-    "lit": 0.348,
-    "age": 23.34,
+    "lit": 0.386,
+    "age": 22.92,
     "row": "Moon: waxing crescent, 3 days old",
     "discs": {
      "times": 4,
-     "moon": 0.9862,
-     "sun": 1.0516,
-     "moonLight": 0.0002
+     "moon": 0.9844,
+     "sun": 1.0517,
+     "moonLight": 0.0003
     },
-    "wide": 0.2466
+    "wide": 0.2461
    },
    "to": {
     "hour": 12,
@@ -4255,7 +4267,7 @@
    "mid": {
     "hour": 12,
     "day": 364,
-    "year": 1628.7992,
+    "year": 1628.6,
     "layer": 1,
     "dig": 10,
     "y": 60,
@@ -4277,7 +4289,7 @@
      "times": 4,
      "moon": 0.9822,
      "sun": 1.0519,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2455
    },
@@ -4306,7 +4318,7 @@
      "times": 4,
      "moon": 0.9854,
      "sun": 1.052,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2463
    },
@@ -4414,7 +4426,7 @@
     "day": 364,
     "year": 1628,
     "layer": 0,
-    "dig": 5,
+    "dig": 6.39,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -4641,7 +4653,9 @@
    "back": null,
    "light": [
     0.6736,
-    0.6736
+    0.6736,
+    -0.2,
+    0.0011
    ],
    "sizes": [
     [
@@ -4716,12 +4730,12 @@
      "times": 4,
      "moon": 0.986,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0011
     },
     "wide": 0.2465
    },
    "mid": {
-    "hour": 22.121,
+    "hour": 22.129,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -4729,14 +4743,14 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.77994,
+    "jd": 1126970.78028,
     "sun": [
-     -24.137,
-     331.438
+     -24.183,
+     331.55
     ],
     "moon": [
-     19.422,
-     146.049
+     19.475,
+     146.148
     ],
     "lit": 0.996,
     "age": 14.83,
@@ -4745,7 +4759,7 @@
      "times": 4,
      "moon": 0.9922,
      "sun": 1.0505,
-     "moonLight": 0.6163
+     "moonLight": 0.617
     },
     "wide": 0.248
    },
@@ -4774,7 +4788,7 @@
      "times": 4,
      "moon": 0.9773,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0003
     },
     "wide": 0.2443
    },
@@ -4820,32 +4834,32 @@
    },
    "mid": {
     "hour": 19.753,
-    "day": 81.25,
+    "day": 81.66,
     "year": 1628,
     "layer": 1,
     "dig": 10,
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126971.93141,
+    "jd": 1126972.34397,
     "sun": [
-     -4.701,
-     304.202
+     -4.676,
+     304.228
     ],
     "moon": [
-     -11.546,
-     114.238
+     -15.281,
+     111.652
     ],
-    "lit": 0.97,
-    "age": 15.98,
+    "lit": 0.955,
+    "age": 16.39,
     "row": "Moon: full moon, 15 days old",
     "discs": {
      "times": 4,
-     "moon": 0.9797,
-     "sun": 1.0507,
-     "moonLight": 0
+     "moon": 0.9778,
+     "sun": 1.0508,
+     "moonLight": 0.0011
     },
-    "wide": 0.2449
+    "wide": 0.2444
    },
    "to": {
     "hour": 19.753,
@@ -4872,7 +4886,7 @@
      "times": 4,
      "moon": 0.9924,
      "sun": 1.0519,
-     "moonLight": 0
+     "moonLight": 0.0011
     },
     "wide": 0.2481
    },
@@ -4914,14 +4928,14 @@
      "times": 4,
      "moon": 0.986,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0011
     },
     "wide": 0.2465
    },
    "mid": {
     "hour": 19.279,
     "day": 80,
-    "year": 1628.6012,
+    "year": 1628.6,
     "layer": 1,
     "dig": 10,
     "y": 60,
@@ -5005,7 +5019,7 @@
      "times": 4,
      "moon": 0.986,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0011
     },
     "wide": 0.2465
    },
@@ -5142,7 +5156,7 @@
      "times": 4,
      "moon": 0.986,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0011
     },
     "wide": 0.2465
    },
@@ -5151,7 +5165,7 @@
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.85,
+    "dig": 0.8,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -5171,7 +5185,7 @@
      "times": 4,
      "moon": 0.986,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0011
     },
     "wide": 0.2465
    },
@@ -5180,7 +5194,7 @@
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.85,
+    "dig": 0.8,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -5200,7 +5214,7 @@
      "times": 4,
      "moon": 0.986,
      "sun": 1.0505,
-     "moonLight": 0
+     "moonLight": 0.0011
     },
     "wide": 0.2465
    },
@@ -5307,7 +5321,9 @@
    "back": null,
    "light": [
     0.6736,
-    0.6736
+    0.6736,
+    -0.2,
+    0.0011
    ],
    "sizes": [
     [
