@@ -308,7 +308,187 @@ If a part cannot be done inside its limits, **stop that part and report** instea
 - A headset, standpoints, the visitor's position, use without a connection.
 
 ## Result
-(To be filled in by the worker's report and the integrator.)
+### The worker's report (Lane 010, Claude Fable 5.2 at effort high, 2026-12-26), word for word
+
+**Read it with the Review below:** its frame costs were by the median frame, and the review changed them.
+
+#### Result: work order 010, the page measures itself
+
+Every part is built and committed on `task/010-the-page-measures-itself`. The gate passes, the tree is clean, and nothing is pushed or merged. **No iPad and no phone has run `#measure`**: every reading here is headless Chrome on this Mac.
+
+##### What was built, part by part
+
+| Commit | Part | What |
+|---|---|---|
+| `4c553b0` | A | `#measure` in `source/src/measure.js`, with small hooks in `main.js` and `quality.js`. One press starts a tour that ends by itself after 100 seconds on one still screen of plain text. The scripts for it are in `tools/measure/`. |
+| `c415deb` | A, corrected | The opening line is now made in `measure.js`, so the template gains only the last screen. Two more states are tried. |
+| `f1fd937` | B | `dev.js` times each group of passes, leaves one kind of thing out of the scene pass, and times a frame's JavaScript. `headroom.mjs` and `tables.mjs` measure and write `docs/measure/headroom.md`. |
+| `19fbd13` | C | `changes.mjs` and its run. |
+| `bf6304c` | The record | `docs/measure/README.md`, ten sections. |
+
+Checks on the final page (213,479 bytes, page number `38b777e2`):
+
+- **Gate:** PASS.
+- **Views check:** PASS twice, every view 60 fps at 100% (`.harness/views/010-after-b`, `-b2`).
+- **Pictures against the baseline:** `tools/measure/same.mjs` compares the JPEGs pixel by pixel. Six views match to a tenth of a level. Views 1, 5 and 6 show moving sea and differ between any two runs by the same amounts, whichever page.
+- **Ordinary page unchanged in a frame:** `calls.mjs` PASS, the same WebGPU calls the same number of times as before the order.
+- **States:** 35 runs, each showed what the table in the record's §6 says. `read.mjs` read every whole last screen: eleven rows, no empty cell.
+- **Each detail level, chosen in the menu first:** High, Medium and Low each ended on the last screen by itself.
+- **An interrupted run:** `.harness/views/010/states/s5-hidden-load/last.jpg` reads "INTERRUPTED: the tab was hidden." and shows no figures.
+
+##### Map points that did not hold
+
+- **Per-pass times do not add up on this GPU.** The nine groups' own times sum to 2.3 to 3.5 times the whole frame. Counted by when each group finishes, they do add up, and the tables use that.
+- **The engine's GPU figure is not the cost of a frame.** With the frame rate uncapped the same frames take a little over half of it (0.56 in the middle cell).
+- **The ordinary page already allocates in a frame** where timestamps are offered: the engine's own read-back makes a `BigInt64Array` each time.
+- **Every load stores two things,** measured or not: `abyssalLoad` and `theraLook`.
+- **The map's question about timestamps on the iPad and iPhone** was already answered in `docs/plants/README.md` §12: both adapters list `timestamp-query`.
+
+##### Every sentence the page gained
+
+- **Opening page, above the button:** "This address ends in #measure, so the page will measure itself on this device. Press “Enter 1628 BCE” once and leave it alone for about a minute and a half: it flies to its nine viewpoints by itself and ends on one screen of figures. Nothing is sent and nothing is stored."
+- **During the tour:** "Measuring this device · warming up · leave the page alone · Esc stops", with "view N of 9", "a change of layer" or "a play of the excavation" in place of "warming up".
+- **Last screen, title:** "Thera, 1628 BCE · #measure · <date and time> UTC"
+- **Last screen, first line:** "This page measured itself on this device. Frame times are in milliseconds."
+- **Table header:** "view fps 99th slowest >33ms >100ms shortest drawn at GPU ms"; rows 1 to 9, "9 layer", "9 dig"; GPU cells may read "not offered" or "no reading".
+- **Under the table:**
+  - "Rows 1 to 9: each viewpoint at rest, 4 s to settle, then 4 s measured. 9 layer: one change of layer there, to Found and back. 9 dig: one play of the excavation there."
+  - "\"drawn at\": the size the page's own scaler had chosen, and its share of the canvas's width (a range where it changed while measured). \"shortest\" shows the display's own pace."
+  - "Fixed for the run: layer Inferred, time Afternoon, date 25 May, excavation Today, excavated edge Hidden."
+- **Device lines:**
+  - "Detail High|Medium|Low · canvas WxH · pixel ratio N · <format>"
+  - "Adapter: <its own words, or 'not named'> · GPU timing offered|not offered"
+  - "Start, from the first script to the first frame: N s · device memory N GB|not offered · JavaScript heap N MB before the run, N MB after|not offered"
+  - the browser's user-agent line
+  - "Page <number> (N characters of script)"
+- **Interrupted:** "INTERRUPTED: <reason>. This reading shows no figures. Load the page again to take it." The reasons are "the tab was hidden", "the window was resized or turned", "the graphics device was lost", "Esc was pressed".
+- **Button:** "Copy", then "Copied" or "Not copied: the text is selected".
+- **Beside the button:** "This reading has stayed on this device: nothing was sent and nothing was stored. It is yours to send, or not. To see the world, open this address without #measure."
+- **Failure screen under `#measure`, added to the existing sentence:** " Nothing was measured. This browser: <user-agent line>"
+
+##### The headroom table in short
+
+High detail, Inferred layer, 1600 by 812, milliseconds, median of three runs. "Figure" is the engine's GPU figure at the display's pace; "left" is 16.7 less it; "cost" is a frame's length with the frame rate uncapped.
+
+| view | figure, full size | left | cost, full size | figure, 60% | left | cost, 60% |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 12.9 ±0.6 | 3.7 | 6.7 | 6.5 | 10.1 | 3.9 |
+| 2 | 9.3 ±0.7 | 7.4 | 5.0 | 5.2 | 11.4 | 2.9 |
+| 3 | 11.1 ±0.3 | 5.5 | 5.9 | 5.7 | 11.0 | 3.3 |
+| 4 | 8.9 ±0.2 | 7.7 | 5.0 | 5.3 | 11.4 | 2.8 |
+| 5 | 12.4 ±0.4 | 4.3 | 6.7 | 6.7 | 10.0 | 3.6 |
+| 6 | 10.5 ±0.3 | 6.2 | 6.5 | 5.7 | 11.0 | 3.2 |
+| 7 | 5.1 ±0.2 | 11.6 | 3.2 | 4.1 | 12.5 | 2.2 |
+| 8 | 4.7 ±0.1 | 12.0 | 3.0 | 4.1 | 12.6 | 2.1 |
+| 9 | 7.7 ±0.5 | 8.9 | 4.6 | 5.8 | 10.8 | 3.0 |
+
+- **Other levels and layer:** Found reads within about a millisecond of Inferred at most views. Medium reads about the same as High. Low reads 3.2 to 6.7 at full size.
+- **Where the frame goes:** the scene pass is 68% to 91% of it. Light shafts, bloom and composite are a few tenths of a millisecond each, except light shafts at view 6 (1.4 ms).
+- **Inside the scene pass, by difference:** the land adds 0.45 to 2.2 ms at every view, and the sky 0.85 to 3.45 ms at seven views. The town and the plants are inside the noise at the far views. At views 7 to 9 the frame is shorter with the plants than without them (by 1.65 to 1.9 ms), and at views 7 and 8 shorter with the town (by 0.25 to 0.4 ms).
+- **JavaScript:** 0.14 to 0.25 ms a frame on High.
+- **The scaler:** it steers by the figure and starts lowering the size at 13.6 ms, so views 1 and 5 sit 0.7 and 1.2 ms under that. A dearer picture will show first as a scale under 100% there, not as a lower frame rate.
+- **Spread:** 82 cells have runs more than 1 ms apart: 69 are Medium's, 11 High's, 2 Low's. Medium was run five times because its first two runs were disturbed; its table by difference is not usable.
+- **Chrome's rounding:** timestamps are rounded to 0.1 ms, per `https://developer.chrome.com/blog/new-in-webgpu-120` and `-121`, read 2026-12-26; neither page's own date was in the fetched text.
+- **Not understood:** the sky's cost at full size on High does not follow the pixel count, and view 1 reads lower at the end of a run.
+
+##### Part C
+
+216 changes of layer and 117 plays of the excavation (72 at 3 seconds, 45 at 8) were timed at views 7 to 9 on all three levels: 121,515 frames. **None took over 33 ms**; the slowest took 21.2 ms. The browser collected up to 20.5 MB of garbage in the middle of a change without a long frame. The question from work order 004 stays open, with a larger count against it.
+
+In the 14 whole `#measure` tours, no "9 layer" or "9 dig" row has a frame over 100 ms. Four tours run between 18:28 and 18:36 PST show frames at 33 ms and one at 50 ms in those rows, and the at-rest rows of the same tours show the same, so that was the Mac in those minutes. One more tour has a single 33 ms frame in "9 dig".
+
+##### Size
+
+| | before | after |
+|---|---:|---:|
+| whole page | 207,063 | 213,479 (+6,416, 3.1%) |
+| engine code | 50,878 | 56,585 |
+| menu and styles | 14,320 | 15,030 |
+
+Data and shaders are unchanged.
+
+##### Spec conflict
+
+None stopped a part. Five places where what was built differs from the order's words:
+
+1. **Template limit.** My first commit put the opening line in the template, which the order does not allow; `c415deb` moved it into `measure.js`.
+2. **"The groups add up to the whole frame."** Their own times do not on this GPU. The record reports the difference and uses the finishes instead.
+3. **"Nothing is stored."** The measuring stores nothing. The menu's level button still stores a chosen level, as it always has.
+4. **"A hundred of each" in Part C.** There were 216 changes but 72 and 45 plays.
+5. **"Within the baseline's noise."** The baseline's noise is known from one pair of runs. At views 5 and 6 the largest difference from it (8.77, 8.83) is a little over that pair's own (8.09, 7.05).
+
+##### Harness note
+
+- **`tools/town/shot.mjs` leaves its browser running when stopped with SIGTERM.** One such browser of mine drew a tour for 35 minutes and spoiled a views check before I found and stopped it.
+- **The Mac was in use throughout** by other sessions and scans.
+- **The opening page's controls cannot be pressed for about 0.8 seconds** after the world is built; the scripts wait 1.5 seconds.
+- **Losing the graphics device logs an unhandled `AbortError`** from the engine's own read-back. It was there before this order.
+- **Headless Chrome does not go fullscreen,** so fullscreen and the turn on a touch device are untested.
+- **With the frame rate uncapped,** GPU timestamps come back for only a few frames, and Chrome holds frames about once a second; the tables use each cell's median frame.
+
+##### Who looked at what
+
+An AI agent (this lane, Claude Fable 5.2) looked at:
+- the opening page with its line;
+- the last screen at a computer's, a tablet's, a phone's and a small phone's size;
+- the interrupted screen;
+- the views check's pictures of views 1, 5 and 6, before the order and on the final page, side by side.
+
+Nobody else has looked at any picture of this order. Chad has not. No picture of the world changed, so nothing was published to Thera Views.
+
+##### The integrator's list
+
+- The review, and any cross-maker re-check.
+- The merge, and `HANDOFF.md`, `LESSONS.md` and `docs/DECISIONS.md`.
+- Whether the scaler should go on steering by a figure that reads about 1.8 times the cost on this Mac. Its rules were outside this order and nothing was changed.
+- Whether the views check, or a gate, should also drive `#measure`. `node tools/measure/states.mjs --only s1,s5-hidden` is a five-minute check that is in no gate today.
+- Whether `shot.mjs` should clean up on SIGTERM, and whether the `AbortError` on device loss is worth an order.
+- Whether and to whom the `#measure` address is given. A reading from a device exists only if someone chooses to send one.
 
 ## Review
-(To be filled in after the review by another maker's model, the integrator's check, and Chad's look.)
+### Review by another maker's model: Gemini 4 Carbon at effort high, three reviewers, 2026-12-26
+
+Astra 6.3 is the standing reviewer (D72). Its run ended at once at OpenAI's usage limit with nothing written, and Chad offered his Gemini usage instead for this run. Three reviewers read a throwaway copy of the branch at `bf6304c`, one each for the page's code (A), the measurements (B) and the tests and scope (C). They could run nothing and changed nothing. Gemini's five-hour limit cut them off once; they wrote their reports after the reset. The reports are kept as written in `.harness/notes/review-010-gemini-A.md`, `-B.md` and `-C.md` of the integrator's worktree (ignored by git).
+
+**All three found the ordinary page sound** (nothing sent, nothing changed without `#measure`, no path outside the order's). The integrator (Claude Opus 5.6, an AI agent) checked each finding against the code or the saved runs before acting on it. The mends are `3241722`.
+
+| # | Finding (reviewer, its grade) | Real? | What was done |
+|---|---|---|---|
+| 1 | The GPU column repeats the last figure when no new timestamp comes, so "no reading" could never show; a slow frame's reading is counted several times; a counter's reset is not filtered (A1, B2, major) | **Real**, read in the code | **Mended.** Each reading is taken once and cleared. New run `s11` stops the read-backs at view 7: every later row reads "no reading" |
+| 2 | "9 dig" also times a change of layer to Found (B1, major) | **Real**, read in the code | **Mended.** The layer goes to Found first, not measured |
+| 3 | A phone left alone puts its screen out and ends the run (A2, major) | **Likely**; no phone here to try it on | **Mended as far as it can be.** The page asks for the screen to stay on and lets go at the end (`s10`). Whether a phone grants it is not known |
+| 4 | The device lost before the press, or a crash while loading, lowers the detail level of the next ordinary visit (A3, major) | **Real** | **Mended.** A page opened to measure writes neither mark (`s12`) |
+| 5 | The uncapped cost uses the median frame, which Chrome's bursts of short frames pull down: the sky at view 1 on High read +3.45 ms (B4, major) | **Real.** Worked out again from the runs: 2.15 by the mean, 2.26 with the bursts left out | **Mended.** The tables use the mean frame, and the record's figures were worked out again. This is 011's budget |
+| 6 | `dev.passes()` puts a late reading of one cell into the next (B3, major) | **Real:** 83 uncapped cells hold a pass that was not drawn in them. No table used them; one paragraph of the record did | **Mended.** Late readings are let go, and the paragraph is withdrawn |
+| 7 | The record invites a lane to budget against the cost, while the scaler and the views check go by the figure; and "cheap" walls and leaves are cheap only while plain (B5, major) | **Real**, as wording | **Mended** in the record, §4 |
+| 8 | A second press in the 0.6 s while the menu fades steers the tour (A5, minor) | **Real** | **Mended** (`s10`) |
+| 9 | A change stopped by the one-minute limit is shown as a whole reading (C-F8, minor); frames after the 8,192nd are left out of the slowest (B7, minor) | **Real**, never seen | **Mended.** Such a row shows no figures, which leaves the second no way to happen below some 800 frames a second |
+| 10 | A withheld heap prints as "0.0 MB" (A4); the sound can start again behind the last screen (A7); no guard against Safari's enlarged text (A6) (minor) | The first two **real** by the code; the third not tried | **Mended**, all three |
+| 11 | `read.mjs` passes a 0 where timing is not offered (C-F2, major) | **Real** | **Mended** |
+| 12 | The state runs could pass although a finger moved the camera, the page logged errors, or the page loaded itself again (C-F1, F3, F4, major) | **Real**, as gaps in the tests; no fault was behind them | **Mended.** The camera's direction is read under keys and touch, the browser's log is read, the page before `#measure` is read, and a mark shows a reload |
+| 13 | The record says the page picks Medium for a touch device; in Safari it picks Low (A8, C-F4) | **Real** | **Mended** in the record |
+| 14 | `calls.mjs` allows one frame's slack and does not compare arguments; the record's "30 and 25 kinds" is wrong (C-F5, major) | **Real**, as wording | The record now says what the count shows and what it does not. The count was run again: the same 25 kinds at both views, every number equal |
+| 15 | `same.mjs` would not show a small local fault; the heap reading spans the sound's start (C-F7, minor) | **Real** | **Kept, and said so** in the record, §11 |
+| 16 | "Fixed for the run" prints the opening settings and not the live ones (C-F6, minor) | True | **Kept.** The press puts them back and the menu then takes nothing; `s10` changes all but the dig first and finds them put back |
+| 17 | The first frame of a change's row is the last of the row before (B8, minor) | True: one frame at rest among some 600 | **Kept** |
+| 18 | Smaller slips in the tables: a pixel count, a rounded 0.10, the order of three passes, sums of medians (B6, B9) | **Real** | **Mended**, but for the "drawn at" column's missing space at four-figure sizes beside "not offered", which `read.mjs` reads by position |
+
+**What the integrator's own check had missed:** all of these. It had recomputed the tables with the lane's own formula, which cannot show that the formula is wrong.
+
+### The mends, checked (2026-12-26, by the integrator)
+
+- The gate PASS, 213,932 bytes. The views check PASS at 55 fps and 60%: all nine views at 60 fps and 100%.
+- The state runs: 39 of 39 as the record says. One of the new checks was itself wrong at first (it took the ordinary page's own stored High for a lowered level) and was put right.
+- The nine pictures against the baseline: as close to it as its own two runs are to each other. They were compared by script; **nobody looked at them one by one.** The ordinary page is meant to look the same.
+- **No iPad and no phone has run `#measure`.**
+
+### The lane's open points, ruled on by the integrator
+
+1. **The scaler steers by a figure about 1.7 times the cost on this Mac.** Left as it is: on this Mac every view is drawn at 100%, and whether it costs a phone or an iPad sharpness is not known without a reading from one. It is open question O36.
+2. **A check that drives `#measure`.** Not in the gate. An order that changes `main.js`, `measure.js`, `audio.js` or the menu runs `node tools/measure/states.mjs --only s1,s5-hidden,s10,s12` before it reports (`AGENTS.md` §6).
+3. **`shot.mjs` left its browser running when stopped.** Mended and tried. The `AbortError` logged when the graphics device is lost was there before and harms nothing seen: no order.
+4. **Who is given the `#measure` address** is Chad's to choose.
+
+### Chad's own look
+
+(Not yet. The ordinary page is meant to look as before; what is new is the line on the opening page and the last screen, seen only with `#measure` on the address.)

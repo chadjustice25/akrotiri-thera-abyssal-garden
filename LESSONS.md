@@ -9,6 +9,15 @@ Durable lessons for this project, newest first. Only Chad's session edits this f
 - **From Uruk: grade evidence by its distance in time, not only by whether it exists.** State how far each piece of evidence is from the target moment. A text or image made centuries later is grade C, even when it is famous.
 - **From Uruk and unghost: reports carry errors that only a check against the sources catches.** Nothing from a report is adopted until its claim is checked (`docs/research/verification/`).
 
+## Work order 010, the page measures itself (2026-12-26)
+- **Recomputing a table with its own formula checks the arithmetic, not the formula.** The integrator did that and passed the sky at view 1 as 3.45 ms; a reviewer asked what the average does when the browser hands over a burst of short frames, and the answer was 2.15. For any figure that will be a budget, work it out a second way.
+- **With the frame rate uncapped, use the mean frame.** Chrome holds frames for about 0.2 s once a second and then delivers them in a burst; the two cancel in a mean and pull a median down.
+- **On this Mac's GPU the passes of a frame overlap,** so their own times add up to two or three times the frame. Use when each pass finishes.
+- **A value that is read every frame and never cleared turns "nothing came" into the last thing that came.** Clear it when it is read, and test the missing case by making it go missing.
+- **A browser left behind by a stopped script goes on drawing** and spoils the next reading of speed. `tools/town/shot.mjs` now closes its own; before a timing run, look for others with `pgrep -fl headless`.
+- **Three reviewers side by side empty a five-hour Gemini allowance.** Run them one after another, or ask each to write its findings as it goes. The three found different things, with two overlaps.
+- **State runs may share the GPU; readings of speed may not.** The 39 state runs took 40 minutes one at a time and about ten in four browsers.
+
 ## The research lanes T9 to T15 and Lane 024 (2026-12-18)
 - **2026-12-18: read a database's terms before a report quotes its records into a public file.** T15 copied many records of TiMMA, whose terms forbid copying by outsiders without its director's agreement; the commit was cut before any push (D94). A research prompt should ask the agent to note each database's terms of reuse beside its address.
 - **2026-12-18: an `agy` Gemini agent is not Deep Research.** Run headless, it refused every command until they were allowed for the run; it held its whole report until the end, so a run that hit the limit or the 90-minute timeout left nothing; and one lane of T9 cost more than a five-hour window and most of a week. Ask any such agent to write its report section by section, and expect to split a lane.
