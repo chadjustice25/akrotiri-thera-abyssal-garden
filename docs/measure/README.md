@@ -2,7 +2,7 @@
 
 The record of work order 010 (`docs/tasks/010-the-page-measures-itself.md`), written for the lanes of orders 011, 013 and 014, who read it as their budget. Everything here was measured on 2026-12-26 on one Mac, in use by other sessions at the time. **One iPad and one iPhone have since run `#measure`; their readings are in §12, and they are far slower than this Mac.** A touch device in the runs of §2 to §9 is headless Chrome with a tablet's or a phone's window on this Mac's GPU: it shows whether a screen fits, and says nothing about a tablet's or a phone's speed.
 
-Contents: 1 in short · 2 a reading on a device (`#measure`) · 3 a reading on the Mac · 4 the headroom table and how to read it · 5 what the timestamps can and cannot say · 6 every state against both ways in · 7 long frames during a change (Part C) · 8 Chad's three answers, as built · 9 what was tested and who looked · 10 known gaps · 11 what the review changed · 12 the first readings from real devices.
+Contents: 1 in short · 2 a reading on a device (`#measure`) · 3 a reading on the Mac · 4 the headroom table and how to read it · 5 what the timestamps can and cannot say · 6 every state against both ways in · 7 long frames during a change (Part C) · 8 Chad's three answers, as built · 9 what was tested and who looked · 10 known gaps · 11 what the review changed · 12 the first readings from real devices · 13 the same devices at Low.
 
 ## 1. In short
 
@@ -286,8 +286,8 @@ Chad ran `#measure` on his iPad and his iPhone on the published page and sent bo
 **What they show**
 - **Neither device holds 60 frames a second at these levels.** The iPad does at views 7 and 8 only, the iPhone nowhere.
 - **The page has already lowered the size as far as it may.** Both drew about 250,000 pixels, the least the page allows a touch device (`PIXMIN` in `main.js`): 21% of the canvas's width on the iPad, 32% on the iPhone. So the picture is soft and still slow, and the scaler has nothing left to give.
-- **Neither was at the level a touch device starts at.** Safari gives no device memory, so a touch device with nothing stored opens at Low. These were at High and Medium, which means a level had been stored on each by an earlier visit. What a new visitor's phone does, at Low, is not measured yet.
-- **The GPU's figure does not overstate the load here, as it does on the Mac** (§5). On the iPhone it equals the length of the frame at every view (0.98 to 1.00 of it); on the iPad it is 0.62 to 0.81 of it. The pattern that would have shown the page softening the picture for nothing (60 frames a second, a small size, a figure near 12 ms) is seen only at the iPad's views 7 and 8. O36 is answered by this: the scaler's rule stays.
+- **Neither was at the level a touch device starts at.** Safari gives no device memory, so a touch device with nothing stored opens at Low. These were at High and Medium, which means a level had been stored on each by an earlier visit. What Low does is in §13.
+- **The GPU's figure does not overstate the load here, as it does on the Mac** (§5). On the iPhone it equals the length of the frame at every view (0.98 to 1.00 of it); on the iPad it is 0.62 to 0.81 of it. The pattern that would have shown the page softening the picture for nothing (60 frames a second, a small size, a figure near 12 ms) is seen only at the iPad's views 7 and 8. (This was first taken to answer O36. §13 opens it again.)
 - **Long frames during a change of layer are real on these devices.** One change to Found and back held a frame of 534 ms on the iPad, and on the iPhone 27 frames over 100 ms, the longest 332. Work order 004 timed single frames of 250 to 840 ms at this view on the Mac, and 252 later changes there showed none (§7). A candidate, not tested: the tour's warm-up draws only the Inferred layer, so the first change to Found may be compiling what Found draws with.
 
 **What they do not show**
@@ -297,3 +297,30 @@ Chad ran `#measure` on his iPad and his iPhone on the published page and sent bo
 - The models. The screens do not name them.
 
 **For the orders that add to the picture.** §4's headroom is the Mac's. On these two devices, at these levels, there is none.
+
+## 13. The same devices at Low, the level a touch device opens at (2026-12-27 UTC)
+
+Chad ran `#measure` again about an hour and a half later, on page `bee8ed86` (the page of §12 with the held finger mended). The screens are in `data/devices/`; `read.mjs` passes both. **One run on each device again.**
+
+| view | iPad: fps | width drawn | GPU ms | iPhone: fps | width drawn | GPU ms |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 55.4 | 49% | 13.1 | 60.0 | 59% | 12.4 |
+| 2 | 58.2 | 49% | 12.0 | 60.0 | 59% | 12.3 |
+| 3 | 57.0 | 40% | 12.2 | 60.0 | 59% | 12.2 |
+| 4 | 60.0 | 44% | 10.9 | 60.0 | 59% | 12.1 |
+| 5 | 59.9 | 44% | 11.1 | 60.0 | 59% | 12.3 |
+| 6 | 60.0 | 44% | 11.3 | 60.0 | 59% | 12.2 |
+| 7 | 60.0 | 44% | 10.2 | 60.0 | 59% | 11.9 |
+| 8 | 60.0 | 63% | 11.0 | 60.0 | 59% | 12.1 |
+| 9 | 55.1 | 58% | 12.5 | 60.0 | 59% | 12.3 |
+| 9 layer | 49.4 | 29-58% | 13.3 | 59.2 | 52-59% | 13.0 |
+| 9 dig | 60.0 | 30-42% | 9.8 | 60.0 | 47% | 12.0 |
+
+**What they show**
+- **A new visitor's page runs well on both.** At the nine views the iPad holds 55 to 60 frames a second and the iPhone 60, with no frame over 33 ms.
+- **They draw far more pixels than before and are faster.** At the nine views the iPad draws 3.5 to 7.1 times as many as on High, the iPhone 3.4 times as many as on Medium.
+- **So the cost is in what Medium and High have and Low has not:** four-sample anti-aliasing, 8x ground filtering, the soft shadow filter and 30 light-shaft steps instead of 12, with smaller differences in the water texture and the meshes. Which of them it is, these screens do not say. Heat may be part of the gap: the first runs came first and worked the devices harder.
+- **One long frame is left in a change of layer:** 246 ms on the iPad, 158 ms on the iPhone. The iPhone had 27 over 100 ms on Medium.
+- **O36 is open again.** The iPhone's GPU figure is about 12 ms at all nine views at one size, although on Medium the same views differed by more than two to one. That fits a chip that slows itself to fill the time it has, so the figure would not show the room that is left. The scaler rests anywhere between 9.8 and 13.6 ms, so it stopped at 59% of the width and looked no further. This is the pattern §5 named. It is an inference: whether the iPhone could hold 60 at a larger size has not been tried.
+
+**What they do not show:** how long either device keeps this up (each run is under two minutes), and any other model. The start took 6.0 s on the iPhone (20.4 before) and 2.1 s on the iPad.

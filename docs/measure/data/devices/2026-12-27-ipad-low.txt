@@ -1,0 +1,31 @@
+Thera, 1628 BCE · #measure · 2026-12-27 08:57 UTC
+This page measured itself on this device. Frame times are in milliseconds.
+
+view       fps   99th  slowest  >33ms  >100ms  shortest  drawn at                GPU ms
+1         55.4   21.0     21.0      0       0      14.0  1344x944 (49%)           13.06
+2         58.2   19.0     20.0      0       0      14.0  1344x944 (49%)           12.04
+3         57.0   19.0     21.0      0       0      14.0  1114x782 (40%)           12.15
+4         60.0   18.0     18.0      0       0      15.0  1218x854 (44%)           10.94
+5         59.9   18.0     21.0      0       0      15.0  1218x854 (44%)           11.05
+6         60.0   19.0     19.0      0       0      14.0  1218x854 (44%)           11.32
+7         60.0   18.0     18.0      0       0      15.0  1218x854 (44%)           10.22
+8         60.0   19.0     21.0      0       0      14.0  1730x1214 (63%)          10.95
+9         55.1   20.0     20.0      0       0      15.0  1588x1114 (58%)          12.54
+9 layer   49.4   32.0    246.0      3       1      14.0  796x558 (29-58%)         13.34
+9 dig     60.0   21.0     32.0      0       0      11.0  1168x820 (30-42%)         9.77
+
+Rows 1 to 9: each viewpoint at rest, 4 s to settle, then 4 s measured. 9 layer: one
+change of layer there, to Found and back. 9 dig: one play of the excavation there, in
+Found.
+"drawn at": the size the page's own scaler had chosen, and its share of the canvas's
+width (a range where it changed while measured). "shortest" shows the display's own
+pace.
+Fixed for the run: layer Inferred, time Afternoon, date 25 May, excavation Today,
+excavated edge Hidden.
+Detail Low · canvas 2732x1918 · pixel ratio 2 · bgra8unorm
+Adapter: apple | apple | apple | apple · GPU timing offered
+Start, from the first script to the first frame: 2.1 s · device memory not offered ·
+JavaScript heap not offered
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like
+Gecko) Version/26.6.4 Safari/605.1.15
+Page bee8ed86 (198844 characters of script)

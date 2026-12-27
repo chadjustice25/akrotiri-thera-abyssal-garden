@@ -1,7 +1,7 @@
-# 031-lighter-on-phones-and-tablets: Low and Medium made light enough for an iPad and an iPhone, and the pauses in a change of layer found
+# 031-lighter-on-phones-and-tablets: Medium made light enough for an iPad and an iPhone, Low kept fast, and the pause in a change of layer found
 **Status:** open · **Branch:** `task/031-lighter-on-phones-and-tablets`
 
-Written on 2026-12-27 by the integrator at Chad's word (D100), from the first readings of real devices (`docs/measure/README.md` §12) and a reading of the code that day. It is a draft waiting for its turn: it runs after 011 and before 013. **It does not start until §12 holds a reading of each device at Low:** those set its target.
+Written on 2026-12-27 by the integrator at Chad's word (D100), from the first readings of real devices (`docs/measure/README.md` §12) and a reading of the code that day. It is a draft waiting for its turn: it runs after 011 and before 013. The readings of both devices at Low are in (§13), and its target is set from them.
 
 It runs as **Lane 031** on Claude Fable 5.2 at effort high (D14, D72). Another maker's model reviews its branch (D72); the integrator starts that review.
 
@@ -100,13 +100,13 @@ It runs as **Lane 031** on Claude Fable 5.2 at effort high (D14, D72). Another m
 
 A visitor with an iPad or an iPhone gets a world that moves smoothly and is not a blur. High stays the full picture, unchanged.
 
-On 2026-12-27 Chad's iPad on High drew 29 to 60 frames a second and his iPhone on Medium 21 to 53, both at the fewest pixels the page allows a touch device (about 250,000). The scaler had nothing left to give. So the work of each pixel has to fall, on the levels such a device uses.
+On 2026-12-27 Chad's iPad on High drew 29 to 60 frames a second and his iPhone on Medium 21 to 53, both at the fewest pixels the page allows a touch device (about 250,000). The scaler had nothing left to give. **At Low, the level a touch device opens at, both run well** (55 to 60, and 60) at a much larger size. So the work is: make Medium's pixels cheap enough to be worth choosing, keep Low fast as the sky and later orders add to it, and find the pause.
 
 ## Decisions this order rests on
 
 - **D100:** this order, its place, and that High is left as the full-quality version.
 - **D62 and engine law 4:** photorealism is the aim in every layer; quality first, then steady frames, then size. A lighter level is a cheaper way to draw the same world. It leaves nothing out that was found, and it does not change what is shown as known.
-- **O36, answered:** the scaler's rule stays. `PIXMIN`, the least it may draw, may be proposed for change and not changed by the lane.
+- **O36, open:** Part A tries larger sizes on a device. The scaler's rule is not changed by the lane. `PIXMIN`, the least it may draw, may be proposed for change and not changed by the lane.
 - **D71:** builds run one at a time.
 
 ## Read first
@@ -127,7 +127,8 @@ Read from the code on 2026-12-27; check it before you rely on it.
 - **On the Mac the scene pass is 68 to 91% of a frame,** with the land and the sky the dear parts (`docs/measure/README.md` §4). Whether an iPad or an iPhone divides its frame the same way is not known. Do not assume it.
 - **A change of layer held one frame for 534 ms on the iPad; on the iPhone 27 frames took over 100 ms, the longest 332.** The Mac showed none in 216 changes. **A candidate, not tested:** the town has drawing programs used only while something fades (`pTownF` and `pTownShF` in `main.js`), and the tour's warm-up never fades anything, so the first change is their first use.
 - **The iPhone took 20.4 s from the first script to the first frame, the iPad 1.7 s.** Why is not known. It may have been one slow start.
-- **One run each.** View 9 on the iPhone came after more than a minute of load, so heat may be in its figure.
+- **At Low each device drew several times as many pixels as at its higher level, and faster** (§13). So what is dear is among the things Low drops: anti-aliasing, 8x filtering, the soft shadow filter, the longer light shafts.
+- **One run each at each level.** View 9 on the iPhone at Medium came after more than a minute of load, so heat may be in its figure.
 
 ## You may change
 
@@ -143,7 +144,7 @@ Three parts, each its own commit. **Part A is merged and read on the devices bef
 
 ### Part A: ask the device where its time goes
 
-1. **A second reading, `#measure-parts`,** beside `#measure`, which stays as it is (`source/src/measure.js`). At views 1, 5 and 9 it times the frame as it is, and then with one thing changed at a time: anti-aliasing off, ground filtering at 1x, the simple shadow filter, no light shafts, no sky, no plants, and half the pixels. A thing that can only be changed by loading the page again is left out and named as left out. Keep the whole run under two minutes, and draw the plain frame again at the end, so that heat shows as a difference between the two.
+1. **A second reading, `#measure-parts`,** beside `#measure`, which stays as it is (`source/src/measure.js`). At views 1, 5 and 9 it times the frame as it is, and then with one thing changed at a time: anti-aliasing off, ground filtering at 1x, the simple shadow filter, no light shafts, no sky, no plants, half the pixels, and **the whole canvas's width** (for O36: does the device still hold its pace?). The scaler is held still while these are timed. A thing that can only be changed by loading the page again is left out and named as left out. Keep the whole run under two minutes, and draw the plain frame again at the end, so that heat shows as a difference between the two.
 2. **The same last screen** as `#measure` (`source/src/measure.js`): text to copy or photograph, nothing sent, nothing stored.
 3. **In both readings, count the first change of layer apart from a second one.** If only the first is slow, that points at first use (`source/src/measure.js`).
 4. `tools/measure/read.mjs` checks the new screen as it does the old.
@@ -154,6 +155,7 @@ Three parts, each its own commit. **Part A is merged and read on the devices bef
 
 Take the changes in the order the devices' own readings give, dearest first. Candidates from the code: Medium's anti-aliasing, filtering, shadow filter and light-shaft steps; the land's and the sky's shading on Low; redrawing the shadow maps only when the sun, a layer or the dig has moved.
 
+- **Medium first.** Low is changed only if the sky of 011 has cost it its pace.
 - One change at a time, each with its gain on the Mac and a still of views 1, 3, 5, 7, 8 and 9 before and after.
 - **Low must still look like the same place.** Anything a viewer would notice as missing or flickering is put to Chad with both stills, not decided by the lane.
 - Everything found stays, on every level.
@@ -165,7 +167,16 @@ Take the changes in the order the devices' own readings give, dearest first. Can
 
 ## Target
 
-Set by the integrator from the Low readings before the lane starts, in this form: on Chad's iPad and iPhone at the level each opens with, every view at 55 frames a second or more, at no less than a stated share of the width, and no frame over 100 ms in a change of layer. **The lane cannot test this: it has no device.** It reports what the Mac shows, and the target is judged on the next readings from the devices.
+Set by the integrator on 2026-12-27 from the readings at Low (`docs/measure/README.md` §13). On Chad's iPad and iPhone:
+
+| | Frames a second, all nine views | Width drawn |
+|---|---|---|
+| **Low** | 55 or more, with the sky of 011 in | no less than today: 40% on the iPad, 59% on the iPhone |
+| **Medium** | 55 or more | 40% or more on both |
+
+And no frame over 100 ms in a change of layer, at either level.
+
+If Medium cannot get there without looking like Low, stop and say so: whether it is then worth keeping on a touch device is Chad's to decide. **The lane cannot test any of this: it has no device.** It reports what the Mac shows, and the target is judged on the next readings from the devices.
 
 ## Checks
 
