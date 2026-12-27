@@ -484,7 +484,7 @@ Astra 6.3 is the standing reviewer (D72). Its run ended at once at OpenAI's usag
 
 ### The lane's open points, ruled on by the integrator
 
-1. **The scaler steers by a figure about 1.7 times the cost on this Mac.** Left as it is: on this Mac every view is drawn at 100%, and whether it costs a phone or an iPad sharpness is not known without a reading from one. It is open question O36.
+1. **The scaler steers by a figure about 1.7 times the cost on this Mac.** (Answered the same night by Chad's iPad and iPhone: the rule stays, `docs/measure/README.md` §12.) Left as it is: on this Mac every view is drawn at 100%, and whether it costs a phone or an iPad sharpness is not known without a reading from one. It is open question O36.
 2. **A check that drives `#measure`.** Not in the gate. An order that changes `main.js`, `measure.js`, `audio.js` or the menu runs `node tools/measure/states.mjs --only s1,s5-hidden,s10,s12` before it reports (`AGENTS.md` §6).
 3. **`shot.mjs` left its browser running when stopped.** Mended and tried. The `AbortError` logged when the graphics device is lost was there before and harms nothing seen: no order.
 4. **Who is given the `#measure` address** is Chad's to choose.

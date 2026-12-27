@@ -1,0 +1,31 @@
+Thera, 1628 BCE · #measure · 2026-12-27 07:27 UTC
+This page measured itself on this device. Frame times are in milliseconds.
+
+view       fps   99th  slowest  >33ms  >100ms  shortest  drawn at                GPU ms
+1         36.1   29.0     29.0      0       0      26.0  808x308 (32%)            27.69
+2         52.8   20.0     21.0      0       0      18.0  808x308 (32%)            18.89
+3         35.4   29.0     30.0      0       0      27.0  808x308 (32%)            28.17
+4         52.8   20.0     20.0      0       0      17.0  808x308 (32%)            18.90
+5         39.5   27.0     27.0      0       0      24.0  808x308 (32%)            25.25
+6         44.9   24.0     24.0      0       0      21.0  808x308 (32%)            22.21
+7         45.3   23.0     24.0      0       0      21.0  808x308 (32%)            22.05
+8         45.8   23.0     25.0      0       0      20.0  808x308 (32%)            21.81
+9         21.4   48.0     48.0     86       0      45.0  808x308 (32%)            46.62
+9 layer   17.3  120.0    332.0    116      27      13.0  808x308 (32%)            56.75
+9 dig     32.9   53.0     57.0      9       0       6.0  808x308 (32%)            30.36
+
+Rows 1 to 9: each viewpoint at rest, 4 s to settle, then 4 s measured. 9 layer: one
+change of layer there, to Found and back. 9 dig: one play of the excavation there, in
+Found.
+"drawn at": the size the page's own scaler had chosen, and its share of the canvas's
+width (a range where it changed while measured). "shortest" shows the display's own
+pace.
+Fixed for the run: layer Inferred, time Afternoon, date 25 May, excavation Today,
+excavated edge Hidden.
+Detail Medium · canvas 2496x954 · pixel ratio 3 · bgra8unorm
+Adapter: apple | apple | apple | apple · GPU timing offered
+Start, from the first script to the first frame: 20.4 s · device memory not offered ·
+JavaScript heap not offered
+Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML,
+like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+Page 037e6b56 (198850 characters of script)

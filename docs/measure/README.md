@@ -1,13 +1,13 @@
 # How the page measures itself, and what a frame costs on the Mac
 
-The record of work order 010 (`docs/tasks/010-the-page-measures-itself.md`), written for the lanes of orders 011, 013 and 014, who read it as their budget. Everything here was measured on 2026-12-26 on one Mac, in use by other sessions at the time. **No iPad and no phone has run `#measure`.** A touch device in these runs is headless Chrome with a tablet's or a phone's window on this Mac's GPU: it shows whether a screen fits, and says nothing about a tablet's or a phone's speed.
+The record of work order 010 (`docs/tasks/010-the-page-measures-itself.md`), written for the lanes of orders 011, 013 and 014, who read it as their budget. Everything here was measured on 2026-12-26 on one Mac, in use by other sessions at the time. **One iPad and one iPhone have since run `#measure`; their readings are in §12, and they are far slower than this Mac.** A touch device in the runs of §2 to §9 is headless Chrome with a tablet's or a phone's window on this Mac's GPU: it shows whether a screen fits, and says nothing about a tablet's or a phone's speed.
 
-Contents: 1 in short · 2 a reading on a device (`#measure`) · 3 a reading on the Mac · 4 the headroom table and how to read it · 5 what the timestamps can and cannot say · 6 every state against both ways in · 7 long frames during a change (Part C) · 8 Chad's three answers, as built · 9 what was tested and who looked · 10 known gaps · 11 what the review changed.
+Contents: 1 in short · 2 a reading on a device (`#measure`) · 3 a reading on the Mac · 4 the headroom table and how to read it · 5 what the timestamps can and cannot say · 6 every state against both ways in · 7 long frames during a change (Part C) · 8 Chad's three answers, as built · 9 what was tested and who looked · 10 known gaps · 11 what the review changed · 12 the first readings from real devices.
 
 ## 1. In short
 
 - **`#measure` is built.** A page opened with `#measure` after its address says so in one line, and after one press of "Enter 1628 BCE" flies its nine viewpoints, one change of layer and one play of the excavation by itself, and ends 100 seconds later on one still screen of plain text that a visitor can screenshot or copy. Nothing is sent and nothing is stored. A run that was disturbed says "INTERRUPTED" and shows no figures. Without `#measure` the page makes the same WebGPU calls as before (§2, §6, §9).
-- **It has been run only on this Mac,** by script, 39 times across every state the order listed and three the review added. What an iPad or a phone reads is not known.
+- **It has been run only on this Mac,** by script, 39 times across every state the order listed and three the review added. Chad's iPad and iPhone have read it since (§12).
 - **A row is three things together:** the frame rate, the size the page's scaler drew at, and (where the browser offers it) the GPU's time. The frame rate alone has a ceiling at the display's pace and says little.
 - **The headroom, as the order defines it** (16.7 ms less the engine's GPU figure, at the display's pace, High detail, the Inferred layer, 1600 by 812): **3.7 to 12.0 ms at full size and 10.0 to 12.6 ms at 60%**, view by view in §4. The dear views are 1, 3 and 5 (the terrace from the sea, the whole island from high above, sea level inside the bay); the cheap ones are 7 and 8 (on foot in the town).
 - **That figure overstates what a frame costs.** With the browser's frame rate uncapped the same frames take 3.1 to 7.0 ms at full size and 2.2 to 4.0 ms at 60%: a little under six tenths of the figure (0.58 in the middle cell). The figure is good for comparing before with after; it is not a cost in milliseconds (§5).
@@ -238,9 +238,9 @@ Each cell was tried by `tools/measure/states.mjs` on the released page; what the
 
 ## 10. Known gaps
 
-- **No iPad and no phone has run `#measure`.** A reading from one exists only if Chad or a tester chooses to send a screenshot. Nobody presses him, and nobody asks what he saw.
+- **One iPad and one iPhone have run `#measure`, once each** (§12), and neither at Low. Another reading exists only if Chad or a tester chooses to send one. Nobody presses him, and nobody asks what he saw.
 - **An emulated touch device is this Mac.** It showed that the screens fit. Its figures are the Mac's.
-- **Safari is not checked by script.** Whether `#measure` runs at all in Safari on an iPad or an iPhone is unknown until someone opens it there. `performance.memory` and `navigator.deviceMemory` are Chrome's; the last screen is built to say "not offered" for each where a browser lacks it, and that path was run by script only for the GPU's timing.
+- **Safari is not checked by script.** `#measure` ran whole in Safari on an iPad and an iPhone on 2026-12-27 (§12). `performance.memory` and `navigator.deviceMemory` are Chrome's; the last screen is built to say "not offered" for each where a browser lacks it, and that path was run by script only for the GPU's timing.
 - **Fullscreen and the turn on a real touch device are untested.** Headless Chrome did not go fullscreen. The tour counts the window's size from the end of the warm-up so that the turn after the press does not end it; if a device turns later than 7.2 seconds after the press, the reading will say it was interrupted.
 - **Copy on a real device is untested.** It was read back from the clipboard in headless Chrome with the permission granted. Where the browser refuses, the button reads "Not copied: the text is selected" and leaves the text selected; that path was not run.
 - **A frame rate has a ceiling,** and the GPU's time may be missing on the devices that matter most, though the two `#diag` screenshots of 2026-12-07 list `timestamp-query` among the features of both the iPad's and the iPhone's adapter (`docs/plants/README.md` §12).
@@ -264,3 +264,36 @@ Three Gemini 4 Carbon reviewers read the branch at `bf6304c`; the integrator (Cl
 - **After the mends:** the gate PASS; the views check PASS, all nine views at 60 fps and 100%; its pictures are the baseline's to a tenth of a level at the six views without moving sea, and at views 1, 5 and 6 differ from the baseline's two runs by means of 0.00 to 8.37, where those two differ from each other by 1.92 to 8.09. The 39 state runs were made four browsers at a time, so the frame rates in today's `states.json` are of a crowded GPU (one "9 dig" row there holds a frame of 150 ms) and are not a reading.
 - **`tools/town/shot.mjs` now closes its browser when it is stopped from outside.** Tried: 12 browser processes while it ran, none three seconds after SIGTERM.
 - **Left as it is:** `same.mjs` compares whole pictures by their mean, so it would not show a small local fault; the pictures of the final page were compared by it and not looked at one by one.
+
+## 12. The first readings from real devices (2026-12-27 UTC, the night of the 26th in Chad's time)
+
+Chad ran `#measure` on his iPad and his iPhone on the published page and sent both screens. They are kept as he sent them in `data/devices/`; `read.mjs` passes both. **One run on each device, on one evening: a first look, not a survey.**
+
+| view | iPad, High: fps | GPU ms | iPhone, Medium: fps | GPU ms |
+|---|---:|---:|---:|---:|
+| 1 | 30.5 | 26.3 | 36.1 | 27.7 |
+| 2 | 49.6 | 14.5 | 52.8 | 18.9 |
+| 3 | 30.6 | 26.0 | 35.4 | 28.2 |
+| 4 | 50.3 | 14.0 | 52.8 | 18.9 |
+| 5 | 29.1 | 27.9 | 39.5 | 25.3 |
+| 6 | 30.9 | 25.8 | 44.9 | 22.2 |
+| 7 | 59.9 | 10.6 | 45.3 | 22.1 |
+| 8 | 59.7 | 10.4 | 45.8 | 21.8 |
+| 9 | 40.2 | 18.8 | 21.4 | 46.6 |
+| 9 layer | 32.8 | 22.3 | 17.3 | 56.8 |
+| 9 dig | 44.2 | 16.5 | 32.9 | 30.4 |
+
+**What they show**
+- **Neither device holds 60 frames a second at these levels.** The iPad does at views 7 and 8 only, the iPhone nowhere.
+- **The page has already lowered the size as far as it may.** Both drew about 250,000 pixels, the least the page allows a touch device (`PIXMIN` in `main.js`): 21% of the canvas's width on the iPad, 32% on the iPhone. So the picture is soft and still slow, and the scaler has nothing left to give.
+- **Neither was at the level a touch device starts at.** Safari gives no device memory, so a touch device with nothing stored opens at Low. These were at High and Medium, which means a level had been stored on each by an earlier visit. What a new visitor's phone does, at Low, is not measured yet.
+- **The GPU's figure does not overstate the load here, as it does on the Mac** (§5). On the iPhone it equals the length of the frame at every view (0.98 to 1.00 of it); on the iPad it is 0.62 to 0.81 of it. The pattern that would have shown the page softening the picture for nothing (60 frames a second, a small size, a figure near 12 ms) is seen only at the iPad's views 7 and 8. O36 is answered by this: the scaler's rule stays.
+- **Long frames during a change of layer are real on these devices.** One change to Found and back held a frame of 534 ms on the iPad, and on the iPhone 27 frames over 100 ms, the longest 332. Work order 004 timed single frames of 250 to 840 ms at this view on the Mac, and 252 later changes there showed none (§7). A candidate, not tested: the tour's warm-up draws only the Inferred layer, so the first change to Found may be compiling what Found draws with.
+
+**What they do not show**
+- Which part of the frame is dear on these devices. The Mac's shares (§4) need not hold there.
+- Why view 9 costs the iPhone twice what view 8 does. The tour comes to view 9 after more than a minute of full load, so heat is as likely as the picture.
+- Why the iPhone took 20.4 s from the first script to the first frame, and the iPad 1.7 s.
+- The models. The screens do not name them.
+
+**For the orders that add to the picture.** §4's headroom is the Mac's. On these two devices, at these levels, there is none.
