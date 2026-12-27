@@ -1,0 +1,223 @@
+{
+ "page": "dev.html",
+ "level": "high",
+ "size": "1600x900",
+ "results": [
+  {
+   "step": null,
+   "run": "document.querySelectorAll('body div').forEach(d=>{if(/^Choices for Chad|^work order 003/.test(d.textContent))d.style.visibility='hidden'});dev.day(80,1);dev.hour(12);'A by day, in the air'",
+   "value": "A by day, in the air"
+  },
+  {
+   "step": "s-day",
+   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+   "value": "day 80 from the spring equinox (8 Jun), 12 h local solar time 1628 BCE 06-23 20:35 TT sun 76.8 180 moon -77.197 351.164 lit 1 row:Moon: full moon, 14 days old year 1628 held false layer 1 dig today"
+  },
+  {
+   "step": null,
+   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (0.3 s into the glide of the hour)'",
+   "value": "day 80 from the spring equinox (8 Jun), 15.275 h local solar time 1628 BCE 06-23 23:52 TT sun 45.882 266.72 moon -49.377 85.961 lit 0.999 row:Moon: full moon, 14 days old year 1628 held false layer 1 dig today (0.3 s into the glide of the hour)"
+  },
+  {
+   "step": "s-day-hour",
+   "run": "new Promise(r=>setTimeout(r,6000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+   "value": "day 80 from the spring equinox (8 Jun), 18.443 h local solar time 1628 BCE 06-24 03:02 TT sun 8.586 292.598 moon -13.533 111.024 lit 0.998 row:Moon: full moon, 15 days old year 1628 held false layer 1 dig today"
+  },
+  {
+   "step": null,
+   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (0.3 s into the glide of the date)'",
+   "value": "day 87 from the spring equinox (15 Jun), 18.471 h local solar time 1628 BCE 07-01 03:05 TT sun 8.586 293.256 moon -62.314 24.442 lit 0.571 row:Moon: last quarter, 22 days old year 1628 held false layer 1 dig today (0.3 s into the glide of the date)"
+  },
+  {
+   "step": "s-day-date",
+   "run": "new Promise(r=>setTimeout(r,5000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+   "value": "day 87 from the spring equinox (15 Jun), 18.471 h local solar time 1628 BCE 07-01 03:05 TT sun 8.586 293.256 moon -62.314 24.442 lit 0.571 row:Moon: last quarter, 22 days old year 1628 held false layer 1 dig today"
+  },
+  {
+   "step": "s-day-year",
+   "run": "dev.year(1700);new Promise(r=>setTimeout(r,8000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+   "value": "day 87 from the spring equinox (15 Jun), 18.471 h local solar time 1700 BCE 07-02 03:31 TT sun 8.604 293.282 moon 55.646 180.939 lit 0.545 row:Moon: first quarter, 7 days old year 1700 held false layer 1 dig today"
+  },
+  {
+   "step": null,
+   "run": "dev.year(1810);new Promise(r=>setTimeout(r,11000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (a year outside the span)')",
+   "value": "day 87 from the spring equinox (15 Jun), 18.471 h local solar time 1800 BCE 07-02 04:09 TT sun 8.585 293.254 moon 31.134 135.423 lit 0.85 row:Moon: waxing gibbous, 12 days old year 1800 held true layer 1 dig today (a year outside the span)"
+  },
+  {
+   "step": null,
+   "run": "dev.year(1628);new Promise(r=>setTimeout(r,17000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+   "value": "day 87 from the spring equinox (15 Jun), 18.471 h local solar time 1628 BCE 07-01 03:05 TT sun 8.586 293.256 moon -62.314 24.442 lit 0.571 row:Moon: last quarter, 22 days old year 1628 held false layer 1 dig today"
+  },
+  {
+   "step": "s-day-layer",
+   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (after the layer key)'",
+   "value": "day 87 from the spring equinox (15 Jun), 18.471 h local solar time 1628 BCE 07-01 03:05 TT sun 8.586 293.256 moon -62.314 24.442 lit 0.571 row:Moon: last quarter, 22 days old year 1628 held false layer 0 dig today (after the layer key)"
+  },
+  {
+   "step": "s-day-dig",
+   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (the dig playing)'",
+   "value": "day 87 from the spring equinox (15 Jun), 18.471 h local solar time 1628 BCE 07-01 03:05 TT sun 8.586 293.256 moon -62.314 24.442 lit 0.571 row:Moon: last quarter, 22 days old year 1628 held false layer 0 dig 1969 (the dig playing)"
+  },
+  {
+   "step": null,
+   "run": "new Promise(r=>setTimeout(r,6000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+   "value": "day 87 from the spring equinox (15 Jun), 18.471 h local solar time 1628 BCE 07-01 03:05 TT sun 8.586 293.256 moon -62.314 24.442 lit 0.571 row:Moon: last quarter, 22 days old year 1628 held false layer 0 dig today"
+  },
+  {
+   "step": null,
+   "run": "dev.day(80,1);dev.hour(23.5);'B at night, in the air'",
+   "value": "B at night, in the air"
+  },
+  {
+   "step": "s-night",
+   "run": "dev.gaze(160,25);(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+   "value": "day 80 from the spring equinox (8 Jun), 23.5 h local solar time 1628 BCE 06-24 08:05 TT sun -29.388 352.034 moon 26.138 164.425 lit 0.996 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today"
+  },
+  {
+   "step": null,
+   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (0.3 s into the glide from Night to Dawn)'",
+   "value": "day 80 from the spring equinox (8 Jun), 9.373 h local solar time 1628 BCE 06-23 17:58 TT sun 53.637 100.167 moon -53.287 278.494 lit 1 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today (0.3 s into the glide from Night to Dawn)"
+  },
+  {
+   "step": "s-night-hour",
+   "run": "new Promise(r=>setTimeout(r,7000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+   "value": "day 80 from the spring equinox (8 Jun), 19.669 h local solar time 1628 BCE 06-24 04:15 TT sun -3.94 303.32 moon -0.759 120.924 lit 0.998 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today"
+  },
+  {
+   "step": null,
+   "run": "dev.hour(23.5);1",
+   "value": 1
+  },
+  {
+   "step": "s-night-date",
+   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+   "value": "day 87 from the spring equinox (15 Jun), 23.5 h local solar time 1628 BCE 07-01 08:07 TT sun -28.875 352.106 moon -10.471 94.675 lit 0.551 row:Moon: last quarter, 22 days old year 1628 held false layer 0 dig today"
+  },
+  {
+   "step": "s-night-year",
+   "run": "dev.year(1500);new Promise(r=>setTimeout(r,12000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+   "value": "day 87 from the spring equinox (15 Jun), 23.5 h local solar time 1500 BCE 06-30 07:22 TT sun -28.89 352.104 moon -34.023 33.252 lit 0.091 row:Moon: waning crescent, 26 days old year 1500 held false layer 0 dig today"
+  },
+  {
+   "step": null,
+   "run": "dev.year(1628);dev.day(80,1);dev.hour(23.5);1",
+   "value": 1
+  },
+  {
+   "step": "s-night-layer",
+   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+   "value": "day 80 from the spring equinox (8 Jun), 23.5 h local solar time 1628 BCE 06-24 08:05 TT sun -29.388 352.034 moon 26.138 164.425 lit 0.996 row:Moon: full moon, 15 days old year 1628 held false layer 1 dig today"
+  },
+  {
+   "step": "s-night-dig",
+   "run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+   "value": "day 80 from the spring equinox (8 Jun), 23.5 h local solar time 1628 BCE 06-24 08:05 TT sun -29.388 352.034 moon 26.138 164.425 lit 0.996 row:Moon: full moon, 15 days old year 1628 held false layer 0.497 dig today"
+  },
+  {
+   "step": null,
+   "run": "new Promise(r=>setTimeout(r,6000)).then(()=>1)",
+   "value": 1
+  },
+  {
+   "step": "s-foot-night",
+   "run": "'C on foot in the town: '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+   "value": "C on foot in the town: day 80 from the spring equinox (8 Jun), 23.5 h local solar time 1628 BCE 06-24 08:05 TT sun -29.388 352.034 moon 26.138 164.425 lit 0.996 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today"
+  },
+  {
+   "step": "s-foot-day",
+   "run": "dev.hour(12);1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "dev.hour(23.5);1",
+   "value": 1
+  },
+  {
+   "step": "s-water-night",
+   "run": "'D under water: '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+   "value": "D under water: day 80 from the spring equinox (8 Jun), 23.5 h local solar time 1628 BCE 06-24 08:05 TT sun -29.388 352.034 moon 26.138 164.425 lit 0.996 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today"
+  },
+  {
+   "step": "s-water-day",
+   "run": "dev.hour(12);1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "dev.hour(23.5);1",
+   "value": 1
+  },
+  {
+   "step": "s-menu",
+   "run": "'E the menu open: '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+   "value": "E the menu open: day 80 from the spring equinox (8 Jun), 23.5 h local solar time 1628 BCE 06-24 08:05 TT sun -29.388 352.034 moon 26.138 164.425 lit 0.996 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today"
+  },
+  {
+   "step": null,
+   "run": "(()=>{const f=document.getElementById('f');f.value=200;f.oninput();return 'slider to 200: '+document.getElementById('z').textContent})()",
+   "value": "slider to 200: 6 Oct"
+  },
+  {
+   "step": null,
+   "run": "'0.3 s after the slider: row '+document.getElementById('zm').textContent",
+   "value": "0.3 s after the slider: row Moon: full moon, 15 days old"
+  },
+  {
+   "step": "s-menu-date",
+   "run": "new Promise(r=>setTimeout(r,6000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+   "value": "day 200 from the spring equinox (6 Oct), 23.5 h local solar time 1628 BCE 10-22 08:06 TT sun -58.326 345.417 moon 53.545 123.513 lit 0.96 row:Moon: waning gibbous, 17 days old year 1628 held false layer 0 dig today"
+  },
+  {
+   "step": null,
+   "run": "dev.day(364,1);dev.hour(23.5);new Promise(r=>setTimeout(r,600)).then(()=>'G the seam: day 364 '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+   "value": "G the seam: day 364 day 364 from the spring equinox (19 Mar), 23.5 h local solar time 1627 BCE 04-04 08:21 TT sun -52.68 347.377 moon -25.298 311.324 lit 0.112 row:Moon: waxing crescent, 3 days old year 1628 held false layer 0 dig today"
+  },
+  {
+   "step": null,
+   "run": "dev.day(364.99,1);new Promise(r=>setTimeout(r,600)).then(()=>'day 364.99 '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+   "value": "day 364.99 day 364.99 from the spring equinox (20 Mar), 23.5 h local solar time 1627 BCE 04-05 08:06 TT sun -52.301 347.489 moon -14.569 305.949 lit 0.184 row:Moon: waxing crescent, 4 days old year 1628 held false layer 0 dig today"
+  },
+  {
+   "step": null,
+   "run": "dev.day(0,1);new Promise(r=>setTimeout(r,600)).then(()=>'day 0 '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+   "value": "day 0 day 0 from the spring equinox (20 Mar), 23.5 h local solar time 1628 BCE 04-05 08:20 TT sun -52.209 347.517 moon -35.228 97.98 lit 0.358 row:Moon: last quarter, 23 days old year 1628 held false layer 0 dig today"
+  },
+  {
+   "step": null,
+   "run": "dev.day(364,1);1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "'0.25 s into the glide across the seam '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+   "value": "0.25 s into the glide across the seam day 5.25 from the spring equinox (26 Mar), 23.5 h local solar time 1628 BCE 04-10 14:18 TT sun -50.204 348.077 moon -61.161 5.908 lit 0.016 row:Moon: waxing crescent, 3 days old year 1628 held false layer 0 dig today"
+  },
+  {
+   "step": null,
+   "run": "new Promise(r=>setTimeout(r,700)).then(()=>'0.95 s '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+   "value": "0.95 s day 6 from the spring equinox (26 Mar), 23.5 h local solar time 1628 BCE 04-11 08:18 TT sun -49.919 348.153 moon -56.768 350.041 lit 0.003 row:Moon: new moon, 29 days old year 1628 held false layer 0 dig today"
+  },
+  {
+   "step": null,
+   "run": "new Promise(r=>setTimeout(r,5000)).then(()=>'after '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+   "value": "after day 6 from the spring equinox (26 Mar), 23.5 h local solar time 1628 BCE 04-11 08:18 TT sun -49.919 348.153 moon -56.768 350.041 lit 0.003 row:Moon: new moon, 29 days old year 1628 held false layer 0 dig today"
+  },
+  {
+   "step": "s-sunset",
+   "run": "dev.day(80,1);dev.hour(19.18);dev.lookAt('sun');new Promise(r=>setTimeout(r,600)).then(()=>'H the sun on the horizon '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+   "value": "H the sun on the horizon day 80 from the spring equinox (8 Jun), 19.18 h local solar time 1628 BCE 06-24 03:46 TT sun 0.888 298.861 moon -5.727 116.836 lit 0.998 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today"
+  },
+  {
+   "step": "s-moonrise",
+   "run": "dev.lookAt('moon');'the moon near the horizon '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+   "value": "the moon near the horizon day 80 from the spring equinox (8 Jun), 19.18 h local solar time 1628 BCE 06-24 03:46 TT sun 0.888 298.861 moon -5.727 116.836 lit 0.998 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today"
+  },
+  {
+   "step": "s-moonrise-2",
+   "run": "dev.hour(19.4);dev.lookAt('moon');(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+   "value": "day 80 from the spring equinox (8 Jun), 19.4 h local solar time 1628 BCE 06-24 03:59 TT sun -1.191 300.834 moon -3.467 118.65 lit 0.998 row:Moon: full moon, 15 days old year 1628 held false layer 0 dig today"
+  }
+ ],
+ "problems": []
+}

@@ -35,7 +35,7 @@ const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-perf
 if (!adapter) fail('No WebGPU adapter found.');
 $('w').hidden = !!navigator.userAgentData; // only Chromium-based browsers have it
 const hasTS = adapter.features.has('timestamp-query');
-// DIAGNOSIS: the page opened with #diag cuts the screen into six bands, each drawn another way (band() in shaders.js), names
+// DIAGNOSIS: the page opened with #diag cuts the screen into seven bands, each drawn another way (band() in shaders.js), names
 // them along the top, and writes what the device says of itself and any GPU error along the bottom. For a fault that shows
 // on one device and not on the Mac: one screenshot from that device answers it. Nothing of it runs in ordinary use.
 const DG = location.hash === '#diag';
@@ -828,7 +828,7 @@ setLayer(1); digShown();
 const sDay = $('f'), ML = [31, 30, 31, 30, 31, 31, 30, 31, 30, 31, 31, 28];
 const setDay = (d) => {
   dayTo = ((d % 365) + 365) % 365; let n = round(dayTo) % 365 + 19, m = 0; while (n >= ML[m]) n -= ML[m++];
-  sDay.value = round(dayTo) % 365; $('z').textContent = (n + 1) + ' ' + 'MarAprMayJunJulAugSepOctNovDecJanFeb'.substr(m * 3, 3);
+  sDay.value = round(dayTo) % 365; $('z').textContent = (n + 1) + ' ' + 'MarAprMayJunJulAugSepOctNovDecJanFeb'.substr(m % 12 * 3, 3); // (days 346 to 364 are 1 to 19 March again)
 };
 sDay.oninput = () => setDay(+sDay.value);
 $('n').querySelectorAll('button').forEach((b, i) => { b.onclick = () => setDay(round(i * 91.25)); });

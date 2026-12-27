@@ -1,13 +1,42 @@
 {
  "note": "Rows of the Hipparcos Catalogue (ESA 1997, I/239; CC BY-NC 3.0 IGO; Credit: ESA) that tools/sky/stars-check.mjs starts from, with the radial velocity tools/sky/stars-extra.json gives each, and what tools/sky/stars.mjs kept. Written by tools/sky/stars.mjs.",
  "limit": 6.5,
- "kept": 8869,
- "movers": 7124,
+ "kept": 8872,
+ "movers": 7127,
  "lost": [
-  31067,
-  55203,
-  78727,
   115125
+ ],
+ "added": [
+  {
+   "hip": 55203,
+   "v": 3.79,
+   "bv": 0.606,
+   "ra": 169.54548201,
+   "de": 31.52919433,
+   "pma": -453.7,
+   "pmd": -591.4,
+   "epoch": 2451545
+  },
+  {
+   "hip": 78727,
+   "v": 4.16,
+   "bv": 0.46,
+   "ra": 241.09222735,
+   "de": -11.37310381,
+   "pma": -71.5,
+   "pmd": -34.5,
+   "epoch": 2451545
+  },
+  {
+   "hip": 31067,
+   "v": 6.18,
+   "bv": 1.135,
+   "ra": 97.7916327,
+   "de": 16.93863443,
+   "pma": -12.2,
+   "pmd": -46.4,
+   "epoch": 2451545
+  }
  ],
  "fastest": [
   57939,

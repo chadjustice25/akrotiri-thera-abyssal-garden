@@ -1052,7 +1052,7 @@ fn bad3(v: vec3f) -> f32 { return max(bad(v.x), max(bad(v.y), bad(v.z))); }
   let bl = textureSampleLevel(tB, sC, uv, 0.).rgb;
   // diagnosis: band 6 maps the faults (red: the scene; green: the light shafts; blue: the glow), and a white line parts the bands
   if (bd == 6) { let r = textureLoad(tR, clamp(bi, vec2i(0), mx), 0); return vec4f(vec3f(.12) + .88 * vec3f(bad3(c), max(bad3(r.rgb), max(bad(r.a), bad3(acc / ws))), bad3(bl)), 1.); }
-  if (bd > 0 && fract(uv.x * 6.) < .004) { return vec4f(1.); }
+  if (bd > 0 && fract(uv.x * 7.) < .004) { return vec4f(1.); }
   // (bands 3 to 5 of the diagnosis show the scene alone, with no light shafts and no glow)
   if (bd < 3) { c += acc / ws; c = mix(c, bl, .05) + bl * .02; }
   c *= g.mis.x;

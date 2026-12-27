@@ -41,6 +41,18 @@ export function starChecks(P, { row, LAT, yearBCE }) {
     const s = star(hip);
     row(`${NAMES[hip] || 'HIP ' + hip} (${(hypot(s.pma, s.pmd) / 1000).toFixed(2)}" a year): the page's star against a second way, worst of 3 years`, worst, 3, 'arcsec');
   }
+  // 2b. the stars placed from Tycho-2 (D101): no parallax and no radial velocity, so a second way is a turn along the
+  //     great circle of the motion by atan(motion x time), from the J2000 place
+  for (const a of R.added || []) {
+    let worst = 0;
+    for (const y of [1800, 1628, 1500]) {
+      const jd = jdOf(y), m = packed(jd), t = (jd - a.epoch) / 365.25, ra = a.ra * DEG, de = a.de * DEG, mu = hypot(a.pma, a.pmd) * ASEC / 1000;
+      const p = [cos(de) * cos(ra), cos(de) * sin(ra), sin(de)], e = [-sin(ra), cos(ra), 0], n = [-sin(de) * cos(ra), -sin(de) * sin(ra), cos(de)];
+      const q = [0, 1, 2].map((i) => (a.pma * e[i] + a.pmd * n[i]) / hypot(a.pma, a.pmd)), an = Math.atan(mu * t), u = [0, 1, 2].map((i) => p[i] * cos(an) + q[i] * Math.sin(an));
+      worst = max(worst, sep(nearest(u, m), u) / ASEC);
+    }
+    row(`HIP ${a.hip}, placed from Tycho-2: the page's star against a second way, worst of 3 years`, worst, 3, 'arcsec');
+  }
 
   // 3. the pole's height, and that it stands due north
   P.skySet(yearBCE(1628), 80, 23.5);

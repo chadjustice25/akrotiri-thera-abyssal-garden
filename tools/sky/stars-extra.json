@@ -1,5 +1,5 @@
 {
- "note": "Radial velocities and Alpha Centauri's centre of mass, for tools/sky/stars.mjs (docs/sky/README.md §7). Read at their sources on 2026-12-27. Gaia's velocities: Credit: ESA, Gaia DPAC; CC BY-NC 3.0 IGO; only the radial velocity is taken from Gaia, never a place or a motion. 'how' says how the Gaia source was matched to the Hipparcos star. The others are from the paper named, read at the address given.",
+ "note": "Radial velocities and Alpha Centauri's centre of mass, for tools/sky/stars.mjs (docs/sky/README.md §7). Read at their sources on 2026-12-27. Gaia's velocities: Credit: ESA, Gaia DPAC; CC BY-NC 3.0 IGO; only the radial velocity is taken from Gaia, never a place or a motion. 'how' says how the Gaia source was matched to the Hipparcos star. The others are from the paper named, read at the address given. 'added' (decision D101): stars of V 6.5 or brighter for which the Hipparcos Catalogue gives no place or motion, placed from another published source that states its licence; they are carried without parallax and without radial velocity, since that source gives neither. 'leftOut': such a star that stays out, and why.",
  "rv": [
   {
    "hip": 394,
@@ -1862,5 +1862,52 @@
    "Parallax (mas) 750.81 +/- 0.38"
   ],
   "url": "https://arxiv.org/abs/2104.10086"
- }
+ },
+ "added": [
+  {
+   "hip": 55203,
+   "tyc": "2520-2634-1 and 2520-2634-2",
+   "ra": 169.54548201,
+   "de": 31.52919433,
+   "pma": -453.7,
+   "pmd": -591.4,
+   "epoch": 2451545.0,
+   "what": "Xi Ursae Majoris, a pair: Tycho-2's mean place (ICRS, J2000) and own motion of the photocentre of its two entries (pflag P: 'the mean position, proper motion, etc., refer to the photocentre of two Tycho-2 entries'); errors of the motion 4.4 and 4.1 mas a year. The light (V 3.79) and colour (B-V 0.606) are the Hipparcos Catalogue's own entry for HIP 55203.",
+   "row": "record 586027: 2520 02634 1|P|169.54548201| 31.52919433| -453.7| -591.4 ... BT 4.920 VT 4.327; record 586028: 2520 02634 2|P| the same place and motion ... BT 5.530 VT 4.804",
+   "from": "The Tycho-2 Catalogue (Hog E., Fabricius C., Makarov V.V. et al. 2000, A&A 355, L27), CDS I/259, file tyc2.dat, read at https://vizier.cfa.harvard.edu/ftp/cats/I/259/ on 2026-12-27; its ReadMe says 'License: CC-BY-NC-3.0 IGO' and 'Mission_Name: Hipparcos'"
+  },
+  {
+   "hip": 78727,
+   "tyc": "5619-1257-1",
+   "ra": 241.09222735,
+   "de": -11.37310381,
+   "pma": -71.5,
+   "pmd": -34.5,
+   "epoch": 2451545.0,
+   "what": "Xi Scorpii (the close pair as one star): Tycho-2's mean place (ICRS, J2000) and own motion; errors of the motion 1.4 and 1.6 mas a year. It lies 8.2\" from the place the Hipparcos Catalogue prints for HIP 78727, and its light (VT 4.363) fits that entry's V 4.16 and no other star there. The light (V 4.16) and colour (B-V 0.460) are the Hipparcos Catalogue's own.",
+   "row": "record 1405878: 5619 01257 1| |241.09222735|-11.37310381|  -71.5|  -34.5 ... BT 4.844 VT 4.363",
+   "from": "The Tycho-2 Catalogue (Hog E., Fabricius C., Makarov V.V. et al. 2000, A&A 355, L27), CDS I/259, file tyc2.dat, read at https://vizier.cfa.harvard.edu/ftp/cats/I/259/ on 2026-12-27; its ReadMe says 'License: CC-BY-NC-3.0 IGO' and 'Mission_Name: Hipparcos'"
+  },
+  {
+   "hip": 31067,
+   "tyc": "1332-286-1",
+   "ra": 97.7916327,
+   "de": 16.93863443,
+   "pma": -12.2,
+   "pmd": -46.4,
+   "epoch": 2451545.0,
+   "bv": 1.135,
+   "what": "HIP 31067: Tycho-2's mean place (ICRS, J2000) and own motion; errors of the motion 0.8 and 0.8 mas a year; 0.6\" from the place the Hipparcos Catalogue prints. The light (V 6.18) is the Hipparcos Catalogue's own; that entry has no B-V, so the colour is Tycho-2's by its own rule, B-V = 0.850 (BT - VT) = 0.850 x (7.636 - 6.301) = 1.135.",
+   "row": "record 290655: 1332 00286 1| | 97.79163270| 16.93863443|  -12.2|  -46.4 ... BT 7.636 VT 6.301",
+   "from": "The Tycho-2 Catalogue (Hog E., Fabricius C., Makarov V.V. et al. 2000, A&A 355, L27), CDS I/259, file tyc2.dat, read at https://vizier.cfa.harvard.edu/ftp/cats/I/259/ on 2026-12-27; its ReadMe says 'License: CC-BY-NC-3.0 IGO' and 'Mission_Name: Hipparcos'"
+  }
+ ],
+ "leftOut": [
+  {
+   "hip": 115125,
+   "why": "The Hipparcos Catalogue prints V 5.19 for HIP 115125 and no place or motion. Tycho-2 has the star there (TYC 5827-1270-1, 1.0\" from the printed place) with VT 6.972 and BT 7.914, which by Tycho-2's rule is V 6.89: fainter than the limit. The bright star of the pair, 13.6\" away, is HIP 115126 (V 5.20, TYC 5827-1271-1, VT 5.270) and is in the sky from the Hipparcos Catalogue. Tycho-2 gives HIP 115125 no motion either (pflag X). So nothing the eye could see is missing here.",
+   "row": "record 1443036: 5827 01270 1|X| no mean place, no motion ... BT 7.914 VT 6.972, observed 349.77655639 -13.45500167",
+   "from": "The Tycho-2 Catalogue (Hog E., Fabricius C., Makarov V.V. et al. 2000, A&A 355, L27), CDS I/259, file tyc2.dat, read at https://vizier.cfa.harvard.edu/ftp/cats/I/259/ on 2026-12-27; its ReadMe says 'License: CC-BY-NC-3.0 IGO' and 'Mission_Name: Hipparcos'"
+  }
+ ]
 }

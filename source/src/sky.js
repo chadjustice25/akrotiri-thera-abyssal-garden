@@ -133,11 +133,12 @@ const skWrap = (a) => a - TAU * round(a / TAU);
 // that begins the day the equinox falls in. y: the year BCE as the page counts it, held inside the tested years.
 function skyYear(y) {
   const yi = clamp(round(y), SK_Y1, SK_Y0);
+  SK.held = yi !== round(y);
   if (yi === SK.year) return;
   let t = skJd(1 - yi, 4, 4.5);
   for (let i = 0; i < 6; i++) { skyBodies(t, 0); t -= skWrap(atan2(SKEQ[1] * cos(SK.eps) + SKEQ[2] * sin(SK.eps), SKEQ[0])) * 365.2422 / TAU; }
   skyBodies(t, 0);
-  SK.year = yi; SK.held = yi !== round(y); SK.eq = t; SK.mid = t - (((skLst() - atan2(SKEQ[1], SKEQ[0])) / TAU + 0.5) % 1 + 1) % 1;
+  SK.year = yi; SK.eq = t; SK.mid = t - (((skLst() - atan2(SKEQ[1], SKEQ[0])) / TAU + 0.5) % 1 + 1) % 1;
 }
 // The instant (a Julian date of TT) of an hour of local solar time on a day counted from the spring equinox. The day may
 // be a fraction while the date glides: the instant then moves evenly and the sun stays at its hour.
