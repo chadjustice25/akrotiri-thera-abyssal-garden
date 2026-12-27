@@ -9,6 +9,11 @@ Durable lessons for this project, newest first. Only Chad's session edits this f
 - **From Uruk: grade evidence by its distance in time, not only by whether it exists.** State how far each piece of evidence is from the target moment. A text or image made centuries later is grade C, even when it is famous.
 - **From Uruk and unghost: reports carry errors that only a check against the sources catches.** Nothing from a report is adopted until its claim is checked (`docs/research/verification/`).
 
+## A finger's number, and the first real devices (2026-12-27)
+- **A test tool that is tidier than the real thing hides the bug.** Headless Chrome numbers fingers from 0; Safari starts at a random whole number, below zero in 3 of 10 fresh starts. The page used -1 for "no finger", so on some visits a held finger turned the view and moved nobody. The code came from upstream and passed every check. Treat an identifier as a name: compare it for equality only, and keep "is there one" in a value of its own.
+- **Safari's own behaviour can be read on this Mac without a device:** `safaridriver` with `safari:useSimulator` opens a page in a simulated iPhone and sends real touches. (XcodeBuildMCP's taps failed: a framework is missing.)
+- **The Mac's 60 frames a second said nothing about a phone.** Two screens from real devices changed the build order (D100).
+
 ## Work order 010, the page measures itself (2026-12-26)
 - **Recomputing a table with its own formula checks the arithmetic, not the formula.** The integrator did that and passed the sky at view 1 as 3.45 ms; a reviewer asked what the average does when the browser hands over a burst of short frames, and the answer was 2.15. For any figure that will be a budget, work it out a second way.
 - **With the frame rate uncapped, use the mean frame.** Chrome holds frames for about 0.2 s once a second and then delivers them in a burst; the two cancel in a mean and pull a median down.

@@ -1,0 +1,206 @@
+# 031-lighter-on-phones-and-tablets: Low and Medium made light enough for an iPad and an iPhone, and the pauses in a change of layer found
+**Status:** open · **Branch:** `task/031-lighter-on-phones-and-tablets`
+
+Written on 2026-12-27 by the integrator at Chad's word (D100), from the first readings of real devices (`docs/measure/README.md` §12) and a reading of the code that day. It is a draft waiting for its turn: it runs after 011 and before 013. **It does not start until §12 holds a reading of each device at Low:** those set its target.
+
+It runs as **Lane 031** on Claude Fable 5.2 at effort high (D14, D72). Another maker's model reviews its branch (D72); the integrator starts that review.
+
+```harness-spec
+{
+ "spec_version": 1,
+ "id": "031-lighter-on-phones-and-tablets",
+ "family": "code",
+ "task_type": "procedural-world",
+ "status": "open",
+ "assignee": {
+  "person": "Chad",
+  "agent": "claude-code",
+  "model": "claude-fable-5-2"
+ },
+ "branch": "task/031-lighter-on-phones-and-tablets",
+ "owns": [
+  "index.html",
+  "source/src/",
+  "source/template.html",
+  "tools/measure/",
+  "tools/town/shot.mjs",
+  "tools/touch/",
+  "docs/measure/"
+ ],
+ "forbids": [
+  "checks/",
+  "docs/tasks/",
+  "docs/research/",
+  "docs/spike/",
+  "docs/opening-page/",
+  "docs/terrain/",
+  "docs/town/",
+  "docs/layers/",
+  "docs/plants/",
+  "tools/terrain/",
+  "tools/plants/",
+  "tools/town/town.json",
+  "tools/town/build.mjs",
+  "docs/ARCHITECTURE.md",
+  "docs/DECISIONS.md",
+  "docs/HISTORICAL_STANDARD.md",
+  "docs/STANDARDS_AUDIT.md",
+  "docs/WORLD_CLOCK.md",
+  "README.md",
+  "CITATION.cff",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "GEMINI.md",
+  "HANDOFF.md",
+  "LESSONS.md",
+  "LICENSE",
+  "akrotiri-frescoes-sources/",
+  "correspondence/",
+  ".harness/project.json"
+ ],
+ "read_first": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "LESSONS.md",
+  "docs/tasks/README.md",
+  "docs/DECISIONS.md",
+  "docs/measure/README.md",
+  "docs/measure/headroom.md",
+  "docs/ARCHITECTURE.md",
+  "docs/layers/README.md",
+  "docs/plants/README.md",
+  "tools/touch/check.mjs",
+  "tools/measure/states.mjs",
+  "tools/measure/same.mjs",
+  "source/src/quality.js",
+  "source/src/main.js",
+  "source/src/shaders.js",
+  "source/src/measure.js",
+  "source/src/dev.js",
+  "checks/build.sh",
+  "checks/views.mjs"
+ ],
+ "gate": {
+  "argv": [
+   "checks/build.sh"
+  ],
+  "timeout_s": 300
+ },
+ "review_tier": "P0",
+ "parallel_safe": false,
+ "budget": {
+  "max_attempts": 2,
+  "max_tokens": null,
+  "max_budget_usd": null
+ }
+}
+```
+
+## Goal
+
+A visitor with an iPad or an iPhone gets a world that moves smoothly and is not a blur. High stays the full picture, unchanged.
+
+On 2026-12-27 Chad's iPad on High drew 29 to 60 frames a second and his iPhone on Medium 21 to 53, both at the fewest pixels the page allows a touch device (about 250,000). The scaler had nothing left to give. So the work of each pixel has to fall, on the levels such a device uses.
+
+## Decisions this order rests on
+
+- **D100:** this order, its place, and that High is left as the full-quality version.
+- **D62 and engine law 4:** photorealism is the aim in every layer; quality first, then steady frames, then size. A lighter level is a cheaper way to draw the same world. It leaves nothing out that was found, and it does not change what is shown as known.
+- **O36, answered:** the scaler's rule stays. `PIXMIN`, the least it may draw, may be proposed for change and not changed by the lane.
+- **D71:** builds run one at a time.
+
+## Read first
+
+- `AGENTS.md`, `HANDOFF.md`, `LESSONS.md`, `docs/tasks/README.md` and `docs/DECISIONS.md`.
+- `docs/measure/README.md` (§4 and §5 for the Mac's budget and how to read it, §12 for the devices) and `docs/measure/headroom.md`.
+- `docs/ARCHITECTURE.md` §6, `docs/layers/README.md` and `docs/plants/README.md` (§12, the sky that was black on an iPad).
+- `source/src/quality.js`, `source/src/main.js`, `source/src/shaders.js`, `source/src/measure.js` and `source/src/dev.js`.
+- `tools/touch/check.mjs`, `tools/measure/states.mjs`, `tools/measure/same.mjs`, `checks/build.sh` and `checks/views.mjs`.
+- `docs/sky/README.md`, once 011 is merged: the sky is a new cost, and its levels are described there.
+
+## What is known, and what is not
+
+Read from the code on 2026-12-27; check it before you rely on it.
+
+- **Medium is hardly lighter than High for a pixel.** `quality.js`: Medium has half the terrain texture, smaller shadow maps and a coarser shadow mesh. It keeps the four-sample anti-aliasing (`AA`), the 8x filtering of ground textures, the soft shadow filter and the 30-step light shafts. Only Low (`LV > 1`, `LOW` in `shaders.js`) drops those.
+- **A touch device in Safari opens at Low,** because Safari gives no device memory. High and Medium are reached only by choosing them or by a level stored earlier.
+- **On the Mac the scene pass is 68 to 91% of a frame,** with the land and the sky the dear parts (`docs/measure/README.md` §4). Whether an iPad or an iPhone divides its frame the same way is not known. Do not assume it.
+- **A change of layer held one frame for 534 ms on the iPad; on the iPhone 27 frames took over 100 ms, the longest 332.** The Mac showed none in 216 changes. **A candidate, not tested:** the town has drawing programs used only while something fades (`pTownF` and `pTownShF` in `main.js`), and the tour's warm-up never fades anything, so the first change is their first use.
+- **The iPhone took 20.4 s from the first script to the first frame, the iPad 1.7 s.** Why is not known. It may have been one slow start.
+- **One run each.** View 9 on the iPhone came after more than a minute of load, so heat may be in its figure.
+
+## You may change
+
+- `source/src/` and `source/template.html`, for the Low and Medium levels, the start of the page and the self-measurement named in Part A.
+- `index.html`, built from them.
+- `tools/measure/`, `tools/touch/`, `tools/town/shot.mjs` and `docs/measure/`.
+
+Nothing else. A need outside this list is reported, not met.
+
+## Build
+
+Three parts, each its own commit. **Part A is merged and read on the devices before Part B is finished:** the lane stops after Part A and reports.
+
+### Part A: ask the device where its time goes
+
+1. **A second reading, `#measure-parts`,** beside `#measure`, which stays as it is (`source/src/measure.js`). At views 1, 5 and 9 it times the frame as it is, and then with one thing changed at a time: anti-aliasing off, ground filtering at 1x, the simple shadow filter, no light shafts, no sky, no plants, and half the pixels. A thing that can only be changed by loading the page again is left out and named as left out. Keep the whole run under two minutes, and draw the plain frame again at the end, so that heat shows as a difference between the two.
+2. **The same last screen** as `#measure` (`source/src/measure.js`): text to copy or photograph, nothing sent, nothing stored.
+3. **In both readings, count the first change of layer apart from a second one.** If only the first is slow, that points at first use (`source/src/measure.js`).
+4. `tools/measure/read.mjs` checks the new screen as it does the old.
+
+**Stop here.** Commit, report, and wait. The integrator merges, Chad publishes, and a reading is taken only if Chad offers one.
+
+### Part B: Low and Medium made lighter
+
+Take the changes in the order the devices' own readings give, dearest first. Candidates from the code: Medium's anti-aliasing, filtering, shadow filter and light-shaft steps; the land's and the sky's shading on Low; redrawing the shadow maps only when the sun, a layer or the dig has moved.
+
+- One change at a time, each with its gain on the Mac and a still of views 1, 3, 5, 7, 8 and 9 before and after.
+- **Low must still look like the same place.** Anything a viewer would notice as missing or flickering is put to Chad with both stills, not decided by the lane.
+- Everything found stays, on every level.
+
+### Part C: the pauses and the start
+
+1. Test the candidate above: draw each fade program once behind the loading screen (`source/src/main.js`), and see whether the first change then runs like the second. The Mac may not show it; say so if it does not, and leave the change in only if it does no harm to the start time.
+2. Say where the start's time goes on the Mac at each level (`T0` in `source/src/quality.js`), and add the three longest steps to the last screen of `#measure`, so that a slow start on a phone explains itself.
+
+## Target
+
+Set by the integrator from the Low readings before the lane starts, in this form: on Chad's iPad and iPhone at the level each opens with, every view at 55 frames a second or more, at no less than a stated share of the width, and no frame over 100 ms in a change of layer. **The lane cannot test this: it has no device.** It reports what the Mac shows, and the target is judged on the next readings from the devices.
+
+## Checks
+
+- `checks/build.sh`.
+- `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60`.
+- **High is unchanged:** `node tools/measure/same.mjs` finds the nine views on High as close to the page before as two runs of that page are to each other.
+- `node tools/measure/states.mjs --only s1,s5-hidden,s10,s12`, and new runs for `#measure-parts`.
+- `node tools/touch/check.mjs`: a held finger moves the viewer whatever number the browser gives it (the bug Chad found on 2026-12-27).
+- `node tools/measure/headroom.mjs` on Low and Medium, before and after, by both the figure and the cost.
+
+## Known gaps
+
+- **No phone and no iPad is in any check.** A device's reading exists only when Chad or a tester sends one.
+- The Mac's shares of a frame may not hold on a device; Part A exists for that reason.
+- Which iPad and iPhone were read is not in the record: the screens do not name them.
+- The Mac has never shown the long pause, so a cure for it can only be judged on a device.
+
+## Done when
+
+1. Part A is built, checked and reported, and the lane stopped for it.
+2. Part B's changes are each recorded with their gain and stills, and High is shown unchanged.
+3. Part C says whether the first change is slower than the second, on what evidence, and what was done.
+4. `docs/measure/README.md` has a section for this order that keeps the Mac's figures apart from the devices'.
+5. The report says who looked at which pictures, and that no phone or iPad was used by the lane.
+
+## Out of scope
+
+- High detail, the scaler's rule, the touch controls beyond their check, and any new content.
+- Making the world smaller or leaving buildings, plants or land out.
+- Asking Chad what he saw on his devices.
+
+## Result
+
+(The lane writes here.)
+
+## Review
+
+(The integrator writes here.)

@@ -36,7 +36,7 @@ It is built on the engine of **[Abyssal Garden](https://github.com/Noniv/abyssal
 ## Open it
 
 1. Open the **[live page](https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/)**, or download [`index.html`](index.html) and open the file. Nothing is installed and nothing is fetched while it runs.
-2. Use a browser with **WebGPU**: Chrome or Edge on a computer. It also opens on an iPad and an iPhone, where touch control is experimental and its speed has not been measured. (With `#measure` added to its address the page times itself on the device it is on and shows the figures on one screen; it sends and stores none of them.)
+2. Use a browser with **WebGPU**: Chrome or Edge on a computer. It also opens on an iPad and an iPhone, where touch control is experimental and the page still runs slowly (`docs/measure/README.md`, section 12). (With `#measure` added to its address the page times itself on the device it is on and shows the figures on one screen; it sends and stores none of them.)
 3. Press **Enter 1628 BCE**.
 
 | Key | What it does |
