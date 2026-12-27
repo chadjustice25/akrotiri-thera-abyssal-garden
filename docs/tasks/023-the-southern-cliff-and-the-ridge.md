@@ -259,7 +259,7 @@ Every time is this Mac's. Take the baseline in the same run, before any change, 
 
 - **No source gives the wall's form.** The cliff, if built, is an analogy with walls on the other side of the bay. A research question for it does not exist yet; the worker writes the question in the Result and does not answer it.
 - **"Sheer" has no number.** The fall will be as steep as the page carries and the levels allow, which may still not be sheer. The record says how steep it came out.
-- **The old shore and the harbour are not here** (T-L14; research lane T10 is written and not run). The ground south of the town is not touched.
+- **The old shore and the harbour are not here** (T-L14; research lane T10 is checked and gives no measured shore). The ground south of the town is not touched.
 - **Shadows stay at about 9 m a texel,** so a new face will be softly shaded up close.
 - **The plants on the new face** follow whatever rule they follow today (after 014). If that looks wrong, it is reported for the integrator, not mended here.
 - **Nobody but AI agents will have looked** until Chad opens the chooser. No iPad or phone has seen it.
