@@ -397,7 +397,7 @@ If a part cannot be done inside its limits, **stop that part and report** instea
 
 - The air and its light: a physically based sky, the moon's light and shadows on the land, the moon's glint on the sea, the exposure, the night's three constants. They are work order 026.
 - Eclipses, conjunctions, risings and any other event: showing one, jumping to one, listing or naming one.
-- Any ancient name for a star, a planet, a constellation or a month, and any drawing of constellations.
+- Any ancient name for a star, a planet, a constellation or a month, and any drawing of constellations. (Since 2026-12-27 a few of Homer's may be drawn, by work order 012: D104.)
 - A calendar of the time. The page keeps its seasonal date.
 - Clouds, rain, weather through the year, and any change to the wind or the haze.
 - A control for the year, and anything else that follows the year: the town, the land, the plants. D37 set the year's reach; work order 018 builds the control.

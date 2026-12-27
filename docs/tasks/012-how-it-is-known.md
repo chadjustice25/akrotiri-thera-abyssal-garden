@@ -114,6 +114,8 @@ This order gives the page that answer, from the data it is already built from:
 3. **Asking about the land or about planted ground does the same for a kind of thing:** the restored ring, the island in the bay, a field of barley.
 4. **A list of what was found,** from which the viewer can go to each place. "Go" is built as D45's one function, which work order 015 then calls (this part's list may stop; the function does not).
 
+5. **Asking about the sky does the same (D103, added 2026-12-27):** the moon, the planets, the brighter stars and the Milky Way. The card gives the name, marked as modern or as later Greek, and how its place is known (`docs/sky/README.md`). **Off by default, a visitor can turn on Homer's few constellations as faint lines (D104),** labelled as later Greek and not Minoan. This part needs work order 011 merged and research lane T16 checked; if T16 is not in, the lines wait and the card does not. **The integrator writes this part's build steps, paths and checks before the lane starts.**
+
 **The rule of work order 009's caption holds for every word.** Each label, year, grade and claim shown comes from a field of a data file. Outside those fields the page uses only a short list of fixed words of the interface, and the plain words Chad approves for the builders' labels (D77). **Write no sentence about the past.**
 
 **The evidence sets the limits.** A name, a year or a grade that the data does not hold is not supplied: the card says that it is not given. No ancient name exists for any building, street or square, and none is made up (historical law 4).
