@@ -28,3 +28,6 @@ tools/terrain/cache/
 
 # Town tools: the plan is fetched again by tools/town/fetch.mjs, never committed (its outlines are, under CC BY-SA 4.0)
 tools/town/cache/
+
+# the sky tools: what they download (JPL Horizons answers, the Hipparcos catalogue, published source files)
+tools/sky/cache/

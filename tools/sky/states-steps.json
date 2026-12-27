@@ -1,0 +1,261 @@
+[
+{
+"key": "Digit1",
+"wait": 800
+},
+{
+"run": "document.querySelectorAll('body div').forEach(d=>{if(/^Choices for Chad|^work order 003/.test(d.textContent))d.style.visibility='hidden'});dev.day(80,1);dev.hour(12);'A by day, in the air'",
+"wait": 2500
+},
+{
+"run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+"name": "s-day"
+},
+{
+"key": "KeyT",
+"wait": 300
+},
+{
+"run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (0.3 s into the glide of the hour)'"
+},
+{
+"run": "new Promise(r=>setTimeout(r,6000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+"name": "s-day-hour"
+},
+{
+"key": "BracketRight",
+"wait": 300
+},
+{
+"run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (0.3 s into the glide of the date)'"
+},
+{
+"run": "new Promise(r=>setTimeout(r,5000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+"name": "s-day-date"
+},
+{
+"run": "dev.year(1700);new Promise(r=>setTimeout(r,8000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+"name": "s-day-year"
+},
+{
+"run": "dev.year(1810);new Promise(r=>setTimeout(r,11000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (a year outside the span)')"
+},
+{
+"run": "dev.year(1628);new Promise(r=>setTimeout(r,17000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())"
+},
+{
+"key": "KeyK",
+"wait": 5000
+},
+{
+"run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (after the layer key)'",
+"name": "s-day-layer"
+},
+{
+"key": "KeyK",
+"wait": 5000
+},
+{
+"key": "KeyK",
+"wait": 5000
+},
+{
+"key": "KeyR",
+"wait": 1500
+},
+{
+"run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (the dig playing)'",
+"name": "s-day-dig"
+},
+{
+"run": "new Promise(r=>setTimeout(r,6000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())"
+},
+{
+"run": "dev.day(80,1);dev.hour(23.5);'B at night, in the air'",
+"wait": 2500
+},
+{
+"run": "dev.gaze(160,25);(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+"wait": 1500,
+"name": "s-night"
+},
+{
+"key": "KeyT",
+"wait": 300
+},
+{
+"run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()+' (0.3 s into the glide from Night to Dawn)'"
+},
+{
+"run": "new Promise(r=>setTimeout(r,7000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+"name": "s-night-hour"
+},
+{
+"run": "dev.hour(23.5);1",
+"wait": 500
+},
+{
+"key": "BracketRight",
+"wait": 5000
+},
+{
+"run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+"name": "s-night-date"
+},
+{
+"run": "dev.year(1500);new Promise(r=>setTimeout(r,12000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+"name": "s-night-year"
+},
+{
+"run": "dev.year(1628);dev.day(80,1);dev.hour(23.5);1",
+"wait": 13000
+},
+{
+"key": "KeyK",
+"wait": 5000
+},
+{
+"run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+"name": "s-night-layer"
+},
+{
+"key": "KeyK",
+"wait": 5000
+},
+{
+"key": "KeyK",
+"wait": 5000
+},
+{
+"key": "KeyR",
+"wait": 2500
+},
+{
+"run": "(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+"name": "s-night-dig"
+},
+{
+"run": "new Promise(r=>setTimeout(r,6000)).then(()=>1)"
+},
+{
+"look": [
+-30,
+1.7,
+5700,
+-30,
+30,
+5400,
+1
+],
+"above": 1,
+"wait": 2000
+},
+{
+"run": "'C on foot in the town: '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+"name": "s-foot-night"
+},
+{
+"run": "dev.hour(12);1",
+"wait": 2000,
+"name": "s-foot-day"
+},
+{
+"run": "dev.hour(23.5);1",
+"wait": 1000
+},
+{
+"look": [
+-2500,
+-4,
+9500,
+-2500,
+30,
+9000
+],
+"wait": 2500
+},
+{
+"run": "'D under water: '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+"name": "s-water-night"
+},
+{
+"run": "dev.hour(12);1",
+"wait": 2000,
+"name": "s-water-day"
+},
+{
+"key": "Digit9",
+"wait": 800
+},
+{
+"run": "dev.hour(23.5);1",
+"wait": 1500
+},
+{
+"key": "Escape",
+"wait": 1500
+},
+{
+"run": "'E the menu open: '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+"name": "s-menu"
+},
+{
+"run": "(()=>{const f=document.getElementById('f');f.value=200;f.oninput();return 'slider to 200: '+document.getElementById('z').textContent})()",
+"wait": 300
+},
+{
+"run": "'0.3 s after the slider: row '+document.getElementById('zm').textContent"
+},
+{
+"run": "new Promise(r=>setTimeout(r,6000)).then(()=>(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+"name": "s-menu-date"
+},
+{
+"click": "#d",
+"wait": 1500
+},
+{
+"run": "dev.day(364,1);dev.hour(23.5);new Promise(r=>setTimeout(r,600)).then(()=>'G the seam: day 364 '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+"wait": 1500
+},
+{
+"run": "dev.day(364.99,1);new Promise(r=>setTimeout(r,600)).then(()=>'day 364.99 '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+"wait": 500
+},
+{
+"run": "dev.day(0,1);new Promise(r=>setTimeout(r,600)).then(()=>'day 0 '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+"wait": 500
+},
+{
+"run": "dev.day(364,1);1",
+"wait": 1000
+},
+{
+"key": "BracketRight",
+"wait": 250
+},
+{
+"run": "'0.25 s into the glide across the seam '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()"
+},
+{
+"run": "new Promise(r=>setTimeout(r,700)).then(()=>'0.95 s '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())"
+},
+{
+"run": "new Promise(r=>setTimeout(r,5000)).then(()=>'after '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())"
+},
+{
+"run": "dev.day(80,1);dev.hour(19.18);dev.lookAt('sun');new Promise(r=>setTimeout(r,600)).then(()=>'H the sun on the horizon '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})())",
+"wait": 2500,
+"name": "s-sunset"
+},
+{
+"run": "dev.lookAt('moon');'the moon near the horizon '+(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+"wait": 2000,
+"name": "s-moonrise"
+},
+{
+"run": "dev.hour(19.4);dev.lookAt('moon');(()=>{const k=dev.sky();return [k.seasonal,k.julian,'sun',k.sun.alt,k.sun.az,'moon',k.moon.alt,k.moon.az,'lit',k.moon.lit,'row:'+document.getElementById('zm').textContent,'year',k.year,'held',k.held,'layer',dev.state().layer,'dig',dev.state().digShown].join(' ')})()",
+"wait": 2000,
+"name": "s-moonrise-2"
+}
+]

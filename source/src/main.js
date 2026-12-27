@@ -35,7 +35,7 @@ const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-perf
 if (!adapter) fail('No WebGPU adapter found.');
 $('w').hidden = !!navigator.userAgentData; // only Chromium-based browsers have it
 const hasTS = adapter.features.has('timestamp-query');
-// DIAGNOSIS: the page opened with #diag cuts the screen into six bands, each drawn another way (band() in shaders.js), names
+// DIAGNOSIS: the page opened with #diag cuts the screen into seven bands, each drawn another way (band() in shaders.js), names
 // them along the top, and writes what the device says of itself and any GPU error along the bottom. For a fault that shows
 // on one device and not on the Mac: one screenshot from that device answers it. Nothing of it runs in ordinary use.
 const DG = location.hash === '#diag';
@@ -43,7 +43,7 @@ let dgNote;
 if (DG) {
   const st = 'position:fixed;left:0;right:0;z-index:9;pointer-events:none;font:11px/1.3 monospace;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;';
   const top = body.appendChild(document.createElement('div')); top.style = st + 'top:0;display:flex;text-align:center';
-  ['1 as it was', '2 as it is now', '3 scene alone', '4 sky painted pink', '5 sky colours only', '6 faults: red scene, green shafts, blue glow']
+  ['1 as it was', '2 as it is now', '3 scene alone', '4 sky painted pink', '5 sky colours only', '6 faults: red scene, green shafts, blue glow', '7 moon, stars, planets, Milky Way alone']
     .forEach((t) => { top.appendChild(document.createElement('div')).textContent = t; top.lastChild.style = 'flex:1;padding:3em 2px 0' });
   dgNote = body.appendChild(document.createElement('div')); dgNote.style = st + 'bottom:0;padding:4px;white-space:pre-wrap;background:#0009';
   const ai = adapter.info || {};
@@ -76,13 +76,13 @@ const TM = log2(TS) + 1; // mip levels of the baked terrain textures
 const tShadow = tex(SHADOW, SHADOW, DEPTH, RT), tDummy = tex(1, 1, DEPTH, RT);
 const tWater = tex(WATER, WATER, HDR, RT, 5), tDetail = tex(1024, 1024, 'rgba8unorm', RT, 11);
 const tH = tex(TS, TS, 'r16float', RT | TU.COPY_SRC, TM), tNrm = tex(TS, TS, 'rgba8unorm', RT, TM), tGeo = tex(1024, 1024, 'rgba8unorm', RT, 11);
-const tSky = tex(SKYW, SKYH, HDR, RT);
+const tSky = tex(SKYW, SKYH, HDR, RT), tMw = tex(MWX, MWY, 'rgba8unorm', RT);
 // the town: its own shadow map, and its plan (what is built on, how far the nearest wall is, where the evidence ends)
 const TMM = log2(TMAPN) + 1, tTownSh = tex(TSH, TSH, 'depth16unorm', RT), tTown = tex(TMAPN, TMAPN, 'rgba8unorm', RT | TU.COPY_DST, TMM), tTown2 = tex(TMAPN, TMAPN, 'rgba8unorm', RT | TU.COPY_DST, TMM);
 
 // the per-frame block (struct G in shaders.js): one for the scene, one each for drawing the island's and the town's shadow map
-const UB = new Float32Array(96), UBS = new Float32Array(96), UBT = new Float32Array(96);
-const ubo = device.createBuffer({ size: 384, usage: BU.UNIFORM | BU.COPY_DST }), uboS = device.createBuffer({ size: 384, usage: BU.UNIFORM | BU.COPY_DST }), uboT = device.createBuffer({ size: 384, usage: BU.UNIFORM | BU.COPY_DST });
+const UB = new Float32Array(128), UBS = new Float32Array(128), UBT = new Float32Array(128);
+const ubo = device.createBuffer({ size: 512, usage: BU.UNIFORM | BU.COPY_DST }), uboS = device.createBuffer({ size: 512, usage: BU.UNIFORM | BU.COPY_DST }), uboT = device.createBuffer({ size: 512, usage: BU.UNIFORM | BU.COPY_DST });
 // the table of the town's buildings (struct TB): a row each, its layer, its turn in the wave, the first and last year it stands for;
 // then the dig's own numbers (TBU[2048], the step of the excavation shown: work order 009) and each building's window in
 // the dig's steps (two numbers a building from TBU[2052]). Only the dig's 16 bytes are written again when the dig moves.
@@ -99,8 +99,8 @@ const bgl0 = device.createBindGroupLayout({ entries: [
   { binding: 4, visibility: VF, texture: { sampleType: 'depth' } },
   ...[5, 6, 7, 8, 9, 10].map((binding) => ({ ...T2, binding })),
   { binding: 11, visibility: VF, buffer: {} }, { binding: 12, visibility: VF, sampler: {} },
-  { binding: 13, visibility: VF, texture: { sampleType: 'depth' } }, { ...T2, binding: 14 }, { ...T2, binding: 15 }, { binding: 16, visibility: VF, buffer: {} }, { binding: 17, visibility: VF, buffer: {} }] });
-const mkBG0 = (u, sh, ts) => device.createBindGroup({ layout: bgl0, entries: [u, sRep, sClamp, sCmp, sh, tWater, tDetail, tH, tNrm, tGeo, tSky, uboWaves, sAniso, ts, tTown, tTown2, uboTab, uboPl]
+  { binding: 13, visibility: VF, texture: { sampleType: 'depth' } }, { ...T2, binding: 14 }, { ...T2, binding: 15 }, { binding: 16, visibility: VF, buffer: {} }, { binding: 17, visibility: VF, buffer: {} }, { ...T2, binding: 18 }] });
+const mkBG0 = (u, sh, ts) => device.createBindGroup({ layout: bgl0, entries: [u, sRep, sClamp, sCmp, sh, tWater, tDetail, tH, tNrm, tGeo, tSky, uboWaves, sAniso, ts, tTown, tTown2, uboTab, uboPl, tMw]
   .map((r, binding) => ({ binding, resource: r.createView ? r.createView() : r.size ? { buffer: r } : r })) });
 const bg0 = mkBG0(ubo, tShadow, tTownSh), bg0s = mkBG0(uboS, tDummy, tDummy), bg0t = mkBG0(uboT, tDummy, tDummy);
 const pl0 = device.createPipelineLayout({ bindGroupLayouts: [bgl0] });
@@ -131,6 +131,7 @@ const A = (shaderLocation, offset, format) => ({ shaderLocation, offset, format 
 const vbGrid = { arrayStride: 4, attributes: [A(0, 0, 'sint16x2')] }, ibLevel = { arrayStride: 16, stepMode: 'instance', attributes: [A(1, 0, 'float32x4')] };
 const vbTownL = { arrayStride: 32, attributes: [A(0, 0, 'float32x3'), A(1, 12, 'float32x2'), A(2, 20, 'snorm8x4'), A(3, 24, 'uint8x4'), A(4, 28, 'uint16x2')] };
 const ibSpeck = { arrayStride: 16, stepMode: 'instance', attributes: [A(0, 0, 'float32x4')] };
+const ibStar = { arrayStride: 32, stepMode: 'instance', attributes: [A(0, 0, 'float32x4'), A(1, 16, 'float32x4')] };
 const scenePipe = (m, vsE, fsE, buffers, o = {}) => device.createRenderPipeline({ layout: o.layout || pl0,
   vertex: { module: m, entryPoint: vsE, buffers },
   fragment: { module: m, entryPoint: fsE, targets: [{ format: HDR, blend: o.blend }] },
@@ -152,6 +153,8 @@ const pSea = scenePipe(mSea, 'vs', 'fs', [vbGrid, ibLevel], { blend: BLEND, dw: 
 // ZFAR's, in shaders.js. It is kept because this order is the one seen to work on an iPad and an iPhone.)
 const pSky = scenePipe(mSky, 'vs', 'fs', [], { back: true });
 const pSpeck = scenePipe(mSky, 'vsP', 'fsP', [ibSpeck], { strip: true, blend: ADD });
+// the stars and the planets: points of light added to the sky, drawn straight after it and before the land, which hides them
+const pStar = scenePipe(mSky, 'vsS', 'fsS', [ibStar], { strip: true, blend: ADD, back: true });
 const pShadow = device.createRenderPipeline({ layout: pl0, vertex: { module: mTerr, entryPoint: 'vsS' }, primitive: { cullMode: 'none' },
   depthStencil: { format: DEPTH, depthWriteEnabled: true, depthCompare: 'less', depthBias: 2, depthBiasSlopeScale: 2 } });
 // The plants: one pass that places them, and five lists it fills (three sizes of crown, two of tuft), each drawn from
@@ -193,6 +196,7 @@ const HN = 2048, HG = new Float32Array(HN * HN), HP = []; // heights on the CPU,
   const m = log2(TS / HN), br = device.createBuffer({ size: HN * HN * 2, usage: BU.MAP_READ | BU.COPY_DST });
   const e = device.createCommandEncoder();
   bake(e, tDetail, 11, pD, null, pMip8);
+  bake(e, tMw, 1, fsPipe(W_MILKY, 'rgba8unorm'));
   bake(e, tH, TM, pH, fsBG(pH, [tC, tK]), pMipR);
   bake(e, tNrm, TM, pN, fsBG(pN, [null, tK, tH, sClamp]), pMip8);
   bake(e, tGeo, 11, pG, fsBG(pG, [null, tK]), pMip8);
@@ -292,6 +296,9 @@ let ibShadowGrid;
   ibShadowGrid = buf(ix, BU.INDEX);
 }
 const NSPECK = 6000 >> LV, ibSpecks = buf(Float32Array.from({ length: NSPECK * 4 }, rnd), BU.VERTEX);
+// The stars' own buffer: eight numbers each (sky.js, skyStars), the five planets first. It is filled again only when the
+// instant has moved by a season, which a star's own motion needs; the planets' five are written whenever the sky moves.
+const SKI = new Float32Array((5 + STARS.n) * 8), ibStars = buf(SKI, BU.VERTEX); let nStar = 0, starJd = -1e9, starOn = 0;
 
 // ---------------------------------------------------------------- camera state, viewpoints, the scripted path
 // per-frame float state lives in one preallocated array, so the frame loop allocates no heap numbers
@@ -370,17 +377,51 @@ function flyAt() {
 // ---------------------------------------------------------------- the sun, the time of day and the day of the year
 // The hour moves towards hourTo (always forwards, as the sun does), and the day towards dayTo (the short way round the
 // year). While either moves, and whenever the sun has moved since the shadow map was drawn, the map is drawn again from
-// the new direction. Only the sun follows the date: the wind, the haze and the sea do not, and the ground is bare all year.
-let hourTo = TIMES[2][1], tIdx = 2, shadowAt = -1, shDay = -1, shLay = -1, shYear = 0, shDig = -1, expo = 1, wet = 0; // wet: 0 in the air to 1 under water, following the camera with a short delay, as eyes do
+// the new direction. The sun, the moon, the planets and the stars follow the date, the hour and the year (sky.js); the
+// ground and the plants follow the date (plantsAt, season). The wind, the haze and the sea do not.
+let hourTo = hourOf(2, dayTo, yearTo), tIdx = 2, named = 1, shSky = 0, moonK = -1, shadowAt = -1, shDay = -1, shLay = -1, shYear = 0, shDig = -1, expo = 1, wet = 0; // wet: 0 in the air to 1 under water, following the camera with a short delay, as eyes do
 F[HOUR] = hourTo;
+const STAR_M = 6.5, STAR_D = 0.03, MILKY = 0.07, MOONL = 6;
+// How many times as wide as life the moon and the sun are drawn (D102; liberty S-L13): 1, 2 or 4, kept between visits.
+// The page opens at 4: the view takes in about 100 degrees, so at their true size they are a few pixels wide.
+const SIZES = [1, 2, 4];
+let discs = 4; try { if (SIZES.includes(+localStorage.theraDiscs)) discs = +localStorage.theraDiscs; } catch {}
+// the planets' colours, chosen by eye (liberty S-L7): Mercury, Venus, Mars, Jupiter, Saturn; red, green, blue with green at 1
+const PLANETS = [1.08, 1, 0.86, 1.02, 1, 0.94, 1.45, 1, 0.55, 1.08, 1, 0.84, 1.14, 1, 0.74];
+const MOONS = ['new moon', 'waxing crescent', 'first quarter', 'waxing gibbous', 'full moon', 'waning gibbous', 'last quarter', 'waning crescent'];
 function setSun() {
-  const el = sunAt(F[HOUR], declAt(F[DAY]), V3);
-  UB[48] = V3[0]; UB[49] = V3[1]; UB[50] = V3[2]; UB[51] = windAt(F[HOUR]);
-  sunLight(el, V3); UB[60] = V3[0]; UB[61] = V3[1]; UB[62] = V3[2];
-  const deg = el * 180 / PI, nt = sstep(-3, -11, deg);
-  UB[63] = nt;
+  skySet(F[YEAR], F[DAY], F[HOUR]);
+  const el = SKALT[0], S = SKS, deg = el * 180 / PI, nt = sstep(-3, -11, deg);
   // exposure: steady by day, opening up through dusk to a night lit only by stars (far brighter than the eye would see it)
   expo = 0.42 * exp(2.9 * sstep(9, -5, deg) + 2 * sstep(-3, -12, deg));
+  UB[48] = SKW[0]; UB[49] = SKW[1]; UB[50] = SKW[2]; UB[51] = windAt(F[HOUR]);
+  // the sky's own numbers (struct G, s0 to ep): the turn from the stars' frame to the world's; the moon's direction and
+  // the half-width of its disc as drawn; its colour through the air (it is sunlit rock: a fifth of the sunlight, reddened
+  // and dimmed near the horizon as the sun is; by night it is drawn as if the exposure stopped opening at MOONL over its
+  // size, so that a large disc shows its face and a small one still outshines the stars: liberty S-L5; and, like the sun's below,
+  // it is the light of a moon no lower than the horizon, which is what hides it as it sets) and its lit share; the way from the moon to the sun, which gives its phase;
+  // and the pole of the ecliptic, which turns its face the right way up
+  for (let i = 0; i < 3; i++) { UB[96 + i * 4] = S[i * 3]; UB[97 + i * 4] = S[i * 3 + 1]; UB[98 + i * 4] = S[i * 3 + 2]; UB[120 + i] = S[i * 3] * SKE[0] + S[i * 3 + 1] * SKE[1] + S[i * 3 + 2] * SKE[2]; }
+  UB[108] = SKW[3]; UB[109] = SKW[4]; UB[110] = SKW[5]; UB[111] = discs * 1737.4 / (SKD[1] * SK_AU);
+  sunLight(max(SKALT[1], 0), V3); { const k = 0.2 * min(1, MOONL / discs / expo); UB[112] = V3[0] * k; UB[113] = V3[1] * k; UB[114] = V3[2] * k; } UB[115] = SK.lit;
+  // the sun's disc (x1): its half-width, by the same choice, and its light: the light of a sun standing no lower than the
+  // horizon, because the sea and the land are what hide it as it sets, not a fade
+  sunLight(max(el, 0), V3); UB[124] = discs * 695700 / (SKD[0] * SK_AU); for (let i = 0; i < 3; i++) UB[125 + i] = V3[i] * 45;
+  // the Date row's moon: its phase and its age in whole days, in the interface's own words (docs/WORLD_CLOCK.md §6 allows
+  // the season and the moon's phase and no more). Written when a glide has ended, and only when it has changed.
+  if (F[HOUR] === hourTo && F[DAY] === dayTo && F[YEAR] === yearTo) { const k = (round(SK.ph * 4 / PI) % 8) * 100 + round(SK.age); if (k !== moonK) { moonK = k; $('zm').textContent = 'Moon: ' + MOONS[floor(k / 100)] + ', ' + k % 100 + (k % 100 === 1 ? ' day old' : ' days old'); } }
+  { const x = SKW[0] * SKD[0] - SKW[3] * SKD[1], y = SKW[1] * SKD[0] - SKW[4] * SKD[1], z = SKW[2] * SKD[0] - SKW[5] * SKD[1], l = hypot(x, y, z); UB[116] = x / l; UB[117] = y / l; UB[118] = z / l; }
+  sunLight(el, V3); UB[60] = V3[0]; UB[61] = V3[1]; UB[62] = V3[2];
+  UB[63] = nt;
+  // The stars' light. A star of magnitude STAR_M shows at STAR_D on the screen's scale at full night, and every other in
+  // proportion to its catalogued light. This page's day is not as much brighter than its night as the real one is, so
+  // the stars are also faded out by hand as the sun comes up to the horizon (liberty S-L8); the Milky Way sooner.
+  if (abs(SK.jd - starJd) > 90) { starJd = SK.jd; nStar = skyStars(SK.jd, SKI, 40, STARS.lim); Q.writeBuffer(ibStars, 160, SKI, 40, nStar * 8); }
+  // the planets: where the model puts them (already lifted by the air), as bright as Mallama and Hilton's formulas make them (sky.js)
+  for (let b = 2; b < 7; b++) { const o = (b - 2) * 8; SKI[o] = SKW[b * 3]; SKI[o + 1] = SKW[b * 3 + 1]; SKI[o + 2] = SKW[b * 3 + 2]; SKI[o + 3] = 10 ** (-0.4 * SKMAG[b]); SKI[o + 4] = PLANETS[o / 8 * 3]; SKI[o + 5] = PLANETS[o / 8 * 3 + 1]; SKI[o + 6] = PLANETS[o / 8 * 3 + 2]; SKI[o + 7] = -b / 8; }
+  Q.writeBuffer(ibStars, 0, SKI, 0, 40);
+  starOn = sstep(1, -9, deg) ** 2;
+  UB[99] = STAR_D / 56.4 * 10 ** (0.4 * STAR_M) * starOn; UB[103] = expo; UB[107] = MILKY / 56.4 * sstep(-6, -15, deg);
   // the shadow map looks along the sun's rays at the whole island (a sun under the horizon lights nothing)
   let lx = UB[48], ly = max(UB[49], 0.03), lz = UB[50]; const ll = hypot(lx, ly, lz); lx /= ll; ly /= ll; lz /= ll;
   const rl = hypot(ly, lx), rx = ly / rl, ry = -lx / rl, ux = -lz * ry, uy = lz * rx, uz = lx * ry - ly * rx, R = 18200, D = 19000, m = UBS;
@@ -540,8 +581,8 @@ function render() {
   m[57] = RAYS; m[58] = show; m[59] = F[HSEA];
   m[80] = F[LAY]; m[81] = F[YEAR]; m[82] = F[DAY]; m[83] = WAVE; m[84] = TONE[0]; m[85] = TONE[1]; m[86] = TONE[2]; m[87] = fading; m[88] = TONEB[0]; m[89] = TONEB[1]; m[90] = TONEB[2]; m[91] = +DG;
   season(F[DAY]); plantsAt(F[DAY]);
-  const moved = shadowAt !== F[HOUR] || shDay !== F[DAY];
-  if (moved) { setSun(); Q.writeBuffer(uboS, 0, UBS); shadowAt = F[HOUR]; shDay = F[DAY]; }
+  const moved = shadowAt !== F[HOUR] || shDay !== F[DAY] || shSky !== F[YEAR];
+  if (moved) { setSun(); Q.writeBuffer(uboS, 0, UBS); shadowAt = F[HOUR]; shDay = F[DAY]; shSky = F[YEAR]; }
   // the town's shadow map is drawn again while its owners change: when the sun moves, and on every frame of a fade
   // (the dig's step lives in the town's table, which every pass reads: written only when it has moved)
   if (TBU[2048] !== F[DIG]) { TBU[2048] = F[DIG]; Q.writeBuffer(uboTab, 8192, TBU, 2048, 4); }
@@ -573,6 +614,7 @@ function render() {
   // scene: sky, land, sea, and specks in the water when the camera is in it
   r = e.beginRenderPass(passScene);
   r.setBindGroup(0, bg0); r.setPipeline(pSky); r.draw(3);
+  if (starOn > 0 && cy >= F[HSEA]) { r.setPipeline(pStar); r.setVertexBuffer(0, ibStars); r.draw(4, 5 + nStar); }
   r.setVertexBuffer(0, vbMesh); r.setIndexBuffer(ibMesh, 'uint16');
   r.setPipeline(pTerrain); r.setVertexBuffer(1, ibTerr);
   r.drawIndexed(GM.nFull, 1, 0, 0, 0); if (nT > 1) r.drawIndexed(GM.nRing, nT - 1, GM.nFull, 0, 1);
@@ -645,12 +687,13 @@ function frame(now) {
   // (with LIFT 0: a viewer standing where a house is appearing is inside it, and it is not solid for them until they leave)
   if (!LIFT) { const i = floor((F[CX] - TGX) / TCELL), j = floor((F[CZ] - TGZ) / TCELL), id = i < 0 || j < 0 || i >= TGW || j >= TGH ? 0 : TGRID[j * TGW + i]; if (id && SHOWN[id] < 1 && (layTo > F[LAY] || digTo > F[DIG])) ghost = id; else if (id !== ghost) ghost = 0; } else ghost = 0;
   // The day glides to the one chosen, the short way round the year. A named moment follows the sun: if the hour is at
-  // one (or on its way to one), it stays with it as the day moves, so Golden stays golden from midsummer to midwinter.
+  // one (or on its way to one: named), it stays with it as the day or the year moves, so Golden stays golden from
+  // midsummer to midwinter. (hourOf keeps its last answer, so this costs nothing while neither moves.)
   if (F[DAY] !== dayTo) {
-    const was = hourOf(tIdx, F[DAY]), gap = ((dayTo - F[DAY]) % 365 + 547.5) % 365 - 182.5, st = max(abs(gap) * 2.5, 25) * dt;
+    const gap = ((dayTo - F[DAY]) % 365 + 547.5) % 365 - 182.5, st = max(abs(gap) * 2.5, 25) * dt;
     F[DAY] = st >= abs(gap) ? dayTo : (F[DAY] + (gap < 0 ? -st : st) + 365) % 365;
-    if (hourTo === was) { const h = hourOf(tIdx, F[DAY]); if (F[HOUR] === hourTo) F[HOUR] = h; hourTo = h; }
   }
+  if (named) { const h = hourOf(tIdx, F[DAY], F[YEAR]); if (F[HOUR] === hourTo) F[HOUR] = h; hourTo = h; }
   // the hour glides to the chosen moment, forwards through the day
   if (F[HOUR] !== hourTo) { const gap = (hourTo - F[HOUR] + 24) % 24, st = max(gap * 2.2, 1.5) * dt; F[HOUR] = st >= gap ? hourTo : (F[HOUR] + st) % 24; }
   {
@@ -719,7 +762,7 @@ render = () => { F[HSEA] = seaAt(F[CX], F[CZ], F[TIME], max(-hAt(F[CX], F[CZ]), 
 
 // ---------------------------------------------------------------- input
 const bTime = $('t').querySelectorAll('button');
-const setTime = (i) => { tIdx = i; hourTo = hourOf(i, F[DAY]); bTime.forEach((b, j) => { b.className = i === j ? 'on' : ''; }); };
+const setTime = (i) => { tIdx = i; named = 1; hourTo = hourOf(i, F[DAY], F[YEAR]); bTime.forEach((b, j) => { b.className = i === j ? 'on' : ''; }); };
 bTime.forEach((b, i) => { b.onclick = () => setTime(i); });
 setTime(2);
 // the edge of the excavated walls, drawn on the ground on request (key L, or the menu): beyond it the town is reconstruction
@@ -727,6 +770,11 @@ const bShow = $('v').querySelectorAll('button');
 const setShow = (on) => { show = on ? 1 : 0; bShow.forEach((b, j) => { b.className = show === j ? 'on' : ''; }); };
 bShow.forEach((b, i) => { b.onclick = () => setShow(i); });
 setShow(0);
+// the size of the sun's and the moon's discs (D102): the menu's row alone, kept for the next visit when it is chosen
+const bDisc = $('sm').querySelectorAll('button');
+const setDiscs = (n) => { discs = n; setSun(); bDisc.forEach((b, j) => { b.className = SIZES[j] === n ? 'on' : ''; }); };
+bDisc.forEach((b, j) => { b.onclick = () => { keep('theraDiscs', SIZES[j]); setDiscs(SIZES[j]); }; });
+setDiscs(discs);
 // The layer: Found, Inferred, Imagined (D38). setLayer() is the one way in, for the menu, the K key and whatever comes
 // later (a link, a headset: ARCHITECTURE 12). Imagined holds nothing yet, so its button waits and K passes it by.
 const bLay = $('r').querySelectorAll('button'), LINES = ['Only what was dug up, where it was found', 'Adds what the evidence points to', 'Adds what brings the place to life'];
@@ -795,10 +843,10 @@ setLayer(1); digShown();
 const sDay = $('f'), ML = [31, 30, 31, 30, 31, 31, 30, 31, 30, 31, 31, 28];
 const setDay = (d) => {
   dayTo = ((d % 365) + 365) % 365; let n = round(dayTo) % 365 + 19, m = 0; while (n >= ML[m]) n -= ML[m++];
-  sDay.value = round(dayTo) % 365; $('z').textContent = (n + 1) + ' ' + 'MarAprMayJunJulAugSepOctNovDecJanFeb'.substr(m * 3, 3);
+  sDay.value = round(dayTo) % 365; $('z').textContent = (n + 1) + ' ' + 'MarAprMayJunJulAugSepOctNovDecJanFeb'.substr(m % 12 * 3, 3); // (days 346 to 364 are 1 to 19 March again)
 };
 sDay.oninput = () => setDay(+sDay.value);
-$('n').querySelectorAll('button').forEach((b, i) => { b.onclick = () => setDay(round(i * 91.25)); });
+$('n').querySelectorAll('button').forEach((b, i) => { b.onclick = () => setDay(skySeason(F[YEAR], i)); }); // the day the model has the sun there, in the year shown
 setDay(dayTo);
 // the stats line: key H, or the menu's Stats button on a touch screen
 const stat = () => { hud = !hud; hTot = 0; hPer = 1e9; info.textContent = ''; };

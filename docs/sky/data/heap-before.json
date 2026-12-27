@@ -1,0 +1,169 @@
+{
+ "page": "dev.html",
+ "level": "high",
+ "size": "1600x900",
+ "results": [
+  {
+   "step": null,
+   "run": "dev.day(80,1);dev.hour(12);1",
+   "value": 1
+  },
+  {
+   "step": "start",
+   "heap": 1402788
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[2].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[3].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[4].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[5].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[0].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[1].click();1",
+   "value": 1
+  },
+  {
+   "step": "after a day's glide, round 1",
+   "heap": 1524844
+  },
+  {
+   "step": "after twenty changes of date, round 1",
+   "heap": 1591280
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[2].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[3].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[4].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[5].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[0].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[1].click();1",
+   "value": 1
+  },
+  {
+   "step": "after a day's glide, round 2",
+   "heap": 1590380
+  },
+  {
+   "step": "after twenty changes of date, round 2",
+   "heap": 1599272
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[2].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[3].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[4].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[5].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[0].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[1].click();1",
+   "value": 1
+  },
+  {
+   "step": "after a day's glide, round 3",
+   "heap": 1603808
+  },
+  {
+   "step": "after twenty changes of date, round 3",
+   "heap": 1629700
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[2].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[3].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[4].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[5].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[0].click();1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "document.querySelectorAll('#t button')[1].click();1",
+   "value": 1
+  },
+  {
+   "step": "after a day's glide, round 4",
+   "heap": 1630356
+  },
+  {
+   "step": "after twenty changes of date, round 4",
+   "heap": 1616308
+  }
+ ],
+ "problems": []
+}

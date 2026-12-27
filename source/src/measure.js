@@ -21,7 +21,7 @@ const meBegin = () => { meT = meN = meS = meG = meGN = meB = meQ = 0; meA = 1e9;
 // with; the stats line is put away, and the camera is the tour's until the end.
 function meGo() {
   setLayer(1, 1); digWait = -1; setPlaying(0); F[LAY] = 1; digTo = F[DIG] = DTODAY; yearTo = F[YEAR] = 1628;
-  setDay(DAY0); F[DAY] = dayTo; setTime(2); F[HOUR] = hourTo; setShow(0); showAll();
+  setDay(DAY0); F[DAY] = dayTo; setTime(2); F[HOUR] = hourTo; setShow(0); setDiscs(4); showAll();
   hud = false; info.textContent = ''; info.append(meNote); $('o').style.display = 'none'; release();
   $('m').inert = true; // (the menu takes 0.6 s to fade: a second press in that time must not change what is measured)
   // a phone left alone puts its screen out after half a minute, which would end the run: ask for it to stay on until the end
@@ -97,7 +97,7 @@ function meEnd(why) {
     }
     L.push('', `Rows 1 to 9: each viewpoint at rest, ${ME_SETTLE / 1000} s to settle, then ${ME_TIME / 1000} s measured. 9 layer: one change of layer there, to Found and back. 9 dig: one play of the excavation there, in Found.`,
       '"drawn at": the size the page\'s own scaler had chosen, and its share of the canvas\'s width (a range where it changed while measured). "shortest" shows the display\'s own pace.',
-      `Fixed for the run: layer ${bLay[1].textContent}, time ${bTime[2].textContent}, date ${$('z').textContent}, excavation ${DWORD[1]}, excavated edge ${bShow[0].textContent}.`);
+      `Fixed for the run: layer ${bLay[1].textContent}, time ${bTime[2].textContent}, date ${$('z').textContent}, excavation ${DWORD[1]}, excavated edge ${bShow[0].textContent}, sun and moon ${bDisc[2].textContent}.`);
   }
   L.push(`Detail ${['High', 'Medium', 'Low'][LV]} · canvas ${DW}x${DH} · pixel ratio ${+devicePixelRatio.toFixed(3)} · ${FMT}`,
     `Adapter: ${[ai.vendor, ai.architecture, ai.device, ai.description].filter((x) => x).join(' | ') || 'not named'} · GPU timing ${hasTS ? 'offered' : 'not offered'}`,

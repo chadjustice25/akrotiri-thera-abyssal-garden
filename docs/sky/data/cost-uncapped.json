@@ -1,0 +1,246 @@
+{
+ "page": "dev.html",
+ "level": "high",
+ "size": "1600x900",
+ "results": [
+  {
+   "step": null,
+   "run": "dev.day(66,1);dev.hour(23.5);1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "JSON.stringify(dev.sky().stars)",
+   "value": "8872"
+  },
+  {
+   "step": "view 9: the whole sky, run 1",
+   "run": "dev.skyParts(1,1);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 884,
+    "meanFrameMs": 4.53,
+    "fps": 220.9,
+    "gpuMs": 5.72,
+    "slowestFrameMs": 135.3
+   }
+  },
+  {
+   "step": "view 9: without the stars and planets, run 1",
+   "run": "dev.skyParts(1,1);dev.skyParts(0,1);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 881,
+    "meanFrameMs": 4.67,
+    "fps": 214.2,
+    "gpuMs": 6.25,
+    "slowestFrameMs": 134.4
+   }
+  },
+  {
+   "step": "view 9: without the stars, the planets and the Milky Way, run 1",
+   "run": "dev.skyParts(1,1);dev.skyParts(0,0);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 879,
+    "meanFrameMs": 4.56,
+    "fps": 219.5,
+    "gpuMs": 6.63,
+    "slowestFrameMs": 137.8
+   }
+  },
+  {
+   "step": "view 9: the whole sky, run 2",
+   "run": "dev.skyParts(1,1);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 872,
+    "meanFrameMs": 4.59,
+    "fps": 217.8,
+    "gpuMs": 5.46,
+    "slowestFrameMs": 137.9
+   }
+  },
+  {
+   "step": "view 9: without the stars and planets, run 2",
+   "run": "dev.skyParts(1,1);dev.skyParts(0,1);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 851,
+    "meanFrameMs": 4.7,
+    "fps": 212.5,
+    "gpuMs": 4.79,
+    "slowestFrameMs": 138.1
+   }
+  },
+  {
+   "step": "view 9: without the stars, the planets and the Milky Way, run 2",
+   "run": "dev.skyParts(1,1);dev.skyParts(0,0);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 873,
+    "meanFrameMs": 4.59,
+    "fps": 218.1,
+    "gpuMs": 6.43,
+    "slowestFrameMs": 136.8
+   }
+  },
+  {
+   "step": "view 9: the whole sky, run 3",
+   "run": "dev.skyParts(1,1);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 856,
+    "meanFrameMs": 4.68,
+    "fps": 213.8,
+    "gpuMs": 6.03,
+    "slowestFrameMs": 140.5
+   }
+  },
+  {
+   "step": "view 9: without the stars and planets, run 3",
+   "run": "dev.skyParts(1,1);dev.skyParts(0,1);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 894,
+    "meanFrameMs": 4.6,
+    "fps": 217.6,
+    "gpuMs": 5.49,
+    "slowestFrameMs": 132.8
+   }
+  },
+  {
+   "step": "view 9: without the stars, the planets and the Milky Way, run 3",
+   "run": "dev.skyParts(1,1);dev.skyParts(0,0);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 868,
+    "meanFrameMs": 4.61,
+    "fps": 216.9,
+    "gpuMs": 6.31,
+    "slowestFrameMs": 134.6
+   }
+  },
+  {
+   "step": "cost-view9-off",
+   "run": "dev.skyParts(1,1);dev.skyParts(0,0);1",
+   "value": 1
+  },
+  {
+   "step": "cost-view9-on",
+   "run": "dev.skyParts(1,1);1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "dev.day(66,1);dev.hour(23.5);1",
+   "value": 1
+  },
+  {
+   "step": null,
+   "run": "JSON.stringify(dev.sky().stars)",
+   "value": "8872"
+  },
+  {
+   "step": "view 1: the whole sky, run 1",
+   "run": "dev.skyParts(1,1);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 583,
+    "meanFrameMs": 6.86,
+    "fps": 145.7,
+    "gpuMs": 7.4,
+    "slowestFrameMs": 196.6
+   }
+  },
+  {
+   "step": "view 1: without the stars and planets, run 1",
+   "run": "dev.skyParts(1,1);dev.skyParts(0,1);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 575,
+    "meanFrameMs": 6.96,
+    "fps": 143.7,
+    "gpuMs": 7.91,
+    "slowestFrameMs": 203.2
+   }
+  },
+  {
+   "step": "view 1: without the stars, the planets and the Milky Way, run 1",
+   "run": "dev.skyParts(1,1);dev.skyParts(0,0);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 597,
+    "meanFrameMs": 6.71,
+    "fps": 149.1,
+    "gpuMs": 6.79,
+    "slowestFrameMs": 213.2
+   }
+  },
+  {
+   "step": "view 1: the whole sky, run 2",
+   "run": "dev.skyParts(1,1);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 594,
+    "meanFrameMs": 6.74,
+    "fps": 148.4,
+    "gpuMs": 6.62,
+    "slowestFrameMs": 216
+   }
+  },
+  {
+   "step": "view 1: without the stars and planets, run 2",
+   "run": "dev.skyParts(1,1);dev.skyParts(0,1);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 594,
+    "meanFrameMs": 6.74,
+    "fps": 148.3,
+    "gpuMs": 7.58,
+    "slowestFrameMs": 197.5
+   }
+  },
+  {
+   "step": "view 1: without the stars, the planets and the Milky Way, run 2",
+   "run": "dev.skyParts(1,1);dev.skyParts(0,0);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 587,
+    "meanFrameMs": 7.01,
+    "fps": 142.7,
+    "gpuMs": 6.98,
+    "slowestFrameMs": 196
+   }
+  },
+  {
+   "step": "view 1: the whole sky, run 3",
+   "run": "dev.skyParts(1,1);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 593,
+    "meanFrameMs": 6.76,
+    "fps": 147.9,
+    "gpuMs": 6.81,
+    "slowestFrameMs": 193.8
+   }
+  },
+  {
+   "step": "view 1: without the stars and planets, run 3",
+   "run": "dev.skyParts(1,1);dev.skyParts(0,1);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 590,
+    "meanFrameMs": 7.06,
+    "fps": 141.7,
+    "gpuMs": 7.01,
+    "slowestFrameMs": 207.8
+   }
+  },
+  {
+   "step": "view 1: without the stars, the planets and the Milky Way, run 3",
+   "run": "dev.skyParts(1,1);dev.skyParts(0,0);dev.time(4000,600).then(r=>({frames:r.frames,meanFrameMs:r.meanFrameMs,fps:r.fps,gpuMs:r.gpuMs,slowestFrameMs:r.slowestFrameMs}))",
+   "value": {
+    "frames": 598,
+    "meanFrameMs": 6.69,
+    "fps": 149.4,
+    "gpuMs": 7.21,
+    "slowestFrameMs": 194.4
+   }
+  },
+  {
+   "step": "cost-view1-off",
+   "run": "dev.skyParts(1,1);dev.skyParts(0,0);1",
+   "value": 1
+  },
+  {
+   "step": "cost-view1-on",
+   "run": "dev.skyParts(1,1);1",
+   "value": 1
+  }
+ ],
+ "problems": []
+}

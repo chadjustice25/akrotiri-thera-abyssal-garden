@@ -2,7 +2,7 @@
 
 **The island of Thera (Santorini) and its Bronze Age town at Akrotiri in 1628 BCE, before the eruption that buried them. A real-time reconstruction that runs in a browser, where you can switch between what was dug up and what the evidence points to.**
 
-**[Open the world](https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/)** in Chrome or Edge on a computer. It is one HTML file of about 200 kB with no image, model or sound file in it: the land, the sea, the town and the plants are worked out by code and drawn with WebGPU.
+**[Open the world](https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/)** in Chrome or Edge on a computer. It is one HTML file of about 400 kB with no image, model or sound file in it: the land, the sea, the town and the plants are worked out by code and drawn with WebGPU.
 
 ![The reconstructed town at Akrotiri from above its flat roofs, with fields, trees and the sea beyond](.github/screenshots/thera-town.jpg)
 
@@ -48,7 +48,7 @@ It is built on the engine of **[Abyssal Garden](https://github.com/Noniv/abyssal
 | `K` | Change the layer: **Found** (only what was dug up) or **Inferred** (what the evidence points to) |
 | `L` | Draw the edge of the excavated plan on the ground, so you can see where the digging stops |
 | `T` | Time of day: dawn, noon, afternoon, golden hour, dusk, night |
-| `[` `]` | Move the date back or forward a week. The sun and the plants follow the season |
+| `[` `]` | Move the date back or forward a week. The sun, the moon, the planets, the stars and the plants follow it |
 | `Esc` | The menu, which holds every option and the data credits |
 | `M`, `H` | Sound on or off; frame rate and resolution |
 
@@ -73,6 +73,7 @@ If loading crashes the tab, or the graphics device runs out of memory or gives u
 | **The island:** the ring with its southern part restored, the bay, the island in the bay, and Profitis Ilias, from Copernicus and EMODnet elevation data reshaped by recorded edits | [`docs/terrain/README.md`](docs/terrain/README.md) |
 | **The town, from outside:** 19 excavated buildings redrawn from a public map of the excavation, 13 more reconstructed inside the excavated area, and 420 houses built by rule beyond its edge, to about 10 ha in all. Every building and street has a modern excavation label, because no ancient name is known | [`docs/town/README.md`](docs/town/README.md) |
 | **Plants and ground:** 22 plants placed by rule on eight kinds of ground (fields, groves, scrub and others), changing through the year | [`docs/plants/README.md`](docs/plants/README.md) |
+| **The sky:** the sun, the moon with its phase, the five planets the eye can see and 8,872 stars, computed for the town, the date and the hour. The sun, the moon and the planets are checked against NASA JPL's answers, and a sample of the stars against the catalogue. The Milky Way is drawn by eye along its real line, and the sun and the moon larger than life unless the visitor chooses their true size. The moon lights nothing yet | [`docs/sky/README.md`](docs/sky/README.md) |
 | **Layers and time:** two of the three layers, a date that moves, and a sun that follows the date. In the Found layer the excavated town can be stepped through the years of its excavation, 1967 to 1995, with a caption that names what was begun in each | [`docs/layers/README.md`](docs/layers/README.md) |
 | **The opening page** | [`docs/opening-page/README.md`](docs/opening-page/README.md) |
 
@@ -85,11 +86,11 @@ Nothing in the page is a picture or a model. It holds numbers and rules, and bui
 - **The land** is a grid of 640 by 640 cells of 40 m, a square of 25.6 km, with a height and a kind of rock for each cell. [`tools/terrain/`](tools/terrain/) builds it from two public elevation datasets and a list of recorded edits that undo the eruption, and packs it into 55 kB. When the page opens, the grid is baked into height and shading maps, and the land and the sea are drawn as nested rings of mesh.
 - **The town** is 463 building outlines and the numbers its houses are built from. A generator raises every house from its outline when the page loads. No house is stored as a model.
 - **The plants** are not stored at all. Every frame, the graphics card looks at each small patch of ground round the viewer, works out what kind of ground it is from the land itself, decides which plant stands there, and draws it. Nothing is kept from one frame to the next, and no JavaScript runs for any one plant.
-- **The sun** is placed from the date and the hour, with the Earth's tilt of that time (23.89°). The same day of the year moves the ground and every plant through its months.
+- **The sky** is a model fitted to NASA JPL's DE441 ephemeris, with the stars of ESA's Hipparcos catalogue carried back by their own motions. It agrees with JPL's answers to about an arcminute. How far the Earth had turned by a given moment is known only to about 40 minutes, so the moon could stand two thirds of its own width from where it is drawn. The same day of the year moves the ground and every plant through its months.
 - **A change of layer, date or time never reloads or pauses the world.** Things fade in and out, and a change of layer spreads outward from the excavated centre over three seconds. What was found comes in by the year its excavation began.
 - **The drawing** is done with WebGPU directly. No game engine or 3D library is used. The water, the light shafts and the look under the sea are the original engine's.
 - **The sound** is made live with the Web Audio API, and so far only under the sea. There is none above the water yet.
-- **Speed.** The page aims for 60 frames a second, and once a second it changes how many pixels it draws to hold that. On the Mac that runs the project's checks, all nine viewpoints hold 60 frames a second at full resolution on High. No frame rate has been measured on a phone or a tablet.
+- **Speed.** The page aims for 60 frames a second, and once a second it changes how many pixels it draws to hold that. On the Mac that runs the project's checks, all nine viewpoints hold 60 frames a second at full resolution on High. On the one iPad and the one iPhone measured so far, before the computed sky, Low held 55 to 60 and the higher levels were slow ([`docs/measure/README.md`](docs/measure/README.md)).
 
 ## How it keeps to the evidence
 
@@ -101,7 +102,7 @@ A reconstruction that looks convincing can mislead, because a viewer cannot see 
 2. **Shown is not present.** A thing known only from a wall painting is not proved to have stood on Thera. The monkeys of the Akrotiri paintings are the test case.
 3. **One world clock.** Every date names its chronology. The world's choices (the high, radiocarbon chronology; IntCal20) are stated once, in [`docs/WORLD_CLOCK.md`](docs/WORLD_CLOCK.md), with the alternatives beside them.
 4. **No invented ancient words.** Linear A is undeciphered, so the world uses modern names and marks them as modern.
-5. **Every liberty is written down.** A choice made for the experience, or where the evidence runs out, is a row in the liberties table with its reason. There are 53 rows so far: the sea level (3.6 m below today's), the stars (a random field, for now), the fact that a walker passes through every plant, and fifty more.
+5. **Every liberty is written down.** A choice made for the experience, or where the evidence runs out, is a row in the liberties table with its reason. There are 68 rows in force: the sea level (3.6 m below today's), a night far brighter than the eye would see it, the fact that a walker passes through every plant, and 65 more.
 6. **A research report is not evidence.** Whoever wrote it, a person or a model, it is used only claim by claim, after each claim is checked against its source.
 
 ### Grades
@@ -335,6 +336,16 @@ A procedural, real-time reconstruction in virtual archaeology, built in the demo
 - **Land** (Copernicus DEM GLO-30, under the Licence for the use of the Copernicus WorldDEM-30): "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved". "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30". The use made of the data here is not endorsed by the Copernicus programme, and whoever receives the page from you is bound by the same terms.
 - **Sea floor** (EMODnet DTM 2024): "This data product was created by EMODnet ( https://emodnet.ec.europa.eu/en/ ), and is owned by the EU and licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) license." Licence text: <https://creativecommons.org/licenses/by/4.0/>. Citation: EMODnet Bathymetry Consortium (2024), EMODnet Digital Bathymetry (DTM 2024), https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1. Not for navigation.
 - Both were changed: resampled, cropped, joined, and reshaped to undo the eruption.
+
+**The star data** inside `index.html` and `source/src/stars-data.js` is **not under the MIT licence** and is **for non-commercial use**. It is under **CC BY-NC 3.0 IGO** (<https://creativecommons.org/licenses/by-nc/3.0/igo/>); if you pass the page on, these credits must go with it, and any commercial use needs ESA's permission first:
+
+- The places, motions, brightness and colours of the stars: the Hipparcos Catalogue (ESA, 1997, ESA SP-1200), and for three stars the place and motion of the Tycho-2 Catalogue (Høg et al. 2000), both through CDS/VizieR. Credit: ESA.
+- The radial velocities of 222 stars: Gaia DR4 and DR3. Credit: ESA, Gaia DPAC.
+- All were changed: cut to the stars the eye can see, carried back to 1800–1500 BCE and packed. Seven more velocities and the motion of Alpha Centauri come from published papers, named in [`docs/sky/README.md`](docs/sky/README.md).
+
+**The Milky Way's clouds** are placed by eye after ESO's panorama of the whole Milky Way, [eso0932a](https://www.eso.org/public/images/eso0932a/). Credit: ESO/S. Brunier, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). They are redrawn in code: no part of the photograph is in the page or in this repository.
+
+**The sun, the moon and the planets** follow series this project fitted to NASA JPL's DE441 ephemeris: Giorgini, JD and JPL Solar System Dynamics Group, NASA/JPL Horizons On-Line Ephemeris System, <https://ssd.jpl.nasa.gov/horizons/>, data retrieved 2026-12-26 and 27.
 
 **The town's outlines** inside `index.html` and `source/src/town-data.js` are **not under the MIT licence** either. They are under **CC BY-SA 4.0** (<https://creativecommons.org/licenses/by-sa/4.0/>), because the excavated part is redrawn from a map under CC BY-SA 2.5; if you pass the page on, this credit must go with it:
 
