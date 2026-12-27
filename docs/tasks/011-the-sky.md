@@ -408,7 +408,194 @@ If a part cannot be done inside its limits, **stop that part and report** instea
 - A headset. Keep true directions and one camera; build nothing for it.
 
 ## Result
-(To be filled in by the worker's report and the integrator.)
+### The worker's report (Lane 011, Claude Fable 5.2 at effort high, 2026-12-27), word for word
+
+**Read it with the Review below:** the opening day, Sirius's velocity, the grades, several sentences and liberties, and the Milky Way itself were changed after it. The record as it stands is `docs/sky/README.md`.
+
+#### Result: work order 011, the sky
+
+All three parts (A, B, D) are built and committed on `task/011-the-sky`; nothing stopped. Nothing is pushed or merged, and the tree is clean. Only the building agent has looked at any picture: Chad has not, and no phone or iPad has.
+
+Commits (`git log --oneline main..HEAD`): `026c926` and `f13159d` (Part A), `243125e` (Parts B and D), `6d1b33b` (D101 and mends), `cd84940` and `4777d54` (the record and its measurements).
+
+##### What was built
+- **Part A.** A model of the sun, moon and five planets, fitted by the lane to DE441 (through JPL Horizons) for 1850–1450 BCE and checked for 1800–1500 BCE. The hour is local solar time; a year outside the span is held.
+- **Part B.** 8,872 stars to V 6.5 from Hipparcos, carried back by their own motion, and a Milky Way band on the real galactic equator.
+- **Part D.** The planets' brightness from Mallama and Hilton 2018; their colours are by eye.
+- **D101.** Three of the four stars came from Tycho-2 (HIP 55203, 78727, 31067). HIP 115125 stays out: Tycho-2 shows it is fainter than the limit (V 6.89), and its bright partner HIP 115126 is already drawn.
+
+##### Code-map points that proved wrong
+- `TNX, TNZ` (−12, 5744) is not the observer's place; it lies 212 m away.
+- `dev.sky().held` stayed false outside the span; fixed.
+- The date had no month name on days 346–364, a fault from before this order; fixed.
+- `#diag` now has seven bands, not six. The seventh shows the moon, stars, planets and Milky Way alone.
+
+##### The place
+36.35170 N, 25.40345 E, 20 m up: the centre of the excavated plan (x −139, z 5914). T9's point is 4.5 m east of it. Grid north is true north.
+
+##### The check
+`node tools/sky/check.mjs` exits 0: "PASS sky: every line inside its tolerance". Worst errors against Horizons:
+
+| Body | Direction from Earth's centre | Allowed | Height and compass direction, no air | Allowed |
+|---|---|---|---|---|
+| Sun | 2.4″ | 10″ | 1.012′ | 1.5′ |
+| Moon | 5.0″ | 30″ | 1.026′ | 2′ |
+| Mercury | 3.7″ | 30″ | 1.016′ | 1.5′ |
+| Venus | 13.6″ | 30″ | 1.183′ | 1.5′ |
+| Mars | 13.5″ | 30″ | 1.032′ | 1.5′ |
+| Jupiter | 3.0″ | 30″ | 0.995′ | 1.5′ |
+| Saturn | 3.7″ | 30″ | 0.983′ | 1.5′ |
+
+- The moon among the stars as seen from the town: 23.9″ (allowed 40″).
+- The three wrong-input runs each exit 1: wrong latitude fails 12 lines, wrong clock 9, wrong year 10.
+- The star tool writes the same module twice: sha256 `68f1366b…6d96`.
+- About 1′ of every height figure is a steady difference from Horizons' own frame, not scatter.
+
+##### The clock error and the grades
+ΔT in 1628 BCE is 37,555 s with a standard error of 2,314 s (about 39 minutes). One standard error moves:
+
+| Body | Mean shift | Worst shift |
+|---|---|---|
+| Sun | 0.42′ | 0.66′ |
+| Moon | 19.8′ (0.64 of its width) | 23.6′ |
+| Planets | 0.8–1.5′ | Mercury 3.7′ |
+| Stars against the horizon | 1.6′ | 1.8′ |
+
+Grades, as the lane reads D75, for the integrator to confirm:
+- **A:** the sun's place; the moon's phase and age; the stars' pattern; the planets among the stars; stars and planets against the horizon (with the figure stated).
+- **B:** the moon's place at an hour.
+- **C:** every colour, brightness and size, the Milky Way, the moon's markings, the air.
+
+##### Terms as read (2026-12-27)
+- ESA: "Data hosted in the ESA Space Science Archives are distributed under the CC BY-NC 3.0 IGO licence." Credit lines: "Hipparcos Credit: ESA", Gaia "Credit: ESA, Gaia DPAC".
+- The ReadMe files of Hipparcos (I/239) and Tycho-2 (I/259) both say "License: CC-BY-NC-3.0 IGO".
+- JPL asks for a citation; no licence statement for ephemeris data was found.
+
+##### Radial velocities
+- 272 stars need one; 229 have one (222 from Gaia, 5 from Soubiran et al. 2018, Sirius and Procyon from Bond et al.).
+- 43 have none. Gontcharov 2006 has 42 of them; it was not used because its terms were not read. HIP 2762 has none anywhere.
+- α Centauri is one point at its centre of mass (Akeson et al. 2021).
+
+##### Sentences added or changed, word for word
+1. "The date is a seasonal one: a day counted from the spring equinox and named as today's calendar names that time of year, not a date in any calendar of the time; the sun, the moon, the planets, the stars, the ground and the plants follow it."
+2. "The sky is computed, not observed: a model puts the sun, the moon, the five planets the eye can see and 8,872 stars where they stood for this place, year, day and hour."
+3. "For the sun, the moon and the planets its answers lie within about an arcminute of NASA JPL's (the DE441 ephemeris), about as fine as the eye can tell, and the stars are carried back from the Hipparcos catalogue by their own measured motions (three it gives no motion for, from the Tycho-2 catalogue)."
+4. "How far the Earth had turned by a given moment that long ago is known only to about forty minutes of time: the sun keeps its hour here whatever that is, but the moon could stand two thirds of its own width from where it is drawn, and the stars and planets a few arcminutes."
+5. "The moon's markings, the Milky Way's clouds, the colours, size and twinkle of the stars and planets, and a night far brighter than the eye would see it are made by eye; the moon lights nothing yet, and an eclipse the model computes is not shown."
+6. "Stars: the Hipparcos Catalogue (ESA, 1997), and three stars from the Tycho-2 Catalogue (Høg et al. 2000). Credit: ESA. Radial velocities of 222 of the stars: Gaia. Credit: ESA, Gaia DPAC. All three are licensed CC BY-NC 3.0 IGO (https://creativecommons.org/licenses/by-nc/3.0/igo/), for non-commercial use, and are changed here. The star data is not under the engine's MIT licence."
+7. The Date row gains "Moon: <phase>, n day(s) old".
+
+##### Liberties (full rows in `docs/sky/README.md` §12)
+- **S-L1** one observer for the whole island.
+- **S-L2** one formula for standard air.
+- **S-L3** a 365-day year; the moon and planets jump at its seam.
+- **S-L4** the moon lights nothing, the sky included; the sea reflects no moon or star.
+- **S-L5** the moon's face by eye.
+- **S-L6** the model's eclipses are not shown.
+- **S-L7** star and planet colours.
+- **S-L8** their size, brightness scale and fading.
+- **S-L9** twinkle.
+- **S-L10** the Milky Way's clouds.
+- **S-L11** the planets' light from today's formulas.
+- **S-L12** the stars dimmed by the page's own air.
+
+Standing rows, for the integrator to copy:
+- **T-L9, reworded:** "The world opens in late May (day 65.9 from the spring equinox), in local solar time, with the sun due south at 12. The season is open between spring and early summer (T3). The sun's place, and the Earth's tilt with it, come from the sky's model (`docs/sky/README.md`)."
+- **T-L17, proposed first half:** "The night is shown far brighter than the eye would see it: the land, the sea and the town are lit by three fixed colours whatever the moon does, so that the island can be read at night. The stars, the planets, the moon and the Milky Way are drawn to read against that night, not at their true brightness beside it (S-L5, S-L8)."
+- **T-L12 and L-L4:** ended.
+
+##### Measurements (one Mac; tables in the record's §14)
+- **Gate:** PASS at 405,318 bytes (213,932 before). The catalogue is 108,356 bytes packed, 144,476 in the page.
+- **Views check:** PASS twice before and after each part, 60 fps at full size at all nine views.
+- **Night and twilight:** 108 readings after, none missing, all above the floor at full size. One reading (Low, full moon, view 1, Dusk) had one frame of 33.2 ms; it did not recur and is not explained.
+- **Cost of the stars and Milky Way:** under about 0.1 ms a frame, less than one run differs from the next. A night frame drawn uncapped takes 4.6 ms (view 9) and 6.8 ms (view 1).
+- **Cost to the processor:** 0.08 ms to set the sky for a new hour; 0.85 ms when the stars' motion is redone.
+- **010's headroom tool:** the afternoon costs the same before and after (for example view 1 at full size 6.53 ms and 6.53 ms).
+- **Glides through sunset and moonrise:** no frame over 25 ms, before or after.
+- **Heap:** about 160 kB higher at the start. Over four rounds of glides and date changes it moves +42 kB after and +25 kB before, with no growth that follows the count.
+- **`#measure` states check:** "every run showed what the table says".
+
+##### Questions
+1. Grade A asks for "a published model whose stated error for the date is below what the eye can tell". The model is the lane's own fit, and JPL states no error for DE441 in these years. Does A stand?
+2. HM Nautical Almanac Office's 2021 list gives ±720 s at −1600 where Huber gives 2,314 s, without saying what its ± means. The page uses Huber's.
+3. Should the 42 velocities in Gontcharov 2006 be used once its terms are read?
+4. The limit of V 6.5 is as proposed; the record has the counts at other limits.
+5. "Credit: ESA" for the Tycho-2 stars is the lane's reading of ESA's table, which names Hipparcos.
+
+##### Spec conflict
+One small one. The order asks for `tools/measure/states.mjs`, which rewrites `docs/measure/data/states.json`, a path the lane may not change. I ran it with its data written outside the repository.
+
+##### Harness note
+- CDS's own servers and the VizieR query service did not answer; a mirror's file paths did.
+- Gaia's archive returned 503s at times.
+- Another project's headless Chrome was open on this Mac during every timing run. One views run after Parts B and D read higher at every view and may be that.
+- Not read at the source: Sæmundsson's and Bennett's refraction papers, and the main text of the 2020 ΔT addendum.
+
+##### Who looked
+Only the building agent (Claude Fable 5.2). It looked for faults, not for whether the picture is right. It saw:
+- the nine views of the last run;
+- eleven of the 56 stills in `.harness/views/011/stills/` (the other 45 were taken and not looked at);
+- both `#diag` stills in `.harness/views/011/diag/`, with all seven bands drawn;
+- four pictures from the states and cost runs.
+
+No star field was compared by eye with a chart; the stars' places are checked by number. No astronomer or archaeologist has checked this sky. The Thera Views artifact is updated with the nine views before and after and six night and twilight stills.
 
 ## Review
-(To be filled in after the review by Astra 6.3, the integrator's check, and Chad's look.)
+**Merged into the integrator's branch on 2026-12-27**, from `review/011-mended` (the lane's branch with the mends and D102 on top).
+
+### Review by another maker's model: Astra 6.3 at effort high, 2026-12-27
+
+Astra 6.3 read the lane's branch at `4777d54` and changed nothing. **Its verdict: "Changes required before merge."** It found the astronomy sound (109,865 dates and hours tried, all 8,872 stars matched to the catalogue by its own calculation) and the faults in how the page's controls become an instant, in the moon's drawing and in the check. The report is kept as written in `.harness/notes/review-011-astra.md` of the integrator's worktree (ignored by git). The integrator (Claude Opus 5.6, an AI agent) checked each finding before acting on it.
+
+| # | Finding (Astra's grade) | What was done |
+|---|---|---|
+| 1 | The opening day was 65.9, not 66: the sun stood at its hour, the moon and planets at another instant (high) | **Mended:** the world opens on day 66. In a glide of the date the day is a fraction, and that stays (the record, §4) |
+| 2 | A second moon was drawn at the opposite point of the sky (high) | **Mended** |
+| 3 | The check against Horizons could pass with noon drawn as midnight (high) | **Mended:** the check now sets the page's own year, day and hour whole |
+| 4 | Two of the Date row's four marks stood on the old, even-paced sun's days (high) | **Mended:** days 0, 94, 186 and 274 |
+| 5 | A change of year could part a named moment from the sun (high) | **Mended** |
+| 6 | The record said every cell of the table of states was scripted; it was not (high) | **Mended:** `tools/sky/states.mjs` drives every cell and fails if one does not hold |
+| 7 | The moon steps back a day when a glide of the hour passes midnight (medium) | **Kept, and written down** (the record, §11; liberty S-L3) |
+| 8 | The lit share used the Earth's centre, not the town (medium) | **Mended** |
+| 9 | The clock error can move the day the count begins on; the grades did not say so (medium) | **Mended** in the record, §5: 1628 BCE is not such a year |
+| 10 | Two development timings no longer matched what is drawn (medium) | **Mended** |
+| 11 | The wrong-year run made another mistake than the one it names (medium) | **Mended** |
+| 12 | Wording broader than the evidence (medium) | **Mended** |
+| 13 | Seven smaller slips (lower) | **Mended**, but for two parts committed together, which cannot be undone |
+
+It also asked whether ERFA's notice must travel with the code. It must, and now does (`docs/sky/ERFA-LICENSE.txt` and the head of the page).
+
+### The check of the sources, 2026-12-27
+
+A separate Claude agent (Opus 5.6) read every source in the record: 22 of the 26 rows confirmed, 3 corrected, 1 not verifiable at its source. One number in the sky changed: Sirius's velocity, −8.47 km/s and not −7.70. The report is `docs/research/verification/011-sky-sources.md`.
+
+### Chad's own look, 2026-12-27
+
+Three pages of pictures, all private to Chad.
+
+1. **The lane's sky:** "Fix first" (<https://claude.ai/artifact/T9A1JQQm7G7qWGjsYQufVn>).
+2. **A chooser** for the moon's size and the Milky Way (<https://claude.ai/artifact/SXc5D8NtUs4hvsHwdksT1g>). His choices are D102.
+3. **D102 as built, before and after** (<https://claude.ai/artifact/TdaU9qLDAMi22RowaMB55W>): the moon "Good", the sun "Good", the Milky Way "Good", the menu "Good", and "Merge it". No mark and no note.
+
+These are looks at pictures from the Mac at High. The sky has not been seen on a phone or an iPad.
+
+### D102 as built, by the integrator, 2026-12-27
+
+- **The size.** The menu's row "Sun and moon" sets both discs to true size, 2 times or 4 times. It opens at 4 and is kept between visits.
+- **The trial's two faults are gone,** and the table of states guards both: the moon's light was one change behind, and the size changed only with the date or the hour.
+- **The Milky Way is drawn once,** when the page opens. Drawn anew for every pixel it cost 1.72 ms a full picture on this Mac; from its strip it costs 0.33, where the lane's first band cost 0.61.
+- **Added by the integrator, not in D102:** at the two smaller sizes the moon is drawn brighter than in the chooser's pictures, because at true size it was lost among the stars. The verdict page said so.
+
+### Review of D102 as built: Astra 6.3 at effort high, 2026-12-27
+
+Astra read the one commit `0305f25` and changed nothing. **Its verdict: "fix before merging."** It confirmed that both of the trial's faults are gone, by putting each back in memory and seeing the table of states fail. The report is `.harness/notes/review-011-d102-astra.md`.
+
+| # | Finding | What was done |
+|---|---|---|
+| 1 | At 4 times the moon went dark when its middle reached the horizon, with half of it still to be seen | **Mended,** and guarded by the table of states |
+| 2 | The Milky Way's clouds broke along the line opposite the galactic centre | **Mended.** A faint crease could be seen in a picture before and not after |
+| 3 | `#measure` took over the visitor's disc size without saying so | **Mended:** it always runs at 4 times, and its last screen says so |
+| 4 | The sun's radius had no source | **Mended:** IAU 2015 Resolution B3, read by the integrator |
+| 5 | Five sentences said more than the code or the evidence does | **Mended** |
+
+**These mends came after Chad's verdict.** The integrator took the twenty pictures he judged again with the mended page: the skies are the same (a mean difference under a tenth of a level). Nobody but the integrator has looked at what did change: the moon as it crosses the horizon, and the Milky Way opposite its centre.

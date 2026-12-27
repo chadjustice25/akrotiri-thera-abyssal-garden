@@ -179,6 +179,11 @@ Durable lessons for this project, newest first. Only Chad's session edits this f
 - `navigator.gpu` is missing on `about:blank` (not a secure context). Serve the page from `http://127.0.0.1`.
 - `Page.captureScreenshot` captures the WebGPU canvas correctly on macOS. Reports say Linux and Windows headless capture black, so check each picture's pixel spread rather than trusting a screenshot that "succeeded".
 
+- **To time one small piece of a shader, time it alone** (2026-12-27). Whole frames with and without the Milky Way differed from run to run by more than it costs, and at a light load the GPU slows its clock, so "without" could read dearer than "with". Drawing only that function 120 times in one submission, the versions taking turns, gave the same figure twice to 0.02 ms (`.harness/notes/011-milky-cost.mjs`).
+- **When something is drawn larger, look for every test made at its middle** (2026-12-27). The moon at 4 times went dark when its middle met the horizon, because the light's cut-off had been written for a disc too small to notice.
+- **Interpolating two angles needs the short way round** (2026-12-27). Mixing a longitude of -179.5 with one of 180 gave 36, and put a bright cloud's light on the far side of the sky. Look at the place opposite the one you worked on.
+- **The other projects' sessions use the same GPU.** Before a timing run, look for headless browsers that are not yours, wait for them or say they were there, and never stop them.
+
 ## Research agents (2026-11-18)
 - Running each lane as its own named Claude agent worked. All nine reports came back complete, and the separate checks found no invented sources. Every check found real corrections: misread numbers, grades set too high, and the wrong scholar credited. Checking with a separate agent is worth what it costs.
 - **A verification agent saved 30 downloaded PDFs and text copies (about 54 MB) into `docs/research/claude/`, and a commit picked them up.** They were caught before the push. `.gitignore` now ignores PDFs and `.txt` files under `docs/research/`. Every research or check prompt must say: "Save downloads only in your scratchpad, never in the repo."
