@@ -248,6 +248,9 @@
     // at the nearer end). julian: the date in the Julian calendar carried backwards, in dynamical time (TT) and in
     // universal time by the page's clock error; seasonal: the page's own date. Heights are as drawn (lifted by the air),
     // in degrees; compass directions run from north through east.
+    // skyParts(stars, milky): for timing what the new sky costs (tools/sky/cost-steps.json): 0 leaves the stars and the
+    // planets, or the Milky Way, undrawn until the sky next moves; skyParts(1, 1) asks the sky to be set again.
+    skyParts: (stars, milky) => { if (stars && milky) { setSun(); return 1; } if (!stars) starOn = 0; if (!milky) UB[107] = 0; return 1; },
     gaze: (az, alt) => { const a = az * PI / 180, h = alt * PI / 180; lookAt(F[CX], F[CY], F[CZ], F[CX] + 1000 * sin(a) * cos(h), F[CY] + 1000 * sin(h), F[CZ] - 1000 * cos(a) * cos(h)); return 1; },
     lookAt: (n) => { const k = dev.sky()[n]; dev.gaze(k.az, max(k.alt, -5)); return k; },
     sky: () => {
