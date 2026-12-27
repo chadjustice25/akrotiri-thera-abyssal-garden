@@ -5,7 +5,7 @@ Written on 2026-12-17 by a Claude agent for the integrator, from the old Parts B
 
 It runs as **Lane 028** on Claude Fable 5.2 at effort high (D14). Its branch is reviewed by another maker's model, Astra 6.3 at effort high, before the integrator checks it (D72). It follows "Pausing and resuming" in `docs/tasks/README.md` (D74), with its checkpoint file at `.harness/notes/lane-028-checkpoint.md` in its worktree.
 
-**When it runs (D71).** Builds run one at a time. This order comes after every build of D71's first sequence (010 to 023, with 018's year control), and after the air (D76). D71 lists it before the eruption (029). T12 settled one part before the other, so the two run as two sessions: Part B first, and Part A when a report has been read.
+**When it runs (D71).** Builds run one at a time. This order comes after every build of D71's first sequence (010 to 023, with 018's year control), and after the air (D76). D71 lists it before the eruption (029). T12 settled one part before the other, so the two run as two sessions: Part B first, and Part A when a report has been read. **Part B may open the year control on the published page by itself (D97).**
 
 ```harness-spec
 {
@@ -253,7 +253,7 @@ In `tools/terrain/` and `source/src/`:
 5. **The town.** From the eruption on, the town is under the deposits. What Found shows after the eruption's year is O-new 2 (below); change nothing in `source/src/shaders.js` for Found until it is answered.
 6. A walker, the nine viewpoints and the sea follow the surface of the year shown (`source/src/main.js`, `source/src/world.js`).
 7. `#diag` (in `source/template.html` and `source/src/main.js`) gains a band if a pass is added. Nothing allocated in a frame.
-8. **The control.** When Part B is merged, the stretch after the eruption opens on the year control. If 029 (the eruption) is not merged by then, the year passes the eruption's mark with nothing drawn for the eruption itself, and the page says that the eruption is to come; the integrator says whether Part B is merged before 029 or waits for it.
+8. **The control.** When Part B is merged, the stretch after the eruption opens on the year control, and the control's switch (018, Build, step 3) is turned on in the published page if it is still off (D97). The town's last years stay marked "to come". If 029 (the eruption) is not merged by then, the year passes the eruption's mark with nothing drawn for the eruption itself, and the page says that the eruption is to come; the integrator says whether Part B is merged before 029 or waits for it.
 
 ### Questions for Chad, in words (D73)
 
