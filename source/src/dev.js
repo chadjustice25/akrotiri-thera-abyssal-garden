@@ -14,6 +14,11 @@
 //   dev.dig(y, now) pins the dig (work order 009) at a year (1967 ... 1995), 'before', 'not dated' or 'today', or at a step
 //   (0 ... 10, fractions too: a still part of the way through a step); with now it is there at once. dev.play() plays the dig
 //   and times every frame until it is back at today, as dev.change does for a layer.
+//   Work order 010 (docs/measure/README.md): dev.passes(ms) times each group of passes of a frame by itself, with a wider
+//   set of timestamps than the engine's two; dev.leave(kind) leaves one kind of thing out of the scene pass ('town',
+//   'plants', 'sea', 'land', 'sky'; '' puts it back), so that its cost can be taken by difference; dev.shadows(1) draws
+//   both shadow maps in every frame, as while the sun moves. dev.change and dev.play also list every frame over 100 ms.
+//   tools/measure/headroom.mjs and tools/measure/changes.mjs use them.
 //
 // THE CHOOSER (work order 004). Three choices are Chad's, and the panel at the foot of the screen names each and the
 // option in force in plain words; a click or the key shown beside it goes to the next option. What the released page does
@@ -84,27 +89,130 @@
     info.textContent = `Fly-through ${W}x${H}, ${f.n} frames\nframe  ${fm(f)}\nGPU    ${nGpu ? fm(st(logGpu, nGpu)) : 'timestamp-query unavailable'}`;
   };
   // ---- timing: every frame's length and the GPU's time for it (the engine's own timestamp queries), into two fixed arrays
-  const TN = 1 << 15, tF = new Float32Array(TN), tG = new Float32Array(TN), tL = new Float32Array(TN); let tn = -1, tEnd = 0, tTo = -1, tLast = 0, tDone = null, held = 0;
+  const TN = 1 << 15, tF = new Float32Array(TN), tG = new Float32Array(TN), tL = new Float32Array(TN), tD = new Float32Array(TN); let tn = -1, tEnd = 0, tTo = -1, tLast = 0, tDone = null, held = 0, tHeap = 0;
+  const heapNow = () => (performance.memory ? performance.memory.usedJSHeapSize : null);
   const tStat = () => {
     const n = tn, f = Array.from(tF.subarray(0, n)), g = Array.from(tG.subarray(0, n)).sort((a, b) => a - b), sum = (a) => a.reduce((p, q) => p + q, 0);
     // the lowest frame rate over any half second: the frames that ended in it
     let low = 1e9; for (let i = 0, j = 0, w = 0; i < n; i++) { w += f[i]; while (w - f[j] >= 500) w -= f[j++]; if (w >= 500) low = min(low, (i - j + 1) * 1000 / w); }
     let w = 0, o25 = 0, o33 = 0; for (let i = 0; i < n; i++) { if (f[i] > f[w]) w = i; if (f[i] > 25) o25++; if (f[i] > 33) o33++; }
-    return { frames: n, slowestFrameAtSeconds: +(sum(f.slice(0, w)) / 1000).toFixed(2), layerThen: +tL[w].toFixed(3), framesOver25Ms: o25, framesOver33Ms: o33, meanFrameMs: +(sum(f) / n).toFixed(2), seconds: +(sum(f) / 1000).toFixed(2), fps: +(n * 1000 / sum(f)).toFixed(1), fpsLowestHalfSecond: low > 1e8 ? null : +low.toFixed(1), slowestFrameMs: +Math.max(...f).toFixed(1), gpuMs: +(sum(g) / n).toFixed(2), gpuP95Ms: +g[min(n - 1, floor(n * 0.95))].toFixed(2), gpuMaxMs: +g[n - 1].toFixed(2), res: `${W}x${H}` };
+    // (work order 010) every frame over 100 ms: when it came, the layer and the dig's step then; and the heap, not collected
+    const long = []; for (let i = 0, t = 0; i < n; i++) { if (f[i] > 100) long.push({ ms: +f[i].toFixed(1), atSeconds: +(t / 1000).toFixed(2), layer: +tL[i].toFixed(3), dig: +tD[i].toFixed(3) }); t += f[i]; }
+    return { framesOver100Ms: long.length, long, heapBefore: tHeap, heapAfter: heapNow(), frames: n, slowestFrameAtSeconds: +(sum(f.slice(0, w)) / 1000).toFixed(2), layerThen: +tL[w].toFixed(3), framesOver25Ms: o25, framesOver33Ms: o33, meanFrameMs: +(sum(f) / n).toFixed(2), seconds: +(sum(f) / 1000).toFixed(2), fps: +(n * 1000 / sum(f)).toFixed(1), fpsLowestHalfSecond: low > 1e8 ? null : +low.toFixed(1), slowestFrameMs: +Math.max(...f).toFixed(1), gpuMs: +(sum(g) / n).toFixed(2), gpuP95Ms: +g[min(n - 1, floor(n * 0.95))].toFixed(2), gpuMaxMs: +g[n - 1].toFixed(2), res: `${W}x${H}` };
   };
   const time = (ms = 3000, settle = 700) => new Promise((done) => setTimeout(() => { tn = 0; tTo = -1; tEnd = performance.now() + ms; tLast = 0; tDone = done; }, settle));
-  const change = (to) => new Promise((done) => { setLayer(to, 1); tn = 0; tTo = to; tEnd = 0; tLast = 0; tDone = done; });
+  const change = (to) => new Promise((done) => { tHeap = heapNow(); setLayer(to, 1); tn = 0; tTo = to; tEnd = 0; tLast = 0; tDone = done; });
   // (a play of the dig: timed until it is back at today and nothing is fading; tTo -2 marks it)
-  const playTimed = () => new Promise((done) => { play(); tn = 0; tTo = -2; tEnd = 0; tLast = 0; tDone = done; });
+  const playTimed = () => new Promise((done) => { tHeap = heapNow(); play(); tn = 0; tTo = -2; tEnd = 0; tLast = 0; tDone = done; });
   const digStep = (y) => (y === 'before' ? 0 : y === 'not dated' ? DND : y === 'today' ? DTODAY : y >= 1000 ? TOWND.years.indexOf(y) + 1 || NaN : y);
+  // ---- work order 010, Part B: what each group of passes costs (docs/measure/README.md). Development page only.
+  // The engine times a whole frame with two timestamps (main.js, "timing"). While dev.passes() runs, a second set of 18
+  // gives each group its own pair: the first pass of a group writes its beginning, the last its end. The engine's own two
+  // descriptors (tsBegin, tsEnd) are pointed at the wider set for that time, so its own figure, F[GPU], stands still; the
+  // whole frame is read here from the same two moments (the water's beginning, the composite's end). The set is resolved
+  // in a second command buffer after the frame's own. On the GPU this was written on (Apple, Metal) a pass's own time, from
+  // its beginning to its end, is not the time the GPU spent on it: the passes' times overlap, and their sum is about three
+  // times the whole frame (docs/measure/README.md). So each group's finish is kept as well, counted from the frame's
+  // beginning: what a group adds to the frame is its finish less the finish of the group before it.
+  // Three groups are not drawn in every frame: the sun's shadow map (only
+  // while the hour or the date moves), the town's (then, and in every frame of a fade) and the placing of the plants (not
+  // in Found): a frame's figure for one is kept only if render() drew it, by render()'s own rule, worked out again below.
+  const GROUPS = ['water', 'sky table', 'sun shadow', 'town shadow', 'plant placing', 'scene', 'light shafts', 'bloom', 'composite'], NQ = 18, PN = 4096;
+  const ppT = new Float32Array(10 * PN), ppE = new Float32Array(9 * PN), ppF = new Float32Array(4 * PN), q2Read = []; let pp = 0, ppN = -1, ppBad = 0, forceSh = 0, ppGen = 0, qs2 = null, q2Res = null, jsOn = 0, jsS = 0, jsN = 0, jsL = 0;
+  const tw = (b, e) => { const o = { querySet: qs2 }; if (b >= 0) o.beginningOfPassWriteIndex = b; if (e >= 0) o.endOfPassWriteIndex = e; return o; };
+  let TW = null;
+  if (hasTS) {
+    qs2 = device.createQuerySet({ type: 'timestamp', count: NQ }); q2Res = device.createBuffer({ size: NQ * 8, usage: GPUBufferUsage.QUERY_RESOLVE | GPUBufferUsage.COPY_SRC });
+    TW = { w4: tw(-1, 1), sky: tw(2, 3), sun: tw(4, 5), town: tw(6, 7), place: { timestampWrites: tw(8, 9) }, scene: tw(10, 11), rays: tw(12, -1), blur: tw(-1, 13), b0: tw(14, -1), b1: tw(-1, 15) };
+    for (let i = 0; i < 6; i++) {
+      const o = { b: device.createBuffer({ size: NQ * 8, usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST }), busy: false, ran: 0, gen: 0, done: null };
+      o.done = () => {
+        const a = new BigInt64Array(o.b.getMappedRange()), ms = (i0, i1) => Number(a[i1] - a[i0]) / 1e6;
+        // (a reading asked for before this cell began belongs to another cell, and is let go)
+        if (ppN >= 0 && ppN < PN && o.gen === ppGen) {
+          // (Chrome's own note: a GPU may reset its counter now and then; a frame with a figure below 0 or over a second is dropped)
+          let ok = 1; for (let g = 0; g < 9; g++) { if (g > 1 && g < 5 && !(o.ran & 1 << g - 2)) continue; const v = ms(g * 2, g * 2 + 1); if (v < 0 || v > 1e3) ok = 0; }
+          const w = ms(0, 17); if (w < 0 || w > 1e3) ok = 0;
+          if (ok) { for (let g = 0; g < 9; g++) { const no = (g === 2 && !(o.ran & 1)) || (g === 3 && !(o.ran & 2)) || (g === 4 && !(o.ran & 4)); ppT[g * PN + ppN] = no ? NaN : ms(g * 2, g * 2 + 1); ppE[g * PN + ppN] = no ? NaN : ms(0, g * 2 + 1); } ppT[9 * PN + ppN] = w; ppN++; } else ppBad++;
+        }
+        o.b.unmap(); o.busy = false;
+      };
+      q2Read.push(o);
+    }
+    // the placing of the plants begins its pass with no descriptor: while the passes are timed, it is given one
+    const bcp = GPUCommandEncoder.prototype.beginComputePass;
+    GPUCommandEncoder.prototype.beginComputePass = function (d) { return bcp.call(this, pp ? TW.place : d); };
+  }
+  const ppSet = (on) => {
+    pp = on;
+    tsBegin.querySet = on ? qs2 : qs; tsEnd.querySet = on ? qs2 : qs; tsEnd.endOfPassWriteIndex = on ? 17 : 1;
+    if (on) tsEnd.beginningOfPassWriteIndex = 16; else delete tsEnd.beginningOfPassWriteIndex;
+    waterPass[4].timestampWrites = on ? TW.w4 : undefined; passSky.timestampWrites = on ? TW.sky : undefined; passShadow.timestampWrites = on ? TW.sun : undefined; passTownSh.timestampWrites = on ? TW.town : undefined;
+    if (!on) passScene.timestampWrites = passRays.timestampWrites = passBlur.timestampWrites = bloomPass[0].timestampWrites = bloomPass[bloomPass.length - 1].timestampWrites = undefined;
+  };
+  const ppStat = (A, o, n) => { const s = []; for (let i = 0; i < n; i++) if (A[o + i] === A[o + i]) s.push(A[o + i]); if (!s.length) return null; s.sort((a, b) => a - b); let t = 0; for (const v of s) t += v; return { ms: +(t / s.length).toFixed(3), median: +s[s.length >> 1].toFixed(3), p10: +s[floor(s.length * 0.1)].toFixed(3), p90: +s[floor(s.length * 0.9)].toFixed(3), frames: s.length }; };
+  // dev.passes(ms): resolves to each group's own time and its finish (mean and median over ms), the whole frame's from
+  // the same timestamps, the sum of the groups' own times, the length of a frame as the page saw it (frameMs: the cost of
+  // a frame when the browser's frame rate is uncapped), the JavaScript's own time for a frame, and the frame rate.
+  // With the frame rate uncapped the timestamps do not come back to the page (the read-backs wait for a pause that never
+  // comes), so the groups and the whole are null and frameMs is the reading. About once a second the browser then holds
+  // the page's frames back for some 0.2 s and hands them over in a burst, a fraction of a millisecond apart: so
+  // frameMs.typical is the mean of the frames that are neither (from 0.4 of the median up to 50 ms), frameMs.stalls
+  // counts the frames of 50 ms and over, and frameMs.burst those under 0.4 of the median.
+  const passes = (ms = 2500, settle = 600) => new Promise((done) => {
+    if (!hasTS) { done(null); return; }
+    ppSet(1);
+    setTimeout(() => {
+      ppGen++; ppN = ppBad = jsS = jsN = jsL = 0; jsOn = 1; const t0 = performance.now();
+      setTimeout(() => {
+        const n = ppN, secs = (performance.now() - t0) / 1000, groups = {}; let sum = 0; ppN = -1; jsOn = 0; ppSet(0);
+        GROUPS.forEach((g, i) => { const own = ppStat(ppT, i * PN, n), end = ppStat(ppE, i * PN, n); groups[g] = own && { ms: own.ms, median: own.median, endsAt: end.ms, endsAtMedian: end.median, frames: own.frames }; if (own) sum += own.ms; });
+        const whole = ppStat(ppT, 9 * PN, n);
+        done({ groups, whole, sumOfGroups: +sum.toFixed(3), frameMs: frameStat(min(jsN - 1, 4 * PN)), frames: n, dropped: ppBad, jsMs: jsN ? +(jsS / jsN).toFixed(3) : null, fps: +(jsN / secs).toFixed(1), res: `${W}x${H}`, left: leftOut || 'nothing', shadowsForced: forceSh });
+      }, ms);
+    }, settle);
+  });
+  const frameStat = (n) => { const o = ppStat(ppF, 0, n); if (!o) return null; let t = 0, k = 0, st = 0; const lo = 0.4 * o.median; for (let i = 0; i < n; i++) { if (ppF[i] >= 50) st++; else if (ppF[i] >= lo) { t += ppF[i]; k++; } } o.typical = k ? +(t / k).toFixed(3) : null; o.stalls = st; o.burst = n - k - st; return o; };
+  // the JavaScript's own time for a frame: frame() from its first line to its last (it allocates nothing: two clock
+  // readings), and the length of every frame, from the time the browser gave one frame to the time it gave the next
+  const frame0 = frame;
+  frame = (now) => { if (!jsOn) { frame0(now); return; } const t = performance.now(); frame0(now); jsS += performance.now() - t; if (jsL && jsN <= 4 * PN) ppF[jsN - 1] = now - jsL; jsL = now; jsN++; };
+  // dev.leave(kind): the draws of one kind of thing in the scene pass are not made (its pipelines are known; a draw made
+  // while one of them is set is dropped). What the kind hid is then drawn in its place, so a difference is the cost of the
+  // frame with the kind against the frame without it, not the kind's own fragments alone.
+  let leftOut = '', skip = null, cur = null, patched = 0;
+  const leave = (kind) => {
+    if (!patched) {
+      patched = 1; const RP = GPURenderPassEncoder.prototype, sp = RP.setPipeline, d0 = RP.draw, d1 = RP.drawIndexed, d2 = RP.drawIndirect;
+      RP.setPipeline = function (p) { cur = p; return sp.call(this, p); };
+      RP.draw = function (a, b, c, d) { if (!skip || !skip.has(cur)) return d0.call(this, a, b, c, d); };
+      RP.drawIndexed = function (a, b, c, d, e) { if (!skip || !skip.has(cur)) return d1.call(this, a, b, c, d, e); };
+      RP.drawIndirect = function (a, b) { if (!skip || !skip.has(cur)) return d2.call(this, a, b); };
+    }
+    const K = { town: [pTown, pTownF], plants: [...pPl, ...pPlF, pPlS], sea: [pSea], land: [pTerrain], sky: [pSky] };
+    if (kind && !K[kind]) return 'no such kind: ' + kind;
+    leftOut = kind || ''; skip = kind ? new Set(K[kind]) : null; return leftOut || 'nothing';
+  };
   // frame() moves the free camera and then calls render(): step in between and put the camera on the path instead
-  const draw = render;
+  const draw0 = render;
+  const draw = () => {
+    let slot = null;
+    if (forceSh) shadowAt = -1;
+    if (pp) {
+      passScene.timestampWrites = TW.scene; passRays.timestampWrites = TW.rays; passBlur.timestampWrites = TW.blur; bloomPass[0].timestampWrites = TW.b0; bloomPass[bloomPass.length - 1].timestampWrites = TW.b1;
+      const mv = shadowAt !== F[HOUR] || shDay !== F[DAY], ran = (mv ? 1 : 0) | (mv || shLay !== Math.fround(F[LAY]) || shYear !== Math.fround(F[YEAR]) || shDig !== F[DIG] ? 2 : 0) | (F[LAY] > 0 ? 4 : 0);
+      // (only in a frame where the engine writes its two timestamps: it leaves them out when its own read-backs are all busy)
+      if (qRead.some((o) => !o.busy)) for (const o of q2Read) if (!o.busy) { slot = o; o.ran = ran; o.gen = ppGen; break; }
+    }
+    draw0();
+    if (slot) { const e = device.createCommandEncoder(); e.resolveQuerySet(qs2, 0, NQ, q2Res, 0); e.copyBufferToBuffer(q2Res, 0, slot.b, 0, NQ * 8); Q.submit([e.finish()]); slot.busy = true; slot.b.mapAsync(GPUMapMode.READ).then(slot.done); }
+  };
   render = () => {
     if (held) dynT = -Infinity;
     if (TRUNKS && ++rbN % 8 === 0) readPlants();
     if (tn >= 0) {
       const now = performance.now();
-      if (tLast && tn < TN) { tF[tn] = now - tLast; tL[tn] = F[LAY]; tG[tn++] = F[GPU]; }
+      if (tLast && tn < TN) { tF[tn] = now - tLast; tL[tn] = F[LAY]; tD[tn] = F[DIG]; tG[tn++] = F[GPU]; }
       tLast = now;
       if (tTo >= 0 && !tEnd && F[LAY] === tTo && !fading) tEnd = now + 300; // (a little past the end, for the last shadow map)
       if (tTo === -2 && !tEnd && !playing && digWait === -1 && F[DIG] === DTODAY && !fading) tEnd = now + 300;
@@ -131,6 +239,6 @@
   });
   // (the dev page's own line of work order 003 sits at the bottom right: its caption of the dig goes just above it)
   $('dc').style.bottom = '3.2em';
-  window.dev = { counts: readPlants, look: lookAt, hour: (h) => { hourTo = F[HOUR] = h; }, F, hAt, solid, pick, tone: (land, bld) => { TONE = land; TONEB = bld || land; return 1; }, year: setYear, day: (d, now) => { setDay(d); if (now) { const w = hourTo === hourOf(tIdx, F[DAY]); F[DAY] = dayTo; if (w) hourTo = F[HOUR] = hourOf(tIdx, dayTo); } return $('z').textContent; }, time, change, hold: (on) => { held = on; pix = DW * DH; resize(); return `${W}x${H}`; }, layer: (n, now) => { setLayer(n, 1); if (now) { F[LAY] = n; showAll(); } return n; }, dig: (y, now) => { const k = digStep(y); if (!(k >= 0 && k <= DTODAY)) return 'no such step: ' + y; setDig(k); if (now) { digWait = -1; F[DIG] = digTo = k; showAll(); } return k; }, play: playTimed, at: (v) => { layTo = F[LAY] = v; showAll(); return v; },
-    state: () => ({ walk, show, x: F[CX], y: F[CY], z: F[CZ], feet: F[FEET], sea: F[HSEA], ground: hAt(F[CX], F[CZ]), top: tAt(F[CX], F[CZ]), layer: +F[LAY].toFixed(3), dig: +F[DIG].toFixed(3), digShown: capAt >= DTODAY ? 'today' : capAt === 0 ? 'before' : capAt === DND ? 'not dated' : TOWND.years[capAt - 1], caption: capOn, waiting: digWait, playing, fading, year: F[YEAR], day: +F[DAY].toFixed(2), hour: +F[HOUR].toFixed(3), building: ((i, j) => (i < 0 || j < 0 || i >= TGW || j >= TGH ? 0 : TGRID[j * TGW + i]))(floor((F[CX] - TGX) / TCELL), floor((F[CZ] - TGZ) / TCELL)), inside: ghost }) };
+  window.dev = { counts: readPlants, look: lookAt, hour: (h) => { hourTo = F[HOUR] = h; }, F, hAt, solid, pick, tone: (land, bld) => { TONE = land; TONEB = bld || land; return 1; }, year: setYear, day: (d, now) => { setDay(d); if (now) { const w = hourTo === hourOf(tIdx, F[DAY]); F[DAY] = dayTo; if (w) hourTo = F[HOUR] = hourOf(tIdx, dayTo); } return $('z').textContent; }, time, change, hold: (on) => { held = on; pix = DW * DH; resize(); return `${W}x${H}`; }, layer: (n, now) => { setLayer(n, 1); if (now) { F[LAY] = n; showAll(); } return n; }, passes, leave, shadows: (on) => { forceSh = on ? 1 : 0; return forceSh; }, groups: GROUPS, dig: (y, now) => { const k = digStep(y); if (!(k >= 0 && k <= DTODAY)) return 'no such step: ' + y; setDig(k); if (now) { digWait = -1; F[DIG] = digTo = k; showAll(); } return k; }, play: playTimed, at: (v) => { layTo = F[LAY] = v; showAll(); return v; },
+    state: () => ({ walk, show, yaw: +F[YAW].toFixed(4), pitch: +F[PIT].toFixed(4), x: F[CX], y: F[CY], z: F[CZ], feet: F[FEET], sea: F[HSEA], ground: hAt(F[CX], F[CZ]), top: tAt(F[CX], F[CZ]), layer: +F[LAY].toFixed(3), dig: +F[DIG].toFixed(3), digShown: capAt >= DTODAY ? 'today' : capAt === 0 ? 'before' : capAt === DND ? 'not dated' : TOWND.years[capAt - 1], caption: capOn, waiting: digWait, playing, fading, year: F[YEAR], day: +F[DAY].toFixed(2), hour: +F[HOUR].toFixed(3), building: ((i, j) => (i < 0 || j < 0 || i >= TGW || j >= TGH ? 0 : TGRID[j * TGW + i]))(floor((F[CX] - TGX) / TCELL), floor((F[CZ] - TGZ) / TCELL)), inside: ghost }) };
 }

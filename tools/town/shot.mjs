@@ -8,6 +8,12 @@
 //        [--device 820x1180]  a touch device of that size (so the menu can be looked at as an iPad or a phone shows it)
 //        [--menu]             save DIR/menu.jpg before diving in      [--nohud]  leave the stats line out of the pictures
 //        [--nokey]            do not press H after diving in (to test the other way of showing the stats line)
+//        [--hash measure]     open the page with #measure after its address (work order 010)
+//        [--nolevel]          store nothing before the page loads: it picks its detail level as it does for a new visitor
+//        [--chrome 'FLAGS']   more switches for the browser, separated by spaces (work order 010: the frame rate uncapped)
+//        [--init 'JS']        JavaScript run in the page before its own script, e.g. to take a feature away from it
+//        [--nodive]           do not press the button that enters the world, hide nothing and press no key: the steps do it.
+//                             With it, a page that failed to start still gets its steps (a picture of its failure screen)
 // The steps are a JSON list; each step may have:
 //   name            save a picture DIR/<name>.jpg after the step
 //   key             press this key once, e.g. "Digit7", "KeyL", "KeyT"
@@ -19,6 +25,8 @@
 //   heap            collect garbage, then print the size of the JavaScript heap in bytes
 //   png             save the picture as DIR/<name>.png instead, without loss
 //   tap             a CSS selector: touch the middle of that element (with --device)
+//   click           a CSS selector: a real mouse click in the middle of that element
+//   cdp             [method, params]: send this DevTools command, e.g. to resize the window, hide the tab or lose the GPU
 //   compare         [a, b]: two pictures saved earlier in this run with png; prints how many pixels differ, and by how much
 //   wait            milliseconds to wait before the picture (default 1200)
 // After every step it prints the camera's state (dev.state() in source/src/dev.js): on foot or not, place, the ground and
@@ -44,9 +52,10 @@ const server = createServer((req, res) => { if (req.url === '/' || req.url === '
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const profile = mkdtempSync(path.join(tmpdir(), 'shot-chrome-'));
 const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, `--window-size=${W},${H}`, '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--mute-audio', '--hide-scrollbars', '--force-color-profile=srgb',
-  '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', ...(arg('chrome') ? arg('chrome').split(' ') : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 const cleanup = () => { try { chrome.kill(); } catch {} server.close(); try { rmSync(profile, { recursive: true, force: true }); } catch {} };
 process.on('exit', cleanup);
+for (const s of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(s, () => process.exit(143)); // (stopped from outside: 'exit' does not fire by itself, and the browser would go on drawing)
 setTimeout(() => { console.error('timed out'); process.exit(3); }, Number(arg('timeout', '300')) * 1e3).unref();
 const wsUrl = await new Promise((res) => { let buf = ''; chrome.stderr.on('data', (d) => { buf += d; const m = buf.match(/DevTools listening on (ws:\S+)/); if (m) res(m[1]); }); chrome.on('exit', () => res(null)); });
 if (!wsUrl) { console.error('Chrome did not start'); process.exit(3); }
@@ -69,20 +78,23 @@ const keyEv = (type, code) => send('Input.dispatchKeyEvent', { type, code, key: 
 
 await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable');
 if (DEVICE) { const [w, h] = DEVICE.split('x').map(Number); await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 2, mobile: true }); await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 }); }
-await send('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.abyssal='${LEVEL}';localStorage.abyssalLoad=''}catch{}` });
+if (!flag('nolevel')) await send('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.abyssal='${LEVEL}';localStorage.abyssalLoad=''}catch{}` });
+if (arg('init')) await send('Page.addScriptToEvaluateOnNewDocument', { source: arg('init') });
 const t0 = Date.now();
-await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/` });
+await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/${arg('hash') ? '#' + arg('hash') : ''}` });
 let state = '';
 for (let i = 0; i < 240; i++) { await sleep(500); try { state = await run(`document.body.className + '|' + document.getElementById('s').textContent`); } catch { continue; } if (state.startsWith('m|') || state.startsWith('l e|')) break; }
 console.log(`page: ${state} after ${((Date.now() - t0) / 1000).toFixed(1)} s`);
-if (state.startsWith('m|')) {
+if (state.startsWith('m|') || flag('nodive')) {
   mkdirSync(OUT, { recursive: true });
   if (flag('menu')) { await sleep(1500); writeFileSync(path.join(OUT, 'menu.jpg'), Buffer.from((await send('Page.captureScreenshot', { format: 'jpeg', quality: 85 })).data, 'base64')); }
   // the measuring spike (source/src/spike*.js) builds its own pipelines after the menu appears: wait for it
   const spike = await run(`window.spk ? spk.ready : null`); if (spike !== null) console.log(`spike: ${spike} after ${((Date.now() - t0) / 1000).toFixed(1)} s`);
-  await run(`document.getElementById('d').click()`); await sleep(400);
-  await run(`(()=>{const s=document.createElement('style');s.textContent='#o${flag('nohud') ? ',#i' : ''}{visibility:hidden!important}';document.head.append(s)})()`);
-  if (!flag('nokey')) { await keyEv('keyDown', 'KeyH'); await keyEv('keyUp', 'KeyH'); }
+  if (!flag('nodive')) {
+    await run(`document.getElementById('d').click()`); await sleep(400);
+    await run(`(()=>{const s=document.createElement('style');s.textContent='#o${flag('nohud') ? ',#i' : ''}{visibility:hidden!important}';document.head.append(s)})()`);
+    if (!flag('nokey')) { await keyEv('keyDown', 'KeyH'); await keyEv('keyUp', 'KeyH'); }
+  }
   for (const st of STEPS) {
     if (st.hour !== undefined) await run(`dev.hour(${st.hour})`);
     if (st.look) await run(st.above ? `dev.look(${st.look[0]},${st.look[1]}+Math.max(dev.hAt(${st.look[0]},${st.look[2]}),0),${st.look.slice(2).join(',')})` : `dev.look(${st.look.join(',')})`);
@@ -90,6 +102,8 @@ if (state.startsWith('m|')) {
     if (st.heap) { await send('HeapProfiler.collectGarbage'); const u = await send('Runtime.getHeapUsage'); console.log(`  heap -> ${u.usedSize} bytes used`); results.push({ step: st.name || st.id || null, heap: u.usedSize }); }
     if (st.key) { await keyEv('keyDown', st.key); await keyEv('keyUp', st.key); }
     if (st.tap) { const [x, y] = await run(`(()=>{const b=document.querySelector('${st.tap}').getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]})()`); await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
+    if (st.click) { const [x, y] = await run(`(()=>{const b=document.querySelector('${st.click}').getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]})()`); for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 }); }
+    if (st.cdp) { const v = await send(st.cdp[0], st.cdp[1] || {}); console.log(`  cdp ${st.cdp[0]} ->`, JSON.stringify(v)); }
     if (st.hold) { for (const c of st.hold) await keyEv('keyDown', c); await sleep(st.ms || 1000); for (const c of st.hold) await keyEv('keyUp', c); }
     await sleep(st.wait ?? 1200);
     const s = await run(`window.dev ? JSON.stringify(dev.state()) : '(the released page)'`), info = await run(`document.getElementById('i').textContent`);

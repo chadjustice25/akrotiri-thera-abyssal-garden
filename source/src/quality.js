@@ -5,7 +5,8 @@
 // anti-aliasing and uses a coarser terrain mesh, cheaper filtering and fewer light shaft steps.
 // localStorage.abyssal = "level,pixels,detail". abyssalLoad is set while the world is built: still set on the next
 // visit means that load crashed the tab, so this one runs a level lower.
-const mob = matchMedia('(pointer:coarse)').matches, mem = navigator.deviceMemory;
+// T0: when the page's script began, for the start time a reading gives (measure.js)
+const T0 = performance.now(), mob = matchMedia('(pointer:coarse)').matches, mem = navigator.deviceMemory;
 const keep = (k, v) => { try { localStorage[k] = v; } catch {} };
 let SV = [], LV, bad;
 try { SV = (localStorage.abyssal || '').split(','); bad = localStorage.abyssalLoad; } catch {}

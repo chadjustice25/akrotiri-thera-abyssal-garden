@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { transformSync } from 'esbuild';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const FILES = ['quality.js', 'math.js', 'terrain-data.js', 'town-data.js', 'plants-data.js', 'world.js', 'shaders.js', 'main.js', 'audio.js']; // concatenation order matters
+const FILES = ['quality.js', 'math.js', 'terrain-data.js', 'town-data.js', 'plants-data.js', 'world.js', 'shaders.js', 'main.js', 'measure.js', 'audio.js']; // concatenation order matters
 const has = (f) => process.argv.includes(f), opt = (f) => { const i = process.argv.indexOf(f); return i > 0 ? process.argv[i + 1] : null; };
 const dev = has('--dev'), readable = dev || has('--readable');
 const out = dev ? opt('--out') || 'dev.html' : 'index.html';
