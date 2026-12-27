@@ -839,28 +839,29 @@ struct VO { @builtin(position) cp: vec4f, @location(0) rd: vec3f };
   o.cp = vec4f(p, .5, 1.);
   return o;
 }
-// THE MOON: a ball lit by the sun, at its true size, where the model puts it (sky.js; docs/sky/README.md). g.mo: its
-// direction and the half-width of its disc; g.ms: the way from it to the sun; g.mc: sunlit rock seen through the air;
+// THE MOON: a ball lit by the sun, where the model puts it (sky.js; docs/sky/README.md), drawn at its true size or 2 or 4
+// times as wide, as the visitor chooses (D102; liberty S-L13). g.mo: its direction and the half-width of its disc as drawn; g.ms: the way from it to the sun; g.mc: sunlit rock seen through the air;
 // g.ep: the pole of the ecliptic, which its own north lies near. Its dark plains are eleven soft patches placed by eye
-// where the large ones lie, from no map (liberty S-L5). Its middle is a fifth of the sunlight (0.66) and
-// a lit edge at most twice that, far under the 16-bit ceiling. It lights nothing here: that is work order 026.
+// where the large ones lie, from no map (liberty S-L5). Its middle is a fifth of the sunlight (0.66) by day and less at
+// night (setSun), and a lit edge at most twice that, far under the 16-bit ceiling. It lights nothing here: that is work order 026.
 const MARE = array<vec4f, 11>(${[[-17, 34, 17], [18, 27, 10.5], [30, 8, 12.5], [59, 17, 7.5], [51, -5, 10], [34, -16, 5.5], [-16, -21, 10.5], [-39, -24, 6.5], [-55, 25, 15], [-47, 3, 15], [0, 57, 7]].map(([lo, la, r]) => { const d = Math.PI / 180, c = (v) => v.toFixed(4); return `vec4f(${c(Math.cos(la * d) * Math.sin(lo * d))}, ${c(Math.sin(la * d))}, ${c(Math.cos(la * d) * Math.cos(lo * d))}, ${c(Math.cos(r * d))})`; }).join(', ')});
-// The disc is only some eight pixels wide on a screen 800 high, and a young moon's lit edge is thinner than one, so each
+// At its true size the disc is only some eight pixels wide on a screen 800 high, and a young moon's lit edge is thinner than one, so each
 // pixel is the mean of sixteen points: a thin crescent keeps its light, and the edge is smooth without being cut back.
-fn moon(rd: vec3f) -> vec3f {
+// Returns its light, and how much of the pixel its disc covers: its dark side hides the Milky Way too.
+fn moon(rd: vec3f) -> vec4f {
   let m = g.mo.xyz; let z = dot(rd, m); let px = 2. * g.up.w * g.res.w * dot(rd, g.fwd.xyz) / g.mo.w; // a pixel's width, in half-widths of the disc
   let q0 = (rd - m * z) / g.mo.w; let l0 = length(q0);
-  if (z <= 0. || l0 >= 1. + px) { return vec3f(0.); }
+  if (z <= 0. || l0 >= 1. + px) { return vec4f(0.); }
   let nn = normalize(g.ep.xyz - m * dot(g.ep.xyz, m)); let ea = cross(nn, m); let c0 = q0 * min(1., .98 / max(l0, 1e-4)); let mc = sqrt(1. - dot(c0, c0));
   let p = vec3f(-dot(c0, ea), dot(c0, nn), mc); // on the moon: east, north, towards us
   var dk = 0.;
   for (var k = 0; k < 11; k++) { let c = MARE[k]; dk = max(dk, ss(c.w - .03, c.w + .03, dot(p, c.xyz))); }
-  var li = 0.;
+  var li = 0.; var cv = 0.;
   for (var k = 0; k < 16; k++) {
     var q = q0 + (g.right.xyz * (f32(k & 3) - 1.5) + g.up.xyz * (f32(k / 4) - 1.5)) * px * .25; q -= m * dot(q, m); let r2 = dot(q, q);
-    if (r2 < 1.) { let mu = sqrt(1. - r2); let mu0 = max(dot(q - m * mu, g.ms.xyz), 0.); li += 2. * mu0 / (mu0 + mu + 1e-4); } // the full moon is as bright at its edge as at its middle (the law of Lommel and Seeliger)
+    if (r2 < 1.) { cv += .0625; let mu = sqrt(1. - r2); let mu0 = max(dot(q - m * mu, g.ms.xyz), 0.); li += 2. * mu0 / (mu0 + mu + 1e-4); } // the full moon is as bright at its edge as at its middle (the law of Lommel and Seeliger)
   }
-  return g.mc.rgb * mix(1., .5, dk) * (li / 16.);
+  return vec4f(g.mc.rgb * mix(1., .4, dk) * (li / 16.), cv);
 }
 // THE AIR OVER A STAR: what is left of its light at a height h (radians) above the horizon, through the page's own air
 // taken as three even layers over a round Earth (the molecules HR deep, the haze HM deep, the ozone thin and 25 km up).
@@ -872,11 +873,13 @@ fn airS(h: f32) -> vec3f {
   let xo = 1. / sqrt(1. - c * c * (1. - s * s));
   return exp(-(BR * (HR * xr) + vec3f(BME * HM * xm) + BO * (15000. * xo)));
 }
-// THE MILKY WAY: a band made here, not a photograph of the sky (liberty S-L10, grade C). It lies along the galactic
-// equator and is brightest and widest toward the galactic centre; its clouds and its dark lane are noise. GX, GY, GZ
-// turn ICRS into galactic coordinates (ERFA's icrs2g.c: the galactic pole at 192.85948, +27.12825 degrees and the
+// THE MILKY WAY: made here, not a photograph of the sky (liberty S-L10, grade C). It lies along the galactic equator. GX,
+// GY, GZ turn ICRS into galactic coordinates (ERFA's icrs2g.c: the galactic pole at 192.85948, +27.12825 degrees and the
 // longitude of the ascending node of the galactic plane on the equator 32.93192 degrees, from the Hipparcos Catalogue,
-// vol. 1, §1.5.3): x toward the galactic centre, z toward the galactic north pole. g.s2.w: its brightness.
+// vol. 1, §1.5.3): x toward the galactic centre, z toward the galactic north pole. Its clouds are drawn once, when the
+// page opens, into tMw (W_MILKY below); here they are turned with the stars, given their grain and dimmed by the air.
+// g.s2.w: its brightness.
+@group(0) @binding(18) var tMw: texture_2d<f32>;
 const GX = vec3f(-.0548755604162154, -.873437090234885, -.483835015548713);
 const GY = vec3f(.494109427875584, -.444829629960011, .746982244497219);
 const GZ = vec3f(-.867666149019005, -.198076373431202, .455983776175067);
@@ -890,15 +893,12 @@ fn milky(rd: vec3f) -> vec3f {
   if (g.s2.w <= 0. || rd.y < 0.) { return vec3f(0.); }
   let e = g.s0.xyz * rd.x + g.s1.xyz * rd.y + g.s2.xyz * rd.z;
   let q = vec3f(dot(GX, e), dot(GY, e), dot(GZ, e));
-  if (abs(q.z) > .5) { return vec3f(0.); }
-  let tc = ss(.1, 1., q.x / max(length(q.xy), 1e-4)); let w = mix(.075, .15, tc);
-  let n = n3(q * 7.) * .5 + n3(q * 16. + 7.1) * .3 + n3(q * 37. + 3.3) * .2;
-  let z = q.z + (n - .5) * .06;
-  var m = exp(-z * z / (w * w)) * (.22 + .78 * tc * tc) * (.4 + 1.2 * n);
-  m += exp(-(1. - q.x) * 16. - z * z * 55.) * .9; // the swelling about the centre
-  let lane = q.z - .012 - (n3(q * 5. + 31.) - .5) * .08;
-  m *= 1. - .55 * ss(.3, .75, n3(q * 11. + 17.)) * exp(-lane * lane * 300.) * ss(-.2, .5, q.x); // the dark lane
-  return vec3f(.78, .86, 1.) * airS(asin(rd.y)) * (m * g.s2.w);
+  if (abs(q.z) > .45) { return vec3f(0.); }
+  let t = textureSampleLevel(tMw, sR, vec2f(atan2(q.y, q.x) / TAU, q.z / .9 + .5), 0.).rgb;
+  // stars at the edge of sight, as a grain; where a pixel is wider than a grain, the mean of it, so that it does not flicker
+  let px = 2. * g.up.w * g.res.w * dot(rd, g.fwd.xyz);
+  let gr = mix(pow(n3(q * 330. + 5.), 5.) * 5., .406, ss(.8, 1.6, px * 330.)) + mix(pow(n3(q * 610.), 7.) * 5., .22, ss(.8, 1.6, px * 610.));
+  return t * t * airS(asin(rd.y)) * ((.86 + .3 * gr) * 7. * g.s2.w);
 }
 // THE STARS AND THE PLANETS: points of light, one small square each (sky.js, skyStars; docs/sky/README.md §7).
 // a: a star's direction in the catalogue's frame (ICRS) at the year shown, and its light (1 for magnitude 0);
@@ -941,14 +941,15 @@ struct SO { @builtin(position) cp: vec4f, @location(0) uv: vec2f, @location(1) @
   let bd = band(i.cp.x * g.res.z);
   if (bd == 4) { return vec4f(1., 0., 1., 1.); } // diagnosis: does this draw land at all
   if (bd == 5) { return fin(skyL(rd)); } // diagnosis: the sky's colours alone, no sun and no stars
-  if (bd == 7) { return fin(moon(rd) + milky(rd)); } // diagnosis: the moon and the Milky Way alone on black (the stars and the planets are drawn after them)
+  let mn = moon(rd);
+  if (bd == 7) { return fin(mn.rgb + milky(rd) * (1. - mn.a)); } // diagnosis: the moon and the Milky Way alone on black (the stars and the planets are drawn after them)
   // under water with nothing in the way: just the water
   if (g.cam.y < g.mis.w) { return fin(fogIn(g.cam.xyz, rd, 1e5)); }
   var c = skyL(rd);
-  let q = rd - g.sun.xyz;
-  c += g.sunc.rgb * ss(2.3e-5, 1.8e-5, dot(q, q)) * 45.;
-  c += moon(rd);
-  c += milky(rd);
+  // the sun's disc: g.x1 holds the half-width it is drawn with, which follows the same choice as the moon's, and its light
+  let sw = g.up.w * g.res.w * dot(rd, g.fwd.xyz);
+  c += g.x1.yzw * ss(g.x1.x + sw, g.x1.x - sw, length(rd - g.sun.xyz));
+  c += mn.rgb + milky(rd) * (1. - mn.a);
   return fin(c);
 }
 struct PO { @builtin(position) cp: vec4f, @location(0) uv: vec2f, @location(1) @interpolate(flat) pr: vec2f };
@@ -966,6 +967,38 @@ struct PO { @builtin(position) cp: vec4f, @location(0) uv: vec2f, @location(1) @
 @fragment fn fsP(i: PO) -> @location(0) vec4f {
   let m = ss(1., .2, length(i.uv));
   return vec4f(mix(vec3f(1.), vec3f(.7, 1., .9), i.pr.y) * min(m * m * i.pr.x * .5, 6.), 0.);
+}
+`;
+
+// ---------------------------------------------------------------- the Milky Way's clouds, drawn once when the page opens
+// MWX by MWY texels: across, the galactic longitude, all the way round from the centre; up, the sine of the latitude, from
+// -.45 to .45 (27 degrees either side). Each texel holds the square root of a quarter of the light, so that eight bits
+// are enough in the dark parts. The bright clouds and the clouds of dust are placed by eye after ESO's panorama of the
+// whole Milky Way (eso0932a, ESO/S. Brunier, CC BY 4.0); nothing of the photograph is carried, and all the fine detail
+// is noise (liberty S-L10; docs/sky/README.md §9). Drawn for every pixel of every frame it cost up to 2 ms on the Mac.
+const MWX = LV > 1 ? 2048 : 4096, MWY = MWX * 9 / 64;
+const W_MILKY = W_NOISE + W_FS + /*wgsl*/`
+const MWB = array<vec4f, 9>(vec4f(1., -3.2, 7.5, 1.15), vec4f(-1., 7.5, 10., .5), vec4f(24., -2.6, 4., .55), vec4f(-32., -.6, 4.5, .6), vec4f(68., 2.5, 9., .42), vec4f(44., -4., 8., .3), vec4f(-73., -.5, 8., .32), vec4f(-55., 1., 8., .22), vec4f(97., -2.5, 7., .25)); // bright clouds: longitude, latitude, radius (degrees), light
+const MWD = array<vec4f, 16>(vec4f(28., 3.4, 7., 2.4), vec4f(20., 7., 8.5, 2.4), vec4f(37., 2.2, 6., 2.), vec4f(47., 1.2, 5.5, 1.5), vec4f(56., .6, 5., 1.3), vec4f(80., 0., 5., 1.7), vec4f(18., 1.6, 4., 1.6), vec4f(-2., 6.4, 2.6, 1.5), vec4f(-9., 2.4, 3.4, 1.3), vec4f(6., 2.2, 3., 1.), vec4f(-21., 9.5, 5., 1.5), vec4f(-28., 6.5, 4., 1.6), vec4f(-22., .2, 3.4, 1.3), vec4f(-41., 1.8, 4.5, 1.), vec4f(-57., -.4, 3.2, 1.6), vec4f(112., 2.5, 9., 1.2)); // dark clouds of dust: the same, and depth
+fn rdg(p: vec3f) -> f32 { return 1. - abs(2. * vn(p) - 1.); }
+@fragment fn fs(@builtin(position) fc: vec4f) -> @location(0) vec4f {
+  let z = fc.y * ${.9 / MWY} - .45; let lo = fc.x * ${2 * PI / MWX}; let q = vec3f(vec2f(cos(lo), sin(lo)) * sqrt(1. - z * z), z);
+  let wp = vec3f(vn(q * 9. + 3.), vn(q * 9. + 17.), vn(q * 9. + 41.)) - .5; let wf = vec3f(vn(q * 31. + 5.), vn(q * 31. + 23.), vn(q * 31. + 57.)) - .5;
+  let r = q + wp * .05 + wf * .022;
+  let l = atan2(r.y, r.x) * 57.29578; let b = r.z * 57.29578; let l0 = atan2(q.y, q.x) * 57.29578; let b0 = q.z * 57.29578;
+  let n = vn(q * 14. + 9.) * .5 + vn(r * 33.) * .3 + vn(r * 80.) * .2;
+  // the light of the stars too faint to tell apart
+  let ce = exp(-l0 * l0 / 1400.); let w = 4.6 + 3.2 * ce;
+  var m = (.24 + .36 * ce) * (exp(-(b0 + 1.) * (b0 + 1.) / (w * w)) + .5 * exp(-abs(b0 - 1.) / (w * 1.15)));
+  for (var k = 0; k < 9; k++) { let c = MWB[k]; let d = vec2f(mix(l0, l, .6) - c.x, (mix(b0, b, .6) - c.y) * 1.35) / c.z; m += c.w * exp(-dot(d, d)) * .75; }
+  m *= .3 + 1.4 * ss(.2, .8, n);
+  // the dust in front of it: clouds with torn edges, and threads
+  var t = 0.;
+  for (var k = 0; k < 16; k++) { let c = MWD[k]; let d = vec2f((l - c.x) * .8, (b - c.y) * 1.5) / c.z; t += c.w * exp(-dot(d, d) * 1.2); }
+  let f = rdg(r * 26. + 11.) * .5 + rdg(r * 61. + 7.) * .3 + rdg(q * 140.) * .2;
+  t = min(t, 2.4) * (.22 + 1.25 * ss(.38, .82, f + .07 * t)) + exp(-(b - 1.) * (b - 1.) / 22.) * (1.5 * ss(.6, .9, f) + .8 * ss(.5, .72, vn(r * 19. + 77.)));
+  let col = mix(vec3f(.8, .89, 1.), vec3f(1., .87, .68), clamp(ce * exp(-b0 * b0 / 90.) * 1.1, 0., 1.));
+  return vec4f(sqrt(col * exp(-t * vec3f(.85, 1.05, 1.3)) * (ss(.45, .3, abs(z)) * m * .25)), 1.);
 }
 `;
 

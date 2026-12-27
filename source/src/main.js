@@ -76,7 +76,7 @@ const TM = log2(TS) + 1; // mip levels of the baked terrain textures
 const tShadow = tex(SHADOW, SHADOW, DEPTH, RT), tDummy = tex(1, 1, DEPTH, RT);
 const tWater = tex(WATER, WATER, HDR, RT, 5), tDetail = tex(1024, 1024, 'rgba8unorm', RT, 11);
 const tH = tex(TS, TS, 'r16float', RT | TU.COPY_SRC, TM), tNrm = tex(TS, TS, 'rgba8unorm', RT, TM), tGeo = tex(1024, 1024, 'rgba8unorm', RT, 11);
-const tSky = tex(SKYW, SKYH, HDR, RT);
+const tSky = tex(SKYW, SKYH, HDR, RT), tMw = tex(MWX, MWY, 'rgba8unorm', RT);
 // the town: its own shadow map, and its plan (what is built on, how far the nearest wall is, where the evidence ends)
 const TMM = log2(TMAPN) + 1, tTownSh = tex(TSH, TSH, 'depth16unorm', RT), tTown = tex(TMAPN, TMAPN, 'rgba8unorm', RT | TU.COPY_DST, TMM), tTown2 = tex(TMAPN, TMAPN, 'rgba8unorm', RT | TU.COPY_DST, TMM);
 
@@ -99,8 +99,8 @@ const bgl0 = device.createBindGroupLayout({ entries: [
   { binding: 4, visibility: VF, texture: { sampleType: 'depth' } },
   ...[5, 6, 7, 8, 9, 10].map((binding) => ({ ...T2, binding })),
   { binding: 11, visibility: VF, buffer: {} }, { binding: 12, visibility: VF, sampler: {} },
-  { binding: 13, visibility: VF, texture: { sampleType: 'depth' } }, { ...T2, binding: 14 }, { ...T2, binding: 15 }, { binding: 16, visibility: VF, buffer: {} }, { binding: 17, visibility: VF, buffer: {} }] });
-const mkBG0 = (u, sh, ts) => device.createBindGroup({ layout: bgl0, entries: [u, sRep, sClamp, sCmp, sh, tWater, tDetail, tH, tNrm, tGeo, tSky, uboWaves, sAniso, ts, tTown, tTown2, uboTab, uboPl]
+  { binding: 13, visibility: VF, texture: { sampleType: 'depth' } }, { ...T2, binding: 14 }, { ...T2, binding: 15 }, { binding: 16, visibility: VF, buffer: {} }, { binding: 17, visibility: VF, buffer: {} }, { ...T2, binding: 18 }] });
+const mkBG0 = (u, sh, ts) => device.createBindGroup({ layout: bgl0, entries: [u, sRep, sClamp, sCmp, sh, tWater, tDetail, tH, tNrm, tGeo, tSky, uboWaves, sAniso, ts, tTown, tTown2, uboTab, uboPl, tMw]
   .map((r, binding) => ({ binding, resource: r.createView ? r.createView() : r.size ? { buffer: r } : r })) });
 const bg0 = mkBG0(ubo, tShadow, tTownSh), bg0s = mkBG0(uboS, tDummy, tDummy), bg0t = mkBG0(uboT, tDummy, tDummy);
 const pl0 = device.createPipelineLayout({ bindGroupLayouts: [bgl0] });
@@ -196,6 +196,7 @@ const HN = 2048, HG = new Float32Array(HN * HN), HP = []; // heights on the CPU,
   const m = log2(TS / HN), br = device.createBuffer({ size: HN * HN * 2, usage: BU.MAP_READ | BU.COPY_DST });
   const e = device.createCommandEncoder();
   bake(e, tDetail, 11, pD, null, pMip8);
+  bake(e, tMw, 1, fsPipe(W_MILKY, 'rgba8unorm'));
   bake(e, tH, TM, pH, fsBG(pH, [tC, tK]), pMipR);
   bake(e, tNrm, TM, pN, fsBG(pN, [null, tK, tH, sClamp]), pMip8);
   bake(e, tGeo, 11, pG, fsBG(pG, [null, tK]), pMip8);
@@ -380,30 +381,37 @@ function flyAt() {
 // ground and the plants follow the date (plantsAt, season). The wind, the haze and the sea do not.
 let hourTo = hourOf(2, dayTo, yearTo), tIdx = 2, named = 1, shSky = 0, moonK = -1, shadowAt = -1, shDay = -1, shLay = -1, shYear = 0, shDig = -1, expo = 1, wet = 0; // wet: 0 in the air to 1 under water, following the camera with a short delay, as eyes do
 F[HOUR] = hourTo;
-const STAR_M = 6.5, STAR_D = 0.03, MILKY = 0.05;
+const STAR_M = 6.5, STAR_D = 0.03, MILKY = 0.07, MOONL = 6;
+// How many times as wide as life the moon and the sun are drawn (D102; liberty S-L13): 1, 2 or 4, kept between visits.
+// The page opens at 4: the view takes in about 100 degrees, so at their true size they are a few pixels wide.
+const SIZES = [1, 2, 4];
+let discs = 4; try { if (SIZES.includes(+localStorage.theraDiscs)) discs = +localStorage.theraDiscs; } catch {}
 // the planets' colours, chosen by eye (liberty S-L7): Mercury, Venus, Mars, Jupiter, Saturn; red, green, blue with green at 1
 const PLANETS = [1.08, 1, 0.86, 1.02, 1, 0.94, 1.45, 1, 0.55, 1.08, 1, 0.84, 1.14, 1, 0.74];
 const MOONS = ['new moon', 'waxing crescent', 'first quarter', 'waxing gibbous', 'full moon', 'waning gibbous', 'last quarter', 'waning crescent'];
 function setSun() {
   skySet(F[YEAR], F[DAY], F[HOUR]);
-  const el = SKALT[0], S = SKS;
+  const el = SKALT[0], S = SKS, deg = el * 180 / PI, nt = sstep(-3, -11, deg);
+  // exposure: steady by day, opening up through dusk to a night lit only by stars (far brighter than the eye would see it)
+  expo = 0.42 * exp(2.9 * sstep(9, -5, deg) + 2 * sstep(-3, -12, deg));
   UB[48] = SKW[0]; UB[49] = SKW[1]; UB[50] = SKW[2]; UB[51] = windAt(F[HOUR]);
   // the sky's own numbers (struct G, s0 to ep): the turn from the stars' frame to the world's; the moon's direction and
-  // the half-width of its disc; its colour through the air (it is sunlit rock: a fifth of the sunlight, reddened and
-  // dimmed near the horizon as the sun is) and its lit share; the way from the moon to the sun, which gives its phase;
+  // the half-width of its disc as drawn; its colour through the air (it is sunlit rock: a fifth of the sunlight, reddened
+  // and dimmed near the horizon as the sun is; by night it is drawn as if the exposure stopped opening at MOONL over its
+  // size, so that a large disc shows its face and a small one still outshines the stars: liberty S-L5) and its lit share; the way from the moon to the sun, which gives its phase;
   // and the pole of the ecliptic, which turns its face the right way up
   for (let i = 0; i < 3; i++) { UB[96 + i * 4] = S[i * 3]; UB[97 + i * 4] = S[i * 3 + 1]; UB[98 + i * 4] = S[i * 3 + 2]; UB[120 + i] = S[i * 3] * SKE[0] + S[i * 3 + 1] * SKE[1] + S[i * 3 + 2] * SKE[2]; }
-  UB[108] = SKW[3]; UB[109] = SKW[4]; UB[110] = SKW[5]; UB[111] = 1737.4 / (SKD[1] * SK_AU);
-  sunLight(SKALT[1], V3); UB[112] = V3[0] * 0.2; UB[113] = V3[1] * 0.2; UB[114] = V3[2] * 0.2; UB[115] = SK.lit;
+  UB[108] = SKW[3]; UB[109] = SKW[4]; UB[110] = SKW[5]; UB[111] = discs * 1737.4 / (SKD[1] * SK_AU);
+  sunLight(SKALT[1], V3); { const k = 0.2 * min(1, MOONL / discs / expo); UB[112] = V3[0] * k; UB[113] = V3[1] * k; UB[114] = V3[2] * k; } UB[115] = SK.lit;
+  // the sun's disc (x1): its half-width, by the same choice, and its light: the light of a sun standing no lower than the
+  // horizon, because the sea and the land are what hide it as it sets, not a fade
+  sunLight(max(el, 0), V3); UB[124] = discs * 695700 / (SKD[0] * SK_AU); for (let i = 0; i < 3; i++) UB[125 + i] = V3[i] * 45;
   // the Date row's moon: its phase and its age in whole days, in the interface's own words (docs/WORLD_CLOCK.md §6 allows
   // the season and the moon's phase and no more). Written when a glide has ended, and only when it has changed.
   if (F[HOUR] === hourTo && F[DAY] === dayTo && F[YEAR] === yearTo) { const k = (round(SK.ph * 4 / PI) % 8) * 100 + round(SK.age); if (k !== moonK) { moonK = k; $('zm').textContent = 'Moon: ' + MOONS[floor(k / 100)] + ', ' + k % 100 + (k % 100 === 1 ? ' day old' : ' days old'); } }
   { const x = SKW[0] * SKD[0] - SKW[3] * SKD[1], y = SKW[1] * SKD[0] - SKW[4] * SKD[1], z = SKW[2] * SKD[0] - SKW[5] * SKD[1], l = hypot(x, y, z); UB[116] = x / l; UB[117] = y / l; UB[118] = z / l; }
   sunLight(el, V3); UB[60] = V3[0]; UB[61] = V3[1]; UB[62] = V3[2];
-  const deg = el * 180 / PI, nt = sstep(-3, -11, deg);
   UB[63] = nt;
-  // exposure: steady by day, opening up through dusk to a night lit only by stars (far brighter than the eye would see it)
-  expo = 0.42 * exp(2.9 * sstep(9, -5, deg) + 2 * sstep(-3, -12, deg));
   // The stars' light. A star of magnitude STAR_M shows at STAR_D on the screen's scale at full night, and every other in
   // proportion to its catalogued light. This page's day is not as much brighter than its night as the real one is, so
   // the stars are also faded out by hand as the sun comes up to the horizon (liberty S-L8); the Milky Way sooner.
@@ -761,6 +769,11 @@ const bShow = $('v').querySelectorAll('button');
 const setShow = (on) => { show = on ? 1 : 0; bShow.forEach((b, j) => { b.className = show === j ? 'on' : ''; }); };
 bShow.forEach((b, i) => { b.onclick = () => setShow(i); });
 setShow(0);
+// the size of the sun's and the moon's discs (D102): the menu's row alone, kept for the next visit when it is chosen
+const bDisc = $('sm').querySelectorAll('button');
+const setDiscs = (n) => { discs = n; setSun(); bDisc.forEach((b, j) => { b.className = SIZES[j] === n ? 'on' : ''; }); };
+bDisc.forEach((b, j) => { b.onclick = () => { keep('theraDiscs', SIZES[j]); setDiscs(SIZES[j]); }; });
+setDiscs(discs);
 // The layer: Found, Inferred, Imagined (D38). setLayer() is the one way in, for the menu, the K key and whatever comes
 // later (a link, a headset: ARCHITECTURE 12). Imagined holds nothing yet, so its button waits and K passes it by.
 const bLay = $('r').querySelectorAll('button'), LINES = ['Only what was dug up, where it was found', 'Adds what the evidence points to', 'Adds what brings the place to life'];

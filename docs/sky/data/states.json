@@ -15,7 +15,8 @@
   "the date",
   "the year",
   "the layer",
-  "the dig"
+  "the dig",
+  "the size of the discs"
  ],
  "cells": [
   {
@@ -41,10 +42,17 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "mid": {
-    "hour": 12.524,
+    "hour": 12.401,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -52,18 +60,25 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.38,
+    "jd": 1126970.37486,
     "sun": [
-     75.158,
-     209.387
+     75.817,
+     203.126
     ],
     "moon": [
-     -76.486,
-     22.9
+     -76.947,
+     15.857
     ],
     "lit": 1,
-    "age": 14.43,
-    "row": "Moon: full moon, 14 days old"
+    "age": 14.42,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9736,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "to": {
     "hour": 15.779,
@@ -85,11 +100,20 @@
     ],
     "lit": 0.998,
     "age": 14.56,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9773,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2443
    },
    "want": {},
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 2,
    "faults": []
   },
@@ -116,29 +140,43 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "mid": {
     "hour": 12,
-    "day": 81.67,
+    "day": 81.25,
     "year": 1628,
     "layer": 1,
     "dig": 10,
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126972.0259,
+    "jd": 1126971.60834,
     "sun": [
-     76.959,
+     76.921,
      180
     ],
     "moon": [
-     -68.148,
-     291.956
+     -71.665,
+     300.498
     ],
-    "lit": 0.97,
-    "age": 16.07,
-    "row": "Moon: full moon, 14 days old"
+    "lit": 0.982,
+    "age": 15.66,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9692,
+     "sun": 1.0507,
+     "moonLight": 0
+    },
+    "wide": 0.2423
    },
    "to": {
     "hour": 12,
@@ -160,13 +198,22 @@
     ],
     "lit": 0.605,
     "age": 21.41,
-    "row": "Moon: last quarter, 21 days old"
+    "row": "Moon: last quarter, 21 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.998,
+     "sun": 1.0519,
+     "moonLight": 0
+    },
+    "wide": 0.2495
    },
    "want": {
     "day": 87
    },
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 1,
    "faults": []
   },
@@ -193,12 +240,19 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "mid": {
     "hour": 12,
     "day": 80,
-    "year": 1628.8003999999999,
+    "year": 1628.7992,
     "layer": 1,
     "dig": 10,
     "y": 60,
@@ -215,7 +269,14 @@
     ],
     "lit": 0.232,
     "age": 4.12,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0786,
+     "sun": 1.0505,
+     "moonLight": 0.2086
+    },
+    "wide": 0.2696
    },
    "to": {
     "hour": 12,
@@ -237,7 +298,14 @@
     ],
     "lit": 0.078,
     "age": 2.66,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0248,
+     "sun": 1.0504,
+     "moonLight": 0.2294
+    },
+    "wide": 0.2562
    },
    "want": {
     "year": 1640
@@ -263,8 +331,17 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
+   "light": null,
+   "sizes": null,
    "named": 1,
    "faults": []
   },
@@ -291,13 +368,20 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "mid": {
     "hour": 12,
     "day": 80,
     "year": 1628,
-    "layer": 0.987,
+    "layer": 0.99,
     "dig": 10,
     "y": 60,
     "walk": false,
@@ -313,14 +397,21 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "to": {
     "hour": 12,
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 5.278,
+    "dig": 6.387,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -335,13 +426,22 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "want": {
     "layer": 0
    },
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 1,
    "faults": []
   },
@@ -368,14 +468,21 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "mid": {
     "hour": 12,
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.85,
+    "dig": 0.8,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -390,14 +497,21 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "to": {
     "hour": 12,
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.85,
+    "dig": 0.8,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -412,11 +526,162 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "want": {},
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 0,
+   "c": 5,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
+   },
+   "mid": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 1,
+     "moon": 0.2434,
+     "sun": 0.2626,
+     "moonLight": 0
+    },
+    "wide": 0.2434
+   },
+   "to": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 1,
+     "moon": 0.2434,
+     "sun": 0.2626,
+     "moonLight": 0
+    },
+    "wide": 0.2434
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "light": [
+    0.6736,
+    0.6736
+   ],
+   "sizes": [
+    [
+     2,
+     {
+      "times": 2,
+      "moon": 0.4869,
+      "sun": 0.5252,
+      "moonLight": 0
+     },
+     2
+    ],
+    [
+     1,
+     {
+      "times": 1,
+      "moon": 0.2434,
+      "sun": 0.2626,
+      "moonLight": 0
+     },
+     1
+    ],
+    [
+     4,
+     {
+      "times": 4,
+      "moon": 0.9737,
+      "sun": 1.0505,
+      "moonLight": 0
+     },
+     4
+    ],
+    [
+     1,
+     {
+      "times": 1,
+      "moon": 0.2434,
+      "sun": 0.2626,
+      "moonLight": 0
+     },
+     1
+    ]
+   ],
    "named": 1,
    "faults": []
   },
@@ -443,10 +708,17 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "mid": {
-    "hour": 0.248,
+    "hour": 0.25,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -454,18 +726,25 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126969.86845,
+    "jd": 1126969.86849,
     "sun": [
-     -29.801,
-     3.977
+     -29.8,
+     3.994
     ],
     "moon": [
-     29.537,
-     187.98
+     29.536,
+     187.996
     ],
     "lit": 0.999,
     "age": 13.92,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9993,
+     "sun": 1.0503,
+     "moonLight": 0.7178
+    },
+    "wide": 0.2498
    },
    "to": {
     "hour": 4.898,
@@ -487,11 +766,20 @@
     ],
     "lit": 1,
     "age": 14.11,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9895,
+     "sun": 1.0504,
+     "moonLight": 0
+    },
+    "wide": 0.2474
    },
    "want": {},
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 0,
    "faults": []
   },
@@ -518,29 +806,43 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "mid": {
     "hour": 23.5,
-    "day": 81.67,
+    "day": 81.25,
     "year": 1628,
     "layer": 1,
     "dig": 10,
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126972.50263,
+    "jd": 1126972.08757,
     "sun": [
-     -29.236,
-     352.056
+     -29.272,
+     352.051
     ],
     "moon": [
-     18.281,
-     146.426
+     20.369,
+     150.722
     ],
-    "lit": 0.949,
-    "age": 16.55,
-    "row": "Moon: full moon, 15 days old"
+    "lit": 0.965,
+    "age": 16.14,
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9879,
+     "sun": 1.0507,
+     "moonLight": 0.6292
+    },
+    "wide": 0.247
    },
    "to": {
     "hour": 23.5,
@@ -562,13 +864,22 @@
     ],
     "lit": 0.547,
     "age": 21.89,
-    "row": "Moon: last quarter, 22 days old"
+    "row": "Moon: last quarter, 22 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.004,
+     "sun": 1.0519,
+     "moonLight": 0
+    },
+    "wide": 0.251
    },
    "want": {
     "day": 87
    },
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 5,
    "faults": []
   },
@@ -595,12 +906,19 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "mid": {
     "hour": 23.5,
     "day": 80,
-    "year": 1628.8004,
+    "year": 1628.7992000000002,
     "layer": 1,
     "dig": 10,
     "y": 60,
@@ -617,7 +935,14 @@
     ],
     "lit": 0.269,
     "age": 4.59,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0598,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.265
    },
    "to": {
     "hour": 23.5,
@@ -639,7 +964,14 @@
     ],
     "lit": 0.101,
     "age": 3.14,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0015,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2504
    },
    "want": {
     "year": 1640
@@ -665,8 +997,17 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
+   "light": null,
+   "sizes": null,
    "named": 5,
    "faults": []
   },
@@ -693,7 +1034,14 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "mid": {
     "hour": 23.5,
@@ -715,7 +1063,14 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "to": {
     "hour": 23.5,
@@ -737,13 +1092,22 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "want": {
     "layer": 0
    },
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 5,
    "faults": []
   },
@@ -770,14 +1134,21 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "mid": {
     "hour": 23.5,
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.8,
+    "dig": 0.85,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -792,14 +1163,21 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "to": {
     "hour": 23.5,
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.8,
+    "dig": 0.85,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -814,11 +1192,162 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "want": {},
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
+   "named": 5,
+   "faults": []
+  },
+  {
+   "r": 1,
+   "c": 5,
+   "from": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
+   },
+   "mid": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 1,
+     "moon": 0.2484,
+     "sun": 0.2626,
+     "moonLight": 2.7646
+    },
+    "wide": 0.2484
+   },
+   "to": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 1,
+     "moon": 0.2484,
+     "sun": 0.2626,
+     "moonLight": 2.7646
+    },
+    "wide": 0.2484
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "light": [
+    0.6736,
+    0.6736
+   ],
+   "sizes": [
+    [
+     2,
+     {
+      "times": 2,
+      "moon": 0.4968,
+      "sun": 0.5253,
+      "moonLight": 1.3823
+     },
+     2
+    ],
+    [
+     1,
+     {
+      "times": 1,
+      "moon": 0.2484,
+      "sun": 0.2626,
+      "moonLight": 2.7646
+     },
+     1
+    ],
+    [
+     4,
+     {
+      "times": 4,
+      "moon": 0.9936,
+      "sun": 1.0505,
+      "moonLight": 0.6911
+     },
+     4
+    ],
+    [
+     1,
+     {
+      "times": 1,
+      "moon": 0.2484,
+      "sun": 0.2626,
+      "moonLight": 2.7646
+     },
+     1
+    ]
+   ],
    "named": 5,
    "faults": []
   },
@@ -845,29 +1374,43 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "mid": {
-    "hour": 12.525,
+    "hour": 12.4,
     "day": 80,
     "year": 1628,
     "layer": 1,
     "dig": 10,
-    "y": 38.2,
+    "y": 37.9,
     "walk": true,
     "menu": false,
-    "jd": 1126970.38003,
+    "jd": 1126970.37482,
     "sun": [
-     75.154,
-     209.424
+     75.821,
+     203.085
     ],
     "moon": [
-     -76.482,
-     22.941
+     -76.949,
+     15.812
     ],
     "lit": 1,
-    "age": 14.43,
-    "row": "Moon: full moon, 14 days old"
+    "age": 14.42,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9736,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "to": {
     "hour": 15.779,
@@ -889,11 +1432,20 @@
     ],
     "lit": 0.998,
     "age": 14.56,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9773,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2443
    },
    "want": {},
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 2,
    "faults": []
   },
@@ -906,7 +1458,7 @@
     "year": 1628,
     "layer": 1,
     "dig": 10,
-    "y": 36.9,
+    "y": 36.4,
     "walk": true,
     "menu": false,
     "jd": 1126970.35816,
@@ -920,29 +1472,43 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "mid": {
     "hour": 12,
-    "day": 81.25,
+    "day": 81.67,
     "year": 1628,
     "layer": 1,
     "dig": 10,
     "y": 37.9,
     "walk": true,
     "menu": false,
-    "jd": 1126971.60834,
+    "jd": 1126972.0234,
     "sun": [
-     76.921,
+     76.959,
      180
     ],
     "moon": [
-     -71.665,
-     300.498
+     -68.171,
+     291.999
     ],
-    "lit": 0.982,
-    "age": 15.66,
-    "row": "Moon: full moon, 14 days old"
+    "lit": 0.97,
+    "age": 16.07,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9684,
+     "sun": 1.0508,
+     "moonLight": 0
+    },
+    "wide": 0.2421
    },
    "to": {
     "hour": 12,
@@ -964,13 +1530,22 @@
     ],
     "lit": 0.605,
     "age": 21.41,
-    "row": "Moon: last quarter, 21 days old"
+    "row": "Moon: last quarter, 21 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.998,
+     "sun": 1.0519,
+     "moonLight": 0
+    },
+    "wide": 0.2495
    },
    "want": {
     "day": 87
    },
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 1,
    "faults": []
   },
@@ -997,12 +1572,19 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "mid": {
     "hour": 12,
     "day": 80,
-    "year": 1628.8003999999999,
+    "year": 1628.7992,
     "layer": 1,
     "dig": 10,
     "y": 37.9,
@@ -1019,7 +1601,14 @@
     ],
     "lit": 0.232,
     "age": 4.12,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0786,
+     "sun": 1.0505,
+     "moonLight": 0.2086
+    },
+    "wide": 0.2696
    },
    "to": {
     "hour": 12,
@@ -1041,7 +1630,14 @@
     ],
     "lit": 0.078,
     "age": 2.66,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0248,
+     "sun": 1.0504,
+     "moonLight": 0.2294
+    },
+    "wide": 0.2562
    },
    "want": {
     "year": 1640
@@ -1067,8 +1663,17 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
+   "light": null,
+   "sizes": null,
    "named": 1,
    "faults": []
   },
@@ -1095,7 +1700,14 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "mid": {
     "hour": 12,
@@ -1117,14 +1729,21 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "to": {
     "hour": 12,
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 5.833,
+    "dig": 6.11,
     "y": 33.7,
     "walk": true,
     "menu": false,
@@ -1139,13 +1758,22 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "want": {
     "layer": 0
    },
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 1,
    "faults": []
   },
@@ -1172,14 +1800,21 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "mid": {
     "hour": 12,
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.85,
+    "dig": 0.8,
     "y": 33.7,
     "walk": true,
     "menu": false,
@@ -1194,14 +1829,21 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "to": {
     "hour": 12,
     "day": 80,
     "year": 1628,
     "layer": 0,
-    "dig": 0.85,
+    "dig": 0.8,
     "y": 33.7,
     "walk": true,
     "menu": false,
@@ -1216,11 +1858,162 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "want": {},
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 2,
+   "c": 5,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 36.4,
+    "walk": true,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
+   },
+   "mid": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 37.9,
+    "walk": true,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 1,
+     "moon": 0.2434,
+     "sun": 0.2626,
+     "moonLight": 0
+    },
+    "wide": 0.2434
+   },
+   "to": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 39.4,
+    "walk": true,
+    "menu": false,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 1,
+     "moon": 0.2434,
+     "sun": 0.2626,
+     "moonLight": 0
+    },
+    "wide": 0.2434
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "light": [
+    0.6736,
+    0.6736
+   ],
+   "sizes": [
+    [
+     2,
+     {
+      "times": 2,
+      "moon": 0.4869,
+      "sun": 0.5252,
+      "moonLight": 0
+     },
+     2
+    ],
+    [
+     1,
+     {
+      "times": 1,
+      "moon": 0.2434,
+      "sun": 0.2626,
+      "moonLight": 0
+     },
+     1
+    ],
+    [
+     4,
+     {
+      "times": 4,
+      "moon": 0.9737,
+      "sun": 1.0505,
+      "moonLight": 0
+     },
+     4
+    ],
+    [
+     1,
+     {
+      "times": 1,
+      "moon": 0.2434,
+      "sun": 0.2626,
+      "moonLight": 0
+     },
+     1
+    ]
+   ],
    "named": 1,
    "faults": []
   },
@@ -1247,10 +2040,17 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "mid": {
-    "hour": 0.072,
+    "hour": 0.25,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -1258,18 +2058,25 @@
     "y": -4,
     "walk": false,
     "menu": false,
-    "jd": 1126969.86111,
+    "jd": 1126969.86849,
     "sun": [
-     -29.897,
-     1.158
+     -29.8,
+     3.994
     ],
     "moon": [
-     29.797,
-     185.265
+     29.536,
+     187.996
     ],
     "lit": 0.999,
-    "age": 13.91,
-    "row": "Moon: full moon, 15 days old"
+    "age": 13.92,
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9993,
+     "sun": 1.0503,
+     "moonLight": 0.7178
+    },
+    "wide": 0.2498
    },
    "to": {
     "hour": 4.898,
@@ -1291,11 +2098,20 @@
     ],
     "lit": 1,
     "age": 14.11,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9895,
+     "sun": 1.0504,
+     "moonLight": 0
+    },
+    "wide": 0.2474
    },
    "want": {},
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 0,
    "faults": []
   },
@@ -1322,29 +2138,43 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "mid": {
     "hour": 23.5,
-    "day": 81.25,
+    "day": 81.67,
     "year": 1628,
     "layer": 1,
     "dig": 10,
     "y": -4,
     "walk": false,
     "menu": false,
-    "jd": 1126972.08757,
+    "jd": 1126972.50763,
     "sun": [
-     -29.272,
-     352.051
+     -29.235,
+     352.056
     ],
     "moon": [
-     20.369,
-     150.722
+     18.256,
+     146.375
     ],
-    "lit": 0.965,
-    "age": 16.14,
-    "row": "Moon: full moon, 15 days old"
+    "lit": 0.949,
+    "age": 16.56,
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9866,
+     "sun": 1.0508,
+     "moonLight": 0.5988
+    },
+    "wide": 0.2466
    },
    "to": {
     "hour": 23.5,
@@ -1366,13 +2196,22 @@
     ],
     "lit": 0.547,
     "age": 21.89,
-    "row": "Moon: last quarter, 22 days old"
+    "row": "Moon: last quarter, 22 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.004,
+     "sun": 1.0519,
+     "moonLight": 0
+    },
+    "wide": 0.251
    },
    "want": {
     "day": 87
    },
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 5,
    "faults": []
   },
@@ -1399,7 +2238,14 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "mid": {
     "hour": 23.5,
@@ -1421,7 +2267,14 @@
     ],
     "lit": 0.269,
     "age": 4.59,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0598,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.265
    },
    "to": {
     "hour": 23.5,
@@ -1443,7 +2296,14 @@
     ],
     "lit": 0.101,
     "age": 3.14,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0015,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2504
    },
    "want": {
     "year": 1640
@@ -1469,8 +2329,17 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
+   "light": null,
+   "sizes": null,
    "named": 5,
    "faults": []
   },
@@ -1497,7 +2366,14 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "mid": {
     "hour": 23.5,
@@ -1519,7 +2395,14 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "to": {
     "hour": 23.5,
@@ -1541,13 +2424,22 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "want": {
     "layer": 0
    },
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 5,
    "faults": []
   },
@@ -1574,7 +2466,14 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "mid": {
     "hour": 23.5,
@@ -1596,7 +2495,14 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "to": {
     "hour": 23.5,
@@ -1618,11 +2524,162 @@
     ],
     "lit": 0.995,
     "age": 14.89,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
    },
    "want": {},
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
+   "named": 5,
+   "faults": []
+  },
+  {
+   "r": 3,
+   "c": 5,
+   "from": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9936,
+     "sun": 1.0505,
+     "moonLight": 0.6911
+    },
+    "wide": 0.2484
+   },
+   "mid": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 1,
+     "moon": 0.2484,
+     "sun": 0.2626,
+     "moonLight": 2.7646
+    },
+    "wide": 0.2484
+   },
+   "to": {
+    "hour": 23.5,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": -4,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.83739,
+    "sun": [
+     -29.388,
+     352.034
+    ],
+    "moon": [
+     26.138,
+     164.425
+    ],
+    "lit": 0.995,
+    "age": 14.89,
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 1,
+     "moon": 0.2484,
+     "sun": 0.2626,
+     "moonLight": 2.7646
+    },
+    "wide": 0.2484
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "light": [
+    0.6736,
+    0.6736
+   ],
+   "sizes": [
+    [
+     2,
+     {
+      "times": 2,
+      "moon": 0.4968,
+      "sun": 0.5253,
+      "moonLight": 1.3823
+     },
+     2
+    ],
+    [
+     1,
+     {
+      "times": 1,
+      "moon": 0.2484,
+      "sun": 0.2626,
+      "moonLight": 2.7646
+     },
+     1
+    ],
+    [
+     4,
+     {
+      "times": 4,
+      "moon": 0.9936,
+      "sun": 1.0505,
+      "moonLight": 0.6911
+     },
+     4
+    ],
+    [
+     1,
+     {
+      "times": 1,
+      "moon": 0.2484,
+      "sun": 0.2626,
+      "moonLight": 2.7646
+     },
+     1
+    ]
+   ],
    "named": 5,
    "faults": []
   },
@@ -1649,10 +2706,17 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "mid": {
-    "hour": 12.893,
+    "hour": 12.895,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -1660,18 +2724,25 @@
     "y": 60,
     "walk": false,
     "menu": true,
-    "jd": 1126970.39539,
+    "jd": 1126970.39545,
     "sun": [
-     72.447,
-     224.948
+     72.436,
+     224.993
     ],
     "moon": [
-     -74.257,
-     40.68
+     -74.248,
+     40.732
     ],
     "lit": 0.999,
     "age": 14.44,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "to": {
     "hour": 18.443,
@@ -1693,11 +2764,20 @@
     ],
     "lit": 0.997,
     "age": 14.67,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9838,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.246
    },
    "want": {},
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 3,
    "faults": []
   },
@@ -1724,29 +2804,43 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "mid": {
     "hour": 12,
-    "day": 98.77,
+    "day": 98.79,
     "year": 1628,
     "layer": 1,
     "dig": 10,
     "y": 60,
     "walk": false,
     "menu": true,
-    "jd": 1126989.12816,
+    "jd": 1126989.15456,
     "sun": [
-     77.469,
+     77.468,
      180
     ],
     "moon": [
-     34.966,
-     94.578
+     34.614,
+     94.492
     ],
-    "lit": 0.214,
-    "age": 3.86,
-    "row": "Moon: full moon, 14 days old"
+    "lit": 0.217,
+    "age": 3.88,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0972,
+     "sun": 1.0546,
+     "moonLight": 0.2096
+    },
+    "wide": 0.2743
    },
    "to": {
     "hour": 12,
@@ -1768,7 +2862,14 @@
     ],
     "lit": 0.978,
     "age": 16.95,
-    "row": "Moon: full moon, 17 days old"
+    "row": "Moon: full moon, 17 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0271,
+     "sun": 1.0834,
+     "moonLight": 0
+    },
+    "wide": 0.2568
    },
    "want": {
     "day": 200
@@ -1780,6 +2881,8 @@
     274
    ],
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 1,
    "faults": []
   },
@@ -1806,7 +2909,14 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "mid": {
     "hour": 12,
@@ -1828,7 +2938,14 @@
     ],
     "lit": 0.232,
     "age": 4.12,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0786,
+     "sun": 1.0505,
+     "moonLight": 0.2086
+    },
+    "wide": 0.2696
    },
    "to": {
     "hour": 12,
@@ -1850,7 +2967,14 @@
     ],
     "lit": 0.078,
     "age": 2.66,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0248,
+     "sun": 1.0504,
+     "moonLight": 0.2294
+    },
+    "wide": 0.2562
    },
    "want": {
     "year": 1640
@@ -1876,8 +3000,17 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
+   "light": null,
+   "sizes": null,
    "named": 1,
    "faults": []
   },
@@ -1904,7 +3037,14 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "mid": {
     "hour": 12,
@@ -1926,7 +3066,14 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "to": {
     "hour": 12,
@@ -1948,13 +3095,22 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "want": {
     "layer": 0
    },
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 1,
    "faults": []
   },
@@ -1981,7 +3137,14 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "mid": {
     "hour": 12,
@@ -2003,7 +3166,14 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "to": {
     "hour": 12,
@@ -2025,13 +3195,164 @@
     ],
     "lit": 1,
     "age": 14.41,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
    },
    "want": {
     "waits": true
    },
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 4,
+   "c": 5,
+   "from": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9737,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2434
+   },
+   "mid": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 1,
+     "moon": 0.2434,
+     "sun": 0.2626,
+     "moonLight": 0
+    },
+    "wide": 0.2434
+   },
+   "to": {
+    "hour": 12,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": true,
+    "jd": 1126970.35816,
+    "sun": [
+     76.8,
+     180
+    ],
+    "moon": [
+     -77.197,
+     351.164
+    ],
+    "lit": 1,
+    "age": 14.41,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 1,
+     "moon": 0.2434,
+     "sun": 0.2626,
+     "moonLight": 0
+    },
+    "wide": 0.2434
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "light": [
+    0.6736,
+    0.6736
+   ],
+   "sizes": [
+    [
+     2,
+     {
+      "times": 2,
+      "moon": 0.4869,
+      "sun": 0.5252,
+      "moonLight": 0
+     },
+     2
+    ],
+    [
+     1,
+     {
+      "times": 1,
+      "moon": 0.2434,
+      "sun": 0.2626,
+      "moonLight": 0
+     },
+     1
+    ],
+    [
+     4,
+     {
+      "times": 4,
+      "moon": 0.9737,
+      "sun": 1.0505,
+      "moonLight": 0
+     },
+     4
+    ],
+    [
+     1,
+     {
+      "times": 1,
+      "moon": 0.2434,
+      "sun": 0.2626,
+      "moonLight": 0
+     },
+     1
+    ]
+   ],
    "named": 1,
    "faults": []
   },
@@ -2039,7 +3360,7 @@
    "r": 5,
    "c": 0,
    "from": {
-    "hour": 13.665,
+    "hour": 13.483,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -2047,21 +3368,28 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.42756,
+    "jd": 1126970.41996,
     "sun": [
-     64.741,
-     245.454
+     66.711,
+     241.658
     ],
     "moon": [
-     -67.218,
-     63.689
+     -69.053,
+     59.525
     ],
     "lit": 0.999,
-    "age": 14.48,
-    "row": "Moon: full moon, 14 days old"
+    "age": 14.47,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.974,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2435
    },
    "mid": {
-    "hour": 14.302,
+    "hour": 14.341,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -2069,18 +3397,25 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.45408,
+    "jd": 1126970.4557,
     "sun": [
-     57.488,
-     255.758
+     57.03,
+     256.283
     ],
     "moon": [
-     -60.391,
-     74.707
+     -59.959,
+     75.256
     ],
     "lit": 0.999,
     "age": 14.5,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9749,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2437
    },
    "to": {
     "hour": 19.669,
@@ -2102,11 +3437,20 @@
     ],
     "lit": 0.997,
     "age": 14.73,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.987,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2468
    },
    "want": {},
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 4,
    "faults": []
   },
@@ -2114,7 +3458,7 @@
    "r": 5,
    "c": 1,
    "from": {
-    "hour": 13.483,
+    "hour": 13.482,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -2122,21 +3466,28 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.41996,
+    "jd": 1126970.41991,
     "sun": [
-     66.711,
-     241.658
+     66.723,
+     241.633
     ],
     "moon": [
-     -69.053,
-     59.525
+     -69.064,
+     59.497
     ],
     "lit": 0.999,
     "age": 14.47,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.974,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2435
    },
    "mid": {
-    "hour": 14.172,
+    "hour": 14.171,
     "day": 81.67,
     "year": 1628,
     "layer": 1,
@@ -2144,18 +3495,25 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126972.11643,
+    "jd": 1126972.11385,
     "sun": [
-     59.078,
-     254.209
+     59.101,
+     254.181
     ],
     "moon": [
-     -76.705,
-     40.174
+     -76.704,
+     40.181
     ],
     "lit": 0.965,
     "age": 16.16,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9675,
+     "sun": 1.0508,
+     "moonLight": 0
+    },
+    "wide": 0.2419
    },
    "to": {
     "hour": 18.471,
@@ -2177,13 +3535,22 @@
     ],
     "lit": 0.572,
     "age": 21.68,
-    "row": "Moon: last quarter, 22 days old"
+    "row": "Moon: last quarter, 22 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9904,
+     "sun": 1.0519,
+     "moonLight": 0
+    },
+    "wide": 0.2476
    },
    "want": {
     "day": 87
    },
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 3,
    "faults": []
   },
@@ -2191,7 +3558,7 @@
    "r": 5,
    "c": 2,
    "from": {
-    "hour": 13.664,
+    "hour": 13.483,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -2199,23 +3566,30 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.42751,
+    "jd": 1126970.41996,
     "sun": [
-     64.753,
-     245.433
+     66.711,
+     241.658
     ],
     "moon": [
-     -67.229,
-     63.666
+     -69.053,
+     59.525
     ],
     "lit": 0.999,
-    "age": 14.48,
-    "row": "Moon: full moon, 14 days old"
+    "age": 14.47,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.974,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2435
    },
    "mid": {
     "hour": 14.171,
     "day": 80,
-    "year": 1628.6,
+    "year": 1628.7992,
     "layer": 1,
     "dig": 10,
     "y": 60,
@@ -2224,15 +3598,22 @@
     "jd": 1126605.44892,
     "sun": [
      59.025,
-     253.965
+     253.966
     ],
     "moon": [
      58.785,
-     112.711
+     112.712
     ],
     "lit": 0.238,
     "age": 4.21,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0825,
+     "sun": 1.0505,
+     "moonLight": 0.2302
+    },
+    "wide": 0.2706
    },
    "to": {
     "hour": 18.443,
@@ -2254,7 +3635,14 @@
     ],
     "lit": 0.087,
     "age": 2.93,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0182,
+     "sun": 1.0505,
+     "moonLight": 0.215
+    },
+    "wide": 0.2546
    },
    "want": {
     "year": 1640
@@ -2280,8 +3668,17 @@
     ],
     "lit": 0.997,
     "age": 14.67,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9838,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.246
    },
+   "light": null,
+   "sizes": null,
    "named": 3,
    "faults": []
   },
@@ -2289,7 +3686,7 @@
    "r": 5,
    "c": 3,
    "from": {
-    "hour": 13.482,
+    "hour": 13.483,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -2297,21 +3694,28 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.41991,
+    "jd": 1126970.41996,
     "sun": [
-     66.723,
-     241.633
+     66.711,
+     241.658
     ],
     "moon": [
-     -69.064,
-     59.497
+     -69.053,
+     59.525
     ],
     "lit": 0.999,
     "age": 14.47,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.974,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2435
    },
    "mid": {
-    "hour": 14.17,
+    "hour": 14.171,
     "day": 80,
     "year": 1628,
     "layer": 0.987,
@@ -2319,18 +3723,25 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.44858,
+    "jd": 1126970.44862,
     "sun": [
-     59.024,
-     253.912
+     59.013,
+     253.926
     ],
     "moon": [
-     -61.843,
-     72.764
+     -61.833,
+     72.779
     ],
     "lit": 0.999,
     "age": 14.5,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9747,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2437
    },
    "to": {
     "hour": 18.443,
@@ -2352,13 +3763,22 @@
     ],
     "lit": 0.997,
     "age": 14.67,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9838,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.246
    },
    "want": {
     "layer": 0
    },
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 3,
    "faults": []
   },
@@ -2385,7 +3805,14 @@
     ],
     "lit": 0.999,
     "age": 14.48,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9742,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2435
    },
    "mid": {
     "hour": 17.808,
@@ -2396,18 +3823,25 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.6002,
+    "jd": 1126970.60021,
     "sun": [
-     15.745,
-     287.504
+     15.743,
+     287.506
     ],
     "moon": [
-     -20.498,
-     106.23
+     -20.497,
+     106.231
     ],
     "lit": 0.998,
     "age": 14.65,
-    "row": "Moon: full moon, 14 days old"
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9821,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2455
    },
    "to": {
     "hour": 18.443,
@@ -2429,11 +3863,162 @@
     ],
     "lit": 0.997,
     "age": 14.67,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9838,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.246
    },
    "want": {},
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
+   "named": 3,
+   "faults": []
+  },
+  {
+   "r": 5,
+   "c": 5,
+   "from": {
+    "hour": 13.483,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.41996,
+    "sun": [
+     66.711,
+     241.658
+    ],
+    "moon": [
+     -69.053,
+     59.525
+    ],
+    "lit": 0.999,
+    "age": 14.47,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.974,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2435
+   },
+   "mid": {
+    "hour": 14.171,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.44862,
+    "sun": [
+     59.013,
+     253.926
+    ],
+    "moon": [
+     -61.833,
+     72.779
+    ],
+    "lit": 0.999,
+    "age": 14.5,
+    "row": "Moon: full moon, 14 days old",
+    "discs": {
+     "times": 1,
+     "moon": 0.2437,
+     "sun": 0.2626,
+     "moonLight": 0
+    },
+    "wide": 0.2437
+   },
+   "to": {
+    "hour": 18.443,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.62667,
+    "sun": [
+     8.586,
+     292.598
+    ],
+    "moon": [
+     -13.533,
+     111.024
+    ],
+    "lit": 0.997,
+    "age": 14.67,
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 1,
+     "moon": 0.246,
+     "sun": 0.2626,
+     "moonLight": 0
+    },
+    "wide": 0.246
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "light": [
+    0.6736,
+    0.6736
+   ],
+   "sizes": [
+    [
+     2,
+     {
+      "times": 2,
+      "moon": 0.487,
+      "sun": 0.5252,
+      "moonLight": 0
+     },
+     2
+    ],
+    [
+     1,
+     {
+      "times": 1,
+      "moon": 0.2435,
+      "sun": 0.2626,
+      "moonLight": 0
+     },
+     1
+    ],
+    [
+     4,
+     {
+      "times": 4,
+      "moon": 0.974,
+      "sun": 1.0505,
+      "moonLight": 0
+     },
+     4
+    ],
+    [
+     1,
+     {
+      "times": 1,
+      "moon": 0.2435,
+      "sun": 0.2626,
+      "moonLight": 0
+     },
+     1
+    ]
+   ],
    "named": 3,
    "faults": []
   },
@@ -2460,7 +4045,14 @@
     ],
     "lit": 0.084,
     "age": 2.93,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.026,
+     "sun": 1.052,
+     "moonLight": 0.226
+    },
+    "wide": 0.2565
    },
    "mid": {
     "hour": 12.434,
@@ -2482,7 +4074,14 @@
     ],
     "lit": 0.085,
     "age": 2.95,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0269,
+     "sun": 1.052,
+     "moonLight": 0.2284
+    },
+    "wide": 0.2567
    },
    "to": {
     "hour": 15.128,
@@ -2504,11 +4103,20 @@
     ],
     "lit": 0.089,
     "age": 3.06,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0289,
+     "sun": 1.0519,
+     "moonLight": 0.2314
+    },
+    "wide": 0.2572
    },
    "want": {},
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 2,
    "faults": []
   },
@@ -2535,7 +4143,14 @@
     ],
     "lit": 0.084,
     "age": 2.93,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.026,
+     "sun": 1.052,
+     "moonLight": 0.226
+    },
+    "wide": 0.2565
    },
    "mid": {
     "hour": 12,
@@ -2557,7 +4172,14 @@
     ],
     "lit": 0.348,
     "age": 23.34,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9862,
+     "sun": 1.0516,
+     "moonLight": 0.0002
+    },
+    "wide": 0.2466
    },
    "to": {
     "hour": 12,
@@ -2579,13 +4201,22 @@
     ],
     "lit": 0.011,
     "age": 28.67,
-    "row": "Moon: new moon, 29 days old"
+    "row": "Moon: new moon, 29 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0433,
+     "sun": 1.0505,
+     "moonLight": 0.2224
+    },
+    "wide": 0.2608
    },
    "want": {
     "day": 6
    },
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 1,
    "faults": []
   },
@@ -2612,12 +4243,19 @@
     ],
     "lit": 0.084,
     "age": 2.93,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.026,
+     "sun": 1.052,
+     "moonLight": 0.226
+    },
+    "wide": 0.2565
    },
    "mid": {
     "hour": 12,
     "day": 364,
-    "year": 1628.8003999999999,
+    "year": 1628.7992,
     "layer": 1,
     "dig": 10,
     "y": 60,
@@ -2634,7 +4272,14 @@
     ],
     "lit": 0.503,
     "age": 21.67,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9822,
+     "sun": 1.0519,
+     "moonLight": 0
+    },
+    "wide": 0.2455
    },
    "to": {
     "hour": 12,
@@ -2656,7 +4301,14 @@
     ],
     "lit": 0.744,
     "age": 20,
-    "row": "Moon: waning gibbous, 20 days old"
+    "row": "Moon: waning gibbous, 20 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9854,
+     "sun": 1.052,
+     "moonLight": 0
+    },
+    "wide": 0.2463
    },
    "want": {
     "year": 1640
@@ -2682,8 +4334,17 @@
     ],
     "lit": 0.084,
     "age": 2.93,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.026,
+     "sun": 1.052,
+     "moonLight": 0.226
+    },
+    "wide": 0.2565
    },
+   "light": null,
+   "sizes": null,
    "named": 1,
    "faults": []
   },
@@ -2710,7 +4371,14 @@
     ],
     "lit": 0.084,
     "age": 2.93,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.026,
+     "sun": 1.052,
+     "moonLight": 0.226
+    },
+    "wide": 0.2565
    },
    "mid": {
     "hour": 12,
@@ -2732,14 +4400,21 @@
     ],
     "lit": 0.084,
     "age": 2.93,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.026,
+     "sun": 1.052,
+     "moonLight": 0.226
+    },
+    "wide": 0.2565
    },
    "to": {
     "hour": 12,
     "day": 364,
     "year": 1628,
     "layer": 0,
-    "dig": 6.112,
+    "dig": 5,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -2754,13 +4429,22 @@
     ],
     "lit": 0.084,
     "age": 2.93,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.026,
+     "sun": 1.052,
+     "moonLight": 0.226
+    },
+    "wide": 0.2565
    },
    "want": {
     "layer": 0
    },
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 1,
    "faults": []
   },
@@ -2787,14 +4471,21 @@
     ],
     "lit": 0.084,
     "age": 2.93,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.026,
+     "sun": 1.052,
+     "moonLight": 0.226
+    },
+    "wide": 0.2565
    },
    "mid": {
     "hour": 12,
     "day": 364,
     "year": 1628,
     "layer": 0,
-    "dig": 0.8,
+    "dig": 0.85,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -2809,14 +4500,21 @@
     ],
     "lit": 0.084,
     "age": 2.93,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.026,
+     "sun": 1.052,
+     "moonLight": 0.226
+    },
+    "wide": 0.2565
    },
    "to": {
     "hour": 12,
     "day": 364,
     "year": 1628,
     "layer": 0,
-    "dig": 0.8,
+    "dig": 0.85,
     "y": 60,
     "walk": false,
     "menu": false,
@@ -2831,11 +4529,162 @@
     ],
     "lit": 0.084,
     "age": 2.93,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.026,
+     "sun": 1.052,
+     "moonLight": 0.226
+    },
+    "wide": 0.2565
    },
    "want": {},
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
+   "named": 1,
+   "faults": []
+  },
+  {
+   "r": 6,
+   "c": 5,
+   "from": {
+    "hour": 12,
+    "day": 364,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1127254.36899,
+    "sun": [
+     53.13,
+     180
+    ],
+    "moon": [
+     51.109,
+     123.848
+    ],
+    "lit": 0.084,
+    "age": 2.93,
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.026,
+     "sun": 1.052,
+     "moonLight": 0.226
+    },
+    "wide": 0.2565
+   },
+   "mid": {
+    "hour": 12,
+    "day": 364,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1127254.36899,
+    "sun": [
+     53.13,
+     180
+    ],
+    "moon": [
+     51.109,
+     123.848
+    ],
+    "lit": 0.084,
+    "age": 2.93,
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 1,
+     "moon": 0.2565,
+     "sun": 0.263,
+     "moonLight": 0.226
+    },
+    "wide": 0.2565
+   },
+   "to": {
+    "hour": 12,
+    "day": 364,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1127254.36899,
+    "sun": [
+     53.13,
+     180
+    ],
+    "moon": [
+     51.109,
+     123.848
+    ],
+    "lit": 0.084,
+    "age": 2.93,
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 1,
+     "moon": 0.2565,
+     "sun": 0.263,
+     "moonLight": 0.226
+    },
+    "wide": 0.2565
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "light": [
+    0.6736,
+    0.6736
+   ],
+   "sizes": [
+    [
+     2,
+     {
+      "times": 2,
+      "moon": 0.513,
+      "sun": 0.526,
+      "moonLight": 0.226
+     },
+     2
+    ],
+    [
+     1,
+     {
+      "times": 1,
+      "moon": 0.2565,
+      "sun": 0.263,
+      "moonLight": 0.226
+     },
+     1
+    ],
+    [
+     4,
+     {
+      "times": 4,
+      "moon": 1.026,
+      "sun": 1.052,
+      "moonLight": 0.226
+     },
+     4
+    ],
+    [
+     1,
+     {
+      "times": 1,
+      "moon": 0.2565,
+      "sun": 0.263,
+      "moonLight": 0.226
+     },
+     1
+    ]
+   ],
    "named": 1,
    "faults": []
   },
@@ -2862,10 +4711,17 @@
     ],
     "lit": 0.997,
     "age": 14.71,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.986,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2465
    },
    "mid": {
-    "hour": 21.452,
+    "hour": 22.121,
     "day": 80,
     "year": 1628,
     "layer": 1,
@@ -2873,18 +4729,25 @@
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126970.75205,
+    "jd": 1126970.77994,
     "sun": [
-     -19.737,
-     322.651
+     -24.137,
+     331.438
     ],
     "moon": [
-     14.659,
-     138.272
+     19.422,
+     146.049
     ],
     "lit": 0.996,
-    "age": 14.8,
-    "row": "Moon: full moon, 15 days old"
+    "age": 14.83,
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9922,
+     "sun": 1.0505,
+     "moonLight": 0.6163
+    },
+    "wide": 0.248
    },
    "to": {
     "hour": 15.779,
@@ -2906,11 +4769,20 @@
     ],
     "lit": 0.998,
     "age": 14.56,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9773,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2443
    },
    "want": {},
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": 2,
    "faults": []
   },
@@ -2937,29 +4809,43 @@
     ],
     "lit": 0.997,
     "age": 14.73,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9872,
+     "sun": 1.0505,
+     "moonLight": 0.0011
+    },
+    "wide": 0.2468
    },
    "mid": {
     "hour": 19.753,
-    "day": 81.66,
+    "day": 81.25,
     "year": 1628,
     "layer": 1,
     "dig": 10,
     "y": 60,
     "walk": false,
     "menu": false,
-    "jd": 1126972.34647,
+    "jd": 1126971.93141,
     "sun": [
-     -4.676,
-     304.229
+     -4.701,
+     304.202
     ],
     "moon": [
-     -15.303,
-     111.636
+     -11.546,
+     114.238
     ],
-    "lit": 0.955,
-    "age": 16.39,
-    "row": "Moon: full moon, 15 days old"
+    "lit": 0.97,
+    "age": 15.98,
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9797,
+     "sun": 1.0507,
+     "moonLight": 0
+    },
+    "wide": 0.2449
    },
    "to": {
     "hour": 19.753,
@@ -2981,13 +4867,22 @@
     ],
     "lit": 0.565,
     "age": 21.73,
-    "row": "Moon: last quarter, 22 days old"
+    "row": "Moon: last quarter, 22 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9924,
+     "sun": 1.0519,
+     "moonLight": 0
+    },
+    "wide": 0.2481
    },
    "want": {
     "day": 87
    },
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": -1,
    "faults": []
   },
@@ -3014,12 +4909,19 @@
     ],
     "lit": 0.997,
     "age": 14.71,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.986,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2465
    },
    "mid": {
     "hour": 19.279,
     "day": 80,
-    "year": 1628.7992,
+    "year": 1628.6012,
     "layer": 1,
     "dig": 10,
     "y": 60,
@@ -3036,7 +4938,14 @@
     ],
     "lit": 0.252,
     "age": 4.42,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0766,
+     "sun": 1.0505,
+     "moonLight": 0.7992
+    },
+    "wide": 0.2692
    },
    "to": {
     "hour": 19.279,
@@ -3058,7 +4967,14 @@
     ],
     "lit": 0.089,
     "age": 2.96,
-    "row": "Moon: waxing crescent, 3 days old"
+    "row": "Moon: waxing crescent, 3 days old",
+    "discs": {
+     "times": 4,
+     "moon": 1.0155,
+     "sun": 1.0505,
+     "moonLight": 0.703
+    },
+    "wide": 0.2539
    },
    "want": {
     "year": 1640
@@ -3084,8 +5000,17 @@
     ],
     "lit": 0.997,
     "age": 14.71,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.986,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2465
    },
+   "light": null,
+   "sizes": null,
    "named": -1,
    "faults": []
   },
@@ -3112,13 +5037,20 @@
     ],
     "lit": 0.997,
     "age": 14.73,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9872,
+     "sun": 1.0505,
+     "moonLight": 0.0011
+    },
+    "wide": 0.2468
    },
    "mid": {
     "hour": 19.753,
     "day": 80,
     "year": 1628,
-    "layer": 0.99,
+    "layer": 0.987,
     "dig": 10,
     "y": 60,
     "walk": false,
@@ -3134,7 +5066,14 @@
     ],
     "lit": 0.997,
     "age": 14.73,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9872,
+     "sun": 1.0505,
+     "moonLight": 0.0011
+    },
+    "wide": 0.2468
    },
    "to": {
     "hour": 19.753,
@@ -3156,13 +5095,22 @@
     ],
     "lit": 0.997,
     "age": 14.73,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9872,
+     "sun": 1.0505,
+     "moonLight": 0.0011
+    },
+    "wide": 0.2468
    },
    "want": {
     "layer": 0
    },
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
    "named": -1,
    "faults": []
   },
@@ -3189,7 +5137,14 @@
     ],
     "lit": 0.997,
     "age": 14.71,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.986,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2465
    },
    "mid": {
     "hour": 19.279,
@@ -3211,7 +5166,14 @@
     ],
     "lit": 0.997,
     "age": 14.71,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.986,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2465
    },
    "to": {
     "hour": 19.279,
@@ -3233,11 +5195,162 @@
     ],
     "lit": 0.997,
     "age": 14.71,
-    "row": "Moon: full moon, 15 days old"
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.986,
+     "sun": 1.0505,
+     "moonLight": 0
+    },
+    "wide": 0.2465
    },
    "want": {},
    "marks": null,
    "back": null,
+   "light": null,
+   "sizes": null,
+   "named": -1,
+   "faults": []
+  },
+  {
+   "r": 7,
+   "c": 5,
+   "from": {
+    "hour": 19.753,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.68123,
+    "sun": [
+     -4.783,
+     304.116
+    ],
+    "moon": [
+     0,
+     121.649
+    ],
+    "lit": 0.997,
+    "age": 14.73,
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 4,
+     "moon": 0.9872,
+     "sun": 1.0505,
+     "moonLight": 0.0011
+    },
+    "wide": 0.2468
+   },
+   "mid": {
+    "hour": 19.753,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.68123,
+    "sun": [
+     -4.783,
+     304.116
+    ],
+    "moon": [
+     0,
+     121.649
+    ],
+    "lit": 0.997,
+    "age": 14.73,
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 1,
+     "moon": 0.2468,
+     "sun": 0.2626,
+     "moonLight": 0.0043
+    },
+    "wide": 0.2468
+   },
+   "to": {
+    "hour": 19.753,
+    "day": 80,
+    "year": 1628,
+    "layer": 1,
+    "dig": 10,
+    "y": 60,
+    "walk": false,
+    "menu": false,
+    "jd": 1126970.68123,
+    "sun": [
+     -4.783,
+     304.116
+    ],
+    "moon": [
+     0,
+     121.649
+    ],
+    "lit": 0.997,
+    "age": 14.73,
+    "row": "Moon: full moon, 15 days old",
+    "discs": {
+     "times": 1,
+     "moon": 0.2468,
+     "sun": 0.2626,
+     "moonLight": 0.0043
+    },
+    "wide": 0.2468
+   },
+   "want": {},
+   "marks": null,
+   "back": null,
+   "light": [
+    0.6736,
+    0.6736
+   ],
+   "sizes": [
+    [
+     2,
+     {
+      "times": 2,
+      "moon": 0.4936,
+      "sun": 0.5253,
+      "moonLight": 0.0021
+     },
+     2
+    ],
+    [
+     1,
+     {
+      "times": 1,
+      "moon": 0.2468,
+      "sun": 0.2626,
+      "moonLight": 0.0043
+     },
+     1
+    ],
+    [
+     4,
+     {
+      "times": 4,
+      "moon": 0.9872,
+      "sun": 1.0505,
+      "moonLight": 0.0011
+     },
+     4
+    ],
+    [
+     1,
+     {
+      "times": 1,
+      "moon": 0.2468,
+      "sun": 0.2626,
+      "moonLight": 0.0043
+     },
+     1
+    ]
+   ],
    "named": -1,
    "faults": []
   }

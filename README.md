@@ -73,7 +73,7 @@ If loading crashes the tab, or the graphics device runs out of memory or gives u
 | **The island:** the ring with its southern part restored, the bay, the island in the bay, and Profitis Ilias, from Copernicus and EMODnet elevation data reshaped by recorded edits | [`docs/terrain/README.md`](docs/terrain/README.md) |
 | **The town, from outside:** 19 excavated buildings redrawn from a public map of the excavation, 13 more reconstructed inside the excavated area, and 420 houses built by rule beyond its edge, to about 10 ha in all. Every building and street has a modern excavation label, because no ancient name is known | [`docs/town/README.md`](docs/town/README.md) |
 | **Plants and ground:** 22 plants placed by rule on eight kinds of ground (fields, groves, scrub and others), changing through the year | [`docs/plants/README.md`](docs/plants/README.md) |
-| **The sky:** the sun, the moon with its phase, the five planets the eye can see and 8,872 stars, computed for the town, the date and the hour, and checked against NASA JPL's answers; the Milky Way is drawn by eye along its real line. The moon lights nothing yet | [`docs/sky/README.md`](docs/sky/README.md) |
+| **The sky:** the sun, the moon with its phase, the five planets the eye can see and 8,872 stars, computed for the town, the date and the hour, and checked against NASA JPL's answers; the Milky Way is drawn by eye along its real line, and the sun and the moon larger than life unless the visitor chooses their true size. The moon lights nothing yet | [`docs/sky/README.md`](docs/sky/README.md) |
 | **Layers and time:** two of the three layers, a date that moves, and a sun that follows the date. In the Found layer the excavated town can be stepped through the years of its excavation, 1967 to 1995, with a caption that names what was begun in each | [`docs/layers/README.md`](docs/layers/README.md) |
 | **The opening page** | [`docs/opening-page/README.md`](docs/opening-page/README.md) |
 
@@ -342,6 +342,8 @@ A procedural, real-time reconstruction in virtual archaeology, built in the demo
 - The places, motions, brightness and colours of the stars: the Hipparcos Catalogue (ESA, 1997, ESA SP-1200), and for three stars the place and motion of the Tycho-2 Catalogue (Høg et al. 2000), both through CDS/VizieR. Credit: ESA.
 - The radial velocities of 222 stars: Gaia DR4 and DR3. Credit: ESA, Gaia DPAC.
 - All were changed: cut to the stars the eye can see, carried back to 1800–1500 BCE and packed. Seven more velocities and the motion of Alpha Centauri come from published papers, named in [`docs/sky/README.md`](docs/sky/README.md).
+
+**The Milky Way's clouds** are placed by eye after ESO's panorama of the whole Milky Way, [eso0932a](https://www.eso.org/public/images/eso0932a/). Credit: ESO/S. Brunier, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). They are redrawn in code: no part of the photograph is in the page or in this repository.
 
 **The sun, the moon and the planets** follow series this project fitted to NASA JPL's DE441 ephemeris: Giorgini, JD and JPL Solar System Dynamics Group, NASA/JPL Horizons On-Line Ephemeris System, <https://ssd.jpl.nasa.gov/horizons/>, data retrieved 2026-12-26 and 27.
 

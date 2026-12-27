@@ -298,35 +298,41 @@ Mercury, Venus, Mars, Jupiter and Saturn are drawn where the model puts them (§
 
 ## 9. The Milky Way
 
-A band made in code, not a photograph of the sky and not a map of it (liberty S-L10, grade C). It is placed by real coordinates: it lies along the galactic equator, and is brightest and widest toward the galactic centre. Its clouds and its dark lane are noise.
+Made in code, not a photograph of the sky and not a map of it (liberty S-L10, grade C). It is placed by real coordinates: it lies along the galactic equator, and is brightest and widest toward the galactic centre.
+
+**Its clouds** (D102, 2026-12-27; the lane's first band was a smooth fog with no dust lanes, and Chad chose this one, in its softer strength). Nine bright clouds and sixteen clouds of dust are placed by eye, each by a longitude, a latitude, a radius and a strength (`MWB`, `MWD` in `shaders.js`), after ESO's panorama of the whole Milky Way: **eso0932a, <https://www.eso.org/public/images/eso0932a/>, credit ESO/S. Brunier**, under CC BY 4.0 by ESO's own terms (<https://www.eso.org/public/outreach/copyright/>, read 2026-12-27: free to use and adapt with a clear, visible credit, saying what was changed). What was changed: everything. The clouds are redrawn as soft round shapes, and their torn edges, the threads of dust and all the fine detail are noise. No part of the photograph is in the page or in this repository. The places were judged by an AI agent's eye and measured by nobody.
+
+**It is drawn once**, when the page opens, into a strip of the sky 27 degrees either side of the galactic equator (`tMw`: 4096 by 576 texels on High and Medium, 2048 by 288 on Low; 9 MB and 2 MB of the GPU's memory). Drawing it anew for every pixel of every frame costs too much (§14). Only the grain, the stars at the edge of sight, is made as the page runs, and it fades to its own mean where a pixel is wider than a grain. The strip and the version drawn anew for every pixel were compared on five night pictures: the mean difference was 0.03 to 0.14 of 255 levels, and at most 0.01% of the pixels differed by more than 8.
 
 **The frame** is the one the Hipparcos Catalogue defines (vol. 1, §1.5.3, pp. 91 to 92): "the north galactic pole is here defined by the following celestial coordinates in the ICRS system: αG = 192.°859 48, δG = +27.°128 25", with the node at 32.°931 92; "The angles αG, δG and lΩ are to be regarded as exact quantities." The same pages say: "Currently no definition of this relation has been sanctioned by the IAU." The three rows in `shaders.js` (`GX`, `GY`, `GZ`) are ERFA's `icrs2g.c` matrix; the check parses them out of the shader and compares the pole and the centre (266.40499°, −28.93617°) with the definition.
 
-It turns with the stars, is dimmed by the air toward the horizon, is not drawn below the horizon, and fades out before the stars do as the sun comes up.
+It turns with the stars, is hidden by the moon's whole disc, is dimmed by the air toward the horizon, is not drawn below the horizon, and fades out before the stars do as the sun comes up.
 
 ## 10. How it is drawn
 
 - **The stars and the planets** are points of light, one small square each, drawn in one call right after the sky and before the land, so the land hides them. Each star's direction is turned into the town's sky by one rotation in the vertex shader, lifted by the air (Sæmundsson's formula), and dimmed and reddened by the page's own air along its path (`airS`: the page's air taken as three even layers). A star is not drawn below the sea's horizon as the camera's height puts it, behind the moon, or under water. The sea reflects no star and no moon (S-L4).
-- **Brightness** follows the catalogue's magnitude through the page's exposure. A star or planet brighter than the screen can show grows and glows a little instead, and stays smaller than the moon (S-L8). The stars fade in as the sun goes from 1° above the horizon to 9° below it.
-- **The moon** is a ball lit from the sun's side at its true size (about half a degree; each pixel is the mean of sixteen points, so that a thin crescent is not lost), with its dark plains as eleven soft patches (S-L5). It turns with the pole of the ecliptic, which its own north lies near.
+- **Brightness** follows the catalogue's magnitude through the page's exposure. A star or planet brighter than the screen can show grows and glows a little instead, and stays smaller than the moon at its true size (S-L8). The stars fade in as the sun goes from 1° above the horizon to 9° below it.
+- **The size of the sun and the moon** (D102, S-L13). Both discs are drawn at 1, 2 or 4 times their true width, as computed for the instant from their distances (about half a degree); the page opens at 4. One number, `discs` in `main.js`, sets both half-widths in `setSun()`: the moon's in `UB[111]`, the sun's in `UB[124]`. It moves neither body, and the light on the land and the sea stays the true sun's. The sun's disc keeps the same brightness at every size.
+- **The moon** is a ball lit from the sun's side (each pixel is the mean of sixteen points, so that a thin crescent is not lost at the true size), with its dark plains as eleven soft patches (S-L5). By night it is drawn as if the exposure stopped opening early: at 1.5 for a disc of 4 times, 3 for 2 times and 6 for true size, where the night's own is 56 (`MOONL` over `discs`). So the large disc shows its markings, and the small one, which cannot, still outshines the stars. It turns with the pole of the ecliptic, which its own north lies near.
 - **The night stays as light as it was** (D76): the exposure and the night's three colours are unchanged.
 
-**Where the values are, for the order that builds on this** (026, the air). `skySet(year, day, hour)` in `sky.js` fills arrays made once, indexed 0 the sun, 1 the moon, 2 to 6 Mercury to Saturn: `SKW` (the direction in the world, three numbers each, already lifted by the air), `SKALT` and `SKAZ` (height and compass direction in radians), `SKGEO` (the height without the air), `SKD` (the distance in au) and `SKMAG` (the planets' magnitudes). The moon's phase is in `SK`: `SK.lit` (the lit share of its disc, 0 to 1), `SK.elong` (its angle from the sun), `SK.ph` (the phase angle the Date row is named from), `SK.age` (days since the new moon) and `SK.wax`. The page computes no brightness for the moon: its disc is drawn as sunlit rock at a fifth of the sunlight (`UB[112]` to `UB[114]` in `setSun()`), a figure chosen by eye (S-L5).
+**Where the values are, for the order that builds on this** (026, the air). `skySet(year, day, hour)` in `sky.js` fills arrays made once, indexed 0 the sun, 1 the moon, 2 to 6 Mercury to Saturn: `SKW` (the direction in the world, three numbers each, already lifted by the air), `SKALT` and `SKAZ` (height and compass direction in radians), `SKGEO` (the height without the air), `SKD` (the distance in au) and `SKMAG` (the planets' magnitudes). The moon's phase is in `SK`: `SK.lit` (the lit share of its disc, 0 to 1), `SK.elong` (its angle from the sun), `SK.ph` (the phase angle the Date row is named from), `SK.age` (days since the new moon) and `SK.wax`. The page computes no brightness for the moon: its disc is drawn as sunlit rock at a fifth of the sunlight, and at less by night (`UB[112]` to `UB[114]` in `setSun()`), figures chosen by eye (S-L5).
 
-`struct G` in `shaders.js` grew from 96 floats to 128. The new members: `s0`, `s1`, `s2` (the three rows of the turn from the stars' frame to the world's; their fourth numbers are the stars' brightness scale, the exposure and the Milky Way's brightness), `mo` (the moon's direction and the half-width of its disc), `mc` (the moon's colour through the air, and its lit share), `ms` (the way from the moon to the sun), `ep` (the pole of the ecliptic) and `x1` (four numbers, not used). `setSun()` in `main.js` writes them.
+`struct G` in `shaders.js` grew from 96 floats to 128. The new members: `s0`, `s1`, `s2` (the three rows of the turn from the stars' frame to the world's; their fourth numbers are the stars' brightness scale, the exposure and the Milky Way's brightness), `mo` (the moon's direction and the half-width of its disc as drawn), `mc` (the moon's colour through the air, and its lit share), `ms` (the way from the moon to the sun), `ep` (the pole of the ecliptic) and `x1` (the half-width of the sun's disc as drawn, and the disc's light). `setSun()` in `main.js` writes them.
 
 **16-bit floats.** Every value written to a float target stays under 65,504:
 
 | What | Where it is held |
 |---|---|
 | The sky, with the sun's disc, the moon and the Milky Way | `fin()` in `shaders.js` holds every colour the sky pass writes at 60 |
-| The moon | 0.66 (a fifth of the sunlight) at the middle of the full disc, and at most twice that at a lit edge, before the exposure |
+| The sun's disc | 45 times the sunlight, held at 60 by `fin()` as before D102 |
+| The moon | 0.66 (a fifth of the sunlight) by day at the middle of the full disc, less by night, and at most twice that at a lit edge, before the exposure |
 | A star or a planet | Held under 30 in `vsS`; one brighter grows in size instead |
-| The Milky Way | Its brightness is `MILKY` (0.05) over the exposure, far under the ceiling, and inside `fin()` |
+| The Milky Way | Its brightness is `MILKY` (0.07) over the exposure, far under the ceiling, and inside `fin()` |
 
 **`#diag`.** The screen has seven bands; the list of names beside `DG` in `main.js` says what each shows. The first six are as before (as it was, as it is now, the scene alone, the sky painted pink, the sky's colours only, the faults). The seventh is new: **the moon, the stars, the planets and the Milky Way alone**, without the air's colours. The stars' pass draws nothing in bands 4 and 5, so those still show the sky alone. One still at noon and one at night are in `.harness/views/011/diag/` (`diag-noon.jpg`, `diag-night.jpg`); both show every band drawn.
 
-**Detail levels.** The sky is the same on High, Medium and Low: the same 8,872 stars, the same moon and Milky Way. No level gives anything up in the sky. §14 has what it costs on each.
+**Detail levels.** The sky is the same on High, Medium and Low: the same 8,872 stars and the same moon; the Milky Way's strip is half as wide and half as high on Low (§9). §14 has what it costs on each.
 
 ## 11. The date's text, the controls and the states
 
@@ -342,13 +348,17 @@ It turns with the stars, is dimmed by the air toward the horizon, is not drawn b
 6. New, among the data notices: "Stars: the Hipparcos Catalogue (ESA, 1997), and three stars from the Tycho-2 Catalogue (Høg et al. 2000). Credit: ESA. Radial velocities of 222 of the stars: Gaia. Credit: ESA, Gaia DPAC. All three are licensed CC BY-NC 3.0 IGO (https://creativecommons.org/licenses/by-nc/3.0/igo/), for non-commercial use, and are changed here. The star data is not under the engine's MIT licence."
 7. New, in the Date row: "Moon: " followed by the phase and the age, in the fixed words of §2.
 
-No other sentence of the page was changed. The key list `#k` is unchanged: this order adds no key.
+8. Changed and new with D102 (2026-12-27). In sentence 4, "two thirds of its own width" is now "two thirds of its true width". Sentence 5 now reads: "The sun and the moon are drawn larger than life: four times as wide when the page first opens, or twice as wide or at their true size, as you choose (the Sun and moon row above). A screen squeezes a wide view into a small space, so at their true size they look several times smaller here than in life. Where they stand, and how much of the moon is lit, stay as computed. The Milky Way lies along its real line in the sky, and its clouds are placed by eye after a photograph of the whole of it. The moon's markings and brightness, the colours, size and twinkle of the stars and planets, and a night far brighter than the eye would see it are made by eye; the moon lights nothing yet, and an eclipse the model computes is not shown."
+9. New with D102, among the data notices: "Milky Way: its clouds are placed by eye after the panorama eso0932a (https://www.eso.org/public/images/eso0932a/). Credit: ESO/S. Brunier, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); redrawn here in code, and no part of the photograph is in the page."
+10. New with D102, a row of the menu: "Sun and moon", with "True size", "2 times" and "4 times". The choice is kept in the browser (`theraDiscs`) for the next visit.
+
+No other sentence of the page was changed. The key list `#k` is unchanged: neither this order nor D102 adds a key.
 
 **A fault found and mended that was there before this order:** on days 346 to 364 the date's name had no month ("19 " for 19 March). It now reads "19 Mar".
 
 **In the development page:** `dev.sky()` returns the instant in both forms of the date, the clock error, the place, the height and compass direction of the sun, the moon and each planet, each planet's magnitude, the moon's lit share and age, and the number of stars; `dev.state()` shows it. `dev.year(y)`, `dev.day(d, now)` and `dev.hour(h)` pin an instant; `dev.gaze(compass, height)` and `dev.lookAt('moon')` turn the camera.
 
-**The table of states.** Forty cells: eight states of the page by five ways the sky can be asked to change. `node tools/sky/states.mjs` drives every one in the development page (about a minute; the change is made by its key, or by its button or slider when the menu is open) and judges the page's answers before, during and after; it exits 0 only if all forty hold, and writes them to `docs/sky/data/states.json`. **It reads numbers and looks at no picture.** (The lane's first script, `tools/sky/states-steps.json`, took the pictures its agent looked at, but tried only some of the cells, though this record said all: Astra 6.3's review found that, and the integrator wrote this script on 2026-12-27.)
+**The table of states.** Forty-eight cells: eight states of the page by six ways the sky can be asked to change (the sixth, the size of the discs, came with D102). `node tools/sky/states.mjs` drives every one in the development page (about a minute; the change is made by its key, or by its button or slider when the menu is open) and judges the page's answers before, during and after; it exits 0 only if all forty-eight hold, and writes them to `docs/sky/data/states.json`. **It reads numbers and looks at no picture.** (The lane's first script, `tools/sky/states-steps.json`, took the pictures its agent looked at, but tried only some of the cells, though this record said all: Astra 6.3's review found that, and the integrator wrote this script on 2026-12-27.)
 
 What each way of changing must hold, in every row: 
 
@@ -359,6 +369,7 @@ What each way of changing must hold, in every row:
 | the year (`dev.year` only) | The sky of twelve years before; the hour stays at its named moment; on the way back, the same sky to the last figure |
 | the layer (K, the menu) | Nothing in the sky moves |
 | the dig (R, the menu) | Nothing in the sky moves. Asked for behind the menu, the dig waits until the viewer is back |
+| the size of the discs (the menu's row) | Both discs take the new width at once, before a frame is drawn, and the choice is kept; nothing in the sky moves; and after a jump of the hour the moon's light is the new hour's |
 
 | The state | What is its own |
 |---|---|
@@ -377,7 +388,7 @@ What each way of changing must hold, in every row:
 
 ## 12. Liberties
 
-New with this order. The integrator enters them in `docs/HISTORICAL_STANDARD.md` §6. All are grade C.
+New with this order; S-L5, S-L8 and S-L10 reworded and S-L13 added with D102 (2026-12-27). The integrator enters them in `docs/HISTORICAL_STANDARD.md` §6. All are grade C.
 
 | # | Liberty | Why | Where |
 |---|---|---|---|
@@ -385,14 +396,15 @@ New with this order. The integrator enters them in `docs/HISTORICAL_STANDARD.md`
 | S-L2 | **The air lifts every body by one formula for standard air**, the same on every day and at every hour, and by a fixed amount below 1° under the horizon. | The real lift at the horizon changes with the weather by several arcminutes, and no weather of 1628 BCE is known. | `skRefr()` in `sky.js`; `vsS` in `shaders.js` |
 | S-L3 | **The year has 365 days, and at its seam the sky steps back a year**: the moon and the planets jump between day 364 and day 0. | The page's date is a day of one year (D33), so that the ground and the plants need no calendar. A year that ran on would need the year control that work order 018 builds. | `skyYear()`, `skyInstant()` in `sky.js` |
 | S-L4 | **The moon lights nothing, and the sea reflects no moon and no star.** The land, the sea, the town and the plants keep the night light they had, and the moon does not brighten the sky either: the stars and the Milky Way show as strongly beside a full moon as with none. | The air and its light are work order 026. | `shaders.js` |
-| S-L5 | **The moon's face is made by eye**: eleven soft dark patches placed where its large plains lie, from no map; its brightness and colour are chosen so that it reads against the page's night. | No image file may be carried (engine law 2). | `MARE`, `moon()` in `shaders.js` |
+| S-L5 | **The moon's face is made by eye**: eleven soft dark patches placed where its large plains lie, from no map; its brightness and colour are chosen so that it reads against the page's night, and by night it is held down so that the screen can show its markings, less so when the disc is drawn smaller. | No image file may be carried (engine law 2). | `MARE`, `moon()` in `shaders.js` |
 | S-L6 | **The model's eclipses are not shown.** When the model puts the new moon across the sun or the full moon in the Earth's shadow, the day does not darken, the moon is not reddened and the sun's disc is not covered. | Which of them could be seen from Thera depends on the clock error, and events are an order of their own. | `shaders.js` |
 | S-L7 | **The colours of the stars and the planets.** A star's colour comes from its catalogue colour index, drawn at half strength, with a star of the sun's own index (0.65) white; the planets' five colours are chosen by eye. | The eye sees little colour in faint points; a screen shows more than the eye would if the full colour were used. | `skyStars()` in `sky.js`; `PLANETS` in `main.js` |
-| S-L8 | **The stars' and planets' size, brightness scale and fading.** Each is a point a few pixels wide; one too bright for the screen grows and glows a little instead of getting brighter, and never as wide as the moon (the brightest planet is some 4 to 5 pixels across where the full moon is 8: until the integrator's mend of 2026-12-27 Mars and Venus could outshine it); the scale from magnitude to light is set so that the faintest stars just show against the page's bright night; they fade in by hand between the sun 1° up and 9° down. | A screen cannot show the range between Sirius and a sixth-magnitude star, and the night is drawn far brighter than it is (T-L17). | `vsS`, `fsS` in `shaders.js`; `STAR_M`, `STAR_D` in `main.js` |
+| S-L8 | **The stars' and planets' size, brightness scale and fading.** Each is a point a few pixels wide; one too bright for the screen grows and glows a little instead of getting brighter, and never as wide as the moon at its true size (the brightest planet is some 4 to 5 pixels across where the true moon is 8: until the integrator's mend of 2026-12-27 Mars and Venus could outshine it); the scale from magnitude to light is set so that the faintest stars just show against the page's bright night; they fade in by hand between the sun 1° up and 9° down. | A screen cannot show the range between Sirius and a sixth-magnitude star, and the night is drawn far brighter than it is (T-L17). | `vsS`, `fsS` in `shaders.js`; `STAR_M`, `STAR_D` in `main.js` |
 | S-L9 | **The stars twinkle**, more the lower they stand. | By eye. | `fsS` in `shaders.js` |
-| S-L10 | **The Milky Way** is a band of noise along the real galactic equator, brightest toward the real galactic centre. Its clouds and its dark lane are invented. | No image file may be carried; D76 chose this. | `milky()` in `shaders.js` |
+| S-L10 | **The Milky Way** lies along the real galactic equator. Its bright clouds and its clouds of dust are placed by eye after ESO's panorama of the whole Milky Way (eso0932a, ESO/S. Brunier, CC BY 4.0), not measured from it; their edges, their threads and all the fine detail are noise; its brightness and colour are chosen by eye. | No image file may be carried; D76 chose a band by real coordinates and D102 this one, in its softer strength. | `W_MILKY`, `milky()` in `shaders.js`; `MILKY` in `main.js` |
 | S-L11 | **The planets' light is today's formulas**, Mars without its turning, its seasons and its dust; all five are points with no disc and no phase. | The formulas are fitted to modern observations; nothing says the planets were different. | `skMag()` in `sky.js` |
 | S-L12 | **The air dims and reddens the stars by the page's own air**, taken as three even layers along the line of sight. | The page's haze is itself chosen by eye (T-L11); 026 builds the air. | `airS()` in `shaders.js` |
+| S-L13 | **The sun and the moon are drawn larger than life**: 4 times as wide when the page first opens; the visitor can choose true size, 2 times or 4 times. Where they stand and how much of the moon is lit stay as computed, and so does the light. At 4 times the sun's upper edge goes under some four to five minutes later than it should, the moon hides stars up to about a degree from its middle, and the two can seem to touch while they are about two degrees apart (O37). | A screen squeezes a view of about 100 degrees into a small space: at true size the moon was some 8 pixels wide, several times smaller than it looks in life, and its face could not be seen. | `SIZES`, `discs`, `setDiscs()` in `main.js`; `moon()` and the sky's `fs` in `shaders.js` |
 
 **Standing rows this order touches** (wording for the integrator to copy):
 
@@ -413,6 +425,7 @@ New with this order. The integrator enters them in `docs/HISTORICAL_STANDARD.md`
 | D76: no year control here | None; the year is `F[YEAR]`, set by `setYear(y)` |
 | D91 (4): the hour is local solar time | §4 |
 | D96: Hipparcos; Gaia for radial velocities only; papers for the rest; α Centauri as a pair | §7 |
+| D102: the sun and the moon at true size, 2 times or 4 times, opening at 4; the softer Milky Way; the page says so | §9, §10, §11 (sentences 8 to 10), S-L10 and S-L13; `Sun and moon` in the menu |
 | D101: the four stars Hipparcos has no solution for | Three added from Tycho-2; the fourth is fainter than the limit and stays out (§7) |
 | D73: no chooser page | None built |
 
@@ -456,6 +469,16 @@ Against 010's headroom: 010 measured the afternoon only and gives no figure for 
 | 1 (from the sea) | 6.86, 6.74, 6.76 (mean 6.79) | 6.96, 6.74, 7.06 (mean 6.92) | 6.71, 7.01, 6.69 (mean 6.80) |
 
 The three columns differ by less than one run differs from the next (about 0.1 to 0.3 ms). So the stars' pass (up to 8,877 small squares in one call) and the Milky Way cost less than this measure can resolve. That is no upper bound on the cost: only that it is lost in a wander of 0.1 to 0.3 ms. The timestamp queries give no figure for the stars' pass by itself, because it is drawn inside the scene's pass; at the display's pace the engine's GPU figure for the whole frame was 8.1 ms with the whole sky, 8.1 ms without the stars and 7.8 ms without the stars and the Milky Way at view 9, and 11.5, 11.6 and 11.5 ms at view 1 (the mean of three runs each), again inside its own wander. The moon and the sun's disc are part of the sky's own shader and were not switched off.
+
+**The Milky Way of D102** (2026-12-27, by the integrator). The first way of timing, whole frames with and without it, could not settle it: runs differed by more than the cost. So each version's `milky()` was timed by itself: the function as it stands in the source, looking straight at the galactic centre, 1600 by 900 pixels into a 16-bit float target, 120 full pictures to a submission, the versions taking turns, 13 submissions each, the whole run twice, no other headless browser open. The middle value, in ms for one full picture (an empty shader takes 0.04):
+
+| Version | Run 1 | Run 2 |
+|---|---|---|
+| The lane's first band | 0.61 | 0.62 |
+| D102's clouds, drawn anew for every pixel (the trial) | 1.72 | 1.74 |
+| D102's clouds from the strip drawn once, as built | 0.33 | 0.34 |
+
+Drawing the strip (4096 by 576) takes about 9 ms, once, when the page opens. So the new Milky Way costs about half of what the old one did. This is one Mac's GPU; no phone and no iPad has been timed. The nine views after D102: PASS at 60 frames a second and full size at every view, longest frame 16.8 ms (another project's browser was open during that run).
 
 **What the model costs the processor** (`tools/sky/model-cost-steps.json`; `docs/sky/data/model-cost.json`): `setSun()` called over and over on the development page, timed with the page's clock. Setting the whole sky again for a new hour (the sun, the moon and the five planets from the model, the light, the shadow's matrices): 0.079, 0.075 and 0.072 ms a call (300 calls each). Setting it for a date half a year away, which also redoes the own motion of 7,127 stars and sends them to the GPU: 0.88, 0.85 and 0.83 ms a call (40 calls each). In a glide of the hour the first happens once a frame; the second happens only when the date has moved by more than 90 days since the stars were last placed.
 
@@ -522,12 +545,13 @@ The catalogue alone: 8,872 stars in 108,356 bytes packed, 144,476 characters in 
 - The stars: the same check's fifth section (`tools/sky/stars-check.mjs`, §7), and the star tool run twice to the same checksum (`1fbce024…ec6d` since the integrator's mends), again on the last state of the branch.
 - The gate, `checks/build.sh`: PASS at 405,318 bytes.
 - The views check: PASS before (twice) and after each part.
-- The forty states of §11: `node tools/sky/states.mjs`, PASS.
+- The forty-eight states of §11: `node tools/sky/states.mjs`, PASS.
 - The timings of §14.
+- With D102 (2026-12-27), run again by the integrator: the gate, the model's check, the forty-eight states, the finger controls (`tools/touch/check.mjs`), the nine views and the `#measure` states.
 
 **The cross-maker review** (Astra 6.3 at high, 2026-12-27, of the lane's last commit) asked for changes before the merge and the integrator made them: the four marks of the Date row now stand on the days the model has the sun there; a named moment stays with the sun when the year changes; the moon was also drawn at the point of the sky opposite to it; the check now sets the page's year, day and hour whole against Horizons (it could not have noticed noon drawn as midnight); the wrong-year run now makes the mistake it names; the lit share is the town's; `dev.leave('sky')` leaves the stars out too; and ERFA's notice is carried (`docs/sky/ERFA-LICENSE.txt`, and at the head of the page). Ruled, not changed: during a glide of the date the day is a fraction (§4), and the seam at midnight (§11).
 
-**Who looked at the pictures.** Only the agent that built this (Claude Fable 5.2, in the lane's session). Chad has not looked, and nobody has looked on a phone or an iPad. The agent looked at:
+**Who looked at the pictures.** Chad looked at the lane's sky on two review pages on 2026-12-27 and chose the changes in D102. The integrator (Claude Opus 5.6) looked at D102 as built: the moon full, thin and rising, and the sun by day, low and setting, at each size, the Milky Way over the town and toward its centre, the menu, and the nine views. Nobody has looked on a phone or an iPad. The agent that built the lane's sky (Claude Fable 5.2, in the lane's session) looked at:
 
 - the nine views of the last run, of which view 1 at full size;
 - of the 56 stills (`.harness/views/011/stills/`, listed with their instants in `docs/sky/data/stills.json`), these eleven: 1628 BCE summer, view 9: twilight, night with a full moon, night with no moon, dawn; 1628 BCE summer, view 3: night with a full moon; 1628 BCE winter, view 9: noon, twilight, night with no moon; 1800 BCE summer, view 9: night with a full moon; 1800 BCE summer, view 3: Golden; 1500 BCE winter, view 9: dusk. The other 45 were taken and not looked at;
