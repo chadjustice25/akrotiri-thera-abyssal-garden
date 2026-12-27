@@ -3,11 +3,9 @@
 
 Written on 2026-12-11 by a fork of the session Chad asked for the next work orders, from the check of research lane T3 and a map of the code made that day. **Read by the integrator on 2026-12-17 and corrected from Chad's answers of that day: D81 governs it, with D71 (when it runs), D72 (who reviews), D73 (no chooser) and D74 (pausing).** The draft's four questions to Chad are decided (D81), and no chooser page is made.
 
-**It cannot start yet. It waits for two things** (D81):
-1. **Research lane T11** (`docs/research/prompts/T11-animal-forms.md`, written 2026-12-11, not yet run): run on Gemini Neon and checked in `docs/research/verification/T11.md`.
-2. **Work order 024's Part B:** the second T3 report (`docs/research/neon/T3_Neon.md`) compared with the adopted record, in `docs/research/verification/T3_Neon.md`.
+**Corrected again on 2026-12-26 from the checked research.** Both things this order waited for are done: lane T11 is checked (`docs/research/verification/T11.md`, re-checked by Astra 6.3 on 2026-12-19) and the second T3 report is compared (`docs/research/verification/T3_Neon.md`). **What they change:** four herd animals now have a form that may be built from (sheep, goat, pig, cattle), each borrowed from a living Greek breed, grade C; and the bones of the whole town, not of one kitchen, stand behind them. Dog and one small equid are now attested by bones, and neither has a form. The section "What the checks passed, animal by animal" is the reading to build from.
 
-Nothing in this order starts before both are done, Part A included: a data file copied from the T3 check alone would be copied again once T11 is checked. **Its run place (D71):** builds run one at a time; 016 comes among the orders that wait for research, after the air (D76), the damaged town, the island after the eruption and the eruption itself (D83), and before 019, 020 and 021. It reads the records of the orders before it that change what it builds on: 010 (the frame budget the number of animals is held to), 013 and 014 (the ground and the plants the animals stand among) and the order for the painted plants (D79), which opens the Imagined layer before this one (D71).
+**What still stands before it:** its turn among the builds, and `tools/animals/check.mjs`, which is written before Part A (below). **Its run place (D71):** builds run one at a time; 016 comes among the orders that wait for research, after the air (D76), the damaged town, the island after the eruption and the eruption itself (D83), and before 019, 020 and 021. It reads the records of the orders before it that change what it builds on: 010 (the frame budget the number of animals is held to), 013 and 014 (the ground and the plants the animals stand among) and the order for the painted plants (D79), which opens the Imagined layer before this one (D71).
 
 **Who does what.** Part A, the data file, is written by a Gemini 4 model and checked cell by cell by a Claude agent before anything is built from it, as work order 008 was for the plants (D81, which amends D14 for that part only; D61). Parts B and C run as **Lane 016** on Claude Fable 5.2 at effort high (D14), and the branch is reviewed by another maker's model, **Astra 6.3 at effort high**, before the integrator checks it (D72). The first review confirms the model's exact name when it starts (D72).
 
@@ -70,8 +68,10 @@ Nothing in this order starts before both are done, Part A included: a data file 
   "docs/STANDARDS_AUDIT.md",
   "docs/ARCHITECTURE.md",
   "docs/research/verification/T3.md",
+  "docs/research/verification/T3_Neon.md",
+  "docs/research/verification/T11.md",
   "docs/research/claude/T3_Claude.md",
-  "docs/research/prompts/T11-animal-forms.md",
+  "docs/research/claude/T11_Claude.md",
   "docs/research/verification/008-plant-data.md",
   "docs/tasks/005-plants-and-ground.md",
   "docs/tasks/008-plant-data.md",
@@ -117,7 +117,7 @@ The island has land, a town, soil and plants, and no living creature. The page s
 
 | | |
 |---|---|
-| D81 | **This order's own decision** (Chad 2026-12-17: "27. Yes but I want more than just a few so people will actually see them. And I want them to wander and do normal behaviors."; then "27. Approved."). Animals go in Imagined; enough to be seen; they wander and do what their kind does, behaviour one liberty per kind; only kinds and forms passed by T11 and its check; the number limited by the frame-pace floor; the data file by a Gemini 4 model, checked cell by cell by a Claude agent; waits for T11 and for 024's comparison of the T3 reports |
+| D81 | **This order's own decision** (Chad 2026-12-17: "27. Yes but I want more than just a few so people will actually see them. And I want them to wander and do normal behaviors."; then "27. Approved."). Animals go in Imagined; enough to be seen; they wander and do what their kind does, behaviour one liberty per kind; only kinds and forms passed by T11 and its check; the number limited by the frame-pace floor; the data file by a Gemini 4 model, checked cell by cell by a Claude agent. What it waited for is done (2026-12-26) |
 | Standard §4 rule 2 | **Shown is not present:** "A plant, animal, object or landscape known only from art is grade B at most for the place". A painting never places a living thing on the island by itself (historical law 2). (D26 says the same for plants only, and is not this order's authority) |
 | D31, D38 | Three cumulative layers: Found, Inferred, Imagined. D31 puts "people and animals in motion, and things known only from paintings" in the third layer. A change of layer never reloads, rebuilds or pauses the world |
 | D71, D79 | The first content of Imagined is the four painted plants, in an order of their own after 013. That order opens Imagined; this one adds to it |
@@ -132,18 +132,20 @@ The island has land, a town, soil and plants, and no living creature. The page s
 
 ## Before this order starts
 
-**1. Research lane T11, run and checked.** The T3 check says, in its Gaps: "Adult sizes, shapes, colours, flock and herd sizes and flowering months for the 15–20 key species are mostly missing. A short botanical-zoological lane (grade C modern references) is worth running before the species are modelled." For the plants that lane was run (T3c) and checked, and work order 005 was built from its §2. For the animals the prompt is written, `docs/research/prompts/T11-animal-forms.md` (2026-12-11), and **has not been run.** D71 runs it now, on Gemini Neon, beside the other research; it is checked in `docs/research/verification/T11.md` (historical law 6). It asks, for the animals found as bones, their Bronze Age form (Topic A); the settlement-wide counts of Trantalidou 2000 and Gamble 1979, which the T3 check did not open (Topic B); whether dog, equid, cat or any bird is attested by remains (Topic C); how they were kept through the day and the year (Topic D); the wild animals and the painted ones (Topic E); and what must not appear (Topic F).
+**1. Research lane T11 is run and checked** (a Claude Opus agent, D93; `docs/research/verification/T11.md`). It found no Bronze Age body height, horn form or coat colour for the Aegean in any source it could open. It gives living Greek breeds in their place (T11#32 to #36).
 
-**2. The second T3 report, compared.** `docs/research/neon/T3_Neon.md` has not been compared with the adopted record. Work order 024's Part B compares it and writes `docs/research/verification/T3_Neon.md`. Build nothing from the report itself; build from that comparison only where it says a claim agrees with or adds to the check, and name the row.
+**2. The second T3 report is compared** (`docs/research/verification/T3_Neon.md`). Its table "Animal by animal" was made for this order. It overturns no row of T3, and its livestock heights are not to be used (D2: medieval Cyprus and Iron Age Romania given as "Greek").
 
-**Neither is done on 2026-12-17.** When both are, the integrator adds `docs/research/verification/T11.md` and `docs/research/verification/T3_Neon.md` to Read first, and this order starts with Part A. Nothing in Part A, B or C fills a form cell from a model's own knowledge, from an uncompared report, or from a painting.
+**3. `tools/animals/check.mjs`, the shape check, is not written** (2026-12-26). It comes before Part A.
+
+Nothing in Part A, B or C fills a form cell from a model's own knowledge, from a report its check does not pass, or from a painting.
 
 ## Read first
 
 - `AGENTS.md`, `HANDOFF.md` and `LESSONS.md`. The lessons of work orders 005, 008 and 009 apply: a shape check is not a check; write the rule for every kind of number before the copying starts; a control is checked as a table of states against ways in.
 - `docs/DECISIONS.md`: the decisions in the table above. `docs/HISTORICAL_STANDARD.md`: the six laws, §3 (grades), §4 (rules) and §6 (the liberties table; the plants' rows V-L1 to V-L16 are the model). `docs/STANDARDS_AUDIT.md`: its summary and §5, on photorealism and on telling found from added.
-- `docs/research/verification/T3.md`: **the whole of it. Its table, its thirteen corrections and its Gaps are what this order builds from,** with the T11 check and 024's comparison once they exist. `docs/research/claude/T3_Claude.md` is read only through the check: where they differ, the check holds.
-- `docs/research/prompts/T11-animal-forms.md`, to know what the T11 check can hold, and then `docs/research/verification/T11.md` and `docs/research/verification/T3_Neon.md` when they exist.
+- `docs/research/verification/T3.md`: **the whole of it,** with its thirteen corrections and its Gaps. This order builds from it, from the T11 check and from 024's comparison; where T11 is later and fuller (the dog, the town's bone counts), T11 holds. `docs/research/claude/T3_Claude.md` is read only through the check: where they differ, the check holds.
+- `docs/research/verification/T11.md`, whole, with its corrections and the integrator's note at its end; `docs/research/claude/T11_Claude.md` only through it. `docs/research/verification/T3_Neon.md`, §1 ("Animal by animal"), §2 (D2, D3) and §3 (A9).
 - `docs/tasks/008-plant-data.md`, `tools/plants/plants.json`, `tools/plants/check.mjs` and `docs/research/verification/008-plant-data.md`: the data file this order's file is modelled on, its shape check, and what a second model found in it.
 - `docs/tasks/005-plants-and-ground.md` and `docs/plants/README.md` (§2, how the plants are placed and drawn; §8, what they cost; §12, the black sky on an iPad and `#diag`).
 - The records of the orders that run before this one and change what it stands on: 010 (the frame budget), 013 and 014 (the ground and the plants), order 027 (the painted plants; D79: how Imagined was opened, and its switch), and 011 (the light).
@@ -153,43 +155,71 @@ The island has land, a town, soil and plants, and no living creature. The page s
 - `tools/plants/rules.json` and `tools/plants/build.mjs` (rules with their claims, and a build that refuses what the evidence does not allow), `tools/plants/measure.mjs` (the measuring script to model yours on) and `tools/town/shot.mjs` (pictures and scripted moves from `dev.html`; its header says how). You may not change any of the four.
 - `checks/build.sh` and `checks/views.mjs`: you may not change either.
 
-### What the T3 check passed, animal by animal
+### What the checks passed, animal by animal
 
-Every row is a row of `docs/research/verification/T3.md`, read on 2026-12-11; a number after `T5#` or `T6#` is a row of that lane's check. **Check each cell against the check as it stands before copying it, and write any difference in the Result.** "Grade for Thera" is the grade of the animal's presence. The last two columns are this order's reading. The T11 check and 024's comparison will add to this table; where they do, they are copied by the same rules.
+Read by the integrator on 2026-12-26 from `docs/research/verification/T3.md`, `T3_Neon.md` and `T11.md`. A number after `T3#`, `T5#`, `T6#` or `T11#` is a row of that lane's check. The T11 check's notes are short: the full wording of a claim is in `docs/research/claude/T11_Claude.md`, **read only through the check, whose corrections win.** Check each cell against the checks before copying it, and write any difference in the Result. "Grade for Thera" is the grade of the animal's presence. Every form below is grade C, from living animals.
 
-| Animal (modern name) | Claims | Grade for Thera | What the check passed | Form, size, colour, behaviour | In this order |
-|---|---|---|---|---|---|
-| Sheep | T3#37 (33 fragments assigned to sheep; 996 to sheep or goat), T3#38 | A (bones, one kitchen floor) | presence, as meat | none | data; drawn only if the T11 check passes its form |
-| Goat | T3#37 (32 fragments), T3#40 (horn cores with skinning and saw marks); painted goats T3#64, T6#51 (B) | A (bones) | presence, as meat and as worked horn | none | data; drawn only if the T11 check passes its form |
-| Pig | T3#37 (64 fragments, one individual), T3#41 (a whole pig in Complex Delta, A with the check's [verify]; fattening on ground floors, B) | A (bones) | presence | none | data; drawn only if the T11 check passes its form |
-| Cattle | T3#37 (15 fragments, two individuals), T3#8 (fuel fragments that "could" be equine or bovine dung, B) | A (bones) | presence, few | none | data; drawn only if the T11 check passes its form |
-| Horns and antlers, kind not given | T3#44 ("hundreds of pairs of horns and antlers" under pumice near the gold-figurine larnax; Devetzi pers. comm., via Masseti p. 554) | A with the check's [verify] | presence of horns and antlers in number; the check: "Do not build a quantity from 'hundreds'" | none | data only, as the word "hundreds" |
-| Hare | T3#37 (2 fragments, one individual), T3#38 ("insignificant") | A (bones) | presence in a kitchen; the check does not say it lived wild on Thera | none | data only, unless the T11 check says more |
-| Mouse | T3#42, T3#43 | A (burned bones, gnawed bones, dung) | presence in the kitchen | none | data only |
-| Dog | T3#42 (three carnivore-marked bones and the excavator's remark); correction 11 | B; no dog bone is reported | presence, inferred | none | data only, unless the T11 check finds a bone |
-| Donkey or other equid | T3#8; Gaps ("Equids") | none | nothing: "possibly equine or bovine" dung is all there is | none | **not drawn**, unless the T11 check finds remains |
-| Red deer | T3#37 (one antler), T3#39 | antler A as an object; a living deer on Thera is refused by T3#39 | "Deer not hunted on Thera; antlers brought from mainland" (B) | — | **must not appear alive** |
-| Small sea breams and picarels | T3#45 (correction 9 on the name) | A as food remains | presence in the kitchen; vertebrae of 1 to 1.5 mm | size of the bones only | data; Part C |
-| Tuna, probably bluefin | T3#46 (correction 8: bonito or pelamid not excluded) | A as food remains; the species B | one fish of c. 1.0 m and 15–20 kg | one length and weight | data; Part C |
-| Bogue, stingray, dentex, red porgy | T3#47 | A as food remains | presence, as stored and worked fish | none | data only |
-| Murex (*Hexaplex trunculus*) | T3#49, T3#50 (correction 4) | A (crushed shells, pigment) | presence, as shell and dye | none | data only |
-| Limpets, top shells, crabs | T3#52 | B (Cretan sites) | a catch list of the southern Aegean | none | data only |
-| Swallow | T3#27, T3#28, T3#36; T6#28 | B (painted on a Theran wall); no bird bone is reported (Gaps) | the painting; its tail feathers are "unreal" (T3#28). Arrival dates are from north-west Croatia (T3#70, C) | painted form only | data; Part C |
-| Dolphin | T3#66; T6#24 | B (painted) | the paintings. Group sizes are of common dolphins south of Samos (T3#72, C, "use as rough") | none | data; Part C |
-| Falcon | T3#68 | B (a painted vase, at the early edge of the window) | the painting | none | data only |
-| Dolphinfish, little tunny, bullet tuna | T3#65 (correction 7); T5#48 | B (painted) | the painting | none | data only |
-| Bees | T3#69 | B (a painted structure read as an apiary) | no bee, no hive found | none | **not drawn** |
-| Monkeys | T3#54 to T3#60; corrections 5 and 10 | B as paintings; T3#55: "not in the Aegean; no evidence even as kept imports" | the paintings and the debate over one of them | painted grey-blue only | **must not appear alive.** A monkey belongs inside a painted wall, in the interiors' order |
-| Antelopes or gazelles | T3#61, T3#62 | B as a painting; a live animal on Thera is one author's hypothesis (C) | the painting | — | **must not appear alive** |
-| Lion, deer, griffin, ducks, wildcat of the Miniature Frieze; the Xeste 3 griffin | Gaps | none: "no checked source" | nothing | — | **not in the data, not drawn** |
-| Bean weevil | T3#14 | A (in stored pulses) | presence in jars | none | data only |
+**Drawn in Part B: the four herd animals**
 
-Four things follow from the table, and the order is built round them:
+| Animal | Presence on Thera | Form that may be built from (C) | What it is borrowed from, and what is missing |
+|---|---|---|---|
+| Sheep | A: T3#37, #38; T11#1, #2 [verify] | T11#36: withers 74 cm (ram), 66 cm (ewe; 62–74); 60 kg and 47 kg (44–50); rams with spiral horns or none, ewes mostly none; long cone-shaped, semi-fat tail; solid white, often with small black marks | The Evdilos breed of Ikaria, first recorded in the 1960s. **No source gives a Bronze Age fleece colour:** white is the breed's, not the period's |
+| Goat | A: T3#37, #40; T11#1, #2 [verify]; painted goats T3#64, T6#51 (B) | T11#32: withers 73 cm (male), 65 cm (female); 40–65 kg and 30–60 kg; most of both sexes horned; black, chestnut, white, reddish and mixed; straight hair, longer behind | The Native Greek goat, mainland and islands |
+| Pig | A: T3#37, #41; T11#1, #2 [verify] | T11#35: 50–100 kg on open range; dense harsh coat with a mane along back and withers; black, white, black-and-white, brown-grey, chestnut-grey, yellow-grey; triangular ears held forward; narrow wedge-shaped snout | The Native Greek pig. **No height is checked.** See ruling 2 |
+| Cattle | A, few: T3#37; T11#1, #2 [verify] | T11#33: cows 95–105 cm at the withers; short thin horns, usually turned forward; one solid colour from light grey to blackened orange | The Vrachikeratiki of the mainland and Kefalonia. No figure for a bull or an ox. The Kea breed (T11#34) is crossed with Swiss Brown and is **not** used |
 
-- **Grade A as remains, from the T3 check:** six land animals (sheep, goat, pig, cattle, hare, mouse), the fish of T3#45 to T3#47, murex, the bean weevil, and horns and antlers of a kind not given (T3#44); the red deer's antler is grade A as an object, not as a living deer. **None has a checked form,** beyond one tuna's length and weight (T3#46). Without the T11 check, Part B draws nothing.
-- **The famous number is not a herd.** The check: "92.85% is not a herd. It is % NISP of meat-bone fragments (fish excluded) from one 1.82 m² kitchen floor". By individuals (MNI) the same sample is c. 8 caprines (sheep or goats; the check marks that figure INFERENCE: "caprines c. 8 of 13 individuals"), 1 pig, 2 cattle, 1 hare and 1 deer antler. No rule of this order may turn those figures into a share of animals on the island.
-- **Every bird and every dolphin is known only from paint** in the T3 check. By the standard's §4 rule 2 none of them is placed on Thera by its painting. They can stand only as offered work (Part C), and only if the T11 check passes a form.
-- **No source in the T3 check says where any animal was kept or grazed.** T11 asks (Topic D). Every place, number and path the T11 check does not carry is a liberty.
+**Offered in Part C: known on Thera from paint**
+
+| Animal | Presence on Thera | Form that may be built from (C) | When, and doing what |
+|---|---|---|---|
+| Barn swallow | B, painted: T3#27, #28; T11#37. 24 bird bones were found, none named to a kind (T11#4) | T3_Neon A9: 14.6–19.9 cm long; metallic blue-black above, pale beige below. The painted tail is "unreal" (T3#28; T11#37) and is not copied | Nests on rocky outcrops and brings red dragonflies to its chicks (T11#38, B as painted). Months: see ruling 5 |
+| Common dolphin | B, painted: T3#66; T6#24 | T3_Neon A9: 1.5–2.4 m; an hourglass pattern on the flank. The painted colours are a convention and are not copied | Groups of 1–20 off Samos (T3#72, "use as rough") |
+| Little tunny | B, painted, one of the readings of the Fisherman's fish: T3#65 | T3_Neon A9: up to 122 cm; dark blue back with a complex striped pattern; silvery below | Nothing checked |
+
+**In the data, not drawn: no checked size, or no checked colour**
+
+| Animal | Presence on Thera | Why it is not drawn |
+|---|---|---|
+| Dog | **A [verify]: 17 bones and teeth (T11#4).** This replaces T3's grade B and its correction 11, which knew of no dog bone | No form in any check |
+| Small equid | One bone, "possibly a donkey" (T11#5, B [verify]) | The kind is not settled and no form is checked. T11#24 (a Cretan list that names an "Akrotiri") is **not** evidence for Thera |
+| Hare | A: T3#37; 23 more, T11#4 [verify] | No form. No check says it lived wild on Thera |
+| Falcon, read as Eleonora's | B, painted on a ship: T11#41; T3#68 (an earlier vase). Other readings: a dove (Morgan), a swallow (Wachsmann); record them | Two colour forms (T11#42), but no size. Its months are checked: at the colonies from late April or May to October (T11#43, #44, C) |
+| Mouse, shrew | A: T3#42, #43; the Cretan shrew T11#53 [verify] | No form; indoors |
+| Small sea breams, picarels, bogue, stingray, dentex, red porgy | A as food remains: T3#45, #47 | No form of the living fish |
+| Tuna, probably bluefin | A as food remains, the kind B: T3#46 | One length and weight, no colour. The little tunny's look is not lent to it |
+| Dolphinfish | B, painted: T3#65 | Its size is not supported (T3_Neon D3) |
+| Murex, limpets, top shells, crabs | T3#49, #50 (A); T3#52 (B, Crete) | No form |
+| Bean weevil | A: T3#14 | In jars |
+| Honeybee | An apiary painted, B: T3#69 | No bee or hive was found |
+| Horns and antlers in number | A [verify]: T3#44 | A find, not a living animal. Kept as the word "hundreds". Neon's count of 301 animals is unchecked |
+
+**Must not appear alive, in any layer**
+
+| Animal | Why |
+|---|---|
+| Red deer | Not hunted on Thera, antlers brought in (T3#39, B). Three more pieces were counted (T11#4), which does not change that reading |
+| Fallow deer | In the Aegean, none reported from Thera (T11#28) |
+| Monkey, antelope, gazelle, lion, griffin, painted cat, geese, ducks | Known on Thera only inside paintings (T3#54 to #62; T3_Neon A2, A3, A5). They wait for the interiors, order 020 |
+| Chicken | Reaches the Mediterranean by about 800 BCE (T11#19). Older bones in the Aegean are debated (T11#45). None is reported from Thera |
+| Domestic cat, rabbit, peafowl | T11#25 to #27; T11#29; T11#48: no source opened places any of them on Thera in the period |
+| Horse, mule, camel | Horse: first on Crete in Late Minoan times (T11#23). Mule: no Aegean one found (T11#49). Camel: could not be verified |
+
+**The integrator's rulings, 2026-12-26**
+
+1. **A living Greek breed counts as a "checked form" (D81).** The plants were built the same way, from grade C modern references (D60). Each borrowed form is marked `weak` in the data with the breed named, and the record says plainly that no Bronze Age animal of the Aegean has a checked height, horn or coat.
+2. **The pig is drawn, sized from its weight.** Its body is shaped as T11#35 and the note in T11's check describe, and scaled until its volume matches 50–100 kg at about the density of water. The height that results is marked `inferred`, with the sum shown, and is part of the pig's liberty. No other animal may be sized this way.
+3. **The split between kinds follows the town's bones, as a liberty.** Gamble's count is sheep or goat 2,052, pig 540, cattle 253 (T11#2), which is 72%, 19% and 9% (T11#3). Sheep to goat is 71 to 49 over five bones of the body (T11#11, #12 as corrected: sheep lead in three of the five, goats in one, one is level). So of every 100 animals about 43 are sheep, 29 goats, 19 pigs and 9 cattle. **These are counts of bones, not of living animals,** and they come through a 1987 thesis, not from Gamble's own pages. The data stores the counts; only `rules.json` holds the split, marked as a liberty. The kitchen floor's 92.85% (T3#37) is never used.
+4. **Where and how they graze.** What is checked is grade C: hills near the town "would have provided adequate grazing", with a few animals close by and larger flocks further off (T11#14, a hypothesis); fallow and barley stubble were grazed on Thera and in Greece in the 20th century (T11#15, #17). Flocks at Pylos, 400 years later, were under 200 head (T11#18): an upper bound for one flock, not a target. **No source speaks of penning at night** (T11-3), so what they do at night is part of each kind's liberty.
+5. **Swallows are shown from April to August only.** Arrival is the end of March in north-west Croatia (T3#70, C) and spring in the painting (T11#39); breeding is May to August (T3_Neon A9, C, not an Aegean figure). No source gives the month they leave, so from September to March none is drawn, and that is written down as a liberty. The world opens in late May (D33), when they are nesting.
+6. **Sources read from copies of doubtful lawfulness are not built from.** T3_Neon marks rows A1 to A5 (Morgan 1988; Vlachopoulos 2008) "confirm from a lawful copy before use". What this order needs of them stands on T11#37 to #39 (Binnberg's thesis) instead.
+7. **[verify] is carried, not dropped.** Gamble's counts keep the mark in the data, and the notice says "bones found in the town" without a number.
+
+Four things follow, and the order is built round them:
+
+- **Presence is sound and looks are borrowed.** The four herd animals are grade A on Thera. How each looks is grade C at best.
+- **The famous number is still not a herd.** "92.85% is not a herd. It is % NISP of meat-bone fragments (fish excluded) from one 1.82 m² kitchen floor" (the T3 check). Nor is 72% one: it is a better sample, not a census.
+- **No bird bone from Akrotiri is named to a kind,** and every dolphin is known only from paint. By the standard's §4 rule 2 a painting does not place an animal on the island, so these stand in Part C, in Imagined.
+- **No source says where any animal was kept at Akrotiri.** Every place, number and path is a liberty.
 
 ### How the page works today, as mapped on 2026-12-11
 
@@ -239,8 +269,8 @@ Commit each part by itself. Stage by path, never `git add -A`.
 
 **Who.** D81: the data file is written by a Gemini 4 model and checked cell by cell by a Claude agent before anything is built from it, as D61 did for the plants. D81 names no model; work order 008 ran on Gemini 4 Neon at high, started with `agy` on Chad's Mac (D61). The integrator names the model when the session is started, and may give Part A an order number of its own, as D84 did for the people's data file. Until then it is this order's Part A, run in a session of its own on the order's branch, before the Fable lane starts.
 
-- **The shape check comes first, and not from the Gemini session.** `tools/animals/check.mjs` is written before the data file, on the model of the plants' shape check, by the integrator or a Claude session the integrator names (as `tools/plants/check.mjs` stood before work order 008 began). It refuses a file whose cells are not of the shape below, an animal of the checks that is missing, an animal that the table marks "not in the data", and a cell marked `sourced` with no claim number. **A shape check is not a check:** it cannot tell a true number from a false one.
-- **`tools/animals/animals.json`:** one record for each animal of the table above that is not marked "not in the data", and for each animal the T11 check adds. Each cell (presence on Thera, each claim's finding, body length, height, weight, build, horns, coat and colour, group size, what it does through the day, each month's state, what it must not be shown doing) holds a value, the mark `sourced`, `inferred`, `weak` or `none`, the lane and claim number, the grade, and for grade C the place and date the figure comes from. Each record has a field for its layer, set to Imagined (D81).
+- **The shape check comes first, and not from the Gemini session.** `tools/animals/check.mjs` is written before the data file, on the model of the plants' shape check, by the integrator or a Claude session the integrator names (as `tools/plants/check.mjs` stood before work order 008 began). It refuses a file whose cells are not of the shape below, an animal of the checks that is missing, an animal of the "Must not appear alive" table given a record, and a cell marked `sourced` with no claim number. **A shape check is not a check:** it cannot tell a true number from a false one.
+- **`tools/animals/animals.json`:** one record for each animal in the first three tables above. The animals of "Must not appear alive" are held in one list of names with their claims, so that the shape check can refuse them. Each cell (presence on Thera, each claim's finding, body length, height, weight, build, horns, coat and colour, group size, what it does through the day, each month's state, what it must not be shown doing) holds a value, the mark `sourced`, `inferred`, `weak` or `none`, the lane and claim number, the grade, and for grade C the place and date the figure comes from. Each record has a field for its layer, set to Imagined (D81).
 - **Copy, do not compose.** A cell holds what the check's row says, with the check's corrections applied, and nothing from the model's own knowledge.
 - **The rule for every kind of number:**
   - a single figure the source gives as exact is stored as it stands;
@@ -249,7 +279,8 @@ Commit each part by itself. Stage by path, never `git add -A`.
   - a count from a sample (fragments, individuals) is stored with its unit and its sample ("one kitchen floor of 1.82 m²"), and never as a share of a herd;
   - a figure the check marks INFERENCE keeps that mark;
   - "hundreds" (T3#44) is stored as the word, with no number;
-  - a figure from another species, breed, region or century is `weak`, with what it was borrowed from;
+  - a figure from another species, breed, region or century is `weak`, with what it was borrowed from (every breed figure of T11#32 to #36 is one);
+  - the pig's height is `inferred`, by ruling 2 and no other way;
   - a cell whose row the check marks [verify], "Partly" or "use as rough" is `weak`;
   - a cell the check does not give is `none` and has no value.
   If a figure fits none of these, stop on that cell and ask in the Result.
@@ -268,14 +299,14 @@ If the floor of the views check cannot be held with a number of animals that can
 
 Then build:
 
-- **Which animals:** only those whose kind and form the T11 check passes (D81), with grade A or B for Thera. An animal with a `none` in body size or colour is not drawn. No stand-in from another animal.
+- **Which animals:** sheep, goats, pigs and cattle, from the forms in the first table above and the rulings under it (D81). An animal with a `none` in body size or colour is not drawn. No stand-in from another kind.
 - **Which layer: Imagined** (D81), the layer of "people and animals in motion" (D31). The layer is the field in each record; the order builds no other setting.
 - **Imagined already open.** Order 027 (the painted plants) opens Imagined first (D71, D79): use its switch, its button and key `K` as they stand. If, when this lane starts, Imagined is not yet open, stop and ask the integrator rather than opening it.
 - **The page's sentence.** "The town is shown from outside and empty: people, animals and interiors are still to come, and no harbour is built, because none has been found." becomes untrue for animals. Replace it as narrowly as the truth allows (the animals stand outside the town, so the town stays empty), and quote the new sentence in the Result for the integrator and Chad to read before the merge. Order 019 will change the same sentence for people. If the sentence of `#x` about Imagined ("Imagined, which will add what brings the place to life, holds nothing yet") still stands as written, it is out of date already; report it and change it only if this order makes it untrue. Change no other sentence unless this order makes it untrue, and then report it.
-- **One sentence of the notice,** built from the data's fields and fixed words: which animals are shown; that their remains were found at Akrotiri, naming the finds from the data (bones on one kitchen floor, T3#37; a whole pig in Complex Delta, T3#41; horns and antlers under the pumice, T3#44; and what the T11 check adds); and, from the cells' marks, how far their look, numbers, places and behaviour are known. Write no other sentence about the past.
-- **How many:** "enough of them to be seen" (D81), held to the frame-pace floor. The number shipped is the largest at which `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` passes at all three detail levels in two runs, and no larger. The record gives how many are in sight at views 2, 4 and 9 and on foot in open ground. If the floor allows so few that none is in sight from those places, stop Part B and report: D81 asks for animals people will see. **No ratio between kinds comes from T3#37;** a ratio comes only from a count the T11 check passes (Topic B), and otherwise the split between kinds is a liberty.
+- **One sentence of the notice,** built from the data's fields and fixed words: which animals are shown; that their remains were found at Akrotiri, naming the finds from the data (bones found in the town, T11#1, #2; bones on one kitchen floor, T3#37; a whole pig in Complex Delta, T3#41; horns and antlers under the pumice, T3#44); that their look is taken from Greek breeds of today; and, from the cells' marks, how far their look, numbers, places and behaviour are known. Write no other sentence about the past.
+- **How many:** "enough of them to be seen" (D81), held to the frame-pace floor. The number shipped is the largest at which `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` passes at all three detail levels in two runs, and no larger. The record gives how many are in sight at views 2, 4 and 9 and on foot in open ground. If the floor allows so few that none is in sight from those places, stop Part B and report: D81 asks for animals people will see. **The split between kinds is ruling 3's, a liberty;** none comes from T3#37.
 - **Where they stand:** by rules in `tools/animals/rules.json`, each with its claim or its liberty, on the kinds of ground `hab()` already knows. No animal stands in the town or in a field of standing crop: each of those two is a liberty unless a checked cell says otherwise. (That a land animal is not on the sea is not a liberty.)
-- **How they move** (D81): they wander, and do the things their kind does, not only graze in place. Where a cell the T11 check passes says what a kind does through the day or the year (Topic D), it is built from that cell. Everything else in a kind's behaviour is invented and is **one liberty for that kind**, naming what was invented. No animal reacts to the viewer, and a walker passes through an animal as through a plant: both are liberties.
+- **How they move** (D81): they wander, and do the things their kind does, not only graze in place. What is checked is ruling 4's: grazing hill, fallow and stubble (T11#14, #15, #17, all C). Everything else in a kind's behaviour is invented and is **one liberty for that kind**, naming what was invented. No animal reacts to the viewer, and a walker passes through an animal as through a plant: both are liberties.
 - **The day and the year:** an animal's state changes with the hour or the month only where a cell marked `sourced` or `inferred` says how. Where none does, the record says so.
 - **The look (D62):** real bodies at true scale, lit by the page's sun and sky. Every invented finish (a coat's colour, a horn's shape) is part of that kind's one liberty.
 - **Shadows:** a stand-in under each animal, as under the plants' crowns, named as a stand-in.
@@ -292,9 +323,9 @@ Then build:
 
 Only after Part B is done and holds the floor. Each is separate; leave any out with its reason. All are in Imagined (D81).
 
-- **Swallows and dolphins.** They are grade B as paintings (T3#27, T3#28, T3#66). By the standard's §4 rule 2 a painting does not place them on Thera, so they stand with "things known only from paintings" (D31). They are drawn as living animals only if the T11 check passes a form for each (Topic E); the painted swallow's tail is "unreal" (T3#28) and is not copied onto a living bird. Swallows follow the year only by a checked cell: T3#70 is from north-west Croatia, grade C, and the T3 check's Gaps say no Greek series was found (T11 tests "Swallows are on Thera only from spring to autumn", T11-4).
-- **Fish near the shore.** The small sea breams, the picarels and the tuna are grade A as food remains (T3#45, T3#46). That they swam off Thera is an inference. Upstream's schools (the map above) are the nearest code: say whether any of it is reused, and credit it in the record if so.
-- **Nothing else.** No monkey, antelope, deer, lion, griffin, duck, wildcat, bee, donkey or horse, in any layer, unless the T11 check finds remains on Thera and the integrator amends this order.
+- **Swallows and dolphins.** They are grade B as paintings (T3#27, T3#28, T3#66). By the standard's §4 rule 2 a painting does not place them on Thera, so they stand with "things known only from paintings" (D31). Each has a checked form (the second table above). Swallows keep to ruling 5's months and nest on rocks, not on houses (T11#38). The painted tail and the painted dolphin colours are not copied onto living animals.
+- **The little tunny.** The only fish with a checked size and colour, and known on Thera from paint. The fish found as food (T3#45 to #47) have no checked look and are not drawn. Upstream's schools (the map above) are the nearest code: say whether any of it is reused, and credit it in the record if so.
+- **Nothing else.** No animal of the third or fourth table is drawn, in any layer, unless the integrator amends this order.
 
 ### Chad's choices, decided (D81)
 
@@ -312,7 +343,7 @@ Do not ask Chad what he saw on his own devices.
 ### The record
 
 - `docs/animals/README.md`: what was built and left out; the table of animals with claims, grades and liberties; the rules; how it works; the table of states; the measurements; every sentence of the page that was added or changed, word for word; Chad's choices as D81 decided them; who looked at what. **It says that no iPad and no phone has seen it.**
-- **The liberties** are written in the record as rows for the integrator to copy into the standard's §6, numbered from F-L1 (the integrator may change the prefix). At the least: untended animals; every place; the number and the split between kinds; the walker passing through; no reaction to the viewer; the shadow stand-in; **one row for each kind of animal, for its behaviour and its finish**; and "bones from one kitchen floor stand for the island".
+- **The liberties** are written in the record as rows for the integrator to copy into the standard's §6, numbered from F-L1 (the integrator may change the prefix). At the least: untended animals; every place; the number and the split between kinds; the walker passing through; no reaction to the viewer; the shadow stand-in; **one row for each kind of animal, for its behaviour and its finish**; "bones thrown away in one town stand for the living animals of the island"; the pig's height from its weight; the split between kinds; and the swallow's months.
 
 ## Measure
 
@@ -326,11 +357,12 @@ Every time is this Mac's. Take the baseline in the same run, before any change, 
 
 ## Known gaps
 
-- **The look of every animal is a living animal's,** if the T11 check finds no Bronze Age measurement. Say for each which.
-- **One kitchen floor of 1.82 m² stands behind most grade-A land animals,** unless the T11 check passes the settlement-wide counts.
+- **The look of every animal is a living animal's.** No Bronze Age height, horn or coat for the Aegean was found in an open source (T11, Section 4).
+- **The town's bone counts come second hand** (Gamble through Sarpaki 1987), from digging without wet sieving, so birds, fish and small animals are under-counted (T11#13). Their phase is not stated.
+- **Two studies nobody on the project has read** would change most: Trantalidou 2000 on the town's animals, and Trantalidou 2021 on sheep-rearing and the horn deposit.
 - **No herder, pen, fold or trough.** People and their works are other orders, so the animals look wild where they were kept.
-- **Every behaviour is invented** where the T11 check says nothing; one liberty a kind.
-- **No bird has a bone behind it** in the T3 check, and no donkey or other equid is attested in the sources it opened.
+- **Nearly every behaviour is invented;** one liberty a kind.
+- **The 24 bird bones are not named to a kind,** and the one equid bone is only "possibly a donkey". The dog is attested and not shown.
 - **No animal sound.**
 - **Nobody but an AI agent will have looked at the pictures** when the order ends, and nobody will have watched an animal move on an iPad or a phone. Every time is one Mac's.
 - **No archaeologist and no zooarchaeologist has seen any of it.**
