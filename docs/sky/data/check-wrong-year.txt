@@ -39,6 +39,7 @@ ok   day 0, hour 12 of 1800 BCE is 1799 BCE Apr 6 21:54 TT: from the equinox    
 ok   day 0, hour 12 of 1628 BCE is 1627 BCE Apr 4 20:50 TT: from the equinox     8.690 hours   (allowed 12)
 ok   day 0, hour 12 of 1500 BCE is 1500 BCE Apr 3 20:05 TT: from the equinox     3.120 hours   (allowed 12)
 ok   the hour: the sun's hour angle at the instant given for an hour, worst     0.138 seconds (allowed 5)
+ok   the day the world opens on (66): how far from a whole day      0.000 days    (allowed 0)
 
 4. Against T9's checked numbers (docs/research/verification/T9.md §3), which do not come from Horizons
 ok   mean obliquity at -1799.0: 23.90253° (T9: 23.90253°)           0.013 arcsec  (allowed 0.05)

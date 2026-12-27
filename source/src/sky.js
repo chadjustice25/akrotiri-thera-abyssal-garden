@@ -160,7 +160,7 @@ function skySet(y, day, hour) {
   SK.age = t - tn; SK.wax = e < PI ? 1 : -1; SK.ph = e;
   skyBodies(t, 6); skMags();
   skyHorizon(atan2(SKEQ[1], SKEQ[0]) + (hour - 12) * PI / 12, 6, SK_LAT);
-  // the moon's lit share, from the angle at the moon between the town and the sun
+  // the moon's lit share, from the angle between the moon and the sun as the Earth's centre has it (within 0.01 of the share the town sees)
   const cs = (SKEQ[0] * SKEQ[3] + SKEQ[1] * SKEQ[4] + SKEQ[2] * SKEQ[5]) / (hypot(SKEQ[0], SKEQ[1], SKEQ[2]) * hypot(SKEQ[3], SKEQ[4], SKEQ[5]));
   SK.elong = acos(clamp(cs, -1, 1)); SK.lit = (1 + cos(atan2(SKD[0] * sin(SK.elong), SKD[1] - SKD[0] * cs))) / 2;
 }

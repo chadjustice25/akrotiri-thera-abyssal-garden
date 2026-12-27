@@ -17,7 +17,7 @@
 // turn), declination (3, 0 at the south pole to 2^24 - 1 at the north), 100 V + 200 (2), 50 (B-V) + 25 (1; 255 none),
 // and for the first nm the step across the span along right ascension and declination (2 + 2, signed).
 const STARS = { lim: 6.5, n: 8872, nm: 7127, jd0: 1063900, jd1: 1174400, d:
-  'Im5IbvhpOAAZuvnY8f07RF0FNYoAIT0ASACrg6FOziisAD6B2QwDR/aY7yeewwBX7vKB6MFhxo2+tssAGV4CZwOsODjqCMLQAEHmAPT6titSKuqI8AAvmPfm8xxBEY+nLvUAEQoBhv8tHz/ShIr1AGRTACEAARCW' +
+  'Bm5I8/dpOAAZvvng8f07RF0FNYoAIT0ASACrg6FOziisAD6B2QwDR/aY7yeewwBX7vKB6MFhxo2+tssAGV4CZwOsODjqCMLQAEHmAPT6titSKuqI8AAvmPfm8xxBEY+nLvUAEQoBhv8tHz/ShIr1AGRTACEAARCW' +
   'GSwqBQENmf+0/8JN03sOjBQBJFYGkQTuyITDRyYVAQ2V/9P/XQExtcCXHwFmvgDD/Tgtj/4rcCoBDX//oP8j56/3cFoyAXbh/7r/2DtTTeynPAFLm/iA/6yk9KgbVj0BIOIDDP53jYi6ICtFAQ1u/9n/tVZsRQOR' +
   'UAEVDv0QACX+UL+QrWYBG4/9Qf76gIU9Jy9nAWlUAOD89VC79kVLagEN5f+l/7POOcEMiWwBDub/2P8C/Tnt76htARNHAPH9EK1ix7AcbwEdIf5GAfn+66hsPXUBFoEBQP4Zdomamc94ARhSAeb/DkwkfvPGewEx' +
   'SQCx/+9UxLZGT3sBF4j/if48NHbB39d9AU5j/pf/m0CTGCjGgQEUkf7S/zBfWeFUK4IBVbP/RQBB+T8s7b+GAR1V//7/Rkiz7N8dhwFhNgCc/7G0Rnlrl4kBGfr/Nv+wPl2NVzKJARtXAMX+AOLZK28vigETFwD7' +

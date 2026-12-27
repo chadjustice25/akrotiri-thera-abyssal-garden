@@ -845,15 +845,22 @@ struct VO { @builtin(position) cp: vec4f, @location(0) rd: vec3f };
 // where the large ones lie, from no map (liberty S-L5). It is never brighter than a fifth of the sunlight (0.66), far
 // under the 16-bit ceiling. It lights nothing here: that is work order 026.
 const MARE = array<vec4f, 11>(${[[-17, 34, 17], [18, 27, 10.5], [30, 8, 12.5], [59, 17, 7.5], [51, -5, 10], [34, -16, 5.5], [-16, -21, 10.5], [-39, -24, 6.5], [-55, 25, 15], [-47, 3, 15], [0, 57, 7]].map(([lo, la, r]) => { const d = Math.PI / 180, c = (v) => v.toFixed(4); return `vec4f(${c(Math.cos(la * d) * Math.sin(lo * d))}, ${c(Math.sin(la * d))}, ${c(Math.cos(la * d) * Math.cos(lo * d))}, ${c(Math.cos(r * d))})`; }).join(', ')});
+// The disc is only some eight pixels wide on a screen 800 high, and a young moon's lit edge is thinner than one, so each
+// pixel is the mean of sixteen points: a thin crescent keeps its light, and the edge is smooth without being cut back.
 fn moon(rd: vec3f) -> vec3f {
-  let m = g.mo.xyz; let q = (rd - m * dot(rd, m)) / g.mo.w; let r2 = dot(q, q);
-  if (r2 >= 1.) { return vec3f(0.); }
-  let mu = sqrt(1. - r2); let n = q - m * mu; let mu0 = max(dot(n, g.ms.xyz), 0.);
-  let nn = normalize(g.ep.xyz - m * dot(g.ep.xyz, m)); let p = vec3f(-dot(n, cross(nn, m)), dot(n, nn), mu); // on the moon: east, north, towards us
+  let m = g.mo.xyz; let z = dot(rd, m); let px = 2. * g.up.w * g.res.w * dot(rd, g.fwd.xyz) / g.mo.w; // a pixel's width, in half-widths of the disc
+  let q0 = (rd - m * z) / g.mo.w; let l0 = length(q0);
+  if (z <= 0. || l0 >= 1. + px) { return vec3f(0.); }
+  let nn = normalize(g.ep.xyz - m * dot(g.ep.xyz, m)); let ea = cross(nn, m); let c0 = q0 * min(1., .98 / max(l0, 1e-4)); let mc = sqrt(1. - dot(c0, c0));
+  let p = vec3f(-dot(c0, ea), dot(c0, nn), mc); // on the moon: east, north, towards us
   var dk = 0.;
   for (var k = 0; k < 11; k++) { let c = MARE[k]; dk = max(dk, ss(c.w - .03, c.w + .03, dot(p, c.xyz))); }
-  // the full moon is as bright at its edge as at its middle (the law of Lommel and Seeliger); the edge is softened over a pixel
-  return g.mc.rgb * mix(1., .5, dk) * (2. * mu0 / (mu0 + mu + 1e-4)) * ss(1., 1. - 3. * g.up.w * g.res.w / g.mo.w, sqrt(r2));
+  var li = 0.;
+  for (var k = 0; k < 16; k++) {
+    var q = q0 + (g.right.xyz * (f32(k & 3) - 1.5) + g.up.xyz * (f32(k / 4) - 1.5)) * px * .25; q -= m * dot(q, m); let r2 = dot(q, q);
+    if (r2 < 1.) { let mu = sqrt(1. - r2); let mu0 = max(dot(q - m * mu, g.ms.xyz), 0.); li += 2. * mu0 / (mu0 + mu + 1e-4); } // the full moon is as bright at its edge as at its middle (the law of Lommel and Seeliger)
+  }
+  return g.mc.rgb * mix(1., .5, dk) * (li / 16.);
 }
 // THE AIR OVER A STAR: what is left of its light at a height h (radians) above the horizon, through the page's own air
 // taken as three even layers over a round Earth (the molecules HR deep, the haze HM deep, the ozone thin and 25 km up).
@@ -919,7 +926,8 @@ struct SO { @builtin(position) cp: vec4f, @location(0) uv: vec2f, @location(1) @
   let m = d - g.mo.xyz; let z = dot(d, g.fwd.xyz);
   let hide = h < -sqrt(2. * max(g.cam.y, 2.) / RE) || dot(m, m) < g.mo.w * g.mo.w || g.cam.y < g.mis.w || z < .05 || a.w <= 0.;
   let c = vec2f(dot(d, g.right.xyz) / (z * g.right.w), dot(d, g.up.xyz) / (z * g.up.w));
-  o.cp = vec4f(c + q * min(2.2 * pow(k, .15), 4.5) * g.res.zw * 2., .5, 1.); o.uv = q; o.c = min(sc / pow(k, .3), vec3f(30.));
+  // (a light too strong for the screen grows a little and glows a little, and never as wide as the moon: Venus at its best is some 4 pixels across, the full moon 8)
+  o.cp = vec4f(c + q * min(2.2 * pow(k, .08), 3.4) * g.res.zw * 2., .5, 1.); o.uv = q; o.c = min(sc / pow(k, .75), vec3f(30.));
   if (hide) { o.cp = vec4f(2., 2., 2., 1.); }
   return o;
 }

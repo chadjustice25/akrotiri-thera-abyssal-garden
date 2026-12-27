@@ -1,6 +1,6 @@
 # The stars' radial velocities, star by star
 
-Written by work order 011 from `tools/sky/stars-extra.json`, which `tools/sky/stars.mjs` reads. A radial velocity is how fast a star comes toward us or goes away; over 3,600 years it changes how far the star's own motion carries it across the sky. It is given to every star of V 6.5 or brighter that one km/s would move by 0.2" or more by 1800 BCE, where one could be found: 229 of 272 (and Alpha Centauri's, with its orbit: `docs/sky/README.md` §7).
+Written by work order 011 from `tools/sky/stars-extra.json`, which `tools/sky/stars.mjs` reads. A radial velocity is how fast a star comes toward us or goes away; over 3,600 years it changes how far the star's own motion carries it across the sky. It is given to every star of V 6.5 or brighter that one km/s would move by 0.2" or more by 1800 BCE, where one could be found: 229 of 273 (and Alpha Centauri's, with its orbit: `docs/sky/README.md` §7).
 
 Gaia gives the velocity only (D96): no place and no motion is taken from it. Credit: ESA, Gaia DPAC; CC BY-NC 3.0 IGO. The last column says how the Gaia source was matched to the Hipparcos star: Gaia DR4 has no list of Hipparcos stars of its own, so DR3's list (`gaiadr3.hipparcos2_best_neighbour`) was carried to DR4 by `gaiadr4.dr3_neighbourhood`, or the star was found by its place. DR3's list is wrong for HIP 71681 and HIP 95447 (it points to stars of magnitude 20.9 and 19.7); HIP 95447 was matched by place instead. All were read from the Gaia archive (gea.esac.esa.int) on 2026-12-27.
 
@@ -68,14 +68,14 @@ Gaia gives the velocity only (D96): no place and no motion is taken from it. Cre
 | 27913 | -14.551 | 0.097 | Gaia DR4 | 3399063235755057792 | position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6 |
 | 29271 | 36.111 | 0.114 | Gaia DR4 | 5264749303462961280 | gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position |
 | 29525 | 5.819 | 0.115 | Gaia DR4 | 3330062833797919744 | gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position |
-| 32349 | -7.7 | None | Bond H.E., Schaefer G.H., Gilliland R.L. et al. 2017, ApJ 840, 70 (The Sirius System and its Astrophysical Puzzles), read as arXiv:1703.10625 | text, section "Corrections to J2000"; https://arxiv.org/abs/1703.10625 | by its Hipparcos number |
+| 32349 | -8.47 | None | Bond H.E., Schaefer G.H., Gilliland R.L. et al. 2017, ApJ 840, 70 (The Sirius System and its Astrophysical Puzzles), read as arXiv:1703.10625 | text, section "Corrections to J2000"; https://arxiv.org/abs/1703.10625 | by its Hipparcos number |
 | 32366 | 28.702 | 0.115 | Gaia DR4 | 5584019442620181760 | gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=false), confirmed by position |
 | 32439 | 15.291 | 0.115 | Gaia DR4 | 1141280704422528128 | gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position |
 | 32765 | 20.891 | 0.115 | Gaia DR4 | 5557816190743628416 | gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position |
 | 33094 | 72.423 | 0.114 | Gaia DR4 | 5609058277323483392 | gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position |
 | 34017 | 24.592 | 0.117 | Gaia DR4 | 887822001246832384 | gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position |
 | 34065 | 88.629 | 0.115 | Gaia DR4 | 5559265690666326016 | gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position |
-| 37279 | -4.115 | None | Bond H.E., Gilliland R.L., Schaefer G.H. et al. 2015, ApJ 813, 106 (Hubble Space Telescope Astrometry of the Procyon System), read as arXiv:1510.00485 | caption of the radial-velocity figure; https://arxiv.org/abs/1510.00485 | by its Hipparcos number |
+| 37279 | -4.115 | None | Irwin et al. 1992, as used by Bond H.E., Gilliland R.L., Schaefer G.H. et al. 2015, ApJ 813, 106 (Hubble Space Telescope Astrometry of the Procyon System), read as arXiv:1510.00485 | caption of the radial-velocity figure; https://arxiv.org/abs/1510.00485 | by its Hipparcos number |
 | 37606 | 25.815 | 0.907 | Gaia DR4 | 5531762678610961664 | gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position |
 | 37853 | 104.585 | 0.266 | Gaia DR3 | 5588607120530408832 | position only: Hipparcos place carried by its proper motion to the Gaia epoch, nearest source with G < V+1.6 |
 | 38423 | 26.128 | 0.127 | Gaia DR4 | 5593584059914156800 | gaiadr3.hipparcos2_best_neighbour carried to DR4 by gaiadr4.dr3_neighbourhood (probable_match=true), confirmed by position |

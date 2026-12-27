@@ -502,7 +502,7 @@
   },
   {
    "hip": 32349,
-   "rv": -7.7,
+   "rv": -8.47,
    "err": null,
    "from": "Bond H.E., Schaefer G.H., Gilliland R.L. et al. 2017, ApJ 840, 70 (The Sirius System and its Astrophysical Puzzles), read as arXiv:1703.10625",
    "table": "text, section \"Corrections to J2000\"",
@@ -561,7 +561,7 @@
    "hip": 37279,
    "rv": -4.115,
    "err": null,
-   "from": "Bond H.E., Gilliland R.L., Schaefer G.H. et al. 2015, ApJ 813, 106 (Hubble Space Telescope Astrometry of the Procyon System), read as arXiv:1510.00485",
+   "from": "Irwin et al. 1992, as used by Bond H.E., Gilliland R.L., Schaefer G.H. et al. 2015, ApJ 813, 106 (Hubble Space Telescope Astrometry of the Procyon System), read as arXiv:1510.00485",
    "table": "caption of the radial-velocity figure",
    "url": "https://arxiv.org/abs/1510.00485",
    "row": "\"The red line plots the radial-velocity curve of Procyon A that is predicted by our orbital elements, the semimajor axis of A's astrometric motion, and the parallax, with a center-of-mass offset of -4.115 km/s.\""

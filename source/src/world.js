@@ -59,9 +59,9 @@ function decodeTerrain(b) {
 // The sun's place comes from the sky's model (sky.js): for the town's centre (36.3517 N, 25.4035 E), the year shown, the
 // day and the hour. Time is local solar time: the sun is due south at 12.
 // THE DAY OF THE YEAR is counted from the spring equinox the model computes for the year shown, 0 to 365, and the viewer
-// can move it (D33; docs/layers/README.md §3a; docs/sky/README.md §3). The world opens in late May, DAY0 (day 65.9: the
-// day on which a sun at an even pace, as the page had before work order 011, stood 65 degrees along its path).
-const DAY0 = 65 * 365 / 360;
+// can move it (D33; docs/layers/README.md §3a; docs/sky/README.md §3). The world opens in late May, DAY0. (It is a
+// whole day: on a fraction of one the sun keeps its hour but the moon and the planets stand as at another moment.)
+const DAY0 = 66;
 // The moments the T key and the menu step through: name, the solar hour it had in late May under the page's first sun
 // (kept only to say where the third number came from), and what holds it. THE NAMED MOMENTS FOLLOW THE SUN: Dawn, Golden
 // and Dusk are the hours at which the sun stands, as drawn, 1.5939 degrees up, 8.5863 up and 3.9401 down, the heights

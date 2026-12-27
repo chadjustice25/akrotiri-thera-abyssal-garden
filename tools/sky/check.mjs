@@ -100,6 +100,8 @@ const season = (y, k, mean = 0) => { // the instant of TT when the sun's apparen
   // the hour: at the instant the page gives for an hour, a clock-driven Earth has the sun at that hour
   let hw = 0; for (const [d, h] of [[0, 6], [91, 12], [182.5, 18], [300, 3.3], [364, 23.9]]) { const t = P.skyInstant(yearBCE(1628), d, h); P.skyBodies(t, 0); hw = max(hw, abs(wrap(P.skLst() - atan2(P.SKEQ[1], P.SKEQ[0]) - (h - 12) * PI / 12 - TAU * (d % 1))) * 86400 / TAU); }
   row('the hour: the sun\'s hour angle at the instant given for an hour, worst', hw, 5, 'seconds');
+  const day0 = +/const DAY0 = ([\d.]+);/.exec(readFileSync(path.join(SRC, 'world.js'), 'utf8'))[1]; // on a fraction of a day the moon and the planets stand as at another moment than the sun
+  row(`the day the world opens on (${day0}): how far from a whole day`, abs(day0 - round(day0)), 0, 'days');
 }
 
 // ---- 4. T9's other numbers --------------------------------------------------------------------------------------------
