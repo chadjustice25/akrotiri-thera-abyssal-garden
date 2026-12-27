@@ -6,7 +6,7 @@ Lane T15, researched by Claude Opus 5.5 on 2026-12-18. Not yet verified: do not 
 
 ## Section 1, "Summary"
 
-Floor convention used throughout: **ground floor** (Palyvou/TiMMA "0.x"), **first floor** above it ("I.x"; Doumas "first storey"; Warren "upper, first floor"; Rutter's American "second storey"), **second floor** above that ("II.x"; Doumas "second storey"). Room numbers and painting names are modern labels.
+Floor convention used throughout: **ground floor** (Palyvou "0.x"), **first floor** above it ("I.x"; Doumas "first storey"; Warren "upper, first floor"; Rutter's American "second storey"), **second floor** above that ("II.x"; Doumas "second storey"). Room numbers and painting names are modern labels.
 
 - **Rooms and floors.** Withheld in this copy: it rests partly on TiMMA records (see the note at the top). Its other claims: #2, #3, #4, #5, #6.
 - **Room 5** Withheld in this copy: it rests partly on TiMMA records (see the note at the top). Its other claims: #7, #16, #68.
@@ -31,7 +31,7 @@ Grades as the prompt defines them. Quotes are the source's own words (25 at most
 | 3 | The main staircase began in the antechamber by the entrance; the plan of the second storey is "vague": from the stair continuing upward and the debris on the east side Doumas infers a shelter at the top and at least one room in the north-east corner. Quote: "there was some kind of shelter at the top and at least one room in the northeast corner" (p. 43). | B | inferred from stair and debris | Final LC I | building | https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf | 2016 | 2026-12-18 |
 | 4 | First storey: four main rooms. Room 3 (33.90 m², central column) was entered from the first-storey landing, lit by a large window exactly above the entrance; it faces south with a "huge window" on Triangle Square, has white-plastered walls and many loom weights in its south-west corner. Quote: "The main room 3 has a central column because of its size (33.90 sq. m.)" (p. 44). | A | excavated | Final LC I | interior | https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf | 2016 | 2026-12-18 |
 | 5 | A doorway in the north-west corner of Room 3 leads into Room 5, through which Rooms 4 to 7 are reached; Room 6 was full of small vessels; Room 7 is a corridor with a built mud-brick cupboard; beside it the steep service stair joins the first storey to the ground-floor storerooms. Quote: "Next to this was the steep service staircase connecting the upper storey to the ground-floor storerooms" (p. 44). | A | excavated | Final LC I | interior | https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf | 2016 | 2026-12-18 |
-| 6 | The west wing (Rooms 4 and 5) was the most formal part; Doumas places a sanitary installation 1.30 × 1.95 m in "room 4b" in the south-west corner, joined to the sewer under the alley; the room is L-shaped with a west and a south window. (TiMMA labels the lavatory I.4c: see #37.) Quote: "Accommodated in the southwest corner (room 4b) was a sanitary installation (1.30 × 1.95 m.)" (p. 48). | A | excavated | Final LC I | interior | https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf | 2016 | 2026-12-18 |
+| 6 | The west wing (Rooms 4 and 5) was the most formal part; Doumas places a sanitary installation 1.30 × 1.95 m in "room 4b" in the south-west corner, joined to the sewer under the alley; the room is L-shaped with a west and a south window. Quote: "Accommodated in the southwest corner (room 4b) was a sanitary installation (1.30 × 1.95 m.)" (p. 48). | A | excavated | Final LC I | interior | https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf | 2016 | 2026-12-18 |
 | 7 | Room 5 had a flagstone floor and four windows on each of its two outside walls; facing them were cupboards and doors in its east and south party walls, and this layout set the painting programme. Quote: "In correspondence to these windows were cupboards and doors in the party walls of the room, east and south" (p. 48). | A | excavated | Final LC I | interior | https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf | 2016 | 2026-12-18 |
 | 8 | Room 5's two Fishermen were on the solid parts of the outside walls: the better preserved "from the east edge of the north wall", the other "from the south edge of the west wall"; the "Priestess" was on the east jamb of the doorway between Rooms 4 and 5. Quote: "The better preserved one, which comes from the east edge of the north wall, is exhibited in the Museum" (p. 264). | A | excavated (find-spot) | Final LC I | interior, painting | https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf | 2016 | 2026-12-18 |
 | 9 | Doumas's picture captions place the Fishermen differently: the "mended and extensively restored" side-view Fisherman from "the southwest corner of room 5", and the other from "the northwest corner of room 5". (Conflicts with #8; see Debates.) Quote: "The wall-painting of the young fisherman from the northwest corner of room 5" (pp. 266–267). | A | excavated; caption | Final LC I | painting | https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf | 2016 | 2026-12-18 |
@@ -114,45 +114,14 @@ TiMMA-derived dimensions are withheld in this copy (see the note at the top).
 
 ### Quantities
 
+33 rows that held TiMMA figures are left out whole, labels included (D94; 2026-12-26). Their other claims: #4, #6, #16, #17, #68.
+
 | Quantity | Value | Unit | Range | Confidence | Claim # |
 |---|---|---|---|---|---|
-| Room 5 (I.5) inner size | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | 16, 68; others withheld (TiMMA) |
-| Room 5 area | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Room 5 pier-and-window partition, west | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Room 5 pier-and-window partition, north | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | 68; others withheld (TiMMA) |
-| Room 5 cupboard/door partition (E and S) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Room 5 door to Room 7 (NE corner) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Room 5 door to Room 3 (SE corner) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
 | Room 5 window sill height above floor | could not verify | — | — | — | — |
 | Room 5 window opening height | could not verify | — | — | — | — |
 | Room 5 floor-to-ceiling height | could not verify | — | — | — | — |
 | Viewer's eye level used in Room 5 analysis | 1.50 | m above floor | "approximately" | B (analysis) | 18 |
-| Room 5 grid | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | 17; others withheld (TiMMA) |
-| Room 3 (I.3) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | 4; others withheld (TiMMA) |
-| Room 4 (I.4) floor | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Lavatory (Doumas "4b", TiMMA "I.4c") | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | 6; others withheld (TiMMA) |
-| First-floor landing south of stair (I.1/2) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Paving above floor beams (I.3, I.4) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Main beam of Room 5 floor | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Diagonal stiffening beam, Room 5 floor | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Ground-floor net height, Room 0.4 | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Ground-floor net height, Room 0.5 (under Room 5) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Ground to first floor under Room 5 | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Level drop into 0.4 and 0.5 from 0.3c | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Level step in Room 0.6 | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Horizontal timber in Room 3 north wall | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Main stair | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Main stair step | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Main stair string wall | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Service stair (0.7–I.7) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Outer wall depth at first-floor openings | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Outer wall depth at ground-floor openings | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Mud-brick partitions, first floor | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Room 3 south window | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Landing window above entrance | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Room 4b west window (lily window) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Room 4a south window | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| Roof of Room 7 | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
 | Miniature frieze height, south wall | 40 (Rutter); c. 41 (Foster, converted) | cm | — | A [verify] | 61, 74 |
 | Miniature frieze height, east wall | 20 | cm | — | A [verify] | 61 |
 | Miniature frieze height, north wall | 40 | cm | — | A [verify] | 61 |
@@ -160,25 +129,8 @@ TiMMA-derived dimensions are withheld in this copy (see the note at the top).
 
 ### Rooms
 
-| Room | Floor | Inner size | Area | Floor material | Doors, windows, stairs | Confidence | Claim # |
-|---|---|---|---|---|---|---|---|
-| 0.1/2 entrance hall | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| 0.3a kitchen / workshop | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | 2; others withheld (TiMMA) |
-| 0.3b | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| 0.3c workshop | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| 0.4 | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| 0.5 storeroom (under Room 5) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| 0.6 storeroom | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| 0.7 lobby | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| I.1/2 landing | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | 4; others withheld (TiMMA) |
-| I.3 (Room 3) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | 4; others withheld (TiMMA) |
-| I.4 (Room 4) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | 6; others withheld (TiMMA) |
-| I.5 (Room 5) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | 7, 16, 68; others withheld (TiMMA) |
-| I.6 store | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| I.7 corridor | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| II.1/2 stair head | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
-| II.6 | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | 3; others withheld (TiMMA) |
-| Roof terrace | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | withheld (TiMMA) | others withheld (TiMMA) |
+The table of rooms followed TiMMA's own list and numbering, and is left out whole (D94; 2026-12-26). Its other claims: #2, #3, #4, #6, #7, #16, #68.
+
 
 ### Paintings
 
@@ -249,14 +201,14 @@ All opened on 2026-12-18.
 11. Ephorate of Antiquities of the Cyclades, "The Museum of Prehistoric Thera" (n.d., © 2026). https://cyclades.culture.gov.gr/en/location/the-museum-of-prehistoric-thera/
 12. Trinks, I. et al. 2017. "Documenting Bronze Age Akrotiri on Thera using laser scanning, image-based modelling and geophysical prospection", *ISPRS Archives* XLII-2/W3: 631–638. CC BY 3.0. https://isprs-archives.copernicus.org/articles/XLII-2-W3/631/2017/isprs-archives-XLII-2-W3-631-2017.pdf (licence on https://isprs-archives.copernicus.org/articles/XLII-2-W3/631/2017/)
 
-Works cited inside these sources but **not opened** by me (for Chad's library check): Palyvou 2005, *Akrotiri Thera: An Architecture of Affluence 3,500 Years Old* (INSTAP Prehistory Monographs 15), West House pp. 45–53, Room 5 p. 50; Palyvou 2019, *Ακρωτήρι Θήρας: η αρχιτεκτονική της Δυτικής Οικίας* (Melissa), pp. 65, 122, 142, 144–146, 236–251, 323 as cited by TiMMA; Palyvou 1999, *Ακρωτήρι Θήρας: η οικοδομική τέχνη* (Archaeological Society), pp. 207–210, 276, 367 n. 594; Palyvou 1989 pp. 205, 216; Televantou 1994, *Οι τοιχογραφίες της Δυτικής Οικίας* (BAAS 143), pp. 173–180 on the ikria hides; Doumas (ed.) 2007, *Δυτική Οικία. Τράπεζες, λίθινα, μετάλλινα, ποικίλα* (BAAS 246), with Televantou on the painted offering tables, pp. 49–70; Morgan 1988, *The Miniature Wall Paintings of Thera*; Doumas 1992, *The Wall Paintings of Thera*; Michailidou 2001, *Η μελέτη των ορόφων* (BAAS 212), English summary pp. 459–486; Marinatos, *Thera* V–VI (Room 5 sprinkler, *Thera* VI 31–2, pl. 70).
+Works cited inside these sources but **not opened** by me (for Chad's library check): Palyvou 2005, *Akrotiri Thera: An Architecture of Affluence 3,500 Years Old* (INSTAP Prehistory Monographs 15), West House pp. 45–53, Room 5 p. 50; Palyvou 2019, *Ακρωτήρι Θήρας: η αρχιτεκτονική της Δυτικής Οικίας* (Melissa); Palyvou 1999, *Ακρωτήρι Θήρας: η οικοδομική τέχνη* (Archaeological Society), pp. 207–210, 276, 367 n. 594; Palyvou 1989 pp. 205, 216; Televantou 1994, *Οι τοιχογραφίες της Δυτικής Οικίας* (BAAS 143), pp. 173–180 on the ikria hides; Doumas (ed.) 2007, *Δυτική Οικία. Τράπεζες, λίθινα, μετάλλινα, ποικίλα* (BAAS 246), with Televantou on the painted offering tables, pp. 49–70; Morgan 1988, *The Miniature Wall Paintings of Thera*; Doumas 1992, *The Wall Paintings of Thera*; Michailidou 2001, *Η μελέτη των ορόφων* (BAAS 212), English summary pp. 459–486; Marinatos, *Thera* V–VI (Room 5 sprinkler, *Thera* VI 31–2, pl. 70).
 
 ## What I could not do
 
 - **Palyvou 2005, Palyvou 2019, Televantou 1994, Morgan 1988, Doumas 1992 and Michailidou 2001 were not opened.** No lawful open copy was found (JSTOR's page did not load; Google Books' search refused). Palyvou 2005 and 2019 are seen only through the passages TiMMA quotes, with their pages. I did not use the Internet Archive or pirate copies of Morgan 1988 or Palyvou 2005.
 - **Refused or failed:** helios.eie.gr (Fotou and Michailidou 2006; Michailidou, "The final settlement") returned 403; academia.edu (Strasser 2010, *JMA*, on the Flotilla) returned 403; the Aegeus Society page on Palyvou 2019 and Birtacha 2008 sat behind a security check; the Providence College copy of Strasser is gone (404); Buffalo's image records of Room 5 reconstructions redirect to the library home page; the Southampton thesis returned an HTML page, not the PDF.
 - **Not found in any source opened:** sizes of the Fishermen, the "Priestess", any ikrion panel or the lily vases (and the "five lilies" of T3d#17); the length of any frieze (Foster's 20 ft is doubtful); the height of any frieze above the floor; Room 5's window heights and sill heights; any first-floor ceiling height or measured floor-to-floor height; the service stair's width, steps and flights; the floor material of Room 3 and Room 4; the inner sizes of the ground-floor rooms; wall thicknesses as such (only the depth of openings); scales of any published plan.
-- **TiMMA** gives no units or axis labels; I read its figures as metres in the order length × depth × height. Its records were read through the site's public API, which serves the same records as the cited item pages. TiMMA data may not be copied by outsiders without the director's agreement (#72): cite it, do not republish its records.
+- **TiMMA** is not described further in this copy. Its records were read through the site's public API, which serves the same records as the cited item pages. TiMMA data may not be copied by outsiders without the director's agreement (#72): cite it, do not republish its records.
 - **Heights:** Withheld in this copy: it rests partly on TiMMA records (see the note at the top).
 - I did not check claims claim by claim against a second reader; that is the verification step.
 

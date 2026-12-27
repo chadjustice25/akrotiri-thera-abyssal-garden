@@ -58,7 +58,7 @@ Chad confirmed this reading on 2026-11-21, to be looked at again as more is lear
 
 ## 5. Images and rights
 - Photographs of the wall paintings and objects stay out of the repository (D6). The world re-creates motifs in code from checked descriptions and measurements, never by tracing a photograph.
-- Whether even a code re-creation of a motif needs permission under Greek law is research lane T6, topic F. Until it is checked, a release for sale is not planned around fresco motifs.
+- Lane T6, topic F, is checked (`docs/research/verification/T6.md`, "Rights finding"): on the reading found there, a motif re-created in code from descriptions falls outside the licence rule, but no source says how close it may come before it counts as a faithful image. This is research, not legal advice. Wall paintings are shown as flat schemes without figures until the excavation answers (D85). The project is not for sale (D27).
 - Every dataset the world is built from (elevation models, bathymetry, plans) is recorded with its licence before use.
 
 ## 6. Liberties
