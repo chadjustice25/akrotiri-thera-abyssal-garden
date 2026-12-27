@@ -1,0 +1,4276 @@
+{
+ "note": "Written by tools/measure/headroom.mjs (work order 010). Every time is one Mac's, in milliseconds. \"paced\" cells were drawn at the display's pace, \"uncapped\" cells as fast as the browser could.",
+ "run": "1",
+ "level": "high",
+ "page": "dev-none.html",
+ "window": "1600x900",
+ "measuredMs": 1500,
+ "when": "2026-12-27T09:54:16.078Z",
+ "chrome": "Google Chrome 159.0.8154.113",
+ "uncappedBy": "--disable-frame-rate-limit --disable-gpu-vsync",
+ "problems": [],
+ "cells": {
+  "paced v1 s1 Inferred engine": {
+   "framesOver100Ms": 0,
+   "long": [],
+   "heapBefore": 0,
+   "heapAfter": 66241875,
+   "frames": 90,
+   "slowestFrameAtSeconds": 0.08,
+   "layerThen": 1,
+   "framesOver25Ms": 0,
+   "framesOver33Ms": 0,
+   "meanFrameMs": 16.67,
+   "seconds": 1.5,
+   "fps": 60,
+   "fpsLowestHalfSecond": 59.9,
+   "slowestFrameMs": 17.8,
+   "gpuMs": 11.69,
+   "gpuP95Ms": 12.91,
+   "gpuMaxMs": 13.11,
+   "res": "1600x812"
+  },
+  "paced v1 s1 Inferred passes": {
+   "groups": {
+    "water": {
+     "ms": 0.499,
+     "median": 0.524,
+     "endsAt": 0.499,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.339,
+     "median": 0.328,
+     "endsAt": 0.501,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.199,
+     "median": 0.197,
+     "endsAt": 0.264,
+     "endsAtMedian": 0.262,
+     "frames": 89
+    },
+    "scene": {
+     "ms": 10.556,
+     "median": 10.42,
+     "endsAt": 11.057,
+     "endsAtMedian": 10.945,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 9.286,
+     "median": 9.175,
+     "endsAt": 11.219,
+     "endsAtMedian": 11.076,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 9.493,
+     "median": 9.372,
+     "endsAt": 11.432,
+     "endsAtMedian": 11.272,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 9.553,
+     "median": 9.437,
+     "endsAt": 11.679,
+     "endsAtMedian": 11.534,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 11.679,
+    "median": 11.534,
+    "p10": 11.469,
+    "p90": 12.386,
+    "frames": 89
+   },
+   "sumOfGroups": 39.925,
+   "frameMs": {
+    "ms": 16.666,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.666,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.147,
+   "fps": 60,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced v1 s1 Found engine": {
+   "framesOver100Ms": 0,
+   "long": [],
+   "heapBefore": 0,
+   "heapAfter": 67622308,
+   "frames": 90,
+   "slowestFrameAtSeconds": 0.96,
+   "layerThen": 0,
+   "framesOver25Ms": 0,
+   "framesOver33Ms": 0,
+   "meanFrameMs": 16.64,
+   "seconds": 1.5,
+   "fps": 60.1,
+   "fpsLowestHalfSecond": 59.8,
+   "slowestFrameMs": 18.5,
+   "gpuMs": 10.46,
+   "gpuP95Ms": 12.12,
+   "gpuMaxMs": 12.58,
+   "res": "1600x812"
+  },
+  "paced v1 s1 Found passes": {
+   "groups": {
+    "water": {
+     "ms": 0.484,
+     "median": 0.524,
+     "endsAt": 0.484,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.328,
+     "median": 0.328,
+     "endsAt": 0.501,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": {
+     "ms": 9.794,
+     "median": 9.699,
+     "endsAt": 10.295,
+     "endsAtMedian": 10.224,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 9.029,
+     "median": 8.913,
+     "endsAt": 10.465,
+     "endsAtMedian": 10.355,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 9.224,
+     "median": 9.11,
+     "endsAt": 10.672,
+     "endsAtMedian": 10.551,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 9.278,
+     "median": 9.175,
+     "endsAt": 10.921,
+     "endsAtMedian": 10.813,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 10.921,
+    "median": 10.813,
+    "p10": 10.748,
+    "p90": 10.879,
+    "frames": 89
+   },
+   "sumOfGroups": 38.137,
+   "frameMs": {
+    "ms": 16.666,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.666,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.139,
+   "fps": 60,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced v5 s1 Inferred engine": {
+   "framesOver100Ms": 0,
+   "long": [],
+   "heapBefore": 0,
+   "heapAfter": 68974860,
+   "frames": 91,
+   "slowestFrameAtSeconds": 0.83,
+   "layerThen": 1,
+   "framesOver25Ms": 0,
+   "framesOver33Ms": 0,
+   "meanFrameMs": 16.67,
+   "seconds": 1.52,
+   "fps": 60,
+   "fpsLowestHalfSecond": 59.8,
+   "slowestFrameMs": 18.6,
+   "gpuMs": 11.01,
+   "gpuP95Ms": 12.58,
+   "gpuMaxMs": 12.78,
+   "res": "1600x812"
+  },
+  "paced v5 s1 Inferred passes": {
+   "groups": {
+    "water": {
+     "ms": 0.49,
+     "median": 0.524,
+     "endsAt": 0.49,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.333,
+     "median": 0.328,
+     "endsAt": 0.496,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.2,
+     "median": 0.197,
+     "endsAt": 0.272,
+     "endsAtMedian": 0.262,
+     "frames": 89
+    },
+    "scene": {
+     "ms": 10.126,
+     "median": 10.027,
+     "endsAt": 10.623,
+     "endsAtMedian": 10.551,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 8.935,
+     "median": 8.847,
+     "endsAt": 10.778,
+     "endsAtMedian": 10.682,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 9.129,
+     "median": 9.044,
+     "endsAt": 10.981,
+     "endsAtMedian": 10.879,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 7.015,
+     "median": 9.044,
+     "endsAt": 11.232,
+     "endsAtMedian": 11.141,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 11.232,
+    "median": 11.141,
+    "p10": 11.076,
+    "p90": 11.338,
+    "frames": 89
+   },
+   "sumOfGroups": 36.228,
+   "frameMs": {
+    "ms": 16.665,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.665,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.138,
+   "fps": 60,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced v5 s1 Found engine": {
+   "framesOver100Ms": 0,
+   "long": [],
+   "heapBefore": 0,
+   "heapAfter": 63002988,
+   "frames": 90,
+   "slowestFrameAtSeconds": 1.25,
+   "layerThen": 0,
+   "framesOver25Ms": 0,
+   "framesOver33Ms": 0,
+   "meanFrameMs": 16.66,
+   "seconds": 1.5,
+   "fps": 60,
+   "fpsLowestHalfSecond": 59.8,
+   "slowestFrameMs": 18.6,
+   "gpuMs": 10.39,
+   "gpuP95Ms": 12.65,
+   "gpuMaxMs": 14.09,
+   "res": "1600x812"
+  },
+  "paced v5 s1 Found passes": {
+   "groups": {
+    "water": {
+     "ms": 0.498,
+     "median": 0.524,
+     "endsAt": 0.498,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.328,
+     "median": 0.328,
+     "endsAt": 0.488,
+     "endsAtMedian": 0.459,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": {
+     "ms": 9.585,
+     "median": 9.503,
+     "endsAt": 10.073,
+     "endsAtMedian": 10.027,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 8.821,
+     "median": 8.716,
+     "endsAt": 10.243,
+     "endsAtMedian": 10.158,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 9.04,
+     "median": 8.913,
+     "endsAt": 10.473,
+     "endsAtMedian": 10.355,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 9.092,
+     "median": 8.978,
+     "endsAt": 10.725,
+     "endsAtMedian": 10.617,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 10.725,
+    "median": 10.617,
+    "p10": 10.551,
+    "p90": 11.862,
+    "frames": 89
+   },
+   "sumOfGroups": 37.364,
+   "frameMs": {
+    "ms": 16.666,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.666,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.127,
+   "fps": 59.9,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced v9 s1 Inferred engine": {
+   "framesOver100Ms": 0,
+   "long": [],
+   "heapBefore": 0,
+   "heapAfter": 63223910,
+   "frames": 90,
+   "slowestFrameAtSeconds": 0.1,
+   "layerThen": 1,
+   "framesOver25Ms": 0,
+   "framesOver33Ms": 0,
+   "meanFrameMs": 16.66,
+   "seconds": 1.5,
+   "fps": 60,
+   "fpsLowestHalfSecond": 59.8,
+   "slowestFrameMs": 18.5,
+   "gpuMs": 7.58,
+   "gpuP95Ms": 7.67,
+   "gpuMaxMs": 9.04,
+   "res": "1600x812"
+  },
+  "paced v9 s1 Inferred passes": {
+   "groups": {
+    "water": {
+     "ms": 0.526,
+     "median": 0.524,
+     "endsAt": 0.526,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.363,
+     "median": 0.393,
+     "endsAt": 0.524,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.355,
+     "median": 0.328,
+     "endsAt": 0.422,
+     "endsAtMedian": 0.393,
+     "frames": 89
+    },
+    "scene": {
+     "ms": 6.447,
+     "median": 6.423,
+     "endsAt": 6.975,
+     "endsAtMedian": 6.947,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 5.041,
+     "median": 5.046,
+     "endsAt": 7.137,
+     "endsAtMedian": 7.143,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 5.232,
+     "median": 5.243,
+     "endsAt": 7.338,
+     "endsAtMedian": 7.34,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 4.065,
+     "median": 5.243,
+     "endsAt": 7.585,
+     "endsAtMedian": 7.602,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 7.585,
+    "median": 7.602,
+    "p10": 7.471,
+    "p90": 7.733,
+    "frames": 89
+   },
+   "sumOfGroups": 22.029,
+   "frameMs": {
+    "ms": 16.666,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.666,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.13,
+   "fps": 60,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced v9 s1 Found engine": {
+   "framesOver100Ms": 0,
+   "long": [],
+   "heapBefore": 0,
+   "heapAfter": 63512817,
+   "frames": 90,
+   "slowestFrameAtSeconds": 0.65,
+   "layerThen": 0,
+   "framesOver25Ms": 0,
+   "framesOver33Ms": 0,
+   "meanFrameMs": 16.66,
+   "seconds": 1.5,
+   "fps": 60,
+   "fpsLowestHalfSecond": 59.8,
+   "slowestFrameMs": 18.5,
+   "gpuMs": 9.65,
+   "gpuP95Ms": 10.75,
+   "gpuMaxMs": 11.99,
+   "res": "1600x812"
+  },
+  "paced v9 s1 Found passes": {
+   "groups": {
+    "water": {
+     "ms": 0.492,
+     "median": 0.524,
+     "endsAt": 0.492,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.334,
+     "median": 0.328,
+     "endsAt": 0.496,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": {
+     "ms": 8.46,
+     "median": 8.389,
+     "endsAt": 8.956,
+     "endsAtMedian": 8.913,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 7.718,
+     "median": 7.668,
+     "endsAt": 9.146,
+     "endsAtMedian": 9.044,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 7.92,
+     "median": 7.799,
+     "endsAt": 9.358,
+     "endsAtMedian": 9.241,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 7.99,
+     "median": 7.864,
+     "endsAt": 9.637,
+     "endsAtMedian": 9.503,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 9.637,
+    "median": 9.503,
+    "p10": 9.437,
+    "p90": 10.355,
+    "frames": 89
+   },
+   "sumOfGroups": 32.914,
+   "frameMs": {
+    "ms": 16.666,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.666,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.11,
+   "fps": 59.9,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced v1 s0.6 Inferred engine": {
+   "framesOver100Ms": 0,
+   "long": [],
+   "heapBefore": 0,
+   "heapAfter": 63185669,
+   "frames": 90,
+   "slowestFrameAtSeconds": 1.2,
+   "layerThen": 1,
+   "framesOver25Ms": 0,
+   "framesOver33Ms": 0,
+   "meanFrameMs": 16.68,
+   "seconds": 1.5,
+   "fps": 60,
+   "fpsLowestHalfSecond": 59.8,
+   "slowestFrameMs": 18.7,
+   "gpuMs": 6.73,
+   "gpuP95Ms": 6.88,
+   "gpuMaxMs": 7.14,
+   "res": "960x488"
+  },
+  "paced v1 s0.6 Inferred passes": {
+   "groups": {
+    "water": {
+     "ms": 0.503,
+     "median": 0.524,
+     "endsAt": 0.503,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.339,
+     "median": 0.328,
+     "endsAt": 0.504,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.217,
+     "median": 0.197,
+     "endsAt": 0.286,
+     "endsAtMedian": 0.262,
+     "frames": 89
+    },
+    "scene": {
+     "ms": 5.92,
+     "median": 5.898,
+     "endsAt": 6.423,
+     "endsAtMedian": 6.423,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 4.557,
+     "median": 4.522,
+     "endsAt": 6.489,
+     "endsAtMedian": 6.488,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 4.671,
+     "median": 4.653,
+     "endsAt": 6.611,
+     "endsAtMedian": 6.619,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 4.597,
+     "median": 4.588,
+     "endsAt": 6.708,
+     "endsAtMedian": 6.685,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 6.708,
+    "median": 6.685,
+    "p10": 6.619,
+    "p90": 6.816,
+    "frames": 89
+   },
+   "sumOfGroups": 20.804,
+   "frameMs": {
+    "ms": 16.665,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.665,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.151,
+   "fps": 59.9,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced v1 s0.6 Found engine": {
+   "framesOver100Ms": 0,
+   "long": [],
+   "heapBefore": 0,
+   "heapAfter": 62858981,
+   "frames": 90,
+   "slowestFrameAtSeconds": 1.47,
+   "layerThen": 0,
+   "framesOver25Ms": 0,
+   "framesOver33Ms": 0,
+   "meanFrameMs": 16.68,
+   "seconds": 1.5,
+   "fps": 59.9,
+   "fpsLowestHalfSecond": 59.8,
+   "slowestFrameMs": 18.7,
+   "gpuMs": 6,
+   "gpuP95Ms": 6.16,
+   "gpuMaxMs": 6.36,
+   "res": "960x488"
+  },
+  "paced v1 s0.6 Found passes": {
+   "groups": {
+    "water": {
+     "ms": 0.487,
+     "median": 0.524,
+     "endsAt": 0.487,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.332,
+     "median": 0.328,
+     "endsAt": 0.487,
+     "endsAtMedian": 0.459,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": {
+     "ms": 5.216,
+     "median": 5.177,
+     "endsAt": 5.703,
+     "endsAtMedian": 5.702,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 4.345,
+     "median": 4.325,
+     "endsAt": 5.767,
+     "endsAtMedian": 5.767,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 4.471,
+     "median": 4.456,
+     "endsAt": 5.9,
+     "endsAtMedian": 5.898,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 3.286,
+     "median": 4.325,
+     "endsAt": 5.996,
+     "endsAtMedian": 5.964,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 5.996,
+    "median": 5.964,
+    "p10": 5.898,
+    "p90": 6.095,
+    "frames": 89
+   },
+   "sumOfGroups": 18.137,
+   "frameMs": {
+    "ms": 16.666,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.666,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.141,
+   "fps": 60,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced v5 s0.6 Inferred engine": {
+   "framesOver100Ms": 0,
+   "long": [],
+   "heapBefore": 0,
+   "heapAfter": 63219855,
+   "frames": 90,
+   "slowestFrameAtSeconds": 0.68,
+   "layerThen": 1,
+   "framesOver25Ms": 0,
+   "framesOver33Ms": 0,
+   "meanFrameMs": 16.67,
+   "seconds": 1.5,
+   "fps": 60,
+   "fpsLowestHalfSecond": 59.8,
+   "slowestFrameMs": 18.6,
+   "gpuMs": 6.38,
+   "gpuP95Ms": 6.49,
+   "gpuMaxMs": 7.01,
+   "res": "960x488"
+  },
+  "paced v5 s0.6 Inferred passes": {
+   "groups": {
+    "water": {
+     "ms": 0.496,
+     "median": 0.524,
+     "endsAt": 0.496,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.333,
+     "median": 0.328,
+     "endsAt": 0.494,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.183,
+     "median": 0.197,
+     "endsAt": 0.24,
+     "endsAtMedian": 0.197,
+     "frames": 89
+    },
+    "scene": {
+     "ms": 5.61,
+     "median": 5.571,
+     "endsAt": 6.104,
+     "endsAtMedian": 6.095,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 4.33,
+     "median": 4.325,
+     "endsAt": 6.168,
+     "endsAtMedian": 6.16,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 4.444,
+     "median": 4.456,
+     "endsAt": 6.293,
+     "endsAtMedian": 6.291,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 4.316,
+     "median": 4.325,
+     "endsAt": 6.382,
+     "endsAtMedian": 6.357,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 6.382,
+    "median": 6.357,
+    "p10": 6.291,
+    "p90": 6.488,
+    "frames": 89
+   },
+   "sumOfGroups": 19.712,
+   "frameMs": {
+    "ms": 16.665,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.665,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.139,
+   "fps": 59.9,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced v5 s0.6 Found engine": {
+   "framesOver100Ms": 0,
+   "long": [],
+   "heapBefore": 0,
+   "heapAfter": 63314805,
+   "frames": 90,
+   "slowestFrameAtSeconds": 0.22,
+   "layerThen": 0,
+   "framesOver25Ms": 0,
+   "framesOver33Ms": 0,
+   "meanFrameMs": 16.66,
+   "seconds": 1.5,
+   "fps": 60,
+   "fpsLowestHalfSecond": 59.8,
+   "slowestFrameMs": 18.2,
+   "gpuMs": 5.86,
+   "gpuP95Ms": 5.96,
+   "gpuMaxMs": 6.68,
+   "res": "960x488"
+  },
+  "paced v5 s0.6 Found passes": {
+   "groups": {
+    "water": {
+     "ms": 0.493,
+     "median": 0.524,
+     "endsAt": 0.493,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.33,
+     "median": 0.328,
+     "endsAt": 0.496,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": {
+     "ms": 5.108,
+     "median": 5.112,
+     "endsAt": 5.604,
+     "endsAtMedian": 5.571,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 4.241,
+     "median": 4.26,
+     "endsAt": 5.671,
+     "endsAtMedian": 5.636,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 4.364,
+     "median": 4.391,
+     "endsAt": 5.803,
+     "endsAtMedian": 5.833,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 3.18,
+     "median": 4.194,
+     "endsAt": 5.894,
+     "endsAtMedian": 5.898,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 5.894,
+    "median": 5.898,
+    "p10": 5.833,
+    "p90": 5.964,
+    "frames": 89
+   },
+   "sumOfGroups": 17.716,
+   "frameMs": {
+    "ms": 16.665,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.665,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.116,
+   "fps": 60,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced v9 s0.6 Inferred engine": {
+   "framesOver100Ms": 0,
+   "long": [],
+   "heapBefore": 0,
+   "heapAfter": 63443203,
+   "frames": 90,
+   "slowestFrameAtSeconds": 0.15,
+   "layerThen": 1,
+   "framesOver25Ms": 0,
+   "framesOver33Ms": 0,
+   "meanFrameMs": 16.68,
+   "seconds": 1.5,
+   "fps": 60,
+   "fpsLowestHalfSecond": 59.8,
+   "slowestFrameMs": 18.7,
+   "gpuMs": 5.35,
+   "gpuP95Ms": 5.44,
+   "gpuMaxMs": 5.64,
+   "res": "960x488"
+  },
+  "paced v9 s0.6 Inferred passes": {
+   "groups": {
+    "water": {
+     "ms": 0.511,
+     "median": 0.524,
+     "endsAt": 0.511,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.363,
+     "median": 0.393,
+     "endsAt": 0.535,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.35,
+     "median": 0.328,
+     "endsAt": 0.43,
+     "endsAtMedian": 0.393,
+     "frames": 89
+    },
+    "scene": {
+     "ms": 4.536,
+     "median": 4.522,
+     "endsAt": 5.071,
+     "endsAtMedian": 5.046,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 3.067,
+     "median": 3.015,
+     "endsAt": 5.147,
+     "endsAtMedian": 5.112,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 3.183,
+     "median": 3.146,
+     "endsAt": 5.269,
+     "endsAtMedian": 5.243,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 3.088,
+     "median": 3.08,
+     "endsAt": 5.365,
+     "endsAtMedian": 5.308,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 5.365,
+    "median": 5.308,
+    "p10": 5.243,
+    "p90": 5.505,
+    "frames": 89
+   },
+   "sumOfGroups": 15.098,
+   "frameMs": {
+    "ms": 16.666,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.8,
+    "frames": 89,
+    "typical": 16.666,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.147,
+   "fps": 60,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced v9 s0.6 Found engine": {
+   "framesOver100Ms": 0,
+   "long": [],
+   "heapBefore": 0,
+   "heapAfter": 62981583,
+   "frames": 90,
+   "slowestFrameAtSeconds": 0.33,
+   "layerThen": 0,
+   "framesOver25Ms": 0,
+   "framesOver33Ms": 0,
+   "meanFrameMs": 16.68,
+   "seconds": 1.5,
+   "fps": 59.9,
+   "fpsLowestHalfSecond": 59.8,
+   "slowestFrameMs": 18.6,
+   "gpuMs": 5.34,
+   "gpuP95Ms": 5.37,
+   "gpuMaxMs": 5.51,
+   "res": "960x488"
+  },
+  "paced v9 s0.6 Found passes": {
+   "groups": {
+    "water": {
+     "ms": 0.487,
+     "median": 0.524,
+     "endsAt": 0.487,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.333,
+     "median": 0.328,
+     "endsAt": 0.494,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": {
+     "ms": 4.576,
+     "median": 4.588,
+     "endsAt": 5.071,
+     "endsAtMedian": 5.046,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 3.711,
+     "median": 3.67,
+     "endsAt": 5.14,
+     "endsAtMedian": 5.112,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 3.829,
+     "median": 3.801,
+     "endsAt": 5.266,
+     "endsAtMedian": 5.243,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 2.852,
+     "median": 3.736,
+     "endsAt": 5.361,
+     "endsAtMedian": 5.374,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 5.361,
+    "median": 5.374,
+    "p10": 5.308,
+    "p90": 5.439,
+    "frames": 89
+   },
+   "sumOfGroups": 15.788,
+   "frameMs": {
+    "ms": 16.666,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.666,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.144,
+   "fps": 59.9,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced sweep v1 s0.4": {
+   "groups": {
+    "water": {
+     "ms": 0.499,
+     "median": 0.524,
+     "endsAt": 0.499,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.337,
+     "median": 0.328,
+     "endsAt": 0.504,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.211,
+     "median": 0.197,
+     "endsAt": 0.283,
+     "endsAtMedian": 0.262,
+     "frames": 89
+    },
+    "scene": {
+     "ms": 4.165,
+     "median": 4.129,
+     "endsAt": 4.669,
+     "endsAtMedian": 4.653,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 2.769,
+     "median": 2.753,
+     "endsAt": 4.707,
+     "endsAtMedian": 4.653,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 2.883,
+     "median": 2.884,
+     "endsAt": 4.827,
+     "endsAtMedian": 4.784,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 2.756,
+     "median": 2.753,
+     "endsAt": 4.876,
+     "endsAtMedian": 4.85,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 4.876,
+    "median": 4.85,
+    "p10": 4.719,
+    "p90": 5.046,
+    "frames": 89
+   },
+   "sumOfGroups": 13.62,
+   "frameMs": {
+    "ms": 16.666,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.666,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.128,
+   "fps": 60,
+   "res": "640x324",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced sweep v1 s0.6": {
+   "groups": {
+    "water": {
+     "ms": 0.494,
+     "median": 0.524,
+     "endsAt": 0.494,
+     "endsAtMedian": 0.524,
+     "frames": 90
+    },
+    "sky table": {
+     "ms": 0.339,
+     "median": 0.328,
+     "endsAt": 0.505,
+     "endsAtMedian": 0.524,
+     "frames": 90
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.205,
+     "median": 0.197,
+     "endsAt": 0.276,
+     "endsAtMedian": 0.262,
+     "frames": 90
+    },
+    "scene": {
+     "ms": 5.874,
+     "median": 5.833,
+     "endsAt": 6.379,
+     "endsAtMedian": 6.357,
+     "frames": 90
+    },
+    "light shafts": {
+     "ms": 4.513,
+     "median": 4.522,
+     "endsAt": 6.444,
+     "endsAtMedian": 6.423,
+     "frames": 90
+    },
+    "bloom": {
+     "ms": 4.63,
+     "median": 4.653,
+     "endsAt": 6.571,
+     "endsAtMedian": 6.554,
+     "frames": 90
+    },
+    "composite": {
+     "ms": 3.426,
+     "median": 4.522,
+     "endsAt": 6.666,
+     "endsAtMedian": 6.685,
+     "frames": 90
+    }
+   },
+   "whole": {
+    "ms": 6.666,
+    "median": 6.685,
+    "p10": 6.554,
+    "p90": 6.75,
+    "frames": 90
+   },
+   "sumOfGroups": 19.481,
+   "frameMs": {
+    "ms": 16.665,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.665,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 90,
+   "dropped": 0,
+   "jsMs": 0.144,
+   "fps": 60,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced sweep v1 s0.8": {
+   "groups": {
+    "water": {
+     "ms": 0.499,
+     "median": 0.524,
+     "endsAt": 0.499,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.337,
+     "median": 0.328,
+     "endsAt": 0.503,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.215,
+     "median": 0.197,
+     "endsAt": 0.289,
+     "endsAtMedian": 0.262,
+     "frames": 89
+    },
+    "scene": {
+     "ms": 7.94,
+     "median": 7.93,
+     "endsAt": 8.444,
+     "endsAtMedian": 8.454,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 6.621,
+     "median": 6.619,
+     "endsAt": 8.553,
+     "endsAtMedian": 8.52,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 6.768,
+     "median": 6.75,
+     "endsAt": 8.711,
+     "endsAtMedian": 8.716,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 5.078,
+     "median": 6.75,
+     "endsAt": 8.875,
+     "endsAtMedian": 8.847,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 8.875,
+    "median": 8.847,
+    "p10": 8.847,
+    "p90": 8.913,
+    "frames": 89
+   },
+   "sumOfGroups": 27.458,
+   "frameMs": {
+    "ms": 16.665,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.665,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.143,
+   "fps": 60,
+   "res": "1280x650",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced sweep v1 s1": {
+   "groups": {
+    "water": {
+     "ms": 0.444,
+     "median": 0.524,
+     "endsAt": 0.444,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.313,
+     "median": 0.328,
+     "endsAt": 0.479,
+     "endsAtMedian": 0.459,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.169,
+     "median": 0.131,
+     "endsAt": 0.255,
+     "endsAtMedian": 0.197,
+     "frames": 89
+    },
+    "scene": {
+     "ms": 9.724,
+     "median": 10.289,
+     "endsAt": 10.204,
+     "endsAtMedian": 10.813,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 8.603,
+     "median": 8.978,
+     "endsAt": 10.375,
+     "endsAtMedian": 10.945,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 8.819,
+     "median": 9.241,
+     "endsAt": 10.601,
+     "endsAtMedian": 11.207,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 8.88,
+     "median": 9.241,
+     "endsAt": 10.876,
+     "endsAtMedian": 11.403,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 10.876,
+    "median": 11.403,
+    "p10": 8.651,
+    "p90": 12.452,
+    "frames": 89
+   },
+   "sumOfGroups": 36.952,
+   "frameMs": {
+    "ms": 16.665,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.665,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.149,
+   "fps": 60,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced sweep v9 s0.4": {
+   "groups": {
+    "water": {
+     "ms": 0.52,
+     "median": 0.524,
+     "endsAt": 0.52,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.364,
+     "median": 0.393,
+     "endsAt": 0.53,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.349,
+     "median": 0.328,
+     "endsAt": 0.426,
+     "endsAtMedian": 0.393,
+     "frames": 89
+    },
+    "scene": {
+     "ms": 4.102,
+     "median": 4.129,
+     "endsAt": 4.634,
+     "endsAtMedian": 4.653,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 2.61,
+     "median": 2.621,
+     "endsAt": 4.674,
+     "endsAtMedian": 4.719,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 2.734,
+     "median": 2.753,
+     "endsAt": 4.805,
+     "endsAtMedian": 4.85,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 1.955,
+     "median": 2.49,
+     "endsAt": 4.847,
+     "endsAtMedian": 4.85,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 4.847,
+    "median": 4.85,
+    "p10": 4.588,
+    "p90": 5.046,
+    "frames": 89
+   },
+   "sumOfGroups": 12.634,
+   "frameMs": {
+    "ms": 16.665,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.665,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.139,
+   "fps": 60,
+   "res": "640x324",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced sweep v9 s0.6": {
+   "groups": {
+    "water": {
+     "ms": 0.527,
+     "median": 0.524,
+     "endsAt": 0.527,
+     "endsAtMedian": 0.524,
+     "frames": 90
+    },
+    "sky table": {
+     "ms": 0.361,
+     "median": 0.393,
+     "endsAt": 0.533,
+     "endsAtMedian": 0.524,
+     "frames": 90
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.372,
+     "median": 0.328,
+     "endsAt": 0.447,
+     "endsAtMedian": 0.459,
+     "frames": 90
+    },
+    "scene": {
+     "ms": 4.537,
+     "median": 4.522,
+     "endsAt": 5.072,
+     "endsAtMedian": 5.046,
+     "frames": 90
+    },
+    "light shafts": {
+     "ms": 3.059,
+     "median": 3.015,
+     "endsAt": 5.142,
+     "endsAtMedian": 5.112,
+     "frames": 90
+    },
+    "bloom": {
+     "ms": 3.173,
+     "median": 3.146,
+     "endsAt": 5.263,
+     "endsAtMedian": 5.243,
+     "frames": 90
+    },
+    "composite": {
+     "ms": 3.072,
+     "median": 3.08,
+     "endsAt": 5.356,
+     "endsAtMedian": 5.308,
+     "frames": 90
+    }
+   },
+   "whole": {
+    "ms": 5.356,
+    "median": 5.308,
+    "p10": 5.308,
+    "p90": 5.439,
+    "frames": 90
+   },
+   "sumOfGroups": 15.101,
+   "frameMs": {
+    "ms": 16.666,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.666,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 90,
+   "dropped": 0,
+   "jsMs": 0.131,
+   "fps": 60,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced sweep v9 s0.8": {
+   "groups": {
+    "water": {
+     "ms": 0.526,
+     "median": 0.524,
+     "endsAt": 0.526,
+     "endsAtMedian": 0.524,
+     "frames": 90
+    },
+    "sky table": {
+     "ms": 0.362,
+     "median": 0.393,
+     "endsAt": 0.529,
+     "endsAtMedian": 0.524,
+     "frames": 90
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.36,
+     "median": 0.328,
+     "endsAt": 0.429,
+     "endsAtMedian": 0.459,
+     "frames": 90
+    },
+    "scene": {
+     "ms": 5.441,
+     "median": 5.439,
+     "endsAt": 5.972,
+     "endsAtMedian": 5.964,
+     "frames": 90
+    },
+    "light shafts": {
+     "ms": 3.989,
+     "median": 3.998,
+     "endsAt": 6.074,
+     "endsAtMedian": 6.029,
+     "frames": 90
+    },
+    "bloom": {
+     "ms": 4.138,
+     "median": 4.129,
+     "endsAt": 6.235,
+     "endsAtMedian": 6.226,
+     "frames": 90
+    },
+    "composite": {
+     "ms": 3.162,
+     "median": 4.063,
+     "endsAt": 6.391,
+     "endsAtMedian": 6.357,
+     "frames": 90
+    }
+   },
+   "whole": {
+    "ms": 6.391,
+    "median": 6.357,
+    "p10": 6.357,
+    "p90": 6.488,
+    "frames": 90
+   },
+   "sumOfGroups": 17.978,
+   "frameMs": {
+    "ms": 16.666,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 90,
+    "typical": 16.666,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 90,
+   "dropped": 0,
+   "jsMs": 0.137,
+   "fps": 60.7,
+   "res": "1280x650",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "paced sweep v9 s1": {
+   "groups": {
+    "water": {
+     "ms": 0.526,
+     "median": 0.524,
+     "endsAt": 0.526,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sky table": {
+     "ms": 0.359,
+     "median": 0.393,
+     "endsAt": 0.526,
+     "endsAtMedian": 0.524,
+     "frames": 89
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.32,
+     "median": 0.328,
+     "endsAt": 0.389,
+     "endsAtMedian": 0.393,
+     "frames": 89
+    },
+    "scene": {
+     "ms": 6.431,
+     "median": 6.423,
+     "endsAt": 6.959,
+     "endsAtMedian": 6.947,
+     "frames": 89
+    },
+    "light shafts": {
+     "ms": 5.024,
+     "median": 5.046,
+     "endsAt": 7.116,
+     "endsAtMedian": 7.143,
+     "frames": 89
+    },
+    "bloom": {
+     "ms": 5.213,
+     "median": 5.177,
+     "endsAt": 7.314,
+     "endsAtMedian": 7.34,
+     "frames": 89
+    },
+    "composite": {
+     "ms": 4.037,
+     "median": 5.243,
+     "endsAt": 7.552,
+     "endsAtMedian": 7.537,
+     "frames": 89
+    }
+   },
+   "whole": {
+    "ms": 7.552,
+    "median": 7.537,
+    "p10": 7.471,
+    "p90": 7.602,
+    "frames": 89
+   },
+   "sumOfGroups": 21.91,
+   "frameMs": {
+    "ms": 16.666,
+    "median": 16.7,
+    "p10": 16.6,
+    "p90": 16.7,
+    "frames": 89,
+    "typical": 16.666,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 89,
+   "dropped": 0,
+   "jsMs": 0.142,
+   "fps": 60,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v1 s1 Inferred passes": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 6.531,
+    "median": 6.5,
+    "p10": 6.1,
+    "p90": 6.9,
+    "frames": 229,
+    "typical": 6.531,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 6.136,
+   "fps": 153.1,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v1 s1 Inferred without town": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 5.839,
+    "median": 6.5,
+    "p10": 0.3,
+    "p90": 6.8,
+    "frames": 257,
+    "typical": 6.628,
+    "stalls": 0,
+    "burst": 32
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 5.071,
+   "fps": 171.1,
+   "res": "1600x812",
+   "left": "town",
+   "shadowsForced": 0
+  },
+  "uncapped v1 s1 Inferred without plants": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 5.61,
+    "median": 6.2,
+    "p10": 0.3,
+    "p90": 6.5,
+    "frames": 268,
+    "typical": 6.357,
+    "stalls": 0,
+    "burst": 33
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 0.868,
+   "fps": 179.2,
+   "res": "1600x812",
+   "left": "plants",
+   "shadowsForced": 0
+  },
+  "uncapped v1 s1 Inferred without sea": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 5.906,
+    "median": 6.5,
+    "p10": 0.3,
+    "p90": 6.7,
+    "frames": 256,
+    "typical": 6.699,
+    "stalls": 0,
+    "burst": 32
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 1.744,
+   "fps": 170.6,
+   "res": "1600x812",
+   "left": "sea",
+   "shadowsForced": 0
+  },
+  "uncapped v1 s1 Inferred without land": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 4.066,
+    "median": 4.7,
+    "p10": 2.4,
+    "p90": 4.9,
+    "frames": 352,
+    "typical": 4.462,
+    "stalls": 0,
+    "burst": 34
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 1.335,
+   "fps": 235.3,
+   "res": "1600x812",
+   "left": "land",
+   "shadowsForced": 0
+  },
+  "uncapped v1 s1 Inferred without sky": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 4.722,
+    "median": 6.1,
+    "p10": 0.5,
+    "p90": 6.6,
+    "frames": 316,
+    "typical": 5.028,
+    "stalls": 1,
+    "burst": 37
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 3.944,
+   "fps": 210.9,
+   "res": "1600x812",
+   "left": "sky",
+   "shadowsForced": 0
+  },
+  "uncapped v1 s1 Inferred passes again": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 6.458,
+    "median": 6.4,
+    "p10": 0.3,
+    "p90": 6.7,
+    "frames": 233,
+    "typical": 6.548,
+    "stalls": 1,
+    "burst": 33
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 5.138,
+   "fps": 154.8,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v1 s1 Inferred shadows": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 6.507,
+    "median": 6.4,
+    "p10": 0.3,
+    "p90": 6.8,
+    "frames": 231,
+    "typical": 6.589,
+    "stalls": 1,
+    "burst": 32
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 6.254,
+   "fps": 153.7,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 1
+  },
+  "uncapped v1 s1 Found passes": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 7.158,
+    "median": 7.1,
+    "p10": 0.3,
+    "p90": 7.5,
+    "frames": 210,
+    "typical": 7.283,
+    "stalls": 1,
+    "burst": 30
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 5.779,
+   "fps": 139.7,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v5 s1 Inferred passes": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 6.425,
+    "median": 6.3,
+    "p10": 0.3,
+    "p90": 6.7,
+    "frames": 234,
+    "typical": 6.481,
+    "stalls": 1,
+    "burst": 32
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 5.153,
+   "fps": 155.7,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v5 s1 Inferred without town": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 6.391,
+    "median": 6.3,
+    "p10": 0.3,
+    "p90": 6.7,
+    "frames": 235,
+    "typical": 6.499,
+    "stalls": 1,
+    "burst": 31
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 1.329,
+   "fps": 156.5,
+   "res": "1600x812",
+   "left": "town",
+   "shadowsForced": 0
+  },
+  "uncapped v5 s1 Inferred without plants": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 6.204,
+    "median": 6.2,
+    "p10": 5.9,
+    "p90": 6.5,
+    "frames": 212,
+    "typical": 6.204,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 6.844,
+   "fps": 142,
+   "res": "1600x812",
+   "left": "plants",
+   "shadowsForced": 0
+  },
+  "uncapped v5 s1 Inferred without sea": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 6.529,
+    "median": 6.5,
+    "p10": 6.2,
+    "p90": 6.9,
+    "frames": 228,
+    "typical": 6.529,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 6.191,
+   "fps": 136.1,
+   "res": "1600x812",
+   "left": "sea",
+   "shadowsForced": 0
+  },
+  "uncapped v5 s1 Inferred without land": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.93,
+    "median": 4.2,
+    "p10": 2.4,
+    "p90": 4.8,
+    "frames": 382,
+    "typical": 3.929,
+    "stalls": 1,
+    "burst": 35
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 2.862,
+   "fps": 255,
+   "res": "1600x812",
+   "left": "land",
+   "shadowsForced": 0
+  },
+  "uncapped v5 s1 Inferred without sky": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 5.159,
+    "median": 3.2,
+    "p10": 2.7,
+    "p90": 6.6,
+    "frames": 303,
+    "typical": 4.532,
+    "stalls": 1,
+    "burst": 4
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 1.275,
+   "fps": 194.6,
+   "res": "1600x812",
+   "left": "sky",
+   "shadowsForced": 0
+  },
+  "uncapped v5 s1 Inferred passes again": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 6.503,
+    "median": 6.5,
+    "p10": 6.2,
+    "p90": 6.8,
+    "frames": 229,
+    "typical": 6.583,
+    "stalls": 0,
+    "burst": 3
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 1.951,
+   "fps": 137.8,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v5 s1 Inferred shadows": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 6.9,
+    "median": 6.7,
+    "p10": 6.5,
+    "p90": 7.5,
+    "frames": 218,
+    "typical": 6.9,
+    "stalls": 0,
+    "burst": 0
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 1.579,
+   "fps": 144.8,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 1
+  },
+  "uncapped v5 s1 Found passes": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 7.343,
+    "median": 7.3,
+    "p10": 6.9,
+    "p90": 8,
+    "frames": 196,
+    "typical": 7.372,
+    "stalls": 0,
+    "burst": 1
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 3.437,
+   "fps": 119.8,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v9 s1 Inferred passes": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 4.773,
+    "median": 4.7,
+    "p10": 1.1,
+    "p90": 6.7,
+    "frames": 314,
+    "typical": 5.278,
+    "stalls": 0,
+    "burst": 32
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 4.263,
+   "fps": 209.6,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v9 s1 Inferred without town": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 4.998,
+    "median": 4.7,
+    "p10": 1.8,
+    "p90": 5.2,
+    "frames": 301,
+    "typical": 4.909,
+    "stalls": 1,
+    "burst": 31
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 1.359,
+   "fps": 199.7,
+   "res": "1600x812",
+   "left": "town",
+   "shadowsForced": 0
+  },
+  "uncapped v9 s1 Inferred without plants": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 7.41,
+    "median": 6.5,
+    "p10": 6.1,
+    "p90": 7.1,
+    "frames": 219,
+    "typical": 6.578,
+    "stalls": 1,
+    "burst": 0
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 6.033,
+   "fps": 135.2,
+   "res": "1600x812",
+   "left": "plants",
+   "shadowsForced": 0
+  },
+  "uncapped v9 s1 Inferred without sea": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 4.316,
+    "median": 4.3,
+    "p10": 0.8,
+    "p90": 4.7,
+    "frames": 347,
+    "typical": 4.327,
+    "stalls": 1,
+    "burst": 38
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 1.344,
+   "fps": 231.8,
+   "res": "1600x812",
+   "left": "sea",
+   "shadowsForced": 0
+  },
+  "uncapped v9 s1 Inferred without land": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.512,
+    "median": 3.3,
+    "p10": 2.8,
+    "p90": 4,
+    "frames": 427,
+    "typical": 3.522,
+    "stalls": 1,
+    "burst": 35
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 1.756,
+   "fps": 284.9,
+   "res": "1600x812",
+   "left": "land",
+   "shadowsForced": 0
+  },
+  "uncapped v9 s1 Inferred without sky": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.895,
+    "median": 3.4,
+    "p10": 2.8,
+    "p90": 4.7,
+    "frames": 384,
+    "typical": 3.857,
+    "stalls": 1,
+    "burst": 32
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 2.529,
+   "fps": 256.4,
+   "res": "1600x812",
+   "left": "sky",
+   "shadowsForced": 0
+  },
+  "uncapped v9 s1 Inferred passes again": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 4.593,
+    "median": 4.6,
+    "p10": 0.5,
+    "p90": 5,
+    "frames": 326,
+    "typical": 4.716,
+    "stalls": 1,
+    "burst": 38
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 2.881,
+   "fps": 217.8,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v9 s1 Inferred shadows": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 4.426,
+    "median": 4.7,
+    "p10": 0.4,
+    "p90": 5.5,
+    "frames": 340,
+    "typical": 5.04,
+    "stalls": 0,
+    "burst": 44
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 2.896,
+   "fps": 226,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 1
+  },
+  "uncapped v9 s1 Found passes": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 5.41,
+    "median": 5.4,
+    "p10": 0.3,
+    "p90": 5.9,
+    "frames": 278,
+    "typical": 5.534,
+    "stalls": 1,
+    "burst": 33
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 4.973,
+   "fps": 184.8,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v1 s0.6 Inferred passes": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.888,
+    "median": 3.9,
+    "p10": 3,
+    "p90": 4.2,
+    "frames": 386,
+    "typical": 3.916,
+    "stalls": 1,
+    "burst": 33
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 1.771,
+   "fps": 257.1,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v1 s0.6 Inferred without town": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.85,
+    "median": 3.8,
+    "p10": 2.5,
+    "p90": 4.2,
+    "frames": 389,
+    "typical": 3.949,
+    "stalls": 1,
+    "burst": 36
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 2.566,
+   "fps": 259.7,
+   "res": "960x488",
+   "left": "town",
+   "shadowsForced": 0
+  },
+  "uncapped v1 s0.6 Inferred without plants": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.802,
+    "median": 3.7,
+    "p10": 3.3,
+    "p90": 4.1,
+    "frames": 393,
+    "typical": 3.889,
+    "stalls": 1,
+    "burst": 34
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 0.813,
+   "fps": 262.4,
+   "res": "960x488",
+   "left": "plants",
+   "shadowsForced": 0
+  },
+  "uncapped v1 s0.6 Inferred without sea": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.445,
+    "median": 3.6,
+    "p10": 2.5,
+    "p90": 4.1,
+    "frames": 435,
+    "typical": 3.493,
+    "stalls": 1,
+    "burst": 35
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 1.425,
+   "fps": 290.3,
+   "res": "960x488",
+   "left": "sea",
+   "shadowsForced": 0
+  },
+  "uncapped v1 s0.6 Inferred without land": {
+   "groups": {
+    "water": {
+     "ms": 0.939,
+     "median": 0.918,
+     "endsAt": 0.939,
+     "endsAtMedian": 0.918,
+     "frames": 3
+    },
+    "sky table": {
+     "ms": 1.049,
+     "median": 1.049,
+     "endsAt": 1.092,
+     "endsAtMedian": 1.114,
+     "frames": 3
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.044,
+     "median": 0.066,
+     "endsAt": 0.765,
+     "endsAtMedian": 0.786,
+     "frames": 3
+    },
+    "scene": {
+     "ms": 1.245,
+     "median": 1.245,
+     "endsAt": 2.337,
+     "endsAtMedian": 2.359,
+     "frames": 3
+    },
+    "light shafts": {
+     "ms": 0.721,
+     "median": 0.721,
+     "endsAt": 2.403,
+     "endsAtMedian": 2.425,
+     "frames": 3
+    },
+    "bloom": {
+     "ms": 0.852,
+     "median": 0.852,
+     "endsAt": 2.534,
+     "endsAtMedian": 2.556,
+     "frames": 3
+    },
+    "composite": {
+     "ms": 0.546,
+     "median": 0.721,
+     "endsAt": 2.621,
+     "endsAtMedian": 2.621,
+     "frames": 3
+    }
+   },
+   "whole": {
+    "ms": 2.621,
+    "median": 2.621,
+    "p10": 2.556,
+    "p90": 2.687,
+    "frames": 3
+   },
+   "sumOfGroups": 5.396,
+   "frameMs": {
+    "ms": 2.134,
+    "median": 1.9,
+    "p10": 0.7,
+    "p90": 2.9,
+    "frames": 703,
+    "typical": 2.345,
+    "stalls": 0,
+    "burst": 71
+   },
+   "frames": 3,
+   "dropped": 0,
+   "jsMs": 1.138,
+   "fps": 469,
+   "res": "960x488",
+   "left": "land",
+   "shadowsForced": 0
+  },
+  "uncapped v1 s0.6 Inferred without sky": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.574,
+    "median": 3.8,
+    "p10": 1.6,
+    "p90": 4.1,
+    "frames": 420,
+    "typical": 3.602,
+    "stalls": 1,
+    "burst": 37
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 2.082,
+   "fps": 279.4,
+   "res": "960x488",
+   "left": "sky",
+   "shadowsForced": 0
+  },
+  "uncapped v1 s0.6 Inferred passes again": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.914,
+    "median": 3.9,
+    "p10": 3.5,
+    "p90": 4.2,
+    "frames": 384,
+    "typical": 3.95,
+    "stalls": 1,
+    "burst": 33
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 2.926,
+   "fps": 255.5,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v1 s0.6 Found passes": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.692,
+    "median": 3.7,
+    "p10": 3.1,
+    "p90": 4.1,
+    "frames": 407,
+    "typical": 3.751,
+    "stalls": 1,
+    "burst": 32
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 1.99,
+   "fps": 271,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v5 s0.6 Inferred passes": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.645,
+    "median": 3.6,
+    "p10": 3.2,
+    "p90": 3.9,
+    "frames": 411,
+    "typical": 3.677,
+    "stalls": 1,
+    "burst": 36
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 0.771,
+   "fps": 274.3,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v5 s0.6 Inferred without town": {
+   "groups": {
+    "water": {
+     "ms": 0.983,
+     "median": 1.704,
+     "endsAt": 0.983,
+     "endsAtMedian": 1.704,
+     "frames": 2
+    },
+    "sky table": {
+     "ms": 0.885,
+     "median": 1.573,
+     "endsAt": 1.147,
+     "endsAtMedian": 1.835,
+     "frames": 2
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.098,
+     "median": 0.131,
+     "endsAt": 0.983,
+     "endsAtMedian": 1.507,
+     "frames": 2
+    },
+    "scene": {
+     "ms": 2.785,
+     "median": 2.818,
+     "endsAt": 3.932,
+     "endsAtMedian": 4.588,
+     "frames": 2
+    },
+    "light shafts": {
+     "ms": 2.359,
+     "median": 2.425,
+     "endsAt": 3.965,
+     "endsAtMedian": 4.588,
+     "frames": 2
+    },
+    "bloom": {
+     "ms": 2.425,
+     "median": 2.49,
+     "endsAt": 4.063,
+     "endsAtMedian": 4.719,
+     "frames": 2
+    },
+    "composite": {
+     "ms": 1.278,
+     "median": 2.425,
+     "endsAt": 4.194,
+     "endsAtMedian": 4.85,
+     "frames": 2
+    }
+   },
+   "whole": {
+    "ms": 4.194,
+    "median": 4.85,
+    "p10": 3.539,
+    "p90": 4.85,
+    "frames": 2
+   },
+   "sumOfGroups": 10.813,
+   "frameMs": {
+    "ms": 3.537,
+    "median": 3.4,
+    "p10": 0.2,
+    "p90": 3.9,
+    "frames": 425,
+    "typical": 3.733,
+    "stalls": 2,
+    "burst": 75
+   },
+   "frames": 2,
+   "dropped": 0,
+   "jsMs": 2.441,
+   "fps": 282.9,
+   "res": "960x488",
+   "left": "town",
+   "shadowsForced": 0
+  },
+  "uncapped v5 s0.6 Inferred without plants": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.522,
+    "median": 3.5,
+    "p10": 3,
+    "p90": 3.8,
+    "frames": 426,
+    "typical": 3.609,
+    "stalls": 1,
+    "burst": 38
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 2.258,
+   "fps": 283.8,
+   "res": "960x488",
+   "left": "plants",
+   "shadowsForced": 0
+  },
+  "uncapped v5 s0.6 Inferred without sea": {
+   "groups": {
+    "water": {
+     "ms": 1.311,
+     "median": 1.638,
+     "endsAt": 1.311,
+     "endsAtMedian": 1.638,
+     "frames": 4
+    },
+    "sky table": {
+     "ms": 1.409,
+     "median": 1.769,
+     "endsAt": 1.458,
+     "endsAtMedian": 1.835,
+     "frames": 4
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0,
+     "median": 0,
+     "endsAt": 1.147,
+     "endsAtMedian": 1.507,
+     "frames": 4
+    },
+    "scene": {
+     "ms": 1.868,
+     "median": 1.901,
+     "endsAt": 3.326,
+     "endsAtMedian": 3.67,
+     "frames": 4
+    },
+    "light shafts": {
+     "ms": 1.491,
+     "median": 1.507,
+     "endsAt": 3.375,
+     "endsAtMedian": 3.736,
+     "frames": 4
+    },
+    "bloom": {
+     "ms": 1.589,
+     "median": 1.573,
+     "endsAt": 3.49,
+     "endsAtMedian": 3.867,
+     "frames": 4
+    },
+    "composite": {
+     "ms": 1.491,
+     "median": 1.507,
+     "endsAt": 3.555,
+     "endsAtMedian": 3.932,
+     "frames": 4
+    }
+   },
+   "whole": {
+    "ms": 3.555,
+    "median": 3.932,
+    "p10": 2.49,
+    "p90": 3.932,
+    "frames": 4
+   },
+   "sumOfGroups": 9.159,
+   "frameMs": {
+    "ms": 2.994,
+    "median": 2.7,
+    "p10": 2.2,
+    "p90": 3.8,
+    "frames": 501,
+    "typical": 3.086,
+    "stalls": 1,
+    "burst": 41
+   },
+   "frames": 4,
+   "dropped": 0,
+   "jsMs": 1.935,
+   "fps": 334.4,
+   "res": "960x488",
+   "left": "sea",
+   "shadowsForced": 0
+  },
+  "uncapped v5 s0.6 Inferred without land": {
+   "groups": {
+    "water": {
+     "ms": 0.71,
+     "median": 0.918,
+     "endsAt": 0.71,
+     "endsAtMedian": 0.918,
+     "frames": 6
+    },
+    "sky table": {
+     "ms": 0.601,
+     "median": 0.393,
+     "endsAt": 0.863,
+     "endsAtMedian": 1.114,
+     "frames": 6
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.022,
+     "median": 0,
+     "endsAt": 0.557,
+     "endsAtMedian": 0.786,
+     "frames": 6
+    },
+    "scene": {
+     "ms": 1.158,
+     "median": 1.18,
+     "endsAt": 2.021,
+     "endsAtMedian": 2.228,
+     "frames": 6
+    },
+    "light shafts": {
+     "ms": 0.71,
+     "median": 0.721,
+     "endsAt": 2.075,
+     "endsAtMedian": 2.294,
+     "frames": 6
+    },
+    "bloom": {
+     "ms": 0.808,
+     "median": 0.786,
+     "endsAt": 2.185,
+     "endsAtMedian": 2.425,
+     "frames": 6
+    },
+    "composite": {
+     "ms": 0.601,
+     "median": 0.721,
+     "endsAt": 2.261,
+     "endsAtMedian": 2.49,
+     "frames": 6
+    }
+   },
+   "whole": {
+    "ms": 2.261,
+    "median": 2.49,
+    "p10": 1.704,
+    "p90": 2.621,
+    "frames": 6
+   },
+   "sumOfGroups": 4.61,
+   "frameMs": {
+    "ms": 1.946,
+    "median": 1.8,
+    "p10": 1.4,
+    "p90": 2.5,
+    "frames": 771,
+    "typical": 2.115,
+    "stalls": 0,
+    "burst": 69
+   },
+   "frames": 6,
+   "dropped": 0,
+   "jsMs": 1.238,
+   "fps": 514.2,
+   "res": "960x488",
+   "left": "land",
+   "shadowsForced": 0
+  },
+  "uncapped v5 s0.6 Inferred without sky": {
+   "groups": {
+    "water": {
+     "ms": 1.343,
+     "median": 2.425,
+     "endsAt": 1.343,
+     "endsAtMedian": 2.425,
+     "frames": 2
+    },
+    "sky table": {
+     "ms": 1.376,
+     "median": 2.556,
+     "endsAt": 1.54,
+     "endsAtMedian": 2.621,
+     "frames": 2
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0,
+     "median": 0,
+     "endsAt": 1.147,
+     "endsAtMedian": 2.228,
+     "frames": 2
+    },
+    "scene": {
+     "ms": 2.851,
+     "median": 2.884,
+     "endsAt": 4.391,
+     "endsAtMedian": 5.439,
+     "frames": 2
+    },
+    "light shafts": {
+     "ms": 2.261,
+     "median": 2.294,
+     "endsAt": 4.456,
+     "endsAtMedian": 5.505,
+     "frames": 2
+    },
+    "bloom": {
+     "ms": 2.392,
+     "median": 2.425,
+     "endsAt": 4.588,
+     "endsAtMedian": 5.636,
+     "frames": 2
+    },
+    "composite": {
+     "ms": 2.261,
+     "median": 2.294,
+     "endsAt": 4.653,
+     "endsAtMedian": 5.702,
+     "frames": 2
+    }
+   },
+   "whole": {
+    "ms": 4.653,
+    "median": 5.702,
+    "p10": 3.604,
+    "p90": 5.702,
+    "frames": 2
+   },
+   "sumOfGroups": 12.484,
+   "frameMs": {
+    "ms": 3.365,
+    "median": 3.5,
+    "p10": 1.7,
+    "p90": 3.8,
+    "frames": 444,
+    "typical": 3.405,
+    "stalls": 1,
+    "burst": 34
+   },
+   "frames": 2,
+   "dropped": 0,
+   "jsMs": 2.655,
+   "fps": 296.6,
+   "res": "960x488",
+   "left": "sky",
+   "shadowsForced": 0
+  },
+  "uncapped v5 s0.6 Inferred passes again": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.574,
+    "median": 3.5,
+    "p10": 2.9,
+    "p90": 3.9,
+    "frames": 420,
+    "typical": 3.694,
+    "stalls": 1,
+    "burst": 41
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 2.918,
+   "fps": 279.8,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v5 s0.6 Found passes": {
+   "groups": {
+    "water": {
+     "ms": 0.197,
+     "median": 0.197,
+     "endsAt": 0.197,
+     "endsAtMedian": 0.197,
+     "frames": 1
+    },
+    "sky table": {
+     "ms": 0.393,
+     "median": 0.393,
+     "endsAt": 0.393,
+     "endsAtMedian": 0.393,
+     "frames": 1
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": {
+     "ms": 2.621,
+     "median": 2.621,
+     "endsAt": 3.015,
+     "endsAtMedian": 3.015,
+     "frames": 1
+    },
+    "light shafts": {
+     "ms": 2.228,
+     "median": 2.228,
+     "endsAt": 3.08,
+     "endsAtMedian": 3.08,
+     "frames": 1
+    },
+    "bloom": {
+     "ms": 2.294,
+     "median": 2.294,
+     "endsAt": 3.146,
+     "endsAtMedian": 3.146,
+     "frames": 1
+    },
+    "composite": {
+     "ms": 2.163,
+     "median": 2.163,
+     "endsAt": 3.211,
+     "endsAtMedian": 3.211,
+     "frames": 1
+    }
+   },
+   "whole": {
+    "ms": 3.211,
+    "median": 3.211,
+    "p10": 3.211,
+    "p90": 3.211,
+    "frames": 1
+   },
+   "sumOfGroups": 9.896,
+   "frameMs": {
+    "ms": 3.391,
+    "median": 3.4,
+    "p10": 2.9,
+    "p90": 3.7,
+    "frames": 442,
+    "typical": 3.447,
+    "stalls": 1,
+    "burst": 37
+   },
+   "frames": 1,
+   "dropped": 0,
+   "jsMs": 0.978,
+   "fps": 294.9,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v9 s0.6 Inferred passes": {
+   "groups": {
+    "water": {
+     "ms": 1.573,
+     "median": 1.835,
+     "endsAt": 1.573,
+     "endsAtMedian": 1.835,
+     "frames": 4
+    },
+    "sky table": {
+     "ms": 1.147,
+     "median": 1.901,
+     "endsAt": 1.72,
+     "endsAtMedian": 1.966,
+     "frames": 4
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.049,
+     "median": 0.066,
+     "endsAt": 1.409,
+     "endsAtMedian": 1.638,
+     "frames": 4
+    },
+    "scene": {
+     "ms": 2.507,
+     "median": 2.556,
+     "endsAt": 4.227,
+     "endsAtMedian": 4.522,
+     "frames": 4
+    },
+    "light shafts": {
+     "ms": 1.737,
+     "median": 1.769,
+     "endsAt": 4.26,
+     "endsAtMedian": 4.522,
+     "frames": 4
+    },
+    "bloom": {
+     "ms": 1.966,
+     "median": 1.835,
+     "endsAt": 4.538,
+     "endsAtMedian": 4.653,
+     "frames": 4
+    },
+    "composite": {
+     "ms": 1.098,
+     "median": 1.638,
+     "endsAt": 4.637,
+     "endsAtMedian": 4.719,
+     "frames": 4
+    }
+   },
+   "whole": {
+    "ms": 4.637,
+    "median": 4.719,
+    "p10": 3.998,
+    "p90": 5.177,
+    "frames": 4
+   },
+   "sumOfGroups": 10.077,
+   "frameMs": {
+    "ms": 3.123,
+    "median": 3,
+    "p10": 2.7,
+    "p90": 3.4,
+    "frames": 480,
+    "typical": 3.169,
+    "stalls": 1,
+    "burst": 33
+   },
+   "frames": 4,
+   "dropped": 0,
+   "jsMs": 2.363,
+   "fps": 320.2,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v9 s0.6 Inferred without town": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.424,
+    "median": 3.3,
+    "p10": 2.7,
+    "p90": 3.9,
+    "frames": 438,
+    "typical": 3.485,
+    "stalls": 1,
+    "burst": 37
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 1.941,
+   "fps": 291.6,
+   "res": "960x488",
+   "left": "town",
+   "shadowsForced": 0
+  },
+  "uncapped v9 s0.6 Inferred without plants": {
+   "groups": {
+    "water": {
+     "ms": 0.262,
+     "median": 0.262,
+     "endsAt": 0.262,
+     "endsAtMedian": 0.262,
+     "frames": 1
+    },
+    "sky table": {
+     "ms": 0.328,
+     "median": 0.328,
+     "endsAt": 0.393,
+     "endsAtMedian": 0.393,
+     "frames": 1
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.066,
+     "median": 0.066,
+     "endsAt": 0.197,
+     "endsAtMedian": 0.197,
+     "frames": 1
+    },
+    "scene": {
+     "ms": 2.49,
+     "median": 2.49,
+     "endsAt": 2.884,
+     "endsAtMedian": 2.884,
+     "frames": 1
+    },
+    "light shafts": {
+     "ms": 1.769,
+     "median": 1.769,
+     "endsAt": 2.949,
+     "endsAtMedian": 2.949,
+     "frames": 1
+    },
+    "bloom": {
+     "ms": 1.901,
+     "median": 1.901,
+     "endsAt": 3.08,
+     "endsAtMedian": 3.08,
+     "frames": 1
+    },
+    "composite": {
+     "ms": 1.769,
+     "median": 1.769,
+     "endsAt": 3.146,
+     "endsAtMedian": 3.146,
+     "frames": 1
+    }
+   },
+   "whole": {
+    "ms": 3.146,
+    "median": 3.146,
+    "p10": 3.146,
+    "p90": 3.146,
+    "frames": 1
+   },
+   "sumOfGroups": 8.585,
+   "frameMs": {
+    "ms": 3.436,
+    "median": 3.4,
+    "p10": 0.2,
+    "p90": 3.9,
+    "frames": 436,
+    "typical": 3.539,
+    "stalls": 2,
+    "burst": 61
+   },
+   "frames": 1,
+   "dropped": 0,
+   "jsMs": 2.73,
+   "fps": 290.9,
+   "res": "960x488",
+   "left": "plants",
+   "shadowsForced": 0
+  },
+  "uncapped v9 s0.6 Inferred without sea": {
+   "groups": {
+    "water": {
+     "ms": 1.464,
+     "median": 1.638,
+     "endsAt": 1.464,
+     "endsAtMedian": 1.638,
+     "frames": 6
+    },
+    "sky table": {
+     "ms": 1.431,
+     "median": 1.769,
+     "endsAt": 1.627,
+     "endsAtMedian": 1.835,
+     "frames": 6
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.055,
+     "median": 0.066,
+     "endsAt": 1.289,
+     "endsAtMedian": 1.507,
+     "frames": 6
+    },
+    "scene": {
+     "ms": 2.119,
+     "median": 2.032,
+     "endsAt": 3.746,
+     "endsAtMedian": 3.867,
+     "frames": 6
+    },
+    "light shafts": {
+     "ms": 1.617,
+     "median": 1.573,
+     "endsAt": 3.79,
+     "endsAtMedian": 3.932,
+     "frames": 6
+    },
+    "bloom": {
+     "ms": 1.638,
+     "median": 1.638,
+     "endsAt": 3.954,
+     "endsAtMedian": 4.063,
+     "frames": 6
+    },
+    "composite": {
+     "ms": 0.808,
+     "median": 1.376,
+     "endsAt": 4.041,
+     "endsAtMedian": 4.129,
+     "frames": 6
+    }
+   },
+   "whole": {
+    "ms": 4.041,
+    "median": 4.129,
+    "p10": 3.277,
+    "p90": 5.046,
+    "frames": 6
+   },
+   "sumOfGroups": 9.132,
+   "frameMs": {
+    "ms": 2.81,
+    "median": 2.7,
+    "p10": 0.3,
+    "p90": 3.3,
+    "frames": 533,
+    "typical": 2.871,
+    "stalls": 2,
+    "burst": 68
+   },
+   "frames": 6,
+   "dropped": 0,
+   "jsMs": 1.904,
+   "fps": 355.9,
+   "res": "960x488",
+   "left": "sea",
+   "shadowsForced": 0
+  },
+  "uncapped v9 s0.6 Inferred without land": {
+   "groups": {
+    "water": {
+     "ms": 0.885,
+     "median": 0.983,
+     "endsAt": 0.885,
+     "endsAtMedian": 0.983,
+     "frames": 6
+    },
+    "sky table": {
+     "ms": 0.852,
+     "median": 1.114,
+     "endsAt": 1.016,
+     "endsAtMedian": 1.114,
+     "frames": 6
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.055,
+     "median": 0.066,
+     "endsAt": 0.754,
+     "endsAtMedian": 0.852,
+     "frames": 6
+    },
+    "scene": {
+     "ms": 1.431,
+     "median": 1.442,
+     "endsAt": 2.447,
+     "endsAtMedian": 2.49,
+     "frames": 6
+    },
+    "light shafts": {
+     "ms": 0.83,
+     "median": 0.852,
+     "endsAt": 2.512,
+     "endsAtMedian": 2.556,
+     "frames": 6
+    },
+    "bloom": {
+     "ms": 0.939,
+     "median": 0.918,
+     "endsAt": 2.632,
+     "endsAtMedian": 2.687,
+     "frames": 6
+    },
+    "composite": {
+     "ms": 0.732,
+     "median": 0.852,
+     "endsAt": 2.698,
+     "endsAtMedian": 2.753,
+     "frames": 6
+    }
+   },
+   "whole": {
+    "ms": 2.698,
+    "median": 2.753,
+    "p10": 2.032,
+    "p90": 2.949,
+    "frames": 6
+   },
+   "sumOfGroups": 5.724,
+   "frameMs": {
+    "ms": 2.22,
+    "median": 2.1,
+    "p10": 1,
+    "p90": 2.7,
+    "frames": 677,
+    "typical": 2.224,
+    "stalls": 2,
+    "burst": 66
+   },
+   "frames": 6,
+   "dropped": 0,
+   "jsMs": 1.258,
+   "fps": 450.7,
+   "res": "960x488",
+   "left": "land",
+   "shadowsForced": 0
+  },
+  "uncapped v9 s0.6 Inferred without sky": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 2.946,
+    "median": 3,
+    "p10": 1.8,
+    "p90": 3.4,
+    "frames": 492,
+    "typical": 2.954,
+    "stalls": 1,
+    "burst": 35
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 1.919,
+   "fps": 320.4,
+   "res": "960x488",
+   "left": "sky",
+   "shadowsForced": 0
+  },
+  "uncapped v9 s0.6 Inferred passes again": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.146,
+    "median": 3,
+    "p10": 2.7,
+    "p90": 3.5,
+    "frames": 476,
+    "typical": 3.232,
+    "stalls": 1,
+    "burst": 38
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 0.968,
+   "fps": 317.9,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped v9 s0.6 Found passes": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.169,
+    "median": 3,
+    "p10": 0.3,
+    "p90": 3.5,
+    "frames": 473,
+    "typical": 3.314,
+    "stalls": 2,
+    "burst": 70
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 1.958,
+   "fps": 315.7,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped sweep v1 s0.4": {
+   "groups": {
+    "water": {
+     "ms": 0.819,
+     "median": 1.376,
+     "endsAt": 0.819,
+     "endsAtMedian": 1.376,
+     "frames": 2
+    },
+    "sky table": {
+     "ms": 0.918,
+     "median": 1.507,
+     "endsAt": 0.983,
+     "endsAtMedian": 1.573,
+     "frames": 2
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.033,
+     "median": 0.066,
+     "endsAt": 0.721,
+     "endsAtMedian": 1.245,
+     "frames": 2
+    },
+    "scene": {
+     "ms": 2.228,
+     "median": 2.228,
+     "endsAt": 3.211,
+     "endsAtMedian": 3.801,
+     "frames": 2
+    },
+    "light shafts": {
+     "ms": 1.54,
+     "median": 1.573,
+     "endsAt": 3.244,
+     "endsAtMedian": 3.801,
+     "frames": 2
+    },
+    "bloom": {
+     "ms": 1.638,
+     "median": 1.638,
+     "endsAt": 3.342,
+     "endsAtMedian": 3.932,
+     "frames": 2
+    },
+    "composite": {
+     "ms": 1.507,
+     "median": 1.507,
+     "endsAt": 3.408,
+     "endsAtMedian": 3.998,
+     "frames": 2
+    }
+   },
+   "whole": {
+    "ms": 3.408,
+    "median": 3.998,
+    "p10": 2.818,
+    "p90": 3.998,
+    "frames": 2
+   },
+   "sumOfGroups": 8.683,
+   "frameMs": {
+    "ms": 3.007,
+    "median": 2.7,
+    "p10": 0.3,
+    "p90": 3.8,
+    "frames": 498,
+    "typical": 2.987,
+    "stalls": 2,
+    "burst": 64
+   },
+   "frames": 2,
+   "dropped": 0,
+   "jsMs": 2.118,
+   "fps": 332.6,
+   "res": "640x324",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped sweep v1 s0.6": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.909,
+    "median": 3.8,
+    "p10": 3.3,
+    "p90": 4.4,
+    "frames": 383,
+    "typical": 4.002,
+    "stalls": 1,
+    "burst": 34
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 2.28,
+   "fps": 255.8,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped sweep v1 s0.8": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 4.83,
+    "median": 4.8,
+    "p10": 0.8,
+    "p90": 5.6,
+    "frames": 311,
+    "typical": 4.857,
+    "stalls": 1,
+    "burst": 34
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 3.866,
+   "fps": 206.8,
+   "res": "1280x650",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped sweep v1 s1": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 5.925,
+    "median": 5.4,
+    "p10": 0.3,
+    "p90": 7.2,
+    "frames": 253,
+    "typical": 6.218,
+    "stalls": 1,
+    "burst": 37
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 3.871,
+   "fps": 168.5,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped sweep v9 s0.4": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 5.176,
+    "median": 4.7,
+    "p10": 0.4,
+    "p90": 7.2,
+    "frames": 291,
+    "typical": 5.356,
+    "stalls": 1,
+    "burst": 35
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 4.06,
+   "fps": 194,
+   "res": "640x324",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped sweep v9 s0.6": {
+   "groups": {
+    "water": {
+     "ms": 1.835,
+     "median": 1.835,
+     "endsAt": 1.835,
+     "endsAtMedian": 1.835,
+     "frames": 2
+    },
+    "sky table": {
+     "ms": 1.966,
+     "median": 2.032,
+     "endsAt": 1.999,
+     "endsAtMedian": 2.032,
+     "frames": 2
+    },
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": {
+     "ms": 0.098,
+     "median": 0.131,
+     "endsAt": 1.769,
+     "endsAtMedian": 1.835,
+     "frames": 2
+    },
+    "scene": {
+     "ms": 2.556,
+     "median": 2.556,
+     "endsAt": 4.555,
+     "endsAtMedian": 4.588,
+     "frames": 2
+    },
+    "light shafts": {
+     "ms": 1.769,
+     "median": 1.769,
+     "endsAt": 4.62,
+     "endsAtMedian": 4.653,
+     "frames": 2
+    },
+    "bloom": {
+     "ms": 1.868,
+     "median": 1.901,
+     "endsAt": 4.751,
+     "endsAtMedian": 4.784,
+     "frames": 2
+    },
+    "composite": {
+     "ms": 1.769,
+     "median": 1.769,
+     "endsAt": 4.817,
+     "endsAtMedian": 4.85,
+     "frames": 2
+    }
+   },
+   "whole": {
+    "ms": 4.817,
+    "median": 4.85,
+    "p10": 4.784,
+    "p90": 4.85,
+    "frames": 2
+   },
+   "sumOfGroups": 11.861,
+   "frameMs": {
+    "ms": 3.254,
+    "median": 3.1,
+    "p10": 2.7,
+    "p90": 3.7,
+    "frames": 460,
+    "typical": 3.317,
+    "stalls": 1,
+    "burst": 34
+   },
+   "frames": 2,
+   "dropped": 0,
+   "jsMs": 2.012,
+   "fps": 307,
+   "res": "960x488",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped sweep v9 s0.8": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 3.872,
+    "median": 3.8,
+    "p10": 2.6,
+    "p90": 4.4,
+    "frames": 387,
+    "typical": 3.926,
+    "stalls": 1,
+    "burst": 36
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 2.566,
+   "fps": 258.2,
+   "res": "1280x650",
+   "left": "nothing",
+   "shadowsForced": 0
+  },
+  "uncapped sweep v9 s1": {
+   "groups": {
+    "water": null,
+    "sky table": null,
+    "sun shadow": null,
+    "town shadow": null,
+    "plant placing": null,
+    "scene": null,
+    "light shafts": null,
+    "bloom": null,
+    "composite": null
+   },
+   "whole": null,
+   "sumOfGroups": 0,
+   "frameMs": {
+    "ms": 4.551,
+    "median": 4.5,
+    "p10": 1.4,
+    "p90": 5.2,
+    "frames": 329,
+    "typical": 4.593,
+    "stalls": 1,
+    "burst": 33
+   },
+   "frames": 0,
+   "dropped": 0,
+   "jsMs": 2.464,
+   "fps": 219.6,
+   "res": "1600x812",
+   "left": "nothing",
+   "shadowsForced": 0
+  }
+ }
+}

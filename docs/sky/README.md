@@ -309,6 +309,10 @@ It turns with the stars, is dimmed by the air toward the horizon, is not drawn b
 - **The moon** is a ball lit from the sun's side at its true size (about half a degree), with its dark plains as eleven soft patches (S-L5). It turns with the pole of the ecliptic, which its own north lies near.
 - **The night stays as light as it was** (D76): the exposure and the night's three colours are unchanged.
 
+**Where the values are, for the order that builds on this** (026, the air). `skySet(year, day, hour)` in `sky.js` fills arrays made once, indexed 0 the sun, 1 the moon, 2 to 6 Mercury to Saturn: `SKW` (the direction in the world, three numbers each, already lifted by the air), `SKALT` and `SKAZ` (height and compass direction in radians), `SKGEO` (the height without the air), `SKD` (the distance in au) and `SKMAG` (the planets' magnitudes). The moon's phase is in `SK`: `SK.lit` (the lit share of its disc, 0 to 1), `SK.elong` (its angle from the sun), `SK.ph` (the phase angle the Date row is named from), `SK.age` (days since the new moon) and `SK.wax`. The page computes no brightness for the moon: its disc is drawn as sunlit rock at a fifth of the sunlight (`UB[112]` to `UB[114]` in `setSun()`), a figure chosen by eye (S-L5).
+
+`struct G` in `shaders.js` grew from 96 floats to 128. The new members: `s0`, `s1`, `s2` (the three rows of the turn from the stars' frame to the world's; their fourth numbers are the stars' brightness scale, the exposure and the Milky Way's brightness), `mo` (the moon's direction and the half-width of its disc), `mc` (the moon's colour through the air, and its lit share), `ms` (the way from the moon to the sun), `ep` (the pole of the ecliptic) and `x1` (four numbers, not used). `setSun()` in `main.js` writes them.
+
 **16-bit floats.** Every value written to a float target stays under 65,504:
 
 | What | Where it is held |
@@ -366,7 +370,7 @@ New with this order. The integrator enters them in `docs/HISTORICAL_STANDARD.md`
 | S-L1 | **One observer for the whole island.** The sky is computed for the centre of the excavated plan, 20 m up, wherever the camera stands or flies. | The sky differs by a few arcminutes across the island; the moon by less than its own error. The sea's horizon does drop as the camera rises. | `SK_LAT`, `SK_LON`, `SK_H` in `sky.js` |
 | S-L2 | **The air lifts every body by one formula for standard air**, the same on every day and at every hour, and by a fixed amount below 1° under the horizon. | The real lift at the horizon changes with the weather by several arcminutes, and no weather of 1628 BCE is known. | `skRefr()` in `sky.js`; `vsS` in `shaders.js` |
 | S-L3 | **The year has 365 days, and at its seam the sky steps back a year**: the moon and the planets jump between day 364 and day 0. | The page's date is a day of one year (D33), so that the ground and the plants need no calendar. A year that ran on would need the year control that work order 018 builds. | `skyYear()`, `skyInstant()` in `sky.js` |
-| S-L4 | **The moon lights nothing, and the sea reflects no moon and no star.** The land, the sea, the town and the plants keep the night light they had. | The air and its light are work order 026. | `shaders.js` |
+| S-L4 | **The moon lights nothing, and the sea reflects no moon and no star.** The land, the sea, the town and the plants keep the night light they had, and the moon does not brighten the sky either: the stars and the Milky Way show as strongly beside a full moon as with none. | The air and its light are work order 026. | `shaders.js` |
 | S-L5 | **The moon's face is made by eye**: eleven soft dark patches placed where its large plains lie, from no map; its brightness and colour are chosen so that it reads against the page's night. | No image file may be carried (engine law 2). | `MARE`, `moon()` in `shaders.js` |
 | S-L6 | **The model's eclipses are not shown.** When the model puts the new moon across the sun or the full moon in the Earth's shadow, the day does not darken, the moon is not reddened and the sun's disc is not covered. | Which of them could be seen from Thera depends on the clock error, and events are an order of their own. | `shaders.js` |
 | S-L7 | **The colours of the stars and the planets.** A star's colour comes from its catalogue colour index, drawn at half strength, with a star of the sun's own index (0.65) white; the planets' five colours are chosen by eye. | The eye sees little colour in faint points; a screen shows more than the eye would if the full colour were used. | `skyStars()` in `sky.js`; `PLANETS` in `main.js` |
@@ -397,3 +401,137 @@ New with this order. The integrator enters them in `docs/HISTORICAL_STANDARD.md`
 | D96: Hipparcos; Gaia for radial velocities only; papers for the rest; α Centauri as a pair | §7 |
 | D101: the four stars Hipparcos has no solution for | Three added from Tycho-2; the fourth is fainter than the limit and stays out (§7) |
 | D73: no chooser page | None built |
+
+## 14. Measurements
+
+Every time is one Mac's (headless Chrome 159 on the Mac's own GPU, which reports itself as Apple, Metal 3; a window 1600 pixels wide), taken on 2026-12-27. "Before" is the branch's base (`f6c4af5`), built as a development page in a scratch folder; "after" is this branch. Each set was run more than once. The display paces the page at 60 frames a second, so a mean frame of 16.67 ms means the page kept the display's pace, and the engine's own GPU figure is the only number that moves between runs. Work order 010 found that figure reads about 1.7 times the real cost and wanders by a few milliseconds from run to run; it is given here for comparison only.
+
+**The nine views** (`node checks/views.mjs --views 9 --min-fps 55 --min-scale 60`), the afternoon the world opens on:
+
+| Run | Result | Frames a second | Render size | Worst frame | GPU figure, the nine views |
+|---|---|---|---|---|---|
+| Before, run 1 | PASS | 60 at every view | 100% | 16.7 to 16.8 ms | 4.65 to 12.39 ms |
+| Before, run 2 | PASS | 60 at every view | 100% | 16.7 to 16.8 ms | 5.37 to 13.11 ms |
+| After Part A | PASS | 60 at every view | 100% | 16.8 ms | 5.11 to 13.30 ms |
+| After Parts B and D | PASS | 60 at every view | 100% | 16.7 to 16.8 ms | 9.57 to 14.09 ms |
+| After, the page as committed, run 1 | PASS | 60 at every view | 100% | 16.7 to 16.8 ms | 4.52 to 11.53 ms |
+| After, the page as committed, run 2 | PASS | 60 at every view | 100% | 16.7 to 16.8 ms | 4.46 to 13.63 ms |
+
+The run after Parts B and D read higher at every view than the runs on either side of it, on a page that draws the same sky as the last two. Another project's headless browser was open on this Mac all day and may have been drawing then; nothing here shows it. The pictures of before and of the first run after are side by side in the Thera Views artifact, with six of the night and twilight stills.
+
+**Night and twilight** (`node tools/sky/night.mjs`; `docs/sky/data/night-*.json`): views 1, 3 and 9, at Dawn, Dusk and Night, on High, Medium and Low. Before, the page had no moon, so the two baseline runs are of the day the world opens on (27 readings each). After, each run takes a night with a full moon (day 80) and one with none (day 66): 54 readings each, 108 in all. No reading is missing.
+
+| Level | Set | Readings | Lowest frames a second | Longest mean frame | Longest single frame | Frames over 33 ms | Render size | GPU figure: lowest, middle, highest |
+|---|---|---|---|---|---|---|---|---|
+| High | before | 18 | 60 | 16.67 ms | 20.4 ms | 0 | 100% | 8.0, 10.7, 11.5 ms |
+| High | after | 36 | 60 | 16.68 ms | 23.0 ms | 0 | 100% | 7.2, 10.5, 12.4 ms |
+| Medium | before | 18 | 60 | 16.67 ms | 18.7 ms | 0 | 100% | 7.3, 10.0, 12.7 ms |
+| Medium | after | 36 | 60 | 16.67 ms | 18.9 ms | 0 | 100% | 6.5, 10.1, 12.6 ms |
+| Low | before | 18 | 60 | 16.68 ms | 23.6 ms | 0 | 100% | 4.0, 5.4, 7.0 ms |
+| Low | after | 36 | 59.7 | 16.75 ms | 33.2 ms | 1 | 100% | 4.1, 5.5, 7.4 ms |
+
+Against the floor (55 frames a second, 60% of the width): every one of the 108 readings is above it, at full size. One reading had one long frame: Low, full moon, view 1, Dusk, in the second run, one frame of 33.2 ms (59.7 frames a second for that reading). The same cell in the first run had no frame over 17.8 ms. It did not come back and nothing here says what caused it.
+
+Against 010's headroom: 010 measured the afternoon only and gives no figure for the night. The night's own cost, measured 010's way (frames drawn as fast as the browser can, `--disable-frame-rate-limit --disable-gpu-vsync`, the mean frame), is in the next table: 4.6 ms a frame at view 9 and 6.8 ms at view 1 on High, which leaves about 10 to 12 ms of the 16.67 ms a frame at 60 a second.
+
+**What the new drawing costs by itself** (`tools/sky/cost-steps.json`; `docs/sky/data/cost-uncapped.json`, `cost-paced.json`): High, day 66 at 23:30, no moon, the whole Milky Way up. `dev.skyParts` leaves the stars' pass undrawn, or the stars' pass and the Milky Way. Three runs of four seconds each, frames as fast as the browser can draw them; the mean frame in ms:
+
+| View | The whole sky | Without the stars and planets | Without the stars, the planets and the Milky Way |
+|---|---|---|---|
+| 9 (the town) | 4.53, 4.59, 4.68 (mean 4.60) | 4.67, 4.70, 4.60 (mean 4.66) | 4.56, 4.59, 4.61 (mean 4.59) |
+| 1 (from the sea) | 6.86, 6.74, 6.76 (mean 6.79) | 6.96, 6.74, 7.06 (mean 6.92) | 6.71, 7.01, 6.69 (mean 6.80) |
+
+The three columns differ by less than one run differs from the next (about 0.1 to 0.3 ms). So the stars' pass (up to 8,877 small squares in one call) and the Milky Way cost less than this measure can resolve: under about 0.1 ms a frame. The timestamp queries give no figure for the stars' pass by itself, because it is drawn inside the scene's pass; at the display's pace the engine's GPU figure for the whole frame was 8.1 ms with the whole sky, 8.1 ms without the stars and 7.8 ms without the stars and the Milky Way at view 9, and 11.5, 11.6 and 11.5 ms at view 1 (the mean of three runs each), again inside its own wander. The moon and the sun's disc are part of the sky's own shader and were not switched off.
+
+**What the model costs the processor** (`tools/sky/model-cost-steps.json`; `docs/sky/data/model-cost.json`): `setSun()` called over and over on the development page, timed with the page's clock. Setting the whole sky again for a new hour (the sun, the moon and the five planets from the model, the light, the shadow's matrices): 0.079, 0.075 and 0.072 ms a call (300 calls each). Setting it for a date half a year away, which also redoes the own motion of 7,127 stars and sends them to the GPU: 0.88, 0.85 and 0.83 ms a call (40 calls each). In a glide of the hour the first happens once a frame; the second happens only when the date has moved by more than 90 days since the stars were last placed.
+
+**010's headroom tool, before and after** (`node tools/measure/headroom.mjs --run 1 --levels high --views 1,5,9`, the afternoon, layers Inferred; `docs/sky/data/headroom-before/`, `headroom-after/`). The mean frame in ms with frames drawn as fast as the browser can, at full size (1600×812) and at 60% of the width:
+
+| View | Size | Before | Before, again | After | After, again |
+|---|---|---|---|---|---|
+| 1 | full | 6.53 | 6.73 | 6.53 | 6.46 |
+| 1 | 60% | 4.06 | 3.98 | 3.89 | 3.91 |
+| 5 | full | 6.70 | 6.73 | 6.43 | 6.50 |
+| 5 | 60% | 3.79 | 3.78 | 3.65 | 3.57 |
+| 9 | full | 5.38 | 4.67 | 4.77 | 4.59 |
+| 9 | 60% | 3.06 | 3.21 | 3.12 | 3.15 |
+
+The afternoon costs the same after as before, inside the run-to-run difference: the headroom 010 reported is not spent by this order. Both runs logged no problem.
+
+**A glide of the hour** (`tools/sky/glide-steps.json`; `docs/sky/data/glide-before.json`, `glide-after.json`): view 9, High, seven seconds (420 frames) each, three runs each. "Sunset and moonrise" is day 80 from Golden to Night (the full moon rises as the sun sets); "moonrise" is day 87 from Night to Dawn; the third, Noon to Afternoon, has no rising or setting.
+
+| Glide | Set | Mean frame | Longest frame, the three runs | Frames over 33 ms | Frames over 25 ms |
+|---|---|---|---|---|---|
+| Sunset and moonrise | before | 16.67 ms | 18.7, 18.7, 17.7 ms | 0 | 0 |
+| Sunset and moonrise | after | 16.67 ms | 17.7, 17.7, 17.7 ms | 0 | 0 |
+| Moonrise | before | 16.67 ms | 18.9, 17.7, 17.7 ms | 0 | 0 |
+| Moonrise | after | 16.67 ms | 17.8, 17.7, 17.7 ms | 0 | 0 |
+| Noon to Afternoon | before | 16.66 ms | 18.7, 17.6, 17.7 ms | 0 | 0 |
+| Noon to Afternoon | after | 16.67 ms | 17.7, 17.7, 18.5 ms | 0 | 0 |
+
+In a glide the model is computed again in every frame. No frame ran long.
+
+**The JavaScript heap** (`tools/sky/heap-steps.json`, the `heap` step of `tools/town/shot.mjs`: bytes in use after a forced collection; `docs/sky/data/heap-before.json`, `heap-after.json`). Four rounds, each a glide through the six named hours of a day and then twenty changes of date:
+
+| Reading | Before | After |
+|---|---|---|
+| Start | 1,402,788 | 1,562,704 |
+| After a day's glide, round 1 | 1,524,844 | 1,823,600 |
+| After twenty changes of date, round 1 | 1,591,280 | 1,873,216 |
+| After a day's glide, round 2 | 1,590,380 | 1,876,448 |
+| After twenty changes of date, round 2 | 1,599,272 | 1,892,904 |
+| After a day's glide, round 3 | 1,603,808 | 1,896,740 |
+| After twenty changes of date, round 3 | 1,629,700 | 1,927,620 |
+| After a day's glide, round 4 | 1,630,356 | 1,929,252 |
+| After twenty changes of date, round 4 | 1,616,308 | 1,915,504 |
+
+The sky's own arrays and the unpacked catalogue add about 160 kB at the start. The first round adds more after (311 kB) than before (188 kB). From the end of round 1 to the end of round 4 the heap moves by +42 kB after and +25 kB before, and in both it falls in the last round. So there is no growth that follows the number of glides or changes of date; the page's heap wanders by tens of kilobytes with or without the sky. What the first round's extra 120 kB is was not traced (the page's code compiled on first use is the likely part, and that is a guess).
+
+**The page's size** (`cd source && npm run size`):
+
+| | Before | After |
+|---|---|---|
+| `index.html` | 213,932 bytes (208.9 kB; 116.2 kB gzipped) | 405,318 bytes (395.8 kB; 239.4 kB gzipped) |
+| Shaders | 44,782 | 51,882 |
+| Engine code (the sky's model and the catalogue are counted here) | 56,980 | 239,749 |
+| Menu and styles | 15,082 | 16,616 |
+
+The catalogue alone: 8,872 stars in 108,356 bytes packed, 144,476 characters in the page as base64 (`source/src/stars-data.js` is 152,849 bytes on disk with its header). The model's fitted series (`sky-model.js`) is 31,410 bytes of source and the sky's code (`sky.js`) 22,596 before the build shortens them. The page has no size budget (D62).
+
+**The page's own reading, `#measure`** (work order 010): `node tools/measure/states.mjs --only s1,s5-hidden,s10,s12`, run on the page as committed with its data written outside the repository (so that 010's record is not rewritten by this lane): "every run showed what the table says", exit 0.
+
+## 15. What was tested, who looked, and what is not known
+
+**Tested by script.**
+
+- The model against JPL Horizons: `node tools/sky/check.mjs` (§6), PASS, and FAIL on each of three wrong inputs.
+- The stars: the same check's fifth section (`tools/sky/stars-check.mjs`, §7), and the star tool run twice to the same checksum (`68f1366b…6d96`), again on the last state of the branch.
+- The gate, `checks/build.sh`: PASS at 405,318 bytes.
+- The views check: PASS before (twice) and after each part.
+- The states of §11 by `tools/sky/states-steps.json`; the cells marked ◦ there were read from the page's answers only.
+- The timings of §14.
+
+**Who looked at the pictures.** Only the agent that built this (Claude Fable 5.2, in the lane's session). Chad has not looked, and nobody has looked on a phone or an iPad. The agent looked at:
+
+- the nine views of the last run, of which view 1 at full size;
+- of the 56 stills (`.harness/views/011/stills/`, listed with their instants in `docs/sky/data/stills.json`), these eleven: 1628 BCE summer, view 9: twilight, night with a full moon, night with no moon, dawn; 1628 BCE summer, view 3: night with a full moon; 1628 BCE winter, view 9: noon, twilight, night with no moon; 1800 BCE summer, view 9: night with a full moon; 1800 BCE summer, view 3: Golden; 1500 BCE winter, view 9: dusk. The other 45 were taken and not looked at;
+- the two `#diag` stills, at noon and at night (`.harness/views/011/diag/`), every one of the seven bands drawn;
+- three pictures of the states run (the night sky with the moon and Mars, the moon seen from under water, the sun behind the ridge) and one of the cost test with the stars and the Milky Way off.
+
+What the agent saw, as far as a look goes: stars as small points of several colours, thinning toward the horizon; the Milky Way as a pale band; one or two brighter points at dusk where the model puts planets; the land dark and readable at night; no black sky, no bright square, no band across the sky. That is a look for faults, not a judgement of the picture, and no star field was compared by eye against a chart: the stars' places are checked by number (§7).
+
+**Not checked by anyone but an AI agent.** The sources in §3 were read by agents (the lane's, and two research agents it started); the check of the table of sources before the merge is the integrator's. No astronomer and no archaeologist has checked this sky.
+
+**Known gaps.**
+
+- **No phone and no iPad.** Every picture and every timing is one Mac's.
+- **The moon brightens nothing, the sky included** (S-L4): the stars and the Milky Way show as strongly beside a full moon as with none, and the land is as bright. Work order 026 builds the air.
+- **43 stars lack a radial velocity** that would move them by 0.2″ or more for each km/s (§7; `radial-velocities.md`). A catalogue that has 42 of them was found and not used, because its terms were not read.
+- **One star Hipparcos has no solution for stays out** (HIP 115125, fainter than the limit; §7).
+- **The clock error** cannot be removed (§5).
+- **The views check sees only the afternoon.** Night and twilight are timed by `tools/sky/night.mjs`, which is in no gate.
+- **One long frame** (33.2 ms) in 108 night readings, not explained (§14).
+- **The stills are of the development page** and carry its small label in the lower right corner. The released page was pictured by the views check only, in the afternoon.
+- **The stars' pass was not timed by itself on the GPU**; its cost is inferred from frames with and without it (§14).
+- **The seam of the year, the horizon as the camera's height changes, and the moon's markings** are approximations (§4, §10, S-L3, S-L5).
+- **No eclipse, no event, no name and no label** (S-L6; the order's scope).
