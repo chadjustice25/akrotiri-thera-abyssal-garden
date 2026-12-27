@@ -10,6 +10,7 @@
 //        [--nokey]            do not press H after diving in (to test the other way of showing the stats line)
 //        [--hash measure]     open the page with #measure after its address (work order 010)
 //        [--nolevel]          store nothing before the page loads: it picks its detail level as it does for a new visitor
+//        [--chrome 'FLAGS']   more switches for the browser, separated by spaces (work order 010: the frame rate uncapped)
 //        [--init 'JS']        JavaScript run in the page before its own script, e.g. to take a feature away from it
 //        [--nodive]           do not press the button that enters the world, hide nothing and press no key: the steps do it.
 //                             With it, a page that failed to start still gets its steps (a picture of its failure screen)
@@ -51,7 +52,7 @@ const server = createServer((req, res) => { if (req.url === '/' || req.url === '
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const profile = mkdtempSync(path.join(tmpdir(), 'shot-chrome-'));
 const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, `--window-size=${W},${H}`, '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--mute-audio', '--hide-scrollbars', '--force-color-profile=srgb',
-  '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', ...(arg('chrome') ? arg('chrome').split(' ') : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 const cleanup = () => { try { chrome.kill(); } catch {} server.close(); try { rmSync(profile, { recursive: true, force: true }); } catch {} };
 process.on('exit', cleanup);
 setTimeout(() => { console.error('timed out'); process.exit(3); }, Number(arg('timeout', '300')) * 1e3).unref();
