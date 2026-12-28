@@ -10,7 +10,7 @@
    - **Chad answered its four questions the same day:** the gap between the sun and the moon is drawn to the scale of the discs (D108), and the published page may leave 1628 BCE for the four eclipses, built after 013 and before 014 (D109). The chooser was <https://claude.ai/artifact/SKUmdRKAF6SZ2KEiK14R5o>.
    A fresh integrator session starts with
    `bash ~/Developer/akrotiri-thera-004/.harness/notes/integrator.sh`
-3. **When Lane 012 reports:** the integrator starts Astra 6.3's review (D72; ready to run as `bash ~/Developer/akrotiri-thera-004/.harness/notes/review-012.sh`), checks the branch, and puts to Chad the words that wait for his approval: the plain labels, the words of the link, the one sentence about Aegean star names, the cards' sentences and the line of text shown with Homer's lines. No merge before that.
+3. **When Lane 012 reports:** the integrator starts Astra 6.3's review (D72; ready to run as `bash ~/Developer/akrotiri-thera-004/.harness/notes/review-012.sh`; Chad's OpenAI usage stood at 100% on 2026-12-28, and its seven days start at the first use, so nothing runs on Astra before this review), checks the branch, and puts to Chad the words that wait for his approval: the plain labels, the words of the link, the one sentence about Aegean star names, the cards' sentences and the line of text shown with Homer's lines. No merge before that.
 4. **Then order 031** (lighter on phones and tablets; D100, D105, D106), then 013, then 032 (the eclipses; D109), then 014.
 
 **Waiting on Chad, at no hurry:** a screenshot if he sees "a weird line in the sky" again. He saw it on Medium; it could not be reproduced on the Mac, and High shares that code (`docs/measure/README.md` §16). No phone or tablet has opened the page without Medium yet.
