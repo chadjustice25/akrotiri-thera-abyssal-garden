@@ -58,7 +58,7 @@ The town's records are `TOWNK` in `source/src/town-data.js`, written by `tools/t
 
 ## 3. The labels, whose they are, and the plain words
 
-**Status: approved by Chad, 2026-12-28, but for "a house we added", reworded at his verdict the same day and waiting for him (§15).** The third column's "approved" is his mark on each plain word (D77). They are in `tools/town/town.json`, `layers.plainWords`. One field more was added to that file, `town.liberty` ("A-L1"), so that the card of a house by rule can name its liberty from the data; the order allowed only `layers.plainWords`, and the integrator added it for D110. Every label is a modern one. No ancient name is known for any building, street or square, or for the town (T2, "Names").
+**Status: approved by Chad, 2026-12-28; "a house we added" is his second verdict's, the same day (§15).** The third column's "approved" is his mark on each plain word (D77). They are in `tools/town/town.json`, `layers.plainWords`. One field more was added to that file, `town.liberty` ("A-L1"), so that the card of a house by rule can name its liberty from the data; the order allowed only `layers.plainWords`, and the integrator added it for D110. Every label is a modern one. No ancient name is known for any building, street or square, or for the town (T2, "Names").
 
 Whose a label is rests on T2b's check, "Which labels are what", on T8's check, corrections 8 and 10 (the plan of 1994 in the *Ergon* already carries the streets' and squares' names, Xeste 5 and Building Η), and on T2#7.
 
@@ -130,7 +130,7 @@ Whose a label is rests on T2b's check, "Which labels are what", on T8's check, c
 
 ## 4. Every fixed word
 
-**Status: approved by Chad, 2026-12-28, but for the words of the ground, of a house we added and of the plants' heading, reworded at his verdict the same day and waiting for him (§15).** `tools/known/check.mjs` holds the same list a second time and fails when the page and the list differ. The dot between two parts of a line is " · ".
+**Status: approved by Chad, 2026-12-28; the words of the ground, of a house we added and of the plants' heading are his second verdict's, the same day (§15).** `tools/known/check.mjs` holds the same list a second time and fails when the page and the list differ. The dot between two parts of a line is " · ".
 
 | Words | Where |
 |---|---|
@@ -552,4 +552,4 @@ The nine rows of the group `second` were run on the page Astra read: eight faile
 - the ground: "I do not understand what is being described about the ground here. Is there a reason for \"the ground\" to have this, or is it an intrinsic part of the identification system we've created?" It is part of the system: whatever is asked answers. The card named the edit and never said what was done, so it now opens with a sentence on the land as a whole and says in plain words what was changed there (§4);
 - a house by rule: "\"by rule\" does not mean much to a regular reader. Let's be clearer about it." No visitor reads "by rule" now: not on that card, nor in the heading of the plants in the list, nor in the About text, where the town beyond the excavated walls "is our own reconstruction, laid out by a program".
 
-These new words wait for his approval. `check.mjs --prove` spoils 48 inputs with three for the ground's sentences.
+**His second verdict, the same day:** all five sets of the new page right, and "Merge it", which approves these words. `check.mjs --prove` spoils 48 inputs with three for the ground's sentences.
