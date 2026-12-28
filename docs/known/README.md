@@ -149,7 +149,7 @@ Whose a label is rests on T2b's check, "Which labels are what", on T8's check, c
 | "Grade of the thing itself" | the card |
 | "Claims" | the card and the list |
 | "Claims checked by" | the card and the list |
-| "AI agents, and no archaeologist" | the card |
+| "AI agents, and no archaeologist" | the card and the list |
 | "Liberty" | the card and the list |
 | "The ground here" | the card |
 | "Edit that shaped it" | the card |
@@ -453,6 +453,8 @@ For the integrator to copy into `docs/HISTORICAL_STANDARD.md` §6. All are grade
 ## 14. Who looked, and what nobody has
 
 Pictures of the card (desk, night, upright phone size), the list, the caption beside the card, Homer's lines (two hours, two dates, both layers, by day) and the opening page were looked at by **Claude Opus 5.6, an AI agent**. The nine views were compared by the numbers with two runs of `main`: views 3, 4, 7 and 8 are the same picture, view 2 and 9 the same within a quarter of a grey level, and views 1, 5 and 6, where water and fish move, differ from `main` by as much as two runs of `main` differ from each other. The opening page's new line is in none of them.
+
+The nine views before and after, and four stills of what is new, are in the private **Thera Views** page.
 
 - **Chad has not looked,** and has approved no word above but the caption's.
 - **No phone, no iPad and no viewer has tried it.** Headless Chrome stood in for them.
