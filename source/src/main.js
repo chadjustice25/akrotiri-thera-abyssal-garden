@@ -900,17 +900,17 @@ $('y').onclick = stat;
 // nothing, opening the menu, or the end of what it names being drawn. Every word on it is a field of the data (TOWNK, LANDK) or
 // one of the interface's fixed words, all of them in SAY.
 const SAY = {
-  none: 'not given', never: 'never dug; this house is placed here by rule', no: 'none', unchecked: ' (not checked)', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], every: 'the land is the same in every layer',
-  how: 'Outline', hows: ['about half or more of it from the public map of the excavated walls', 'reconstructed, inside the public map of the excavation', 'reconstructed by rule, beyond the excavated walls'],
+  none: 'not given', never: 'never dug, so what stood here is not known', no: 'none', unchecked: ' (not checked)', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], every: 'the land is the same in every layer',
+  how: 'Outline', hows: ['about half or more of it from the public map of the excavated walls', 'reconstructed, inside the public map of the excavation', 'drawn by us beyond the excavated walls, about the size of the houses found inside them'],
   part: 'Part of', dug: 'Excavation', begun: 'Begun in ', undated: DWORD[0], as: 'taken with ', gradeYear: 'Grade of that year', grade: 'Grade',
   claims: 'Claims', by: 'Claims checked by', who: 'AI agents, and no archaeologist', liberty: 'Liberty',
-  ground: 'The ground here', edit: "Change made to today's land in this area", gradeEdit: 'Grade of that change',
+  ground: 'The ground here', was: "This is today's land, changed back towards how it was before the eruption.", edit: 'What we changed here', gradeEdit: 'Grade of that change',
   // the sky: what the names are, how a place is known, and what is made by eye (docs/sky/README.md, 5 and 12)
   today: "today's name", greek: 'later Greek', place: 'Place', look: 'Size, brightness and colour', phase: 'Moon', disc: 'Disc', from: 'Name from', iau: 'the IAU Catalog of Star Names', t16: 'T16, section 3',
   bodies: ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'],
   hipp: 'computed for this hour from the Hipparcos catalogue · grade A', jpl: "computed for this hour by a model fitted to NASA JPL's DE441 · grade A", moonAt: "computed for this hour by a model fitted to NASA JPL's DE441 · grade B; its phase, grade A", band: 'along the galactic equator, turned with the stars; its clouds are placed by eye · grade C',
   eye: 'made by eye · grade C', eyeStar: 'made by eye, the colour from the catalogue at half strength · grade C', eyePlanet: "made by eye, the brightness by today's formulas · grade C", times: ['drawn ', ' times as wide as in life'],
-  town: 'The town, in the order its excavation was begun', land: "The land, by what we changed from today's", plants: 'The plants that are drawn, each placed by rule', gradeThera: 'Grade on Thera', go: 'Go', notYet: 'not drawn at this step of the excavation',
+  town: 'The town, in the order its excavation was begun', land: "The land, by what we changed from today's", plants: 'The plants that are drawn, each placed by us', gradeThera: 'Grade on Thera', go: 'Go', notYet: 'not drawn at this step of the excavation',
   show: 'Show the list', hide: 'Hide the list', checks: 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/research/verification/',
 };
 // how a line is followed: the furthest a building and the ground can be asked about, in metres, and the step inside the town;
@@ -955,7 +955,7 @@ const ckBuilding = (r) => {
   if (r.s !== undefined) ckPut(SAY.gradeYear, r.y || SAY.none);
   ckPut(SAY.grade, r.q || SAY.none); ckClaims(r); ckShow(r.n);
 };
-const ckLand = (r) => { ckPut(SAY.edit, r.n); ckPut(SAY.layer, SAY.every); ckPut(SAY.gradeEdit, r.q || SAY.none); ckClaims(r); ckShow(SAY.ground); };
+const ckLand = (r) => { ckPut('', SAY.was); ckPut(SAY.edit, r.s); ckPut(SAY.layer, SAY.every); ckPut(SAY.gradeEdit, r.q || SAY.none); ckClaims(r); ckShow(SAY.ground); };
 // ---- the sky (work order 012, Part E): asked only where the line meets no land, no sea and no building. What answers has a number:
 // 0 the sun, 1 the moon, 2 to 6 the planets, 10 the Milky Way, 20 on a group (SKG), 100 on a named star (SKYK.stars).
 const SKG = ['pleiades', 'hyades', 'bootes', 'dog', 'orion', 'bear'].map((k) => SKYK.things[k]), SKN = SKYK.stars.map((s) => s[1]);

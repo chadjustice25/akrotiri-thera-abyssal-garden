@@ -23,21 +23,21 @@ const VER = (lane) => path.join(root, 'docs', 'research', 'verification', lane +
 // Every fixed word of the card, the list and the lines (docs/known/README.md §4), written here a second time on purpose: a word
 // changed in the page and not here is a failure, so that no sentence reaches a viewer unread.
 const FIXED = {
-  none: 'not given', never: 'never dug; this house is placed here by rule', no: 'none', unchecked: ' (not checked)', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], every: 'the land is the same in every layer',
-  how: 'Outline', hows: ['about half or more of it from the public map of the excavated walls', 'reconstructed, inside the public map of the excavation', 'reconstructed by rule, beyond the excavated walls'],
+  none: 'not given', never: 'never dug, so what stood here is not known', no: 'none', unchecked: ' (not checked)', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], every: 'the land is the same in every layer',
+  how: 'Outline', hows: ['about half or more of it from the public map of the excavated walls', 'reconstructed, inside the public map of the excavation', 'drawn by us beyond the excavated walls, about the size of the houses found inside them'],
   part: 'Part of', dug: 'Excavation', begun: 'Begun in ', undated: 'Not dated', as: 'taken with ', gradeYear: 'Grade of that year', grade: 'Grade',
   claims: 'Claims', by: 'Claims checked by', who: 'AI agents, and no archaeologist', liberty: 'Liberty',
-  ground: 'The ground here', edit: "Change made to today's land in this area", gradeEdit: 'Grade of that change',
+  ground: 'The ground here', was: "This is today's land, changed back towards how it was before the eruption.", edit: 'What we changed here', gradeEdit: 'Grade of that change',
   today: "today's name", greek: 'later Greek', place: 'Place', look: 'Size, brightness and colour', phase: 'Moon', disc: 'Disc', from: 'Name from', iau: 'the IAU Catalog of Star Names', t16: 'T16, section 3',
   bodies: ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'],
   hipp: 'computed for this hour from the Hipparcos catalogue · grade A', jpl: "computed for this hour by a model fitted to NASA JPL's DE441 · grade A", moonAt: "computed for this hour by a model fitted to NASA JPL's DE441 · grade B; its phase, grade A", band: 'along the galactic equator, turned with the stars; its clouds are placed by eye · grade C',
   eye: 'made by eye · grade C', eyeStar: 'made by eye, the colour from the catalogue at half strength · grade C', eyePlanet: "made by eye, the brightness by today's formulas · grade C", times: ['drawn ', ' times as wide as in life'],
-  town: 'The town, in the order its excavation was begun', land: "The land, by what we changed from today's", plants: 'The plants that are drawn, each placed by rule', gradeThera: 'Grade on Thera', go: 'Go', notYet: 'not drawn at this step of the excavation',
+  town: 'The town, in the order its excavation was begun', land: "The land, by what we changed from today's", plants: 'The plants that are drawn, each placed by us', gradeThera: 'Grade on Thera', go: 'Go', notYet: 'not drawn at this step of the excavation',
   show: 'Show the list', hide: 'Hide the list', checks: 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/research/verification/',
 };
 const NOSTAR = ['Achernar', 'Alcyone', 'Alnair', 'Ankaa', 'Miaplacidus', 'Nunki', 'Peacock', 'Tiaki', 'Toliman', 'Uridim']; // (docs/known/README.md, 8: why each is left out)
 // which field stands under which words, in the code that writes the card: a field under another heading would pass every test of the words alone
-const UNDER = ['ckPut(SAY.layer, SAY.layers[r.l])', 'SAY.hows[r.h]', 'ckPut(SAY.part, r.g)', 'ckPut(SAY.gradeYear, r.y || SAY.none)', 'ckPut(SAY.grade, r.q || SAY.none)', 'ckPut(SAY.liberty, r.b)', 'ckPut(SAY.edit, r.n)', 'ckPut(SAY.gradeEdit, r.q || SAY.none)', 'ckPut(SAY.by, SAY.who)', 'r.c.some(ckDone)', 'const ckDone = (c) => !UNCHK.includes(c);', '(n < 7 ? SAY.bodies[n] : n >= 100 ? SKYK.stars[n - 100][0] : t.n)', 'r.c.map(ckMark)', '(UNCHK.includes(c) ? c + SAY.unchecked : c)', "if (UNCHK.includes(s)) el('span', SAY.unchecked, to)", 'ckF.textContent = SKYK.aegean; ckF.hidden = false;', 'pair(t, SAY.gradeYear, p.y || SAY.none)', 'pair(t, recs === LANDK ? SAY.gradeEdit : SAY.gradeThera, r.q || SAY.none)'];
+const UNDER = ['ckPut(SAY.layer, SAY.layers[r.l])', 'SAY.hows[r.h]', 'ckPut(SAY.part, r.g)', 'ckPut(SAY.gradeYear, r.y || SAY.none)', 'ckPut(SAY.grade, r.q || SAY.none)', 'ckPut(SAY.liberty, r.b)', "ckPut('', SAY.was)", 'ckPut(SAY.edit, r.s)', 'ckPut(SAY.gradeEdit, r.q || SAY.none)', 'ckPut(SAY.by, SAY.who)', 'r.c.some(ckDone)', 'const ckDone = (c) => !UNCHK.includes(c);', '(n < 7 ? SAY.bodies[n] : n >= 100 ? SKYK.stars[n - 100][0] : t.n)', 'r.c.map(ckMark)', '(UNCHK.includes(c) ? c + SAY.unchecked : c)', "if (UNCHK.includes(s)) el('span', SAY.unchecked, to)", 'ckF.textContent = SKYK.aegean; ckF.hidden = false;', 'pair(t, SAY.gradeYear, p.y || SAY.none)', 'pair(t, recs === LANDK ? SAY.gradeEdit : SAY.gradeThera, r.q || SAY.none)'];
 const UNCHECKED = ['T2b#35', 'T3c_Claude#203', 'T3c_Claude#204']; // (docs/research/verification/T2b.md row 35; T3c_Claude.md section 7, "Not attempted")
 const MARKS = ['not drawn in this layer', '', 'paving drawn with the houses beside it'];
 const REPO = 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden', link = (u, t) => `<a href="${REPO}${u}" target=_blank rel=noopener>${t}</a>`;
@@ -53,7 +53,7 @@ const CELLS = { E3: 47878, E4: 29034, E6: 1844, E7: 9534, E8: 600, E9: 3622, E9b
 
 const inputs = () => ({
   town: read('source', 'src', 'town-data.js'), known: read('source', 'src', 'known-data.js'), main: read('source', 'src', 'main.js'), world: read('source', 'src', 'world.js'), page: read('index.html'),
-  T: JSON.parse(read('tools', 'town', 'town.json')), E: JSON.parse(read('tools', 'terrain', 'edits.json')), P: JSON.parse(read('tools', 'plants', 'plants.json')), R: JSON.parse(read('tools', 'plants', 'rules.json')), K: JSON.parse(read('tools', 'known', 'sky.json')), t16: read('docs', 'research', 'verification', 'T16.md'), traced: JSON.parse(read('tools', 'town', 'traced.json')), ver: (lane) => (VERS[lane] ||= readFileSync(VER(lane), 'utf8')),
+  T: JSON.parse(read('tools', 'town', 'town.json')), E: JSON.parse(read('tools', 'terrain', 'edits.json')), P: JSON.parse(read('tools', 'plants', 'plants.json')), R: JSON.parse(read('tools', 'plants', 'rules.json')), K: JSON.parse(read('tools', 'known', 'sky.json')), L: JSON.parse(read('tools', 'known', 'land.json')), t16: read('docs', 'research', 'verification', 'T16.md'), traced: JSON.parse(read('tools', 'town', 'traced.json')), ver: (lane) => (VERS[lane] ||= readFileSync(VER(lane), 'utf8')),
 });
 const VERS = {}, cellRows = (s) => s.replace(/[*`\s]/g, '').split(',').flatMap((v) => { const m = /^([A-Z]?)(\d+)–\1(\d+)$/.exec(v); return m ? Array.from({ length: m[3] - m[2] + 1 }, (_, k) => m[1] + (+m[2] + k)) : [v]; });
 // the rows a check file's tables hold, by the first cell: "19–22" and "1, 3, 4" are the rows they name
@@ -127,7 +127,7 @@ function check(I, print = () => {}) {
   // ---- the land and the plants
   const edits = Object.keys(E).filter((k) => k !== 'grid' && E[k] && typeof E[k] === 'object'), hill = Object.keys(E.E9.basement);
   eq(D.LANDK.map((r) => r.i), edits.flatMap((k) => (k === 'E9' ? ['E9', 'E9b'] : [k])), 'the edits');
-  for (const r of D.LANDK) { const e = E[r.i === 'E9b' ? 'E9' : r.i] || {}; eq(yes({ n: r.n, q: r.q, c: r.c, b: r.b }), yes({ n: r.i === 'E9b' ? hill[1] : e.name, q: e.grade, c: e.claims, b: e.liberty }), `edit ${r.i}`); shown.push(...['n', 'q', 'b'].filter((f) => r[f]).map((f) => [`land ${r.i}.${f}`, r[f]])); }
+  for (const r of D.LANDK) { const e = E[r.i === 'E9b' ? 'E9' : r.i] || {}; eq(yes({ n: r.n, s: r.s, q: r.q, c: r.c, b: r.b }), yes({ n: r.i === 'E9b' ? hill[1] : e.name, s: r.at ? I.L.changed[r.i] || 'no sentence' : undefined, q: e.grade, c: e.claims, b: e.liberty }), `edit ${r.i}`); shown.push(...['n', 's', 'q', 'b'].filter((f) => r[f]).map((f) => [`land ${r.i}.${f}`, r[f]])); }
   for (const r of D.PLANTK) { const u = R.plants[r.i] || {}, p = P.plants.find((q) => q.id === u.plant) || {}; eq(yes({ n: r.n, l: FIXED.layers[r.l].toLowerCase(), q: r.q, c: r.c, b: r.b }), yes({ n: p.name, l: p.layer, q: p.gradeOnThera || undefined, c: u.claims || [], b: (u.liberties || []).join(', ') }), `plant ${r.i}`); shown.push(...['n', 'q', 'b'].filter((f) => r[f]).map((f) => [`plant ${r.i}.${f}`, r[f]])); }
   eq(D.PLANTK.map((r) => r.i), Object.keys(R.plants).filter((k) => R.plants[k].plant), 'the plants, each once');
 
@@ -228,7 +228,7 @@ if (process.argv.includes('--prove')) {
   const sub = (f, a, b) => (I) => { if (!I[f].includes(a)) throw new Error(`the proof's text is not in ${f}: ${a}`); I[f] = I[f].replace(a, b); };
   const proofs = [
     ["a building's label changed in the generated data", sub('town', 'n:"West House"', 'n:"The Admiral\'s House"')],
-    ["a builders' label shown as it is", sub('town', 'n:"a house reconstructed by rule"', 'n:"house by rule"')],
+    ["a builders' label shown as it is", sub('town', 'n:"a house we added"', 'n:"house by rule"')],
     ['a year\'s grade raised', (I) => { const m = /w:"Thu 25 May \(to the day\)",y:"B"/; if (!m.test(I.town)) throw new Error('no such record'); I.town = I.town.replace(m, 'w:"Thu 25 May (to the day)",y:"A"'); }],
     ['a claim added to an edit of the land', sub('known', '"T1#53"', '"T1#53","T1#54"')],
     ['a grade given to an edit that has none', sub('known', 'n:"Surface-model clean-up",', 'n:"Surface-model clean-up",q:"A",')],
@@ -255,7 +255,7 @@ if (process.argv.includes('--prove')) {
     ['a star left out', (I) => { const m = /\["Vega",\d+\],/.exec(I.known); I.known = I.known.replace(m[0], ''); }],
     ['a claim added to Orion, in the page', (I) => { I.known = I.known.replace(/(orion:\{.*?c:\[)/, '$1"T16#C999",'); }],
     ['two steps of the caption exchanged', (I) => { I.town = I.town.replace('[4,"West House"', '[5,"West House"').replace('[5,"House of the Ladies"', '[4,"House of the Ladies"'); }],
-    ["a builders' label given as its own plain words", (I) => { I.T.layers.plainWords.words['house by rule'] = 'house by rule'; I.town = I.town.replace('n:"a house reconstructed by rule"', 'n:"house by rule"'); }],
+    ["a builders' label given as its own plain words", (I) => { I.T.layers.plainWords.words['house by rule'] = 'house by rule'; I.town = I.town.replace('n:"a house we added"', 'n:"house by rule"'); }],
     // (and these for what Chad settled on 2026-12-28)
     ['a claim that was not checked, left unmarked', (I) => { const m = /const UNCHK = \["[^"]*",/.exec(I.known); I.known = I.known.replace(m[0], 'const UNCHK = ['); }],
     ['the mark taken out of the card', sub('main', 'r.c.map(ckMark)', 'r.c')],
@@ -274,6 +274,10 @@ if (process.argv.includes('--prove')) {
     ['a correction that is not there, in both', (I) => { const j = JSON.stringify(I.R).replaceAll('T3b correction 6', 'T3b correction 99'); I.R = JSON.parse(j); I.known = I.known.replaceAll('T3b correction 6', 'T3b correction 99'); }],
     ["every body of the sky called the Moon", sub('main', 'n < 7 ? SAY.bodies[n] : n >= 100', 'n < 7 ? SAY.bodies[1] : n >= 100')],
     ['a verdict of T16 turned to "could not check"', (I) => { const v = I.ver; I.ver = (l) => (l === 'T16' ? v(l).replace('| C50 | Confirmed |', '| C50 | Could not check |') : v(l)); }],
+    // (and these for his verdict of the same day)
+    ['the sentences of two changes to the land exchanged', (I) => { const s = I.L.changed; I.known = I.known.replace(s.E4, '@').replace(s.E6, s.E4).replace('@', s.E6); }],
+    ['a sentence of the land left out', (I) => { I.known = I.known.replace(`s:${JSON.stringify(I.L.changed.E8)},`, ''); }],
+    ['a sentence of the land reworded in the page only', sub('known', 'is our estimate', 'was measured')],
     ['a verdict reworded, and the page no longer marking it', (I) => { const v = I.ver; I.ver = (l) => (l === 'T2b' ? v(l).replace('**Could not check** (not re-measured)', 'Unable to verify') : v(l)); I.known = I.known.replace('const UNCHK = ["T2b#35",', 'const UNCHK = ['); }],
   ];
   console.log('\nmade to fail, one wrong input at a time:');

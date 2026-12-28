@@ -64,7 +64,7 @@ Whose a label is rests on T2b's check, "Which labels are what", on T8's check, c
 
 | Label in the data | Shown as | Whose it is | Approved |
 |---|---|---|---|
-| house by rule | **a house reconstructed by rule** | the builders' | approved |
+| house by rule | **a house we added** | the builders' | approved |
 | unnamed, north of the House of the Ladies | **unnamed building north of the House of the Ladies** | the builders' | approved |
 | unnamed, east side of Dactyls Street | **unnamed building on the east side of Dactyls Street** | the builders' | approved |
 | unnamed, between the House of the Ladies and the West House | **unnamed building between the House of the Ladies and the West House** | the builders' | approved |
@@ -135,14 +135,14 @@ Whose a label is rests on T2b's check, "Which labels are what", on T8's check, c
 | Words | Where |
 |---|---|
 | "not given" | where the data has nothing |
-| "never dug; this house is placed here by rule" | the excavation, of a house by rule |
+| "never dug, so what stood here is not known" | the excavation, of a house by rule |
 | "none" | the claims, of a house by rule |
 | " (not checked)" | after a claim whose own check says it was not checked: `T2b#35`, `T3c_Claude#203`, `T3c_Claude#204` |
 | "Layer" | the card and the list |
 | "Found"; "Inferred"; "Imagined" | the card and the list |
 | "the land is the same in every layer" | the layer, of the ground |
 | "Outline" | the card |
-| "about half or more of it from the public map of the excavated walls"; "reconstructed, inside the public map of the excavation"; "reconstructed by rule, beyond the excavated walls" | the card |
+| "about half or more of it from the public map of the excavated walls"; "reconstructed, inside the public map of the excavation"; "drawn by us beyond the excavated walls, about the size of the houses found inside them" | the card |
 | "Part of" | the card |
 | "Excavation" | the card |
 | "Begun in " | the card and the list |
@@ -155,7 +155,7 @@ Whose a label is rests on T2b's check, "Which labels are what", on T8's check, c
 | "AI agents, and no archaeologist" | the card and the list |
 | "Liberty" | the card and the list |
 | "The ground here" | the card |
-| "Change made to today's land in this area" | the card |
+| "This is today's land, changed back towards how it was before the eruption."; "What we changed here" | the card, of the ground |
 | "Grade of that change" | the card and the list |
 | "today's name" | after a name |
 | "later Greek" | before, or after, an old name |
@@ -177,7 +177,7 @@ Whose a label is rests on T2b's check, "Which labels are what", on T8's check, c
 | "drawn "; " times as wide as in life" | round the number |
 | "The town, in the order its excavation was begun" | the list |
 | "The land, by what we changed from today's" | the list |
-| "The plants that are drawn, each placed by rule" | the list |
+| "The plants that are drawn, each placed by us" | the list |
 | "Grade on Thera" | the list, of a plant |
 | "Go" | the list |
 | "not drawn at this step of the excavation" | the list |
@@ -194,6 +194,18 @@ In the page's text (`source/template.html`):
 - in the About text: "Homer's lines (the row above, off at first) join the stars after a modern figure: Homer names these constellations and does not say which stars make them.";
 - the words of the link (§1).
 
+The card of the ground opens with "This is today's land, changed back towards how it was before the eruption." and then says what was changed at that place (`tools/known/land.json`; `check.mjs` holds the page to it). It stands in place of the edit's name, which the list still gives:
+
+| Edit | Where | "What we changed here" |
+|---|---|---|
+| E3 | Land that lay under the ash | "The ash and pumice the eruption left here were taken off. How thick they lay between the measured places is our estimate." |
+| E4 | The restored ring of land | "Much of what is sea here today was land, and it has been put back. That land is gone, so its shape here is our own." |
+| E6 | The strait to the north-west | "The wide strait here today was cut by the sea after the eruption. It is filled with low land and a narrow channel, whose width, depth and course are our own." |
+| E7 | The island in the bay | "An island stood in the bay, and the eruption destroyed most of it. Its size and its rock are published; its outline and height here are our own." |
+| E8 | The town and its surroundings | "The ground under and around the town was shaped into a ridge that falls gently towards the sea. The ridge, its fall to the east and two heights are published; the rest of its form is our own." |
+| E9 | Profitis Ilias | "This old mountain kept its shape. Only its summit was raised, by a few metres, to its published height, which the elevation data misses." |
+| E9b | Mesa Vouno | "This old hill kept its shape. Only its summit was raised, by a few metres, to its published height, which the elevation data misses." |
+
 On every card of the sky the sentence that no star name has been read in any Aegean script stands last, small, under a line: a footnote (Chad, 2026-12-28), for it is the same on each.
 
 The moon's phase and age are the menu's own words (work order 011).
@@ -207,7 +219,7 @@ The moon's phase and age are the menu's own words (work order 011).
 | every building of the excavated town, in the layer that draws it |  | 46 records, each its own | 46 of 46, each its own |
 | Inferred shown, at rest | the key, at a Found building | building beta_w | building beta_w · Complex Beta (Sector Beta) |
 | A second press | the key | nothing | nothing |
-| Inferred shown, at rest | the key, at a house by rule | building rule | building rule · a house reconstructed by rule |
+| Inferred shown, at rest | the key, at a house by rule | building rule | building rule · a house we added |
 | Found shown, the dig at today | where a house by rule stood | building in Inferred, then ground in Found | building in Inferred, then ground E8 in Found |
 | Found shown, the dig at today | at a Found building | building beta_w | building beta_w · Complex Beta (Sector Beta) |
 | Found shown, the dig stopped on a year | at a place not yet begun, in 1968 | anything but delta_s16 (begun in 1971) | ground E8 |
@@ -465,10 +477,10 @@ For the integrator to copy into `docs/HISTORICAL_STANDARD.md` §6. All are grade
 
 | # | Liberty | Why | Where |
 |---|---|---|---|
-| K-L1 | **A house reconstructed by rule answers as one kind, not as a house of its own.** All 420 give the same card. | Nothing is known of any one of them (A-L1). | `tools/town/build.mjs` |
+| K-L1 | **A house we added answers as one kind, not as a house of its own.** All 420 give the same card. | Nothing is known of any one of them (A-L1). | `tools/town/build.mjs` |
 | K-L2 | **Homer's lines follow a modern figure.** Which stars are joined, the size of the rings and that there are lines at all are ours. | Homer gives names and no shape. Bootes may be a figure or Arcturus alone. | `tools/known/sky.json` |
 | K-L3 | **A building's parts are named as the data splits them:** the four houses of Complex Delta with their middle rooms, the parts of Beta, Gamma, Xeste 3 and Xeste 4. | The split was made to build them; not every division is published. | `tools/town/town.json` |
-| K-L4 | **The words for places without a published name are ours:** "unnamed building east of Double Horns Square", "a house reconstructed by rule", "a large stone jar (pithos)", "unnamed side street with cobbles". | The excavators' name for them, if there is one, is not known to us. | `layers.plainWords` |
+| K-L4 | **The words for places without a published name are ours:** "unnamed building east of Double Horns Square", "a house we added", "a large stone jar (pithos)", "unnamed side street with cobbles". | The excavators' name for them, if there is one, is not known to us. | `layers.plainWords` |
 | K-L5 | **Where one edit of the land ends and the next begins** is a sharp line on the card; in the ground they blend. | The rule reads the edits' outlines and no more (§6). | `landAt()` |
 | K-L6 | **Where "Go" stands and which way it looks** is one rule for all places, not a view anyone chose. | The data gives no viewpoint. | `goTo()` in `main.js` |
 | K-L7 | **How near a press must be to a star,** and how far a star must have come out to answer, are set by hand. | A star is a point; a finger is not. | `REACHK`, `REACHF`, `SKSEE` in `main.js` |
@@ -534,3 +546,10 @@ Astra 6.3 read the branch at `1a36f10` and gave fourteen findings; the integrato
 | 13 | What a press and a frame cost was said too broadly | Said again in §2 and §10. A press on a building also makes the short list of its claims |
 
 The nine rows of the group `second` were run on the page Astra read: eight failed there for the fault they name, and the ninth (a finger held in the air goes on) passed on both.
+
+**Chad's verdict on the before-and-after page (2026-12-28): "Fix first".** Of eight sets he marked six right and two wrong:
+
+- the ground: "I do not understand what is being described about the ground here. Is there a reason for \"the ground\" to have this, or is it an intrinsic part of the identification system we've created?" It is part of the system: whatever is asked answers. The card named the edit and never said what was done, so it now opens with a sentence on the land as a whole and says in plain words what was changed there (§4);
+- a house by rule: "\"by rule\" does not mean much to a regular reader. Let's be clearer about it." No visitor reads "by rule" now: not on that card, nor in the heading of the plants in the list, nor in the About text, where the town beyond the excavated walls "is our own reconstruction, laid out by a program".
+
+These new words wait for his approval. `check.mjs --prove` spoils 48 inputs with three for the ground's sentences.
