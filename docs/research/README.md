@@ -45,6 +45,14 @@ Its claims are about a modern excavation, not about the Bronze Age. So its grade
 
 **Also run as a Claude research agent (D13), started on 2026-11-20** when Chad said "let's do the research to discover the order of excavation". That report goes to `claude/T8_Claude.md`, and a separate agent checks it. A Neon run of the same prompt is still worth having, as a second report from a different researcher (`LESSONS.md`).
 
+## The stars and constellations (D104)
+
+Added 2026-12-27. One lane, run by Chad on Gemini Neon the same day.
+
+| Lane | Prompt | The report | What it settles |
+|---|---|---|---|
+| **T16** The named stars and constellations of the Bronze Age, and Homer's | `prompts/T16-bronze-age-constellations.md` | `neon/T16_Neon.md`; checked in `verification/T16.md` | What a card may say of a star, and which of Homer's constellations may be drawn (work order 012, Part E) |
+
 ## Steps (Chad), for each lane
 
 1. Open the lane's prompt file in any editor and copy everything **below the `---` line**.
