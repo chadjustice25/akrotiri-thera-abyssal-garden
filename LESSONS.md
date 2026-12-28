@@ -9,6 +9,11 @@ Durable lessons for this project, newest first. Only Chad's session edits this f
 - **From Uruk: grade evidence by its distance in time, not only by whether it exists.** State how far each piece of evidence is from the target moment. A text or image made centuries later is grade C, even when it is famous.
 - **From Uruk and unghost: reports carry errors that only a check against the sources catches.** Nothing from a report is adopted until its claim is checked (`docs/research/verification/`).
 
+## Writing the eclipse order (2026-12-28)
+- **Ask the model before designing for it.** The order was planned as "show the eclipses". Running the page's own sky outside the page took a minute and showed that the year the page is fixed to has none to see. The question for Chad changed from how to draw one to whether the page may leave its year.
+- **Two tables that differ may use different clocks.** The model and T9 seemed to differ by up to 0.17 of the sun's width. With T9's own clock error put into the model, nearly all of it went. Put the same inputs in before calling a difference an error.
+- **A script that starts a browser must close it when it fails,** and its output is not to be cut with `head`: that broke the pipe, killed the script and left Chrome running beside a lane's frame readings.
+
 ## A finger's number, and the first real devices (2026-12-27)
 - **A test tool that is tidier than the real thing hides the bug.** Headless Chrome numbers fingers from 0; Safari starts at a random whole number, below zero in 3 of 10 fresh starts. The page used -1 for "no finger", so on some visits a held finger turned the view and moved nobody. The code came from upstream and passed every check. Treat an identifier as a name: compare it for equality only, and keep "is there one" in a value of its own.
 - **Safari's own behaviour can be read on this Mac without a device:** `safaridriver` with `safari:useSimulator` opens a page in a simulated iPhone and sends real touches. (XcodeBuildMCP's taps failed: a framework is missing.)
