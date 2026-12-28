@@ -35,14 +35,19 @@ const FIXED = {
   town: 'The town, in the order its excavation was begun', land: 'The land, by the edit that shaped it', plants: 'The plants that are drawn, each placed by rule', gradeThera: 'Grade on Thera', go: 'Go', notYet: 'not drawn at this step of the excavation',
   show: 'Show the list', hide: 'Hide the list', checks: 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/research/verification/',
 };
+const NOSTAR = ['Achernar', 'Alcyone', 'Alnair', 'Ankaa', 'Miaplacidus', 'Peacock', 'Tiaki', 'Toliman']; // (docs/known/README.md, 8: why each is left out)
+// which field stands under which words, in the code that writes the card: a field under another heading would pass every test of the words alone
+const UNDER = ['ckPut(SAY.layer, SAY.layers[r.l])', 'SAY.hows[r.h]', 'ckPut(SAY.part, r.g)', 'ckPut(SAY.gradeYear, r.y || SAY.none)', 'ckPut(SAY.grade, r.q || SAY.none)', 'ckPut(SAY.liberty, r.b)', 'ckPut(SAY.edit, r.n)', 'ckPut(SAY.gradeEdit, r.q || SAY.none)', 'ckPut(SAY.by, SAY.who)', 'pair(t, SAY.gradeYear, p.y || SAY.none)', 'pair(t, recs === LANDK ? SAY.gradeEdit : SAY.gradeThera, r.q || SAY.none)'];
 const MARKS = ['not drawn in this layer', '', 'paving drawn with the houses beside it'];
-const PAGE = ['The lines join the constellations Homer names, in Greek poems some nine centuries later than this sky. They are not Minoan.', "<span>Homer's lines</span><button>Hidden</button><button>Shown</button>", '<span>How it is known</span><button>Show the list</button>', 'Ask how a thing is known',
+const REPO = 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden', link = (u, t) => `<a href="${REPO}${u}" target=_blank rel=noopener>${t}</a>`;
+const PAGE = [`<p id=kn>The records of how each thing here is known are ${link('', 'open to read')}.</p>`, `<p id=x>How each thing here is known is in the project's records: ${link('/blob/main/docs/HISTORICAL_STANDARD.md', 'its evidence rules and its table of liberties')}, ${link('/blob/main/docs/STANDARDS_AUDIT.md', 'a check of this work against the London Charter and the Seville Principles, made by an AI agent, with the gaps it found')}, and ${link('', 'everything else')}. No archaeologist has reviewed this work. Thera`,
+  'The lines join the constellations Homer names, in Greek poems some nine centuries later than this sky. They are not Minoan.', "<span>Homer's lines</span><button>Hidden</button><button>Shown</button>", '<span>How it is known</span><button>Show the list</button>', 'Ask how a thing is known',
   "Homer's lines (the row above, off at first) join the stars after a modern figure: Homer names these constellations and does not say which stars make them."];
 // what the code that writes the card and the list may hold besides: joins, element names and ids, none of them a word for a viewer
 const LITERALS = new Set(['', ' ', ' · ', ', ', '.', '%', '.md', '_blank', 'noopener', 'a', 'b', 'br', 'button', 'div', 'em', 'h2', 'p', 'small', 'span', 'ck', 'ki', 'kl', 'zm', 'pleiades', 'hyades', 'bootes', 'dog', 'orion', 'bear']);
 // the cells of land the rule gives each edit on the page's own grid (docs/known/README.md §6; the comparison there is with a rebuild of the
 // terrain before its heights are packed, which rounds them: 451 fewer cells of the 93,393 are land on the page's grid)
-const CELLS = { E3: 47878, E4: 29034, E6: 1844, E7: 9534, E8: 614, E9: 3622, E9b: 416 };
+const CELLS = { E3: 47878, E4: 29034, E6: 1844, E7: 9534, E8: 600, E9: 3622, E9b: 416 }, NONE = 14;
 
 const inputs = () => ({
   town: read('source', 'src', 'town-data.js'), known: read('source', 'src', 'known-data.js'), main: read('source', 'src', 'main.js'), world: read('source', 'src', 'world.js'), page: read('index.html'),
@@ -75,6 +80,13 @@ function check(I, print = () => {}) {
   T.open.terraces.forEach((t, k) => { const r = rec['terrace' + (k + 1)] || {}; eq(yes({ n: r.n, l: r.l, h: r.h, s: r.s, w: r.w, y: r.y, c: r.c }), yes({ n: plain(t.label), l: 0, h: 0, ...dig(t.dig), c: t.claims }), `terrace ${k + 1}`); });
   { const j = T.open.pithos, sq = [...T.open.squares, ...T.open.streets].find((o) => o.label === j.dig.takes); eq(yes({ ...rec.pithos, i: undefined }), yes({ n: plain('pithos'), l: 0, ...dig(sq.dig), a: plain(j.dig.takes), c: j.claims, b: j.dig.liberty }), 'the jar'); }
   eq(rec.rule, { i: 'rule', n: plain('house by rule'), l: 1, h: 2 }, "the rule's houses");
+  // whose record is whose: the packed town's own rows, in their order, against the records the runs give them
+  const G = run(I.town + /function decodeTown[\s\S]*?\nconst TOWNG = [^\n]*/.exec(I.world)[0], 'TOWNG'), NM = G.M.length, nm = masses.length, ALL = NM + G.ter.length + 1;
+  eq(TOWNK.runs, [[1, nm, 1, 1], [nm + 1, NM, 0, 0], [NM + 1, ALL, nm + 1, 1]], 'which rows show which records');
+  eq(TOWNK.recs.map((r) => r.i).sort(), ['rule', ...masses, ...T.open.terraces.map((_, k) => `terrace${k + 1}`), 'pithos'].sort(), 'the records');
+  TOWNK.recs.slice(1, nm + 1).forEach((r, k) => { const m = G.M[k], id = r.i; if (!T.masses[id]) return; if (T.masses[id].storeys && T.masses[id].storeys !== m.st) say(`${id}: the town draws ${m.st} storeys in its row and the data has ${T.masses[id].storeys}`); if ((m.exc ? 0 : 1) !== r.l) say(`${id}: the town draws it ${m.exc ? 'as Found' : 'as Inferred'} and its record says layer ${r.l}`); if (m.exc && Math.ceil(m.dw[0]) + 1 !== r.s && Math.ceil(m.dw[1]) !== r.s) say(`${id} appears at the dig's steps ${m.dw} and its record says step ${r.s}`); });
+  for (const r of TOWNK.recs) if (r.a !== undefined && r.i !== 'pithos') say(`${r.i} says it is "taken with" ${r.a}: only the jar is`);
+  for (const k in W.words) if (W.words[k] === k) say(`the plain words for "${k}" are the builders' own label`);
   // the list and the caption (a place whose own label is not shown is only looked up here)
   const soft = (l) => other[l] || W.words[l] || (W.kept.includes(l) ? l : null);
   const digs = [...masses.map((id) => [T.masses[id].label, T.masses[id].dig, T.masses[id].claims]), ...T.open.squares.concat(T.open.streets, T.open.terraces).map((o) => [o.label, o.dig, o.claims])];
@@ -83,8 +95,12 @@ function check(I, print = () => {}) {
     shown.push(['list', p.n], ...[p.w, p.y].filter(Boolean).map((v) => [`list ${p.n}`, v]));
     if (!digs.some(([l, d]) => (soft(l) === p.n || soft(d.label) === p.n) && same(yes(dig(d)), yes({ s: p.s, w: p.w, y: p.y })))) say(`the list's "${p.n}" is no place of the data with that year and grade`);
     for (const c of p.c) if (!digs.some(([, , cs]) => (cs || []).includes(c))) say(`the list's "${p.n}" shows ${c}, which no place of the data cites`);
+    // its rows, and every claim of what stands on them (and of the street, square or terrace itself), no more and no fewer
+    const on = p.r.map((k) => TOWNK.recs[k > NM ? k - NM + nm : k] || {}), open = p.m === 2 || on.some((r) => /^terrace/.test(r.i)) ? T.open.squares.concat(T.open.streets, T.open.terraces).filter((o) => [soft(o.label), soft(o.dig.label)].includes(p.n)) : [];
+    eq([...p.c].sort(), [...new Set([...on.flatMap((r) => (T.masses[r.i] || {}).claims || []), ...open.flatMap((o) => o.claims || [])])].sort(), `the claims of the list's "${p.n}"`);
   }
-  for (const [, l] of TOWND.rows) { shown.push(['caption', l]); if (!words.has(l) && !shownAs.includes(l)) say(`the caption's "${l}" is neither a plain word nor a label that was kept`); }
+  { const have = new Set(TOWNK.list.flatMap((p) => p.r)); for (let k = 1; k <= ALL - 1; k++) if ((k <= nm || k > NM) && !have.has(k)) say(`row ${k} of the town, "${(TOWNK.recs[k > NM ? k - NM + nm : k] || {}).n}", is in no place of the list`); for (const o of T.open.squares.concat(T.open.streets)) if (!TOWNK.list.some((p) => [soft(o.label), soft(o.dig.label)].includes(p.n))) say(`"${o.label}" is not in the list`); }
+  for (const [st, l] of TOWND.rows) { shown.push(['caption', l]); if (!digs.some(([a, d]) => (soft(a) === l || soft(d.label) === l || (shownAs.includes(l) && other[d.label] === l)) && (step(d) === st || d.sure === 'range'))) say(`the caption shows "${l}" at step ${st}, where the data has no such place`); if (!words.has(l) && !shownAs.includes(l)) say(`the caption's "${l}" is neither a plain word nor a label that was kept`); }
   // a label the builders made up reaches the page only through its plain words
   const made = Object.keys(W.words).filter((k) => W.words[k] !== k);
 
@@ -103,7 +119,7 @@ function check(I, print = () => {}) {
   if (!CELLH) { const dec = /\/\/ <terrain-decoder>[\s\S]*?\/\/ <\/terrain-decoder>/.exec(I.world)[0]; CELLH = run(TERRAIN + dec, "decodeTerrain(Uint8Array.from(atob(TERRAIN), (c) => c.charCodeAt(0)))"); }
   const { N, q } = CELLH, C = E.grid.cellMetres, n = {}; for (let j = 0, k = 0; j < N; j++) for (let i = 0; i < N; i++, k++) { if (q[k] <= 0) continue; const a = g.landAt((i + 0.5 - N / 2) * C, (j + 0.5 - N / 2) * C, q[k] / 4), id = a < 0 ? 'none' : D.LANDK[a].i; n[id] = (n[id] || 0) + 1; }
   for (const k in CELLS) if (n[k] !== CELLS[k]) say(`the rule gives ${k} ${n[k]} cells of land, not the ${CELLS[k]} of the record`);
-  if (n.none) say(`the rule names nothing on ${n.none} cells of land`);
+  if ((n.none || 0) !== NONE) say(`the rule names nothing on ${n.none || 0} cells of land, not on the ${NONE} low ones by the town's shore`);
 
   // ---- the fixed words, and that nothing else is written
   const sayText = /const SAY = (\{[\s\S]*?\n\});/.exec(I.main), dword = /DWORD = (\[[^\]]*\])/.exec(I.main), marks = /const KNOFF = (\[[^\]]*\])/.exec(I.main), S = run(`const DWORD = ${dword[1]}, KNOFF = ${marks[1]}, SAY = ${sayText[1]};`, '{ SAY, KNOFF }');
@@ -111,6 +127,8 @@ function check(I, print = () => {}) {
   eq(S.KNOFF, MARKS, "the caption's marks");
   const code = I.main.slice(I.main.indexOf("const card = $('ck')"), I.main.indexOf('const key = (e, v)')).split('\n').map((l) => l.replace(/\/\/ .*$/, '')).join('\n');
   for (const m of code.matchAll(/'([^'\n]*)'|"([^"\n]*)"|`([^`]*)`/g)) { const s = m[1] ?? m[2] ?? m[3]; if (!LITERALS.has(s)) say(`the code of the card and the list holds "${s}", which is no fixed word`); }
+  for (const s of UNDER) if (code.split(s).length !== (s.includes('SAY.by') ? 3 : 2)) say(`the card's code does not hold "${s}" once`);
+  for (const k of ['gradeYear', 'grade', 'gradeEdit', 'gradeThera']) if ((code.match(new RegExp(`SAY\\.${k}\\b`, 'g')) || []).length !== { gradeYear: 2, grade: 1, gradeEdit: 2, gradeThera: 1 }[k]) say(`the heading "${FIXED[k]}" stands in another place than it did`);
   for (const s of PAGE) if (!I.page.includes(s)) say(`the page does not hold "${s}"`);
 
   // ---- no builder's label, and no note, in the page
@@ -125,6 +143,7 @@ function check(I, print = () => {}) {
     const a = K.things[k], b = D.SKYK.things[k]; if (!a || !b) { say(`"${k}" is in ${a ? 'sky.json' : 'the page'} only`); continue; }
     const pass = (l) => l && l.map((p, i) => `${i && l[i - 1].poet === p.poet ? '' : p.poet + ', '}${p.work} ${p.at}`).join('; '), all = [...(a.in || []), ...(a.inMorning || [])];
     eq(yes({ n: b.n, o: b.o, p: b.p, o2: b.o2, p2: b.p2, s: b.s }), yes({ n: a.today, o: a.old, p: pass(a.in), o2: a.oldMorning, p2: pass(a.inMorning), s: a.sentence }), `the sky's ${k}`);
+    eq([...b.c].sort(), [...new Set([...(a.claims || []), ...[...(a.in || []), ...(a.inMorning || [])].flatMap((p) => p.claims || [])])].sort(), `every claim of the sky's ${k}`);
     if (a.old) {
       const row = names.find((c) => c[2] === 'later Greek' && (c[1] === a.old || (a.oldMorning && c[1] === `${a.old}, evening; ${a.oldMorning}, morning`)));
       if (!row) say(`T16 §3 has no later Greek row for "${a.old}"`); else {
@@ -148,7 +167,7 @@ function check(I, print = () => {}) {
     else { const ra = (c.ra ?? ra0) * RAD, de = (c.de ?? de0) * RAD, a = Math.atan2(SKY.now[o + 1], SKY.now[o]), d = Math.asin(SKY.now[o + 2]), h = Math.sin((d - de) / 2) ** 2 + Math.cos(d) * Math.cos(de) * Math.sin((a - ra) / 2) ** 2; off = 2 * Math.asin(Math.sqrt(h)) / RAD * 60; }
     far = Math.max(far, off); dim = Math.max(dim, Math.abs(m - (c.mag ?? mag))); if (!(off <= 1) || !(Math.abs(m - (c.mag ?? mag)) <= 0.3)) say(`${name}: packed star ${i} is ${off.toFixed(1)} arcminutes and ${(m - (c.mag ?? mag)).toFixed(2)} magnitudes off`);
   }
-  const left = K.stars.filter((s) => !seen.has(s[0]));
+  const left = K.stars.filter((s) => !seen.has(s[0])); eq(left.map((s) => s[0]).sort(), NOSTAR, 'the stars of the list that are not shown');
   for (const k in K.things) { const a = K.things[k], b = D.SKYK.things[k]; if (!b) continue; const ix = (h) => byHip[h]?.i; if (a.lines) eq(b.l, a.lines.map((l) => l.map(ix)), `the lines of ${k}`); if (a.ring) eq(b.r, a.ring.star ? [ix(a.ring.star), a.ring.degrees] : [...a.ring.at, a.ring.degrees], `the ring of ${k}`); if (a.star) eq(b.i, ix(a.star), `the star of ${k}`); }
   // no name from Mesopotamia or Egypt: none of the words T16's rows give for them, in anything the sky shows
   const old = names.filter((c) => /Mesopotamian|Egyptian/.test(c[2])).flatMap((c) => [...c[1].matchAll(/\*([^*]+)\*/g)].map((m) => m[1])), low = (s) => s.toLowerCase();
@@ -186,7 +205,7 @@ if (process.argv.includes('--prove')) {
     ['a sentence written into the card\'s code', sub('main', "const askOff = () => {", "const more = 'The finest house in the town';\nconst askOff = () => {")],
     ['a note carried into the page', (I) => { I.page += I.T.masses.alpha.note; }],
     ['one of the four numbers changed', sub('known', '[25.405,36.405,89706,110966]', '[25.405,36.405,89706,110996]')],
-    ["the rule of the land's radius changed", sub('known', 'e8:[-135,5937,590]', 'e8:[-135,5937,690]')],
+    ["the rule of the land's radius changed", sub('known', 'e8:[-135,5937,590,', 'e8:[-135,5937,690,')],
     ['a wrong star', (I) => { const m = /\["Vega",(\d+)\]/.exec(I.known); I.known = I.known.replace(m[0], `["Vega",${+m[1] + 1}]`); }],
     ['a wrong line number, in the page', sub('known', 'Works and Days 566, 610', 'Works and Days 566, 611')],
     ['a wrong line number, in sky.json and the page both', (I) => { I.known = I.known.replace('Works and Days 566, 610', 'Works and Days 566, 611'); I.K.things.arcturus.in[0].at = '566, 611'; }],
@@ -194,6 +213,18 @@ if (process.argv.includes('--prove')) {
     ['an added name, of a thing', (I) => { I.K.things.arrow = { old: 'the Arrow', in: [], card: 'Sirius', sentence: 'x' }; }],
     ['a Babylonian name', (I) => { I.K.things.sirius.sentence = I.K.things.sirius.sentence + ' Its name was mul-mul.'; I.known = I.known.replace(/but it is in Hesiod\./, 'but it is in Hesiod. Its name was mul-mul.'); }],
     ["a line of Homer's figures moved", (I) => { const m = /orion:\{[^}]*?l:\[\[(\d+),(\d+)\]/.exec(I.known); I.known = I.known.replace(m[0], m[0].replace(/\[\[(\d+)/, (_, a) => `[[${+a + 1}`)); }],
+    // (the eleven below are the reviewer's, Astra 6.3, 2026-12-28: the check passed every one of them before)
+    ['two records exchanged', (I) => { const m = /(\{i:"alpha".*?\}),(\{i:"eta".*?\}),/.exec(I.town); I.town = I.town.replace(m[0], `${m[2]},${m[1]},`); }],
+    ['a Found building called Inferred', sub('town', '{i:"west",n:"West House",l:0,h:0', '{i:"west",n:"West House",l:1,h:1')],
+    ['the last place taken off the list', (I) => { const i = I.town.lastIndexOf(',{n:'); I.town = I.town.slice(0, i) + I.town.slice(I.town.indexOf(']}', I.town.indexOf('d:', i))); }],
+    ["a place's claims exchanged for another's, in the list", (I) => { const i = I.town.indexOf('list:['); I.town = I.town.slice(0, i) + I.town.slice(i).replace('c:["T2b#41","T2b#42","T2b#43","T2#110"]', 'c:["T2#61","T2#62","T2b#53"]'); }],
+    ["the year's grade under the building's heading", sub('main', 'ckPut(SAY.grade, r.q || SAY.none)', 'ckPut(SAY.grade, r.y || SAY.none)')],
+    ['an invented "taken with"', sub('town', '{i:"west",n:"West House",', '{i:"west",n:"West House",a:"Cenotaph Square",')],
+    ['the words of the opening link changed', sub('page', 'The records of how each thing here is known are', 'The excavation approves of these records, which are')],
+    ['a star left out', (I) => { const m = /\["Vega",\d+\],/.exec(I.known); I.known = I.known.replace(m[0], ''); }],
+    ['a claim added to Orion, in the page', (I) => { I.known = I.known.replace(/(orion:\{.*?c:\[)/, '$1"T16#C999",'); }],
+    ['two steps of the caption exchanged', (I) => { I.town = I.town.replace('[4,"West House"', '[5,"West House"').replace('[5,"House of the Ladies"', '[4,"House of the Ladies"'); }],
+    ["a builders' label given as its own plain words", (I) => { I.T.layers.plainWords.words['house by rule'] = 'house by rule'; I.town = I.town.replace('n:"a house reconstructed by rule"', 'n:"house by rule"'); }],
   ];
   console.log('\nmade to fail, one wrong input at a time:');
   for (const [what, spoil] of proofs) { const I = inputs(); let r; try { spoil(I); r = check(I).filter((m) => !bad.includes(m)); } catch (e) { r = null; console.log(`  ERROR ${what}: ${e.message}`); missed++; continue; } if (!r.length) missed++; console.log(`  ${r.length ? 'failed, as it must' : 'NOT CAUGHT'}: ${what}${r.length ? ` -> ${r[0].slice(0, 170)}` : ''}`); }

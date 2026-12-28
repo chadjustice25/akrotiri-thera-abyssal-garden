@@ -248,7 +248,7 @@
     // given; the same code the key and the tap run. Returns askSaid(): what answered, its record's id, and the card's text.
     ask: (x, y, z, dx, dy, dz) => { if (x === undefined) { askOff(); askAt(0, 0); return askSaid(); } const l = hypot(dx, dy, dz); askFrom(x, y, z, dx / l, dy / l, dz / l); return askSaid(); },
     // the town's table and grid as the page holds them, for scripts that choose where to stand (tools/known/states.mjs)
-    town: { grid: TGRID, x: TGX, z: TGZ, w: TGW, h: TGH, cell: TCELL, rows: TROW, shown: SHOWN, rec: recOf, K: TOWNK }, landAt, askAt,
+    town: { grid: TGRID, x: TGX, z: TGZ, w: TGW, h: TGH, cell: TCELL, rows: TROW, shown: SHOWN, rec: recOf, K: TOWNK, rooms: TB.rooms }, landAt, askAt,
     // the sky's part: where the page draws what has this number (skSeen) and whether it is in the picture; Homer's lines on or off
     skyAt: (n) => { const seen = skSeen(n); return { seen, d: [...DV], stars: +starOn.toFixed(3) }; }, skyNames: () => SKYK.stars.map((s) => s[0]), homer: (on) => { setHomer(on); return homer; }, discs: (n) => { setDiscs(n); return n; },
     // THE ONE WAY TO A PLACE (work order 012, Part D): what placeAt() returns, and the list's Go to the place numbered k

@@ -21,7 +21,7 @@ const meBegin = () => { meT = meN = meS = meG = meGN = meB = meQ = 0; meA = 1e9;
 // with; the stats line is put away, and the camera is the tour's until the end.
 function meGo() {
   setLayer(1, 1); digWait = -1; setPlaying(0); F[LAY] = 1; digTo = F[DIG] = DTODAY; yearTo = F[YEAR] = 1628;
-  setDay(DAY0); F[DAY] = dayTo; setTime(2); F[HOUR] = hourTo; setShow(0); setDiscs(4); showAll();
+  setDay(DAY0); F[DAY] = dayTo; setTime(2); F[HOUR] = hourTo; setShow(0); setDiscs(4); setHomer(0); showAll();
   hud = false; info.textContent = ''; info.append(meNote); $('o').style.display = 'none'; release();
   $('m').inert = true; // (the menu takes 0.6 s to fade: a second press in that time must not change what is measured)
   // a phone left alone puts its screen out after half a minute, which would end the run: ask for it to stay on until the end
@@ -110,7 +110,7 @@ function meEnd(why) {
 // the largest lettering at which the whole of the last screen is in the window
 function meFit() { const el = $('ms'); let f = 19; do el.style.fontSize = --f + 'px'; while (f > 5 && (el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth)); }
 if (MS) {
-  mst = 1;
+  mst = 1; $('kl').style.display = 'none'; // ("Go" in the list would start the tour and be undone by it)
   // the one line beside the button that enters the world (made here: the template holds only the last screen)
   const mn = document.createElement('p'); mn.id = 'mn'; mn.style.cssText = 'padding:.6em .8em;border-left:3px solid var(--dt);background:var(--hv)';
   mn.textContent = 'This address ends in #measure, so the page will measure itself on this device. Press “Enter 1628 BCE” once and leave it alone for about a minute and a half: it flies to its nine viewpoints by itself and ends on one screen of figures. Nothing is sent and nothing is stored.';

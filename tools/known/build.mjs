@@ -33,7 +33,7 @@ const names9 = Object.keys(E.E9.basement); if (names9[0] !== E.E9.name || names9
 { const k = land.findIndex((r) => r.i === 'E9'); land.splice(k + 1, 0, { ...land[k], i: 'E9b', n: names9[1] }); }
 const at = (id) => land.findIndex((r) => r.i === id), d7 = E.E7, d8 = E.E8;
 const rule = {
-  e8: [...d8.site, d8.radiusMetres + d8.blendMetres], e7: [...d7.centre, ...d7.semiAxesMetres, d7.longAxisAzimuthDegrees, 1 + d7.outlineWobble],
+  e8: [...d8.site, d8.radiusMetres + d8.blendMetres, 0.5 /* metres: tools/terrain/build.mjs leaves lower ground as it was */], e7: [...d7.centre, ...d7.semiAxesMetres, d7.longAxisAzimuthDegrees, 1 + d7.outlineWobble],
   // outlines, tried in this order: [the record, the outline]; what is land and in none of them is E3's
   o: [[at('E6'), E.E6.bridge], [at('E4'), E.E4.southLand], ...E.E4.fromTheBay.map((p) => [at('E4'), p]), [at('E9'), E.E9.basement[names9[0]]], [at('E9b'), E.E9.basement[names9[1]]]],
   k: [at('E3'), at('E7'), at('E8'), at('E9')],

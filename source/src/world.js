@@ -12,11 +12,11 @@ function geoZ(lat) { return (GEO[1] - lat) * GEO[3]; }
 function inOutline(p, x, z) { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > z) !== (p[j][1] > z) && x < (p[j][0] - p[i][0]) * (z - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; }
 // Which named edit made the ground at (x, z), whose height is h: its place in LANDK, or -1 where the rule does not say. It
 // reads fields of tools/terrain/edits.json only (LANDR): E8's site and reach, E7's ellipse with the most its outline
-// wanders, the outlines of E6, E4 and E9; other ground above the sea is what E3 left. No allocation.
+// wanders, the outlines of E6, E4 and E9 (E8 leaves the lowest ground as it was: there it does not say); other ground above the sea is what E3 left. No allocation.
 function landAt(x, z, h) {
   const R = LANDR, a = R.e8, e = R.e7;
   if (h > 0) {
-    if (Math.hypot(x - a[0], z - a[1]) <= a[2]) return R.k[2];
+    if (Math.hypot(x - a[0], z - a[1]) <= a[2]) return h > a[3] ? R.k[2] : -1;
     const q = e[4] * Math.PI / 180, s = Math.sin(q), c = -Math.cos(q), u = x - e[0], v = z - e[1];
     if (Math.hypot((u * s + v * c) / e[2], (v * s - u * c) / e[3]) < e[5]) return R.k[1];
   }
@@ -209,6 +209,7 @@ const TCELL = 0.25, TMAPN = 1024;
 function buildTown(hAt) {
   const R = TOWNR, SH = R.sh, M = TOWNG.M;
   let cap = 1 << 18, F = new Float32Array(cap * 8), B = new Uint8Array(F.buffer), S = new Uint16Array(F.buffer), nv = 0, IX = new Uint32Array(cap * 2), ni = 0;
+  const rooms = []; // rooms that stand above a roof: the row of their building, the four corners, the room's top
   let cm = 0, cs = 0, cf = 0, cg = 255, cl = 0, ch = 0, nx = 0, ny = 1, nz = 0, cid = 0; // what the next corners are made of, the way they face, whose they are
   const V = (x, y, z, u, v) => {
     if (nv === cap) { cap *= 2; const f = new Float32Array(cap * 8); f.set(F); F = f; B = new Uint8Array(F.buffer); S = new Uint16Array(F.buffer); }
@@ -403,6 +404,7 @@ function buildTown(hAt) {
           cm = 0; cl = l; ch = 10; ny = 0; nx = ez / l; nz = -ex / l; V(c[p], roofY, c[p + 1], 0, 3); V(c[p], y1, c[p + 1], 0, 5.5); V(c[r], y1, c[r + 1], l, 5.5); V(c[r], roofY, c[r + 1], l, 3); quad();
           if (!room) { cm = 6; nx = 0; ny = 1; nz = 0; V(c[p], y1, c[p + 1], c[p], c[p + 1]); V(c[r], y1, c[r + 1], c[r], c[r + 1]); V(q[r], y1, q[r + 1], q[r], q[r + 1]); V(q[p], y1, q[p + 1], q[p], q[p + 1]); quad(); }
         }
+        if (room) rooms.push([cid, ...c, y1]);
         cm = room ? 5 : 3; nx = 0; ny = 1; nz = 0; for (let j = 0; j < 4; j++) V(q[j * 2], y1, q[j * 2 + 1], q[j * 2], q[j * 2 + 1]); quad();
       }
     }
@@ -459,7 +461,7 @@ function buildTown(hAt) {
   const ix = new Uint32Array(ni); let nF = 0, a = 0;
   for (let i = 0; i < ni; i += 3) if (!rows[S[IX[i] * 16 + 15] * 4]) nF += 3;
   for (let i = 0, b = nF; i < ni; i += 3) { const o = rows[S[IX[i] * 16 + 15] * 4] ? b : a; ix[o] = IX[i]; ix[o + 1] = IX[i + 1]; ix[o + 2] = IX[i + 2]; if (o === a) a += 3; else b += 3; }
-  return { v: new Uint8Array(F.buffer, 0, nv * 32), ix, nF, grid, rows, wins, map, map2 };
+  return { v: new Uint8Array(F.buffer, 0, nv * 32), ix, nF, grid, rows, wins, map, map2, rooms };
 }
 
 // ---------------------------------------------------------------- viewpoints (keys 1-9): position and look-at

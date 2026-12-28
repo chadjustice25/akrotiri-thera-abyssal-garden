@@ -459,3 +459,26 @@ The nine views before and after, and four stills of what is new, are in the priv
 - **Chad has not looked,** and has approved no word above but the caption's.
 - **No phone, no iPad and no viewer has tried it.** Headless Chrome stood in for them.
 - **No archaeologist has read a label or a card, and no historian of astronomy or of Greek has read §8.**
+
+## 15. What the review changed (2026-12-28)
+
+Astra 6.3 read the branch at `1a36f10` and gave fourteen findings; the integrator checked and mended them on `review/012-mended`. Where this section and one above differ, this one is right. Findings about words wait for Chad's answers and are not built yet.
+
+| # | Finding | What was done |
+|---|---|---|
+| 1 | "Claims checked by AI agents" stood over three claims whose check says they were not: `T2b#35` (could not check), `T3c_Claude#203` and `#204` (not attempted) | Words: put to Chad |
+| 2 | The pick and `placeAt()` did not know the room on the West House's roof | **Mended.** `topAt()` gives the room's top, so the pick meets it, `placeAt()` stands on it, and a walker on that roof is now stopped by its walls. The jar still answers within its cells of the grid, some 15 cm wider than it is drawn |
+| 3 | A finger beside a hill could name a star behind it | **Mended:** a body beside the line asked along answers only if the line to it is clear |
+| 4 | Four labels hold builders' words and were listed as kept | Words: put to Chad |
+| 5 | "Edit that shaped it" said more than the rule knows | E8 no longer answers for the 14 cells of its circle at half a metre or lower, which the terrain's builder leaves alone (E8: 600 cells of the page's grid). The rest is words: put to Chad |
+| 6 | The moon's card gave the phase and age of before a glide | **Mended:** worked out at the press; the card is put away when they change |
+| 7 | A half-drawn building answered through its holes | **Mended:** while a building comes or goes it gives no answer |
+| 8 | A tap outlived the menu, and a finger lifted elsewhere still asked | **Mended.** That a short press may turn the view by a few pixels is kept: the view follows a finger at once, by an earlier choice |
+| 9 | "Outline" and "Grade of the thing itself" claim more than the data | Words: put to Chad |
+| 10 | Orion's card went when its first star was not up | **Mended:** the card holds by the star asked at. In `#diag` a body may be named in a band that does not draw it: kept, for that page is a tool |
+| 11 | `placeAt()` took two of the four edges and called a steep slope a roof | **Mended:** 0 on every edge and for anything that is no number; 2 only where a building stands |
+| 12 | Four stars match the list only with the corrections of `sky.json` | Kept: Alsephina's and Mizar's places and Acrux's magnitude are the list's faults or a double's, Rigil Kentaurus moves; each has its reason there |
+| 13 | "Go" could start `#measure`'s tour, and Homer's lines stayed on in it | **Mended:** the list is not offered there, and the tour puts the lines off |
+| 14 | "Allocates nothing" and "one comparison" were too broad | The ring is one animation now. A press on the sky and the filling of a card still make a few short strings and objects. While a card is open, each frame looks whether its thing is still drawn |
+
+`tools/known/check.mjs` passed eleven of the reviewer's fifteen wrong inputs. It now fails on each of the eleven, and `--prove` spoils 28 inputs. `tools/known/states.mjs` has nine more rows, the group `mended`; eight of them were run on the page as it was before and failed there, and the ninth, a plain tap, passed on both. The scripted finger of the older rows lifted without saying which finger it was, which no browser does; that is put right.
