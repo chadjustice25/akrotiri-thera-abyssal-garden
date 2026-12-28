@@ -355,3 +355,29 @@ Chad ran `#measure` on both devices on the published page with the sky of work o
 **What they do not show:** the night, how much a second run on the same page would differ, and how long either device keeps this up.
 
 **What came of it:** Chad decided the same evening that the page is to choose its size by the pace of its frames (D105, order 031). He also looked at the night on the iPhone: "Looks great and better on Low than High Detail on the iPhone". That fits §12: at High the phone draws the fewest pixels the page allows.
+
+## 15. The iPhone at High, on the page it had already opened (2026-12-28 02:44 UTC)
+
+Chad reloaded the page of §14 on the iPhone. The run was meant to be a second one at Low; the page stood at High, so it is the first reading of High on this phone. The screen is `data/devices/2026-12-28-iphone-high.txt`; `read.mjs` passes it. **One run.** Beside it, §12's run at Medium on the page before the sky, drawn at the same 808x308 (`PIXMIN`):
+
+| view | High, with the sky: fps | GPU ms | Medium, before the sky: fps | GPU ms |
+|---|---:|---:|---:|---:|
+| 1 | 35.6 | 28.0 | 36.1 | 27.7 |
+| 2 | 52.4 | 19.0 | 52.8 | 18.9 |
+| 3 | 34.9 | 28.6 | 35.4 | 28.2 |
+| 4 | 54.5 | 18.3 | 52.8 | 18.9 |
+| 5 | 38.8 | 25.7 | 39.5 | 25.3 |
+| 6 | 44.0 | 22.7 | 44.9 | 22.2 |
+| 7 | 44.8 | 22.3 | 45.3 | 22.1 |
+| 8 | 46.3 | 21.6 | 45.8 | 21.8 |
+| 9 | 22.6 | 44.2 | 21.4 | 46.6 |
+| 9 layer | 18.5 | 53.7 | 17.3 | 56.8 |
+| 9 dig | 36.2 | 27.6 | 32.9 | 30.4 |
+
+**What it shows**
+- **On this phone Medium is no lighter than High.** The two agree to within 6% at every view. Order 031 read the same from the code.
+- **By day the sky costs the iPhone next to nothing either.** High with the sky is no dearer than Medium without it. So the smaller size of §14 was the scaler's doing and not the sky's.
+- **The slow start belongs to the first visit.** The same page that took 17.4 s took 0.9 s when it was reloaded. (The level differed, and High had been opened on this phone before.) A phone that opens a new version for the first time waited 6 to 20 s in the three readings that fit that case; whether each was a first visit is not in the record.
+- **The long pause in a change of layer goes with a slow start.** The seven readings of §12 to §15, start and longest frame of that row: iPhone 20.4 s and 332 ms, 17.4 and 232, 6.0 and 158, 0.9 and 110 (at High, where an ordinary frame there is 54 ms); iPad 1.7 and 534, 2.1 and 246, 0.9 and 44. The shortest start has the shortest pause on both. That fits programs compiled at their first use and kept afterwards, the candidate of §12. It is a pattern in seven runs, not a test.
+
+**What it does not show:** whether Low would settle at 38% or at 59% of the width on a second run. D105 changes that rule, so the question is left.
