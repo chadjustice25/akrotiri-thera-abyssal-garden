@@ -195,6 +195,19 @@ button:active { transform: translateY(.1em); filter: brightness(.9); }
 #dg i { flex: 1; display: flex; flex-wrap: wrap; font-style: normal; }
 #dg button { flex: 1 1 auto; margin: 0 0 -1px -1px; }
 
+/* how it is known (work order 012): the list of every place, edit and plant, opened in place under its row */
+#kl { display: flex; align-items: center; }
+#kl span { flex: 0 0 7.7em; }
+#ki { font-size: .92em; }
+#ki h2 { margin: 1.1em 0 .3em; font: 600 1.05em/1.3 var(--d); }
+#ki div { display: flex; align-items: center; gap: .8em; padding: .5em 0; border-top: 1px solid var(--ln); }
+#ki p { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#ki b { font-weight: 600; }
+#ki small { font-size: .88em; color: var(--so); }
+#pl #ki p span { font: inherit; letter-spacing: 0; text-transform: none; color: inherit; }
+#ki em { display: block; font-size: .92em; color: var(--so); }
+#pl #ki button { flex: none; min-width: 3.6em; }
+
 /* the keys, each kept beside its label */
 #k { padding-top: .8em; border-top: 1px solid var(--ln); font: 400 .8em/1.3 var(--d); }
 #k u { display: inline-flex; align-items: center; gap: .4em; margin: 0 1.2em .5em 0; text-decoration: none; white-space: nowrap; }
@@ -286,6 +299,8 @@ body:not(.g) #dc, body:not(.g) #ck { display: none; }
         <p id=sm><span>Sun and moon</span><button>True size</button><button>2 times</button><button>4 times</button></p>
         <p id=v><span>Excavated edge</span><button>Hidden</button><button>Shown</button></p>
         <p id=lk><span>Look</span><button>Plaster</button><button>Dark</button><button>Red ochre</button></p>
+        <p id=kl><span>How it is known</span><button>Show the list</button></p>
+        <div id=ki hidden></div>
         <p id=k>
           <u><i><b>W</b><b>A</b><b>S</b><b>D</b></i>Fly, swim, walk</u>
           <u><i><b>Q</b><b>E</b></i>Down, up</u>

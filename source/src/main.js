@@ -685,6 +685,7 @@ function frame(now) {
   }
   digShown();
   if (askK) askHold();
+  if (knFade !== fading) { knFade = fading; if (!fading && !dKn.hidden) knState(); } // (the open list says what is drawn, once a change has ended)
   // (with LIFT 0: a viewer standing where a house is appearing is inside it, and it is not solid for them until they leave)
   if (!LIFT) { const i = floor((F[CX] - TGX) / TCELL), j = floor((F[CZ] - TGZ) / TCELL), id = i < 0 || j < 0 || i >= TGW || j >= TGH ? 0 : TGRID[j * TGW + i]; if (id && SHOWN[id] < 1 && (layTo > F[LAY] || digTo > F[DIG])) ghost = id; else if (id !== ghost) ghost = 0; } else ghost = 0;
   // The day glides to the one chosen, the short way round the year. A named moment follows the sun: if the hour is at
@@ -809,13 +810,14 @@ const playOrStop = () => { if (digWait === -2) { digWait = -1; setPlaying(0); } 
 const stepDig = (d) => setDig((digWait >= 0 ? digWait : playing ? capAt : digTo) + d);
 const cap = $('dc'), bDig = $('dg'), digB = [], DWORD = ['Not dated', 'Today'];
 let capAt = -1, capOn = -1;
+const KNOFF = ['not drawn in this layer', '', 'paving drawn with the houses beside it']; // (the caption's marks, and the list's)
 {
   // the menu's row: Play, a button for each year, what has no year, today
   const row = bDig.querySelector('i');
   bPlay.onclick = playOrStop;
   for (let k = 1; k <= DTODAY; k++) { const b = document.createElement('button'); b.textContent = k < DND ? TOWND.years[k - 1] : DWORD[k - DND]; b.onclick = () => setDig(k); row.append(b); digB[k] = b; }
   // the caption: one block for each step but today, built once, and shown one at a time
-  const marks = ['not drawn in this layer', '', 'paving drawn with the houses beside it'];
+  const marks = KNOFF;
   for (let k = 0; k < DTODAY; k++) {
     const d = document.createElement('div'), t = document.createElement('b');
     t.textContent = k === 0 ? 'Before ' + TOWND.years[0] : k < DND ? 'Begun in ' + TOWND.years[k - 1] : DWORD[0];
@@ -865,6 +867,8 @@ const SAY = {
   part: 'Part of', dug: 'Excavation', begun: 'Begun in ', undated: DWORD[0], as: 'taken with ', gradeYear: 'Grade of that year', grade: 'Grade of the thing itself',
   claims: 'Claims', by: 'Claims checked by', who: 'AI agents, and no archaeologist', liberty: 'Liberty',
   ground: 'The ground here', edit: 'Edit that shaped it', gradeEdit: 'Grade of the edit',
+  town: 'The town, in the order its excavation was begun', land: 'The land, by the edit that shaped it', plants: 'The plants that are drawn, each placed by rule', gradeThera: 'Grade on Thera', go: 'Go', notYet: 'not drawn at this step of the excavation',
+  show: 'Show the list', hide: 'Hide the list', checks: 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/research/verification/',
 };
 // how a line is followed: the furthest a building and the ground can be asked about, in metres, and the step inside the town;
 // a tap: the longest it lasts, in milliseconds, and the furthest the finger moves, in the page's own pixels
@@ -922,6 +926,60 @@ const askAt = (nx, ny) => {
 };
 // every frame while a card is open: is what it names still drawn?
 const askHold = () => { if (askK === 1 && SHOWN[askN] <= 0) askOff(); };
+// ---------------------------------------------------------------- the one way to a place on the Earth (work order 012, Part D; D43, D45)
+// placeAt(lat, lon, dir): puts the viewer at a latitude and a longitude, in degrees north and east, looking level in the
+// direction dir, in degrees from true north through east. On land it is the ground of 1628 BCE at eye height, on foot; where a
+// building of the layer shown stands, its roof (D56, as a walker is lifted by a house that comes in); where the model has
+// sea, over the water. It takes no height. Any input can call it, without the menu. It returns 1 the ground, 2 a roof,
+// 3 over the water, and 0 for a place outside the world's square, or for what is no number: then nothing has changed. No allocation.
+const SEAUP = 3; // metres above the sea's mean level, clear of the waves
+const placeAt = (lat, lon, dir) => {
+  const x = geoX(lon), z = geoZ(lat), a = dir * PI / 180; if (!(abs(x) < DOM / 2 && abs(z) < DOM / 2 && abs(a) < 1e6)) return 0;
+  const g = hAt(x, z), t = solid(x, z), wet = t < 0, y = wet ? SEAUP : t + TOWNR.eye;
+  lookAt(x, y, z, x + sin(a), y, z - cos(a), wet ? 0 : 1); return wet ? 3 : t > g + 0.3 ? 2 : 1;
+};
+// ---------------------------------------------------------------- the list of the places, the land and the plants
+// Built from the same records the first time it is opened, behind the menu. "Go" stands the viewer by one rule: in the open,
+// the first of the distances GOM (metres) that can be stood at from the place's edge (its centre and size are the town's data), on the first of
+// GOB bearings, counted from the south through the west, from which a level line of view meets the place; a street or a square is stood in, looking the way that is
+// longest open. A place that is not drawn is faced from the same distance. It changes neither the layer nor the dig.
+const GOM = [9, 7, 5, 4, 3, 1.5, 0.5], GOB = 32, bKn = $('kl').querySelector('button'), dKn = $('ki');
+const open1 = (x, z) => tAt(x, z) < hAt(x, z) + 0.3 && solid(x, z) < hAt(x, z) + 0.3;
+const goTo = (p) => {
+  const lat = (z) => GEO[1] - z / GEO[3], lon = (x) => GEO[0] + x / GEO[2], up = TOWNR.eye; let best = -1, bx = p.x, bz = p.z, bd = 0;
+  const drawn = p.r.some((r) => SHOWN[r] > 0);
+  if (!p.d || p.m === 2) { // a street or a square: the open spot nearest its middle, and the longest way to look
+    for (let r = 0; r < 8 && best < 0; r += 0.5) for (let b = 0; b < GOB && best < 0; b++) { const a = b * 2 * PI / GOB, x = p.x + r * sin(a), z = p.z - r * cos(a); if (open1(x, z) || p.r.includes(TGRID[floor((z - TGZ) / TCELL) * TGW + floor((x - TGX) / TCELL)])) { best = 0; bx = x; bz = z; } }
+    for (let b = 0; b < GOB; b++) { const a = b * 2 * PI / GOB, y = solid(bx, bz) + up; askRay(bx, y, bz, sin(a), 0, -cos(a)); const l = min(AK[3], 60); if (l > best) { best = l; bd = b * 360 / GOB; } }
+  } else {
+    for (const m of GOM) for (let b = 0; b < GOB && best < 0; b++) {
+      const a = PI + b * 2 * PI / GOB; let s = p.d * 0.2; // walk out from the centre to the first open spot past the place's own walls
+      for (let r = s; r < p.d + 2; r += 0.25) { const i = floor((p.x + r * sin(a) - TGX) / TCELL), j = floor((p.z - r * cos(a) - TGZ) / TCELL); if (p.r.includes(TGRID[j * TGW + i])) s = r; }
+      const x = p.x + (s + m) * sin(a), z = p.z - (s + m) * cos(a); if (!open1(x, z)) continue;
+      const k = askRay(x, solid(x, z) + up, z, -sin(a), 0, cos(a)); if (drawn ? k === 1 && p.r.includes(askR) : AK[3] > s + m) { best = 1; bx = x; bz = z; bd = (a * 180 / PI + 180) % 360; }
+    }
+  }
+  return placeAt(lat(bz), lon(bx), bd);
+};
+const knRows = []; let knFade = 0;
+const knState = () => { for (const [p, el] of knRows) el.textContent = p.m === 2 ? KNOFF[2] : p.r.some((r) => SHOWN[r] > 0) ? '' : F[LAY] < 0.5 && p.m ? SAY.notYet : KNOFF[0]; };
+const knList = () => {
+  const el = (t, text, to) => { const e = document.createElement(t); if (text) e.textContent = text; to.append(e); return e; };
+  const claims = (to, c) => { el('small', SAY.claims + ' ', to); if (!c.length) el('span', SAY.none, to); c.forEach((s, i) => { const l = s.split(/[# ]/)[0]; if (i) to.append(', '); if (LANEK.includes(l)) { const a = el('a', s, to); a.href = SAY.checks + l + '.md'; a.target = '_blank'; a.rel = 'noopener'; } else el('span', s, to); }); };
+  const pair = (to, k, v) => { el('small', k + ' ', to); el('span', v + ' · ', to); };
+  el('p', SAY.by + ' ' + SAY.who + '.', dKn);
+  el('h2', SAY.town, dKn);
+  for (const p of TOWNK.list) {
+    const d = el('div', '', dKn), t = el('p', '', d), b = el('button', SAY.go, d); el('b', p.n, t); el('br', '', t);
+    el('span', (p.s < DND ? SAY.begun + TOWND.years[p.s - 1] : SAY.undated) + (p.w ? ' · ' + p.w : '') + ' · ', t); if (p.s < DND || p.y) pair(t, SAY.gradeYear, p.y || SAY.none);
+    claims(t, p.c); knRows.push([p, el('em', '', t)]); b.onclick = () => { goTo(p); go(); };
+  }
+  for (const [head, recs] of [[SAY.land, LANDK], [SAY.plants, PLANTK]]) {
+    el('h2', head, dKn);
+    for (const r of recs) { const t = el('p', '', el('div', '', dKn)); el('b', r.n, t); el('br', '', t); if (r.l !== undefined) pair(t, SAY.layer, SAY.layers[r.l]); pair(t, recs === LANDK ? SAY.gradeEdit : SAY.gradeThera, r.q || SAY.none); claims(t, r.c || []); if (r.b) { t.append(' · '); el('small', SAY.liberty + ' ', t); el('span', r.b, t); } }
+  }
+};
+bKn.onclick = () => { if (!knRows.length) knList(); dKn.hidden = !dKn.hidden; bKn.textContent = dKn.hidden ? SAY.show : SAY.hide; knState(); };
 const key = (e, v) => {
   switch (e.code) {
     case 'KeyW': kf = v; break; case 'KeyS': kb = v; break; case 'KeyA': kl = v; break; case 'KeyD': kr = v; break;
@@ -980,7 +1038,7 @@ let menu = true;
 const bDive = $('d');
 const ui = (m) => {
   if (dead) return;
-  if (m) askOff();
+  if (m) { askOff(); if (!dKn.hidden) knState(); }
   menu = m; body.className = m ? 'm' : document.pointerLockElement ? 'g p' : 'g';
   // focus the start button so Enter works (delayed: it can't take focus while still hidden)
   if (m) { release(); setTimeout(() => menu && bDive.focus(), 100); } else document.activeElement.blur();
