@@ -1,12 +1,11 @@
 # Handoff
 
-**Start here (2026-12-27, evening).** **The sky (011) is merged into the integrator's branch with D102 built in it, and waits for Chad's push** (`.harness/notes/push.sh`). GitHub's `main` is at `041a9d7` until then. Chad judged the finished pictures (<https://claude.ai/artifact/TdaU9qLDAMi22RowaMB55W>): the moon, the sun, the Milky Way and the menu "Good", and "Merge it". Astra 6.3 read D102's commit after that and found five things, all mended; the whole account is in order 011's Review. The next steps, in order:
+**Start here (2026-12-27, evening).** **The sky (011) is published, with D102 built in it.** The integrator ran the push at Chad's word on 2026-12-27: GitHub's `main` and the main folder stand at `5e3e6de`, and the page at the public address was read back and is byte for byte `index.html` (412,732 bytes, SHA-256 `c11530f7…9dbdb6`). Chad judged the finished pictures (<https://claude.ai/artifact/TdaU9qLDAMi22RowaMB55W>): the moon, the sun, the Milky Way and the menu "Good", and "Merge it". Astra 6.3 read D102's commit after that and found five things, all mended; the whole account is in order 011's Review. The next steps, in order:
 
-1. **The push,** at Chad's word. Then read the public page back and compare it with `index.html`.
-2. **Chad looks at the sky on his iPad and iPhone** once it is public. No device has shown it yet. `#measure` there gives the first reading with the sky in it (order 031 wants it).
-3. **Write the sky part of work order 012** (D103, D104), then start Lane 012. After it, 031 and 013.
-4. **Research lane T16, the constellations of the Bronze Age:** Chad runs `docs/research/prompts/T16-bronze-age-constellations.md` on Gemini Neon; check the report before any word or line of it is used.
-5. **The eclipse order** can be written now (O37 first).
+1. **Chad is testing the sky on his iPad and iPhone** (he said so with the push). No device had shown it before. Write down what he says; a `#measure` screen from each goes to `docs/measure/data/devices/` and is read against the readings at Low of the same day, taken before the sky (order 031 wants it).
+2. **Write the sky part of work order 012** (D103, D104), then start Lane 012. After it, 031 and 013.
+3. **Research lane T16, the constellations of the Bronze Age:** Chad runs `docs/research/prompts/T16-bronze-age-constellations.md` on Gemini Neon; check the report before any word or line of it is used.
+4. **The eclipse order** can be written now (O37 first).
 
 **Folders that can go at Chad's word:** `~/Developer/akrotiri-thera-011` (Lane 011's; a Claude session was still open in it on 2026-12-27) and `~/Developer/akrotiri-thera-011-mended` (the integrator's, for `review/011-mended`). Chad's two earlier review pages for the sky: the first verdicts (<https://claude.ai/artifact/T9A1JQQm7G7qWGjsYQufVn>) and the chooser (<https://claude.ai/artifact/SXc5D8NtUs4hvsHwdksT1g>).
 
