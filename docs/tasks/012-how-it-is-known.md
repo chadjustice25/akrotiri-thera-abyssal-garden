@@ -3,7 +3,9 @@
 
 Written on 2026-12-11 by a session Chad asked for the next work orders, from the records and from its own map of the code. **Read by the integrator on 2026-12-17 and corrected from Chad's answers of that day: D77 governs it, with D71 (when it runs), D72 (who builds and who reviews), D73 (no chooser), D74 (pausing) and D78 (013 waits for this order's labels and link).** Chad decided what it is for in November (D25, read with D42), and the standards audit of 2026-12-07 names it as the project's second most serious gap. It needs no new research: it shows what the data files already hold. The draft's four choices are decided by D77 and built as decided; no chooser page is made (D73).
 
-**Two things wait on Chad's words.** The lane proposes plain words for every label the town's builders made up, and the words of the link; Chad approves or changes them (D77). The branch is not merged until he has, and his words go in as he gives them. **By D71 it runs after 010 and 011 and before 013;** 013 is not merged until this order's labels and link are (D78).
+**The sky was added on 2026-12-27 (Part E; D103, D104),** after work order 011 put a computed sky in the page and research lane T16 was run and checked.
+
+**Two things wait on Chad's words.** The lane proposes plain words for every label the town's builders made up, the words of the link and the sentences of Part E; Chad approves or changes them (D77). The branch is not merged until he has, and his words go in as he gives them. **By D71 it runs after 010 and 011 and before 013;** 013 is not merged until this order's labels and link are (D78).
 
 It runs as **Lane 012** on Claude Opus 5.5 at effort high (D77, D72): it is data and interface work, not shader work, as 009 was. Its branch is reviewed by another maker's model, Astra 6.3 at effort high (D72; unghost's `ROUTING.md` §4), before the integrator checks it. The first review confirms Astra's exact model name when it starts (D72).
 
@@ -37,8 +39,12 @@ It runs as **Lane 012** on Claude Opus 5.5 at effort high (D77, D72): it is data
   "docs/layers/",
   "docs/terrain/",
   "docs/plants/",
+  "docs/sky/",
+  "docs/measure/",
   "tools/terrain/",
   "tools/plants/",
+  "tools/sky/",
+  "tools/measure/",
   "docs/ARCHITECTURE.md",
   "docs/DECISIONS.md",
   "docs/HISTORICAL_STANDARD.md",
@@ -72,6 +78,8 @@ It runs as **Lane 012** on Claude Opus 5.5 at effort high (D77, D72): it is data
   "docs/terrain/README.md",
   "docs/plants/README.md",
   "docs/opening-page/README.md",
+  "docs/sky/README.md",
+  "docs/research/verification/T16.md",
   "docs/research/verification/T8.md",
   "docs/research/verification/T2.md",
   "docs/research/verification/T2b.md",
@@ -91,6 +99,7 @@ It runs as **Lane 012** on Claude Opus 5.5 at effort high (D77, D72): it is data
   "source/src/main.js",
   "source/src/world.js",
   "source/src/shaders.js",
+  "source/src/sky.js",
   "source/src/dev.js",
   "source/src/spike-go.js",
   "checks/build.sh",
@@ -113,6 +122,7 @@ This order gives the page that answer, from the data it is already built from:
 2. **Asking about a building names it and says how it is known:** its label in plain words, its layer, how its outline was made, the year its excavation began with how sure that is, and the checked claims it rests on. **The world answers only when asked,** at a key or a tap, never by itself, and the card holds everything at once (D77).
 3. **Asking about the land or about planted ground does the same for a kind of thing:** the restored ring, the island in the bay, a field of barley.
 4. **A list of what was found,** from which the viewer can go to each place. "Go" is built as D45's one function, which work order 015 then calls (this part's list may stop; the function does not).
+5. **Asking about the sky does the same** for the sun, the moon, a planet, a bright star and the Milky Way (D103), and **Homer's few constellations can be turned on as faint lines** (D104).
 
 5. **Asking about the sky does the same (D103, added 2026-12-27):** the moon, the planets, the brighter stars and the Milky Way. The card gives the name, marked as modern or as later Greek, and how its place is known (`docs/sky/README.md`). **Off by default, a visitor can turn on Homer's few constellations as faint lines (D104),** labelled as later Greek and not Minoan. This part needs work order 011 merged and research lane T16 checked; if T16 is not in, the lines wait and the card does not. **The integrator writes this part's build steps, paths and checks before the lane starts.**
 
@@ -135,6 +145,10 @@ This order gives the page that answer, from the data it is already built from:
 | D78 | 013 (the town made real) merges only after this order's labels and link |
 | D22, D24 | The excavated walls are redrawn from a public map; everything beyond is reconstruction by rule; the two rule-built houses on Telchines Street stay, marked as reconstruction |
 | D31, D38 | Three cumulative layers, called Found, Inferred and Imagined. A change never reloads, rebuilds or pauses the world |
+| D103 | The card also covers the moon, the planets, the brighter stars and the Milky Way: a tap or the key names it and says how it is known. Every name is marked as modern or as later Greek; none is called Minoan. The sun is added by the integrator, so that a tap on it does not go unanswered |
+| D104 | Homer's few constellations can be shown as faint lines, off until a visitor turns them on, labelled as later Greek and not Minoan. Only what the check of lane T16 confirms is used |
+| D102 | The sun and the moon are drawn at true size, 2 or 4 times. The pick of Part E uses the size as drawn |
+| D106 | Two detail levels, Low and High |
 | D45 | The page is to use a visitor's own position, built with standpoints "as one function that puts the viewer at a latitude, a longitude and a direction". **Part D's "Go" is that function, built here and called again by 015.** Where it puts the viewer inside a house, the page's rule for a walker holds: a viewer standing where a house appears is lifted to its roof (D56) |
 | D50 | A claim about the modern excavation is graded by how close its source stands to the season. **This grade is the year's, not the wall's:** the card must say which thing a grade belongs to |
 | D69, D70 | The dig plays the first time Found is chosen, in 3 seconds. T8's "unnamed masses" is shown as "unnamed buildings". The About sentence on the dig's years is Chad's approved wording with one clause the integrator added |
@@ -153,6 +167,7 @@ This order gives the page that answer, from the data it is already built from:
 - `docs/town/README.md` and `docs/town/build-report.json`; `docs/terrain/README.md`; `docs/plants/README.md` §2 to §5. You may not change the last two.
 - `docs/opening-page/README.md`: how the opening page was built, and which ids the script reads. The line of Part A is the first change to the opening page since work order 006.
 - `docs/ARCHITECTURE.md` §4.1, §4.5 and §12 ("The visitor's own position": the one function and its numbers).
+- `docs/sky/README.md` §4, §5 (how sure each body's place is, and the grades), §7 to §10 (what is drawn, and "Where the values are") and §12. `docs/research/verification/T16.md`, all of it: §3 is the only source for a word or a line of Part E about an old name.
 - The data: `tools/town/town.json` (`masses`, `open`, `layers.dig`), `tools/terrain/edits.json`, `tools/terrain/lib.mjs` (the origin and the two lengths of a degree), `tools/plants/plants.json` and `tools/plants/rules.json`. The tools: `tools/town/build.mjs` (the packing, and how the caption's rows are made), `tools/town/dig-check.mjs` (the model for this order's check), `tools/town/shot.mjs` (pictures and scripted runs from `dev.html`) and `tools/terrain/build.mjs` (its `--edits FILE --dump OUT` form).
 - The page: `source/src/main.js` (the town's table, the walker's collision, the dig's caption, `key()`, `touch`, `capture`), `source/src/world.js` (`buildTown` and its `grid`), `source/src/shaders.js` (how a thing is shown, and where the plants' kind of ground is worked out), `source/src/dev.js` (`dev.state`, `dev.dig`, `dev.pick`), `source/src/spike-go.js` (the keys the measuring spike takes in `dev.html`) and `source/template.html` (the opening panel `#pl`, the menu rows, the key list `#k`, the About text `#x`, the caption `#dc`, the stats line `#i`).
 - `source/build.mjs`: its fixed `FILES` list (line 17). A new file in `source/src/` is not bundled unless its name is added there.
@@ -177,6 +192,8 @@ The session that wrote this order mapped the code by reading and `grep`, and ran
 - **The land's edits are not in the page.** `tools/terrain/edits.json` has, for E0 to E9 and `rock`, a `name`, `claims`, a `liberty` and for some a `grade` (E0, E3, E6, E8 and `rock` have no `grade` field). `source/src/terrain-data.js` is the packed ground; nothing in it says which edit shaped a point. `node tools/terrain/build.mjs --edits FILE --dump OUT` writes only OUT, the grid before and after packing, but it reads the elevation data in `tools/terrain/cache/`, which git ignores and which a fresh worktree does not have; `tools/terrain/fetch.mjs` would write into `tools/terrain/`, which this order may not change.
 - **The plants are placed by the graphics card,** in cells round the viewer (`docs/plants/README.md` §2). JavaScript may not know which plant stands at a point. In `tools/plants/rules.json`, "eight kinds of ground" is prose in `where.about`; the records under `where` are `levels`, `fields`, `wild` and `wet`. There is a recipe for each of the 22 plants drawn. `tools/plants/plants.json` has each plant's `name`, `latin`, `layer`, `gradeOnThera`, `formClaims` and `monthClaims`.
 
+- **The sky (added 2026-12-27, read from the code by the integrator).** `skySet(year, day, hour)` in `source/src/sky.js` fills arrays made once, indexed 0 the sun, 1 the moon, 2 to 6 Mercury to Saturn: `SKW` (three numbers each: the direction in the world's frame, x east, y up, z south, already lifted by the air), `SKALT`, `SKMAG`, and `SK.lit`, `SK.age`. `SKI` in `main.js` holds eight numbers for each point of light: the five planets first, then the stars in the packed order of `stars-data.js`, each star's direction in the catalogue's frame carried to the year. `SKS` (nine numbers, rows) turns that frame into the world's; its transpose turns a view direction back. A star's drawn place is then lifted by the air (`skRefr`), up to half a degree at the horizon. `starOn` is how strongly the stars show, 0 by day. `UB[111]` and `UB[124]` are the half-widths of the moon's and the sun's discs as drawn. **The packed stars carry no name and no catalogue number.** The page's frame for the Milky Way is `GX`, `GY`, `GZ` in `shaders.js`.
+
 ### The checked claims this order shows
 
 This order adds no claim. It shows the ones the data files cite, by lane and number (`T2b#52`, `T1#14`, T8 §2 by row), each checked in `docs/research/verification/`. The check of Part B prints every claim the page can show beside the file it should stand in, and marks any it could not find there.
@@ -184,15 +201,15 @@ This order adds no claim. It shows the ones the data files cite, by lane and num
 ## You may change
 
 - `tools/town/` (the build: one record for each row of the page's table; the picture tool only to reach the new state; the dig's check only if a field it reads is renamed). In the town's data file, only one new entry under its layers, beside the dig's, holding the plain words for the builders' labels (Part B), as work order 009 put the dig's plain words there. No label, year, grade or claim in it changes.
-- `tools/known/` (new: the tool that gathers what the page may say from the three data files, with the four numbers of Part D, and its check)
+- `tools/known/` (new: the tool that gathers what the page may say from the three data files, with the four numbers of Part D, and its check; and the names and passages of Part E, in a file of their own)
 - `source/src/` (the page's code, and the generated data)
 - `source/build.mjs`: **one line only,** to add the name of the generated file of `tools/known/` to the fixed list of files at line 17, so that it is bundled. Nothing else in it changes.
-- `source/template.html` (the links of Part A in the About text, the one line of Part A on the opening panel and its style, the card's element, one menu row, the list of Part D, the key list, and the sentences Part A names; nothing else)
+- `source/template.html` (the links of Part A in the About text, the one line of Part A on the opening panel and its style, the card's element, one menu row for the list and one for Part E's lines, the one line of text shown while they are on, the list of Part D, the key list, and the sentences Part A names; nothing else)
 - `index.html` (rebuilt from the source folder, never edited by hand)
 - `docs/town/` and `docs/known/` (the records)
 - `docs/opening-page/` (the record of the opening page: one paragraph on the line Part A adds)
 
-The terrain's and the plants' tools, data and records are read and never changed. Everything else belongs to the integrator. If this work shows that one of those files is wrong, say so in the Result.
+The terrain's, the plants' and the sky's tools, data and records are read and never changed (inside the page's code, the sky's model and the stars' data are read and never changed too). Everything else belongs to the integrator. If this work shows that one of those files is wrong, say so in the Result.
 
 ## What the lane owes
 
@@ -285,9 +302,71 @@ Commit each part by itself. Stage by path, never `git add -A`. Take the baseline
 - **"Go"** on a row of a place calls the one function, with a latitude, a longitude and a direction worked out by one rule for every place from its centre and size in the town's data (the distance is a parameter), and closes the menu. It changes neither the layer nor the dig's year; a row whose place is not drawn now says so with the caption's fixed words.
 - **Stop the list** if it cannot be made readable on a phone held upright, or if "Go" lands where the place cannot be seen for places you cannot mend by a parameter. The card then stays the only way in, the function stands, and the Result says so.
 
+### Part E: the sky
+
+**E1. Asking.** The same key and the same tap as Part B. The land, the sea and the town come first: only a line that meets none of them asks the sky.
+
+- **What can answer,** in this order: the sun or the moon, where the line falls inside the disc as drawn, or within a small margin of it; the nearest planet or named star within a reach that is an angle on the screen (a parameter: a finger needs more than a mouse), the brighter winning where two are close; the Pleiades and the Hyades as groups; then the Milky Way, where the line falls in its band and the band shows. Otherwise nothing answers.
+- **Only what the picture shows can answer.** Not a star by day (`starOn`), nor anything below the horizon, under water, or behind the moon's disc as drawn. Test the place as drawn, lifted by the air.
+- The pick tests the named stars alone, runs once at a press and allocates nothing.
+- When what the card names stops being drawn (the hour moves on to day, the star sets), the card is put away, as in Part B.
+
+**E2. The names, `tools/known/sky.json`.** Written by hand from two sources, and nothing else:
+
+- **Today's names of stars:** the IAU Catalog of Star Names, <https://exopla.net/star-names/modern-iau-star-names/>. Its page says, read on 2026-12-27: "IAU-star names are free to use and not subject to copyright or intellectual property licensing". Take the name, the HIP number, the place and the magnitude. **Do not take its columns "Origin" and "Language":** those texts are under a licence of their own, and they give some names an origin that others dispute (Shaula and Sargas as Sumerian). A card that said so would make a name of today look like one of the Bronze Age.
+- **Which stars:** those with a name in that list, magnitude 2.5 or brighter (a parameter), that rise at Akrotiri in the years shown: about 80. Add any star that the lines of E4 join.
+- **Which packed star is which:** `tools/known/build.mjs` reads the page's own star list through `tools/sky/lib.mjs`, finds each named star by its place and light, and writes its number in the packed order. It refuses a match that is not the only one. The generated file is the one of Part C.
+- **Old names and passages:** only from §3, "Safe to use", of `docs/research/verification/T16.md`, with the claim's number.
+
+**E3. The card** has the same form as a building's, each on its own line:
+
+1. The name in use today, under the fixed words "today's name". For a planet, the Pleiades, the Hyades and the Milky Way likewise.
+2. Where Homer or Hesiod names it: that name, the poet, the work, book and line, under the fixed words "later Greek"; and the thing's sentence from T16.md §3, copied word for word, which Chad approves with the rest. Two are cut there: Orion's stops at "these stars Orion" (what follows is about Babylon), and the Pleiades', Sirius's and Venus's stand whole. Homer names neither Sirius nor Arcturus by those names; Hesiod does. **Neither poet mentions the Milky Way,** and its card says so in that sentence.
+3. That no name for it is known from Thera or Crete of this time: one sentence, the same for everything in the sky, resting on the check of assumption T16-1. The check's careful form is: "No star name has been read in any Aegean script. Linear A and Cretan Hieroglyphic are undeciphered, and none is known from the Linear B tablets, which are palace accounts." **Its words are Chad's to approve.** It and the sentences of line 2 are the only exceptions to "write no sentence about the past", because each is copied from a checked record.
+4. How its place is known: computed, from which source, with its grade, named as the place's (`docs/sky/README.md` §5: the moon's place B, its phase A, the stars and planets A).
+5. That its size, brightness and colour are made by eye, grade C, for each as `docs/sky/README.md` §12 has it. For the moon: its phase and age in the Date row's own words, and that its disc is drawn larger than life when it is.
+
+**No Mesopotamian or Egyptian name is on the card.** D103 allows two kinds of name, modern and later Greek. T16's check found about a dozen Babylonian names on tablets of the right age, and they are another people's: a visitor reading one beside a star over Thera could take it for a local one. They can be a later order's, if Chad wants them.
+
+**E4. Homer's lines** (D104).
+
+- **A row in the menu, off at every visit;** the choice is not kept.
+- **What is drawn** is the table below, and no more. Each line joins two stars of the packed list and turns with them, is hidden by the land and by the discs of the sun and the moon, fades with the stars, is not drawn under water, and is thin and faint enough that the stars stay the brighter thing. No figure of a bear or a hunter is drawn.
+- **While they are on, one line of text stands on the screen,** so that a still picture carries it too: that these are the constellations Homer names, in Greek poems some nine centuries later than this sky, and that they are not Minoan. The words are the lane's to propose and Chad's to approve. It covers neither the card nor anything the card may not cover.
+- **The lines themselves are modern (liberty).** Homer gives names; he does not say which stars are joined. Say so in the record and in the About text.
+- Buffers are made once; the lines are drawn in the scene's pass after the stars, and are part of `#diag`'s seventh band.
+
+| What Homer names | Where | What is drawn | Why no more |
+|---|---|---|---|
+| Orion | *Iliad* 18.486 and 488, 22.29; *Odyssey* 5.274 | Lines: Betelgeuse to Bellatrix; Betelgeuse to Alnitak, Bellatrix to Mintaka; Alnitak to Alnilam to Mintaka; Alnitak to Saiph, Mintaka to Rigel; Saiph to Rigel | The constellation is certain; its limits are not given |
+| The Bear, also called the Wagon | *Iliad* 18.487 to 489; *Odyssey* 5.273 to 277 | Lines: Dubhe, Merak, Phecda, Megrez and back to Dubhe; Megrez, Alioth, Mizar, Alkaid | Seven stars is the usual reading; Homer gives no number |
+| The Pleiades | *Iliad* 18.486; *Odyssey* 5.272 | A thin ring round the cluster | A cluster, not a figure |
+| The Hyades | *Iliad* 18.486 | A thin ring round the stars of the Bull's head, with Aldebaran inside it | The same. Aldebaran stands among them to the eye; that it is much nearer to us is modern knowledge |
+| Bootes | *Odyssey* 5.272 | A thin ring round Arcturus, and no figure | The name may mean a figure or that star alone (T16#C51, disputed) |
+| The Dog of Orion | *Iliad* 22.26 to 31 | A thin ring round Sirius, and no figure | One star (T16#C52) |
+
+The stars are found by their HIP numbers in the IAU list: Betelgeuse 27989, Bellatrix 25336, Rigel 24436, Saiph 27366, Alnitak 26727, Alnilam 26311, Mintaka 25930; Dubhe 54061, Merak 53910, Phecda 58001, Megrez 59774, Alioth 62956, Mizar 65378, Alkaid 67301; Sirius 32349, Arcturus 69673, Alcyone 17702. The packed star nearest a HIP place is the star, by E2's rule. **Do not copy a line file from anywhere:** Stellarium's is under CC BY-SA 4.0 (T16#C63).
+
+**While the lines are on, asking inside a ring or at a star a line joins** gives the group's card: the name Homer uses, the passage, and the sentence of T16.md §3. Hesperos and Heosphoros, Homer's evening and morning star, are Venus: they stand on Venus's card, the evening name when Venus is east of the sun and the morning name when it is west, and are not drawn.
+
+**E5. The table of states** gains these rows, filled in the same way:
+
+| State | What asking does | As built (the lane fills this in) |
+|---|---|---|
+| Night, the mark on the moon at each of its three sizes | The moon, over the whole disc as drawn | |
+| Night, on a planet, a named star, the Pleiades, the Hyades | That one | |
+| Night, between stars, off the Milky Way | Nothing | |
+| Night, on the Milky Way | The Milky Way, unless a named star is within reach | |
+| Day, where a bright star stands unseen | Nothing | |
+| Day, on the sun, and on the moon by day | The sun; the moon | |
+| A roof or a hill in front of the moon | The building or the land, never the moon | |
+| The card open on a star while the hour glides to day | The card is put away | |
+| Homer's lines on, by night, by day, under water, with the menu open | Drawn by night in the air only; the line of text shows whenever the lines are on: say what it does by day | |
+| Homer's lines on, and a change of hour, date, layer or the discs' size | The lines stay on their stars | |
+
 ### The record
 
-`docs/known/README.md`: how asking works and what it cost; the table of states as built; every label the page can show, marked by whose it is, with the plain words proposed for the builders' labels and whether Chad has approved them; the words of the link, proposed and approved; every fixed word the page can show; the notes that were left out; what Part C could and could not place; the one function, its name and what it returns, for 015; the measurements; what depends on a flat screen (D43); who looked; and the liberties, numbered K-L1 on. The liberties table of the standard is the integrator's: write the rows here and the integrator copies them. Expect at least these: a rule-built house answers as one kind, not as a house; a building's parts are named as the data splits them; asking on planted ground names what the rule may place, not the plant seen; the direction and distance of "Go" are the lane's rule. `docs/town/README.md` and `docs/town/build-report.json`: what changed in the town's build and data. `docs/opening-page/README.md`: the line of Part A.
+`docs/known/README.md`: how asking works and what it cost; the table of states as built; every label the page can show, marked by whose it is, with the plain words proposed for the builders' labels and whether Chad has approved them; the words of the link, proposed and approved; every fixed word the page can show; the notes that were left out; what Part C could and could not place; the one function, its name and what it returns, for 015; the measurements; what depends on a flat screen (D43); who looked; and the liberties, numbered K-L1 on. The liberties table of the standard is the integrator's: write the rows here and the integrator copies them. Expect at least these: a rule-built house answers as one kind, not as a house; Homer's lines are drawn after a modern figure and not from Homer; a building's parts are named as the data splits them; asking on planted ground names what the rule may place, not the plant seen; the direction and distance of "Go" are the lane's rule. `docs/town/README.md` and `docs/town/build-report.json`: what changed in the town's build and data. `docs/opening-page/README.md`: the line of Part A.
 
 ## Measure
 
@@ -295,6 +374,7 @@ Every time is this Mac's. Take the baseline in the same run, before any change, 
 
 - `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60`, before and after.
 - The time of one pick at views 7, 8 and 9 (it runs once, at a press), and the frame times in the second after a press there: the mean, the longest frame and how many ran over 33 ms. A row with no measurement is marked missing and nothing is claimed for it.
+- At night, at views 1, 3 and 9 on High and Low, with Homer's lines off and on: the frame times and the render scale (`tools/sky/night.mjs` shows how a night is timed; copy what you need into `tools/known/`).
 - The JavaScript heap across 200 picks, with the `heap` step of `tools/town/shot.mjs`.
 - The page's size before and after (`cd source && npm run size`). It has no budget; report the figure.
 
@@ -309,12 +389,14 @@ Every time is this Mac's. Take the baseline in the same run, before any change, 
 - **The plain words for the builders' labels are not the archaeologists'.** Chad approves them; the excavation is asked in the letter (O8), which is not sent.
 - **Nobody but an AI agent will have looked at the pictures** when the order ends, and no viewer has been tested. Say so.
 - **No phone and no iPad will have seen it.** Every time is one Mac's, and headless Chrome will not go narrower than 500 px. The first look on a device comes before the next visual order builds on this.
-- **No archaeologist has read a label or a card.**
+- **No archaeologist has read a label or a card,** and no historian of astronomy or of Greek has read Part E.
 
 ## Done when
 
 - `node tools/town/dig-check.mjs` still exits 0.
 - `node tools/known/check.mjs` exits 0 and prints its table: every string the page can show in a card or in the list equals a field of `tools/town/town.json` (the plain words under its `layers` included), `tools/terrain/edits.json`, `tools/plants/plants.json` or `tools/plants/rules.json`, or is in the list of fixed words; no builder's label reaches the page except through the plain words; every claim shown is printed beside its check file, found or marked not found; no `note` is in the page; and the four numbers and the shelter's centre agree (Part D). It reads the generated data the page is built from, not only the files that data was made from. The Result names at least four wrong inputs it was made to fail on.
+- `node tools/known/check.mjs` also covers Part E: every old name, poet, work and line equals `tools/known/sky.json`, and each is printed beside its row in `docs/research/verification/T16.md` §3, found or marked not found; every named star's packed number points at a star within an arcminute and 0.3 of a magnitude of the list's; no name is Mesopotamian or Egyptian. Make it fail on a wrong star, a wrong line number and an added name.
+- `node tools/sky/check.mjs` and `node tools/sky/states.mjs` still pass, and a scripted run has turned to each named thing at an hour when it is up and asked: what came back is printed beside what was expected.
 - `node tools/town/build.mjs` writes the same `source/src/town-data.js` twice (compare with `shasum -a 256`), and so does `node tools/known/build.mjs` for its file.
 - `git diff main -- source/build.mjs` shows one changed line: the new file's name in `FILES`.
 - `checks/build.sh` prints PASS. `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` prints PASS, and its pictures are published to the Thera Views artifact.
@@ -334,7 +416,7 @@ If a part cannot be done inside its limits, **stop that part and report** instea
 - Any new claim about the past, any new name, and any change to a year, a grade or a label in the data. The plain words of Part B are added beside the labels and change none of them.
 - Labels fixed in the world (a sign on a wall, a floating name), and any mark that changes how a layer is drawn. The sign in the world that survives a real finish is work order 013's (D78).
 - The town's plan and its buildings, the terrain, the plants and their rules.
-- The world's own year, the sky, the opening page's three looks (beyond checking the one line in each).
+- The world's own year, the sky's model and how the sky is drawn (beyond Part E's lines), the opening page's three looks (beyond checking the one line in each).
 - Standpoints, the link `#at=`, the view above the roofs at the dig, the visitor's position and the keeper file (D45, D48, D80): work order 015, which calls this order's function.
 - The Thera Test Flight page, `README.md` and the standard: the integrator brings them up to date.
 - Writing to anyone. The letter to the excavation is Chad's; the list of labels reaches it through the integrator.
