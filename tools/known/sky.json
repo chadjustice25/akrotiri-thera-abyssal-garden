@@ -1,0 +1,338 @@
+{
+ "about": "The names and passages the page may give for the sky (work order 012, Part E). Written by hand from two sources and nothing else: today's names of stars from the IAU Catalog of Star Names, and old names and passages from section 3, 'Safe to use', of docs/research/verification/T16.md. tools/known/build.mjs reads it; tools/known/check.mjs compares it with T16.md row by row. No Mesopotamian or Egyptian name is in it (the order, Part E3).",
+ "approved": "proposed, not yet approved",
+ "iau": {
+  "source": "https://exopla.net/star-names/modern-iau-star-names/",
+  "read": "2026-12-28",
+  "terms": "The page says, read on 2026-12-27: \"IAU-star names are free to use and not subject to copyright or intellectual property licensing\".",
+  "columns": "name, HIP number, magnitude, right ascension and declination in degrees, as the page has them. Its columns \"Origin\" and \"Language\" are not taken: they are under a licence of their own, and some of the origins are disputed.",
+  "faintest": 2.5,
+  "faintestNote": "A dial: every star of the list this bright or brighter is here, and Megrez and Alcyone, which the lines and rings need. The build leaves out those that never rise at Akrotiri in the years shown."
+ },
+ "stars": [
+  ["Sirius", 32349, -1.46, 101.2871553, -16.7161159],
+  ["Canopus", 30438, -0.74, 95.9879578, -52.6956614],
+  ["Rigil Kentaurus", 71683, -0.1, 219.9020583, -60.83397],
+  ["Arcturus", 69673, -0.05, 213.9153003, 19.1824092],
+  ["Vega", 91262, 0.03, 279.2347348, 38.783689],
+  ["Capella", 24608, 0.08, 79.1723279, 45.9979915],
+  ["Rigel", 24436, 0.13, 78.6344671, -8.2016384],
+  ["Procyon", 37279, 0.37, 114.8254979, 5.2249876],
+  ["Betelgeuse", 27989, 0.42, 88.792939, 7.407064],
+  ["Achernar", 7588, 0.46, 24.4285228, -57.2367528],
+  ["Hadar", 68702, 0.58, 210.9558556, -60.3730352],
+  ["Altair", 97649, 0.76, 297.6958273, 8.8683212],
+  ["Aldebaran", 21421, 0.86, 68.9801628, 16.5093024],
+  ["Antares", 80763, 0.91, 247.3519154, -26.4320026],
+  ["Spica", 65474, 0.97, 201.2982474, -11.1613195],
+  ["Pollux", 37826, 1.14, 116.3289578, 28.0261989],
+  ["Fomalhaut", 113368, 1.16, 344.4126927, -29.622237],
+  ["Mimosa", 62434, 1.25, 191.9302866, -59.688772],
+  ["Deneb", 102098, 1.25, 310.3579798, 45.2803388],
+  ["Toliman", 71681, 1.33, 219.8960963, -60.8375276],
+  ["Acrux", 60718, 1.33, 186.649563, -63.0990929],
+  ["Regulus", 49669, 1.4, 152.0929624, 11.9672088],
+  ["Adhara", 33579, 1.5, 104.6564532, -28.9720862],
+  ["Castor", 36850, 1.58, 113.6494716, 31.8882822],
+  ["Shaula", 85927, 1.63, 263.4021672, -37.1038236],
+  ["Gacrux", 61084, 1.64, 187.7914984, -57.1132135],
+  ["Bellatrix", 25336, 1.64, 81.2827636, 6.3497033],
+  ["Elnath", 25428, 1.65, 81.5729713, 28.6074517],
+  ["Alnilam", 26311, 1.69, 84.0533889, -1.2019191],
+  ["Miaplacidus", 45238, 1.69, 138.2999061, -69.7172076],
+  ["Alnair", 109268, 1.71, 332.0582697, -46.9609744],
+  ["Alnitak", 26727, 1.77, 85.1896944, -1.9425736],
+  ["Alioth", 62956, 1.77, 193.50729, 55.959823],
+  ["Mirfak", 15863, 1.79, 51.0807087, 49.8611793],
+  ["Dubhe", 54061, 1.79, 165.9316619, 61.7508731],
+  ["Kaus Australis", 90185, 1.81, 276.0429934, -34.3846165],
+  ["Wezen", 34444, 1.84, 107.0978502, -26.3931996],
+  ["Sargas", 86228, 1.85, 264.3297077, -42.997828],
+  ["Avior", 41037, 1.86, 125.6284802, -59.5094842],
+  ["Alkaid", 67301, 1.86, 206.8851573, 49.3132667],
+  ["Atria", 82273, 1.88, 252.1662295, -69.0277119],
+  ["Menkalinan", 28360, 1.9, 89.8821789, 44.9474326],
+  ["Alhena", 31681, 1.92, 99.4279604, 16.3992804],
+  ["Peacock", 100751, 1.92, 306.4119044, -56.7350897],
+  ["Alsephina", 42913, 1.93, 120.745063, -54.7088194],
+  ["Mirzam", 30324, 1.97, 95.674939, -17.9559187],
+  ["Alphard", 46390, 1.97, 141.8968446, -8.6585995],
+  ["Algieba", 50583, 1.98, 154.9931273, 19.8414887],
+  ["Diphda", 3419, 2.01, 10.8973787, -17.9866063],
+  ["Hamal", 9884, 2.01, 31.7933571, 23.4624176],
+  ["Polaris", 11767, 2.02, 37.9545607, 89.264109],
+  ["Menkent", 68933, 2.05, 211.6706147, -36.3699547],
+  ["Mirach", 5447, 2.05, 17.4330162, 35.6205577],
+  ["Saiph", 27366, 2.06, 86.9391202, -9.6696049],
+  ["Alpheratz", 677, 2.06, 2.0969162, 29.0904311],
+  ["Nunki", 92855, 2.07, 283.8163604, -26.2967241],
+  ["Rasalhague", 86032, 2.07, 263.7336227, 12.5600374],
+  ["Kochab", 72607, 2.08, 222.6763575, 74.1555039],
+  ["Almach", 9640, 2.1, 30.9748012, 42.3297284],
+  ["Tiaki", 112122, 2.11, 340.6668761, -46.8845764],
+  ["Algol", 14576, 2.12, 47.0422186, 40.9556467],
+  ["Denebola", 57632, 2.13, 177.2649098, 14.5720581],
+  ["Suhail", 44816, 2.21, 136.9989911, -43.4325909],
+  ["Mizar", 65378, 2.22, 195.398762, 54.9253611],
+  ["Schedar", 3179, 2.23, 10.126846, 56.5373292],
+  ["Eltanin", 87833, 2.23, 269.1515412, 51.4888956],
+  ["Sadr", 100453, 2.23, 305.557091, 40.2566792],
+  ["Alphecca", 76267, 2.24, 233.671952, 26.714685],
+  ["Naos", 39429, 2.25, 120.8960314, -40.0031478],
+  ["Aspidiske", 45556, 2.26, 139.2725286, -59.275232],
+  ["Caph", 746, 2.27, 2.2945216, 59.1497811],
+  ["Uridim", 71860, 2.29, 220.4823158, -47.3881987],
+  ["Larawag", 82396, 2.29, 252.5408784, -34.2932316],
+  ["Dschubba", 78401, 2.32, 240.0833554, -22.6217064],
+  ["Merak", 53910, 2.37, 165.4603323, 56.3824336],
+  ["Ankaa", 2081, 2.38, 6.5710475, -42.3059872],
+  ["Tiansi", 4427, 2.39, 14.1772129, 60.71674],
+  ["Enif", 107315, 2.39, 326.0464839, 9.8750087],
+  ["Mintaka", 25930, 2.41, 83.0016671, -0.2990951],
+  ["Sabik", 84012, 2.42, 257.59432, -15.7249066],
+  ["Scheat", 113881, 2.42, 345.9435728, 28.0827871],
+  ["Phecda", 58001, 2.44, 178.4576972, 53.6947597],
+  ["Izar", 72105, 2.45, 221.2467398, 27.0742223],
+  ["Aludra", 35904, 2.45, 111.0237595, -29.3031055],
+  ["Alderamin", 105199, 2.46, 319.6448847, 62.5855745],
+  ["Markeb", 45941, 2.47, 140.5284067, -55.0106671],
+  ["Markab", 113963, 2.48, 346.1902227, 15.2052672],
+  ["Aljanah", 102488, 2.48, 311.5528012, 33.9703283],
+  ["Acrab", 78820, 2.5, 241.35929, -19.80539],
+  ["Alcyone", 17702, 2.87, 56.8711523, 24.1051357],
+  ["Megrez", 59774, 3.32, 183.8564994, 57.032617]
+ ],
+ "corrections": {
+  "about": "Where a row above cannot be the star as the page draws it. The row stands as the list has it; the build uses what is given here instead, and tools/known/check.mjs prints these stars apart.",
+  "65378": {"name": "Mizar", "ra": 200.98091604, "de": 54.92541525, "why": "The list's right ascension, 195.3987620, is 5.6 degrees from the star of this HIP number. Place from the Hipparcos Catalogue (ESA 1997, I/239; CC BY-NC 3.0 IGO; Credit: ESA), read at vizier.cfa.harvard.edu on 2026-12-28."},
+  "42913": {"name": "Alsephina", "ra": 131.17582214, "de": -54.70856797, "why": "The list's right ascension, 120.7450630, is 10.4 degrees from the star of this HIP number. Place from the Hipparcos Catalogue, as Mizar's."},
+  "60718": {"name": "Acrux", "mag": 0.77, "why": "The list's magnitude, 1.33, is the brighter star's of a close pair. The page draws the pair as one point with its joined light, 0.77 in the Hipparcos Catalogue."},
+  "71683": {"name": "Rigil Kentaurus", "ra": 219.85892215, "de": -60.83163195, "mag": -0.28, "pma": -3639.95, "pmd": 700.4, "plx": 750.81, "rv": -22.3796, "epoch": 2458667.375, "why": "The page draws this star and Toliman as one point at their centre of mass, with their joined light (docs/sky/README.md section 7). Place and motion as tools/sky/reference/stars.json has them (Akeson et al. 2021): it moves so fast that it must be carried through space to be compared."},
+  "71681": {"name": "Toliman", "leave": true, "why": "Drawn as one point with Rigil Kentaurus, whose name the point carries."}
+ },
+ "aegean": {
+  "text": "No star name has been read in any Aegean script. Linear A and Cretan Hieroglyphic are undeciphered, and none is known from the Linear B tablets, which are palace accounts.",
+  "from": "T16.md, section 3, the careful sentence for the scripts"
+ },
+ "things": {
+  "sirius": {
+   "star": 32349,
+   "old": "Sirius (Σείριος)",
+   "in": [
+    {
+     "poet": "Hesiod",
+     "work": "Works and Days",
+     "at": "417, 587, 609",
+     "claims": ["T16#C54"]
+    }
+   ],
+   "claims": ["T16#C54", "T16#C52"],
+   "card": "Sirius",
+   "sentence": "Homer calls this star the Dog of Orion, brightest of all and a sign of fever; the name Sirius is not in Homer, but it is in Hesiod."
+  },
+  "arcturus": {
+   "star": 69673,
+   "old": "Arcturus (Ἀρκτοῦρος)",
+   "in": [
+    {
+     "poet": "Hesiod",
+     "work": "Works and Days",
+     "at": "566, 610",
+     "claims": ["T16#C54"]
+    }
+   ],
+   "card": "Arcturus",
+   "sentence": "Hesiod names Arcturus: its rising at dusk, sixty days after the winter solstice, comes just before spring. Homer does not use the name."
+  },
+  "venus": {
+   "old": "Hesperos",
+   "oldNote": "the evening name, when Venus stands east of the sun",
+   "in": [
+    {
+     "poet": "Homer",
+     "work": "Iliad",
+     "at": "22.318",
+     "claims": ["T16#C52"]
+    }
+   ],
+   "oldMorning": "Heosphoros",
+   "oldMorningNote": "the morning name, when it stands west",
+   "inMorning": [
+    {
+     "poet": "Homer",
+     "work": "Iliad",
+     "at": "23.226",
+     "claims": ["T16#C53"]
+    },
+    {
+     "poet": "Hesiod",
+     "work": "Theogony",
+     "at": "381",
+     "claims": ["T16#C55"]
+    }
+   ],
+   "card": "Venus",
+   "sentence": "Homer names an evening star, Hesperos, and a morning star, Heosphoros; both are the planet Venus."
+  },
+  "milky": {
+   "today": "Milky Way",
+   "card": "The Milky Way",
+   "claims": [],
+   "claimsNote": "Section 3 of T16.md gives this sentence no claim number.",
+   "sentence": "Neither Homer nor Hesiod mentions the Milky Way; the Greek name is found only in later writers."
+  },
+  "pleiades": {
+   "today": "Pleiades",
+   "old": "Pleiades (Πληϊάδες)",
+   "in": [
+    {
+     "poet": "Homer",
+     "work": "Iliad",
+     "at": "18.486",
+     "claims": ["T16#C50"]
+    },
+    {
+     "poet": "Homer",
+     "work": "Odyssey",
+     "at": "5.272",
+     "claims": ["T16#C51"]
+    },
+    {
+     "poet": "Hesiod",
+     "work": "Works and Days",
+     "at": "383, 572, 615, 619",
+     "claims": ["T16#C54"]
+    }
+   ],
+   "card": "Pleiades",
+   "sentence": "Homer and Hesiod, some 900 years after 1628 BCE, call this cluster the Pleiades; for Hesiod its rising begins the harvest and its setting the ploughing.",
+   "ring": {
+    "star": 17702,
+    "degrees": 1.1
+   }
+  },
+  "hyades": {
+   "today": "Hyades",
+   "old": "Hyades (Ὑάδες)",
+   "in": [
+    {
+     "poet": "Homer",
+     "work": "Iliad",
+     "at": "18.486",
+     "claims": ["T16#C50"]
+    },
+    {
+     "poet": "Hesiod",
+     "work": "Works and Days",
+     "at": "615",
+     "claims": ["T16#C54"]
+    }
+   ],
+   "card": "Hyades",
+   "sentence": "Homer sets the Hyades beside the Pleiades and Orion on the shield of Achilles.",
+   "ring": {
+    "at": [66.9, 17.2],
+    "degrees": 3.0,
+    "inside": [21421]
+   }
+  },
+  "orion": {
+   "old": "Orion (Ὠρίων)",
+   "in": [
+    {
+     "poet": "Homer",
+     "work": "Iliad",
+     "at": "18.486, 18.488, 22.29",
+     "claims": ["T16#C50", "T16#C52"]
+    },
+    {
+     "poet": "Homer",
+     "work": "Odyssey",
+     "at": "5.274",
+     "claims": ["T16#C51"]
+    },
+    {
+     "poet": "Hesiod",
+     "work": "Works and Days",
+     "at": "598, 609, 615, 619",
+     "claims": ["T16#C54"]
+    }
+   ],
+   "card": "Orion",
+   "sentence": "Homer and Hesiod call these stars Orion",
+   "cut": "after \"these stars Orion\": what follows is about Babylon (the order, E3)",
+   "lines": [
+    [27989, 25336],
+    [27989, 26727],
+    [25336, 25930],
+    [26727, 26311],
+    [26311, 25930],
+    [26727, 27366],
+    [25930, 24436],
+    [27366, 24436]
+   ]
+  },
+  "bear": {
+   "old": "the Bear (Ἄρκτος), also called the Wagon (Ἅμαξα)",
+   "in": [
+    {
+     "poet": "Homer",
+     "work": "Iliad",
+     "at": "18.487–489",
+     "claims": ["T16#C50"]
+    },
+    {
+     "poet": "Homer",
+     "work": "Odyssey",
+     "at": "5.273–277",
+     "claims": ["T16#C51"]
+    }
+   ],
+   "card": "The Bear",
+   "sentence": "Homer says that the Bear, which people also call the Wagon, turns in one place, watches Orion, and alone never bathes in the Ocean.",
+   "lines": [
+    [54061, 53910],
+    [53910, 58001],
+    [58001, 59774],
+    [59774, 54061],
+    [59774, 62956],
+    [62956, 65378],
+    [65378, 67301]
+   ]
+  },
+  "bootes": {
+   "old": "Bootes (Βοώτης)",
+   "in": [
+    {
+     "poet": "Homer",
+     "work": "Odyssey",
+     "at": "5.272",
+     "claims": ["T16#C51"]
+    }
+   ],
+   "card": "Boötes",
+   "sentence": "Odysseus steers by 'late-setting Bootes'; Homer may mean a whole figure or only its bright star, Arcturus.",
+   "ring": {
+    "star": 69673,
+    "degrees": 1.1
+   }
+  },
+  "dog": {
+   "old": "the Dog of Orion (κύων Ὠρίωνος)",
+   "in": [
+    {
+     "poet": "Homer",
+     "work": "Iliad",
+     "at": "22.29",
+     "claims": ["T16#C52"]
+    }
+   ],
+   "card": "Sirius",
+   "sentence": "Homer calls this star the Dog of Orion, brightest of all and a sign of fever; the name Sirius is not in Homer, but it is in Hesiod.",
+   "ring": {
+    "star": 32349,
+    "degrees": 1.1
+   }
+  }
+ }
+}
