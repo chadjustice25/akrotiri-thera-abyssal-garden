@@ -381,3 +381,9 @@ Chad reloaded the page of §14 on the iPhone. The run was meant to be a second o
 - **The long pause in a change of layer goes with a slow start.** The seven readings of §12 to §15, start and longest frame of that row: iPhone 20.4 s and 332 ms, 17.4 and 232, 6.0 and 158, 0.9 and 110 (at High, where an ordinary frame there is 54 ms); iPad 1.7 and 534, 2.1 and 246, 0.9 and 44. The shortest start has the shortest pause on both. That fits programs compiled at their first use and kept afterwards, the candidate of §12. It is a pattern in seven runs, not a test.
 
 **What it does not show:** whether Low would settle at 38% or at 59% of the width on a second run. D105 changes that rule, so the question is left.
+
+## 16. What Chad saw on the two devices, by level (the evening of 2026-12-27 in his time)
+
+His words: "On the iPad moving night is smooth on Low but a bit jittery on High. Low Detail looks better on both iPad and iPhone. I did notice a weird line in the sky on Medium Detail and Medium looked the worst of all".
+
+**The line has not been found.** The integrator took the sky with the development page in headless Chrome on the Mac, as a touch screen of 1366x959: 24 directions on a summer night at full size, and 25 pictures at about 250,000 pixels (596x418, what a device draws at Medium) over a summer and a winter night, a full moon, dusk and day. In each, Medium's sky is High's to a tenth of a level in the mean, away from the land, and no line shows. Medium and High share all of the sky's own code, so nothing in it could be Medium's alone. The iOS 26.5 simulator offers no WebGPU adapter, so Safari could not be tried here. What is left is the device itself or the picture in motion; a screenshot from it would say where to look.
