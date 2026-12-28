@@ -58,7 +58,7 @@ The town's records are `TOWNK` in `source/src/town-data.js`, written by `tools/t
 
 ## 3. The labels, whose they are, and the plain words
 
-**Status: approved by Chad, 2026-12-28.** The third column's "approved" is his mark on each plain word (D77). They are in `tools/town/town.json`, `layers.plainWords`. One field more was added to that file, `town.liberty` ("A-L1"), so that the card of a house by rule can name its liberty from the data; the order allowed only `layers.plainWords`, and the integrator added it for D110. Every label is a modern one. No ancient name is known for any building, street or square, or for the town (T2, "Names").
+**Status: approved by Chad, 2026-12-28, but for "a house we added", reworded at his verdict the same day and waiting for him (§15).** The third column's "approved" is his mark on each plain word (D77). They are in `tools/town/town.json`, `layers.plainWords`. One field more was added to that file, `town.liberty` ("A-L1"), so that the card of a house by rule can name its liberty from the data; the order allowed only `layers.plainWords`, and the integrator added it for D110. Every label is a modern one. No ancient name is known for any building, street or square, or for the town (T2, "Names").
 
 Whose a label is rests on T2b's check, "Which labels are what", on T8's check, corrections 8 and 10 (the plan of 1994 in the *Ergon* already carries the streets' and squares' names, Xeste 5 and Building Η), and on T2#7.
 

@@ -602,7 +602,7 @@
     },
     "plainWords": {
       "about": "Work order 012 (D77): the words a viewer reads in place of a label the town's builders made up, on the card that answers a question, in the list of places and in the dig's caption. The labels above are not changed: they are the keys here, in the masses' form and in T8's. 'pithos' is the key of open.pithos, which has no label. A label that is neither under 'words' nor under 'kept' stops tools/town/build.mjs. Whose each label is: docs/known/README.md.",
-      "approved": "approved by Chad, 2026-12-28",
+      "approved": "approved by Chad, 2026-12-28; 'a house we added' was reworded at his verdict that day and waits for him",
       "words": {
         "house by rule": "a house we added",
         "Complex Beta, east wing": "Complex Beta, east part",
