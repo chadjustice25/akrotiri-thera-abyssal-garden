@@ -106,7 +106,8 @@ On 2026-12-27 Chad's iPad on High drew 29 to 60 frames a second and his iPhone o
 
 - **D100:** this order, its place, and that High is left as the full-quality version.
 - **D62 and engine law 4:** photorealism is the aim in every layer; quality first, then steady frames, then size. A lighter level is a cheaper way to draw the same world. It leaves nothing out that was found, and it does not change what is shown as known.
-- **O36, open:** Part A tries larger sizes on a device. The scaler's rule is not changed by the lane. `PIXMIN`, the least it may draw, may be proposed for change and not changed by the lane.
+- **D105:** the page chooses the size it draws at by how steadily its frames arrive, and uses the GPU's figure only as a hint. This lane builds that rule (Part A, item 5). `PIXMIN`, the least it may draw, may be proposed for change and not changed by the lane.
+- **O38, open:** what High should mean on a phone. The lane does not settle it.
 - **D71:** builds run one at a time.
 
 ## Read first
@@ -128,7 +129,8 @@ Read from the code on 2026-12-27; check it before you rely on it.
 - **A change of layer held one frame for 534 ms on the iPad; on the iPhone 27 frames took over 100 ms, the longest 332.** The Mac showed none in 216 changes. **A candidate, not tested:** the town has drawing programs used only while something fades (`pTownF` and `pTownShF` in `main.js`), and the tour's warm-up never fades anything, so the first change is their first use.
 - **The iPhone took 20.4 s from the first script to the first frame, the iPad 1.7 s.** Why is not known. It may have been one slow start.
 - **At Low each device drew several times as many pixels as at its higher level, and faster** (§13). So what is dear is among the things Low drops: anti-aliasing, 8x filtering, the soft shadow filter, the longer light shafts.
-- **With the sky in the page, Low missed the target below on both devices, narrowly** (`docs/measure/README.md` §14): the iPad under 55 at views 1, 3 and 9, the iPhone at 38% of the width. The sky by day is not the cause on the iPad; the scaler's rule looks to be, on both (O36). The night has not been measured on a device.
+- **With the sky in the page, Low missed the target below on both devices, narrowly** (`docs/measure/README.md` §14): the iPad under 55 at views 1, 3 and 9, the iPhone at 38% of the width. The sky by day is not the cause on the iPad; the scaler's rule looks to be, on both (D105). The night has not been measured on a device.
+- **On Chad's iPhone the night looks better on Low than on High** (his words, 2026-12-27). At High the page has fallen to `PIXMIN`.
 - **The iPhone's start was 17.4 s on the first page with the sky,** 6.0 s the evening before, 20.4 s before that. A candidate: programs compiled at the first visit to a new version.
 - **One run each at each level.** View 9 on the iPhone at Medium came after more than a minute of load, so heat may be in its figure.
 
@@ -146,10 +148,18 @@ Three parts, each its own commit. **Part A is merged and read on the devices bef
 
 ### Part A: ask the device where its time goes
 
-1. **A second reading, `#measure-parts`,** beside `#measure`, which stays as it is (`source/src/measure.js`). At views 1, 5 and 9 it times the frame as it is, and then with one thing changed at a time: anti-aliasing off, ground filtering at 1x, the simple shadow filter, no light shafts, no sky, no plants, half the pixels, and **the whole canvas's width** (for O36: does the device still hold its pace?). The scaler is held still while these are timed. A thing that can only be changed by loading the page again is left out and named as left out. Keep the whole run under two minutes, and draw the plain frame again at the end, so that heat shows as a difference between the two.
+1. **A second reading, `#measure-parts`,** beside `#measure`, which stays as it is (`source/src/measure.js`). At views 1, 5 and 9 it times the frame as it is, and then with one thing changed at a time: anti-aliasing off, ground filtering at 1x, the simple shadow filter, no light shafts, no sky, no plants, half the pixels, and **the whole canvas's width** (for D105: does the device still hold its pace?). The scaler is held still while these are timed. A thing that can only be changed by loading the page again is left out and named as left out. Keep the whole run under two minutes, and draw the plain frame again at the end, so that heat shows as a difference between the two.
 2. **The same last screen** as `#measure` (`source/src/measure.js`): text to copy or photograph, nothing sent, nothing stored.
 3. **In both readings, count the first change of layer apart from a second one.** If only the first is slow, that points at first use (`source/src/measure.js`).
 4. `tools/measure/read.mjs` checks the new screen as it does the old.
+5. **The scaler's new rule (D105), in a commit of its own** (`frame()` in `source/src/main.js`, about line 650). Today a page with GPU timing goes only by the GPU's figure and rests anywhere from 9.8 to 13.6 ms; a page without it already goes by the pace of its frames. What the new rule must do, on both kinds:
+   - **Frames late:** when the page does not hold the display's pace, up to 60 a second, it draws fewer pixels, whatever the GPU's figure says.
+   - **Frames on time:** below full size it tries a larger size now and then, keeps it if the pace holds, goes back if it does not, and waits longer before each new try. The GPU's figure may make a step smaller or put off a try. It may not stop the tries for good.
+   - **It comes to rest.** A viewer at a still view must not see the picture pulse between two sizes. It does not try a larger size during a change of layer, a play of the excavation or a glide of the hour or the date.
+   - One long frame (a pause, a hidden tab) changes nothing.
+   - It allocates nothing in a frame (engine law 3).
+   - `tools/measure/settle.mjs` shows it on the Mac, with and without GPU timing, on Low and High, and with the page held to too much work, so that it is seen to go down as well as up. If it takes longer to settle than the tour's four seconds (`ME_SETTLE` in `measure.js`), say so and propose what the tour should do.
+   - `#measure-parts` holds the scaler still, so one visit by a device gives both: where the time goes, and what the new rule chooses.
 
 **Stop here.** Commit, report, and wait. The integrator merges, Chad publishes, and a reading is taken only if Chad offers one.
 
@@ -184,7 +194,7 @@ If Medium cannot get there without looking like Low, stop and say so: whether it
 
 - `checks/build.sh`.
 - `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60`.
-- **High is unchanged:** `node tools/measure/same.mjs` finds the nine views on High as close to the page before as two runs of that page are to each other.
+- **High is unchanged** in what it draws at a given size (D105 changes only how the size is chosen): `node tools/measure/same.mjs` finds the nine views on High as close to the page before as two runs of that page are to each other.
 - `node tools/measure/states.mjs --only s1,s5-hidden,s10,s12`, and new runs for `#measure-parts`.
 - `node tools/touch/check.mjs`: a held finger moves the viewer whatever number the browser gives it (the bug Chad found on 2026-12-27).
 - `node tools/measure/headroom.mjs` on Low and Medium, before and after, by both the figure and the cost.
@@ -198,7 +208,7 @@ If Medium cannot get there without looking like Low, stop and say so: whether it
 
 ## Done when
 
-1. Part A is built, checked and reported, and the lane stopped for it.
+1. Part A is built, the scaler's new rule with it, checked and reported, and the lane stopped for it.
 2. Part B's changes are each recorded with their gain and stills, and High is shown unchanged.
 3. Part C says whether the first change is slower than the second, on what evidence, and what was done.
 4. `docs/measure/README.md` has a section for this order that keeps the Mac's figures apart from the devices'.
@@ -206,7 +216,7 @@ If Medium cannot get there without looking like Low, stop and say so: whether it
 
 ## Out of scope
 
-- High detail, the scaler's rule, the touch controls beyond their check, and any new content.
+- High detail, the touch controls beyond their check, and any new content.
 - Making the world smaller or leaving buildings, plants or land out.
 - Asking Chad what he saw on his devices.
 

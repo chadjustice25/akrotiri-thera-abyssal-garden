@@ -353,3 +353,5 @@ Chad ran `#measure` on both devices on the published page with the sky of work o
 - **The start:** 17.4 s on the iPhone (6.0 and 20.4 before) and 0.9 s on the iPad (2.1 and 1.7). A candidate, not tested: Safari compiles the page's drawing programs at the first visit to a new version and keeps them for later ones.
 
 **What they do not show:** the night, how much a second run on the same page would differ, and how long either device keeps this up.
+
+**What came of it:** Chad decided the same evening that the page is to choose its size by the pace of its frames (D105, order 031). He also looked at the night on the iPhone: "Looks great and better on Low than High Detail on the iPhone". That fits §12: at High the phone draws the fewest pixels the page allows.
