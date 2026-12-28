@@ -684,6 +684,7 @@ function frame(now) {
     else if ((F[DHOLD] -= dt) <= 0) { setPlaying(0); digTo = DTODAY; digRate = 8; }
   }
   digShown();
+  if (askK) askHold();
   // (with LIFT 0: a viewer standing where a house is appearing is inside it, and it is not solid for them until they leave)
   if (!LIFT) { const i = floor((F[CX] - TGX) / TCELL), j = floor((F[CZ] - TGZ) / TCELL), id = i < 0 || j < 0 || i >= TGW || j >= TGH ? 0 : TGRID[j * TGW + i]; if (id && SHOWN[id] < 1 && (layTo > F[LAY] || digTo > F[DIG])) ghost = id; else if (id !== ghost) ghost = 0; } else ghost = 0;
   // The day glides to the one chosen, the short way round the year. A named moment follows the sun: if the hour is at
@@ -851,6 +852,76 @@ setDay(dayTo);
 // the stats line: key H, or the menu's Stats button on a touch screen
 const stat = () => { hud = !hud; hTot = 0; hPer = 1e9; info.textContent = ''; };
 $('y').onclick = stat;
+// ---------------------------------------------------------------- asking how a thing is known (work order 012; docs/known/README.md)
+// The key Y asks about what is under the middle of the view, and a tap about what is under the finger. One line is followed
+// from the eye, once, on the CPU: through the town's grid and over the ground's height, until it goes under a roof that is
+// drawn, or under the ground or the sea. The answer goes on one card, built once here and filled only when something is
+// asked. It never comes by itself and does not follow the view. A second press puts it away, and so does asking at
+// nothing, opening the menu, or the end of what it names being drawn. Every word on it is a field of the data (TOWNK, LANDK) or
+// one of the interface's fixed words, all of them in SAY.
+const SAY = {
+  none: 'not given', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], every: 'the land is the same in every layer',
+  how: 'Outline', hows: ['from the public map of the excavated walls', 'reconstructed, inside the public map of the excavation', 'reconstructed by rule, beyond the excavated walls'],
+  part: 'Part of', dug: 'Excavation', begun: 'Begun in ', undated: DWORD[0], as: 'taken with ', gradeYear: 'Grade of that year', grade: 'Grade of the thing itself',
+  claims: 'Claims', by: 'Claims checked by', who: 'AI agents, and no archaeologist', liberty: 'Liberty',
+  ground: 'The ground here', edit: 'Edit that shaped it', gradeEdit: 'Grade of the edit',
+};
+// how a line is followed: the furthest a building and the ground can be asked about, in metres, and the step inside the town;
+// a tap: the longest it lasts, in milliseconds, and the furthest the finger moves, in the page's own pixels
+const ASKB = 3000, ASKG = 20000, ASKS = 0.2, TAPMS = 350, TAPPX = 12;
+const card = $('ck').lastElementChild, ring = $('ck').firstElementChild, ckT = document.createElement('b'), ckP = [];
+card.append(ckT);
+for (let i = 0; i < 12; i++) { const p = document.createElement('p'), s = document.createElement('small'), v = document.createElement('span'); p.append(s, v); card.append(p); ckP.push(p); }
+card.hidden = true; ring.hidden = true;
+const recOf = new Uint8Array(NTB); for (const [a, b, r, on] of TOWNK.runs) for (let i = a; i <= b; i++) recOf[i] = on ? r + i - a : r;
+let TTOP = -1e9; for (let i = 1; i < NTB; i++) TTOP = max(TTOP, TROW[i * 4 + 3]);
+// what is asked and answered: askK 0 nothing, 1 a row of the town's table, 2 the ground; askN the row or the record
+let askK = 0, askN = 0, ckN = 0; const AK = new Float64Array(4); // (the place the line ended, and how far off)
+// The line from (ox, oy, oz) along the unit direction (dx, dy, dz): 1 a building (its row in askR), 2 the ground, 3 the
+// sea, or anything too far off to ask about, 0 none of these: the sky. The world curves away under it as the shaders draw it.
+let askR = 0;
+function askRay(ox, oy, oz, dx, dy, dz) {
+  const wet = oy < 0, dh = hypot(dx, dz); let t = 0; askR = 0;
+  while (t < 5e4) {
+    const x = ox + dx * t, z = oz + dz * t, y = oy + dy * t + (dh * t) ** 2 / (2 * RE), i = floor((x - TGX) / TCELL), j = floor((z - TGZ) / TCELL), sq = abs(x) < DOM / 2 && abs(z) < DOM / 2, g = sq ? hAt(x, z) : -1e3;
+    AK[0] = x; AK[1] = y; AK[2] = z; AK[3] = t;
+    const town = i >= 0 && j >= 0 && i < TGW && j < TGH && y < TTOP;
+    if (town) { const id = TGRID[j * TGW + i]; if (id && SHOWN[id] > 0 && y < TROW[id * 4 + 3]) { askR = id; return t > ASKB ? 3 : 1; } }
+    if (y <= g) return t > ASKG ? 3 : 2;
+    if (wet ? y >= 0 : y <= 0) return 3;
+    t += town ? ASKS : min(max((y - max(g, wet ? -1e3 : 0)) * 0.3, ASKS), 40);
+    if (!sq && !wet && dy > 0) break;
+  }
+  return 0;
+}
+const ckPut = (label, value) => { const p = ckP[ckN++]; p.firstChild.textContent = label; p.lastChild.textContent = value; };
+const ckShow = (title) => { ckT.textContent = title; for (let i = 0; i < ckP.length; i++) ckP[i].hidden = i >= ckN; card.hidden = false; };
+const ckClaims = (r) => { ckPut(SAY.claims, r.c && r.c.length ? r.c.join(', ') : SAY.none); if (r.c && r.c.length) ckPut(SAY.by, SAY.who); if (r.b) ckPut(SAY.liberty, r.b); };
+const ckBuilding = (r) => {
+  ckPut(SAY.layer, SAY.layers[r.l]); ckPut(SAY.how, r.h === undefined ? SAY.none : SAY.hows[r.h]); if (r.g) ckPut(SAY.part, r.g);
+  ckPut(SAY.dug, r.s === undefined ? SAY.none : (r.s < DND ? SAY.begun + TOWND.years[r.s - 1] : SAY.undated) + (r.w ? ' · ' + r.w : '') + (r.a ? ' · ' + SAY.as + r.a : ''));
+  if (r.s !== undefined) ckPut(SAY.gradeYear, r.y || SAY.none);
+  ckPut(SAY.grade, r.q || SAY.none); ckClaims(r); ckShow(r.n);
+};
+const ckLand = (r) => { ckPut(SAY.edit, r.n); ckPut(SAY.layer, SAY.every); ckPut(SAY.gradeEdit, r.q || SAY.none); ckClaims(r); ckShow(SAY.ground); };
+const askOff = () => { askK = 0; card.hidden = true; };
+// ask along a direction from a place: true if something answered
+const askFrom = (ox, oy, oz, dx, dy, dz) => {
+  const k = askRay(ox, oy, oz, dx, dy, dz); askOff(); ckN = 0;
+  if (k === 1) { askK = 1; askN = askR; ckBuilding(TOWNK.recs[recOf[askR]]); }
+  else if (k === 2) { const n = landAt(AK[0], AK[2], hAt(AK[0], AK[2])); if (n >= 0) { askK = 2; askN = n; ckLand(LANDK[n]); } }
+  return askK > 0;
+};
+// a press at a place on the screen (nx, ny: -1 to 1, right and up): puts an open card away, or asks. FLAT SCREEN: a
+// headset would ask along the hand's own line, by askFrom(). The ring marks for a moment where the press asked.
+const askAt = (nx, ny) => {
+  if (askK) { askOff(); return; }
+  const a = nx * TANH * W / H, b = ny * TANH, dx = F[FX] + F[RX] * a + F[UX] * b, dy = F[FY] + F[UY] * b, dz = F[FZ] + F[RZ] * a + F[UZ] * b, l = hypot(dx, dy, dz);
+  askFrom(F[CX], F[CY], F[CZ], dx / l, dy / l, dz / l);
+  ring.style.left = (nx + 1) * 50 + '%'; ring.style.top = (1 - ny) * 50 + '%'; ring.hidden = false; ring.animate([{ opacity: 1 }, { opacity: 0 }], 900).onfinish = () => { ring.hidden = true; };
+};
+// every frame while a card is open: is what it names still drawn?
+const askHold = () => { if (askK === 1 && SHOWN[askN] <= 0) askOff(); };
 const key = (e, v) => {
   switch (e.code) {
     case 'KeyW': kf = v; break; case 'KeyS': kb = v; break; case 'KeyA': kl = v; break; case 'KeyD': kr = v; break;
@@ -868,6 +939,7 @@ const key = (e, v) => {
       else if (e.code === 'Comma') stepDig(-1);
       else if (e.code === 'Period') stepDig(1);
       else if (e.code === 'KeyR') playOrStop();
+      else if (e.code === 'KeyY') askAt(0, 0);
       else if (e.code >= 'Digit1' && e.code <= 'Digit9') lookAt(...POSES[e.code.charCodeAt(5) - 49]);
     }
   }
@@ -884,6 +956,7 @@ canvas.addEventListener('click', capture);
 addEventListener('mousemove', (e) => { if (document.pointerLockElement === canvas) { mdx += e.movementX; mdy += e.movementY; } });
 addEventListener('blur', release);
 // (Safari numbers a finger with any whole number, below zero too: whether one is down is tN, never the sign of tId)
+let tapT = -1e9; // when the touch that may be a tap began
 const touch = (e) => {
   e.preventDefault(); if (mst > 1) return; sound(); tN = e.touches.length;
   let f = null, first = false; for (let i = 0; i < tN; i++) if (e.touches[i].identifier === tId) f = e.touches[i];
@@ -891,8 +964,12 @@ const touch = (e) => {
   if (f) {
     // the touch axes turn with the page when it lies on its side
     const x = rot.matches ? f.clientY : f.clientX, y = rot.matches ? -f.clientX : f.clientY, s = 1100 / min(innerWidth, innerHeight);
-    if (first) { tx0 = x; ty0 = y; } else { mdx += (x - tx) * s; mdy += (y - ty) * s; } // the view follows the finger at once
+    if (first) { tx0 = x; ty0 = y; tapT = tN === 1 && e.type === 'touchstart' ? e.timeStamp : -1e9; } else { mdx += (x - tx) * s; mdy += (y - ty) * s; } // the view follows the finger at once
     tx = x; ty = y;
+    if (tN > 1 || hypot(x - tx0, y - ty0) > TAPPX) tapT = -1e9; // a drag or a second finger is not a tap
+  } else if (e.type === 'touchend' && e.timeStamp - tapT < TAPMS) {
+    tapT = -1e9; const w = canvas.clientWidth, h = canvas.clientHeight; // (on a page turned on its side the finger's y runs from minus the page's height)
+    askAt(tx / w * 2 - 1, 1 - (rot.matches ? ty + innerWidth : ty) / h * 2);
   }
 };
 for (const n of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) canvas.addEventListener(n, touch, { passive: false });
@@ -903,6 +980,7 @@ let menu = true;
 const bDive = $('d');
 const ui = (m) => {
   if (dead) return;
+  if (m) askOff();
   menu = m; body.className = m ? 'm' : document.pointerLockElement ? 'g p' : 'g';
   // focus the start button so Enter works (delayed: it can't take focus while still hidden)
   if (m) { release(); setTimeout(() => menu && bDive.focus(), 100); } else document.activeElement.blur();

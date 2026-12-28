@@ -236,7 +236,19 @@ summary { padding-top: .2em; cursor: pointer; }
 #dc b { display: block; margin-bottom: .25em; font-size: 1.2em; letter-spacing: .04em; }
 #dc p { margin: .12em 0 0; }
 #dc small { font-size: .9em; opacity: .78; }
-body:not(.g) #dc { display: none; }
+body:not(.g) #dc, body:not(.g) #ck { display: none; }
+/* the card that says how a thing is known (work order 012): at the bottom left, clear of the caption, the stats line and the
+   menu button; the ring marks for a moment where the press asked */
+#ck { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+#ck div {
+  position: absolute; left: 1em; bottom: 1em; box-sizing: border-box; max-width: min(34em, 46%); max-height: calc(100% - 5em); overflow: hidden;
+  padding: .55em .85em .65em; border-left: 3px solid #7fa3dc; background: #1b1a17e6; color: #ecebe5; font: 400 .78em/1.35 system-ui, sans-serif;
+}
+#ck b { display: block; margin-bottom: .25em; font-size: 1.2em; }
+#ck p { margin: .12em 0 0; }
+#ck small { margin-right: .5em; font-size: .9em; opacity: .78; }
+#ck i { position: absolute; width: 1.6em; height: 1.6em; margin: -.8em; box-sizing: border-box; border: 2px solid #ecebe5; border-radius: 50%; box-shadow: 0 0 3px #000; }
+#ck [hidden] { display: none; }
 /* #measure (work order 010; measure.js): the last screen of a reading: plain fixed-width text over everything, which
    measure.js sizes so that the window shows all of it */
 #ms {
@@ -286,6 +298,7 @@ body:not(.g) #dc { display: none; }
           <u><i><b>,</b><b>.</b></i>Year of the excavation</u>
           <u><i><b>R</b></i>Play the excavation</u>
           <u><i><b>L</b></i>Excavated edge</u>
+          <u><i><b>Y</b></i>Ask how a thing is known</u>
           <u><i><b>M</b></i>Mute</u>
           <u><i><b>H</b></i>Stats</u>
         </p>
@@ -302,6 +315,7 @@ body:not(.g) #dc { display: none; }
 <button id=o aria-label=Menu>≡</button>
 <pre id=i></pre>
 <div id=dc hidden></div>
+<div id=ck><i></i><div aria-live=polite></div></div>
 <div id=ms hidden><pre id=mt></pre><p><button id=mc>Copy</button><span>This reading has stayed on this device: nothing was sent and nothing was stored. It is yours to send, or not. To see the world, open this address without #measure.</span></p></div>
 <script>
 /*SCRIPT*/

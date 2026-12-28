@@ -5,6 +5,26 @@
 // The terrain itself comes from terrain-data.js, which tools/terrain/build.mjs writes (docs/terrain/README.md).
 const DOM = 25600; // side of the square the terrain data covers: 640 cells of 40 m
 
+// <known-rule> (work order 012; tools/known/check.mjs runs this text against the terrain's own grid, so keep it self-contained)
+// The world's metres from a longitude and a latitude: plain multiplications, by the four numbers of tools/terrain/lib.mjs (GEO).
+function geoX(lon) { return (lon - GEO[0]) * GEO[2]; }
+function geoZ(lat) { return (GEO[1] - lat) * GEO[3]; }
+function inOutline(p, x, z) { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > z) !== (p[j][1] > z) && x < (p[j][0] - p[i][0]) * (z - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; }
+// Which named edit made the ground at (x, z), whose height is h: its place in LANDK, or -1 where the rule does not say. It
+// reads fields of tools/terrain/edits.json only (LANDR): E8's site and reach, E7's ellipse with the most its outline
+// wanders, the outlines of E6, E4 and E9; other ground above the sea is what E3 left. No allocation.
+function landAt(x, z, h) {
+  const R = LANDR, a = R.e8, e = R.e7;
+  if (h > 0) {
+    if (Math.hypot(x - a[0], z - a[1]) <= a[2]) return R.k[2];
+    const q = e[4] * Math.PI / 180, s = Math.sin(q), c = -Math.cos(q), u = x - e[0], v = z - e[1];
+    if (Math.hypot((u * s + v * c) / e[2], (v * s - u * c) / e[3]) < e[5]) return R.k[1];
+  }
+  for (let i = 0; i < R.o.length; i++) if ((h > 0 || LANDK[R.o[i][0]].i[1] !== '9') && inOutline(R.o[i][1], x, z)) return R.o[i][0];
+  return h > 0 ? R.k[0] : -1;
+}
+// </known-rule>
+
 // <terrain-decoder> (tools/terrain/build.mjs runs this text against its own reader, so keep it self-contained)
 // The data is two layers of predicted heights, in units of 0.25 m, behind an adaptive binary range coder: a coarse grid
 // of the whole square, then the full-resolution cells wherever the coarse grid is land or shallow water. See
