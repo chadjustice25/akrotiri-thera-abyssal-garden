@@ -49,10 +49,11 @@ It is built on the engine of **[Abyssal Garden](https://github.com/Noniv/abyssal
 | `L` | Draw the edge of the excavated plan on the ground, so you can see where the digging stops |
 | `T` | Time of day: dawn, noon, afternoon, golden hour, dusk, night |
 | `[` `]` | Move the date back or forward a week. The sun, the moon, the planets, the stars and the plants follow it |
+| `Y` | Ask how the thing in the middle of the view is known; press again to put the card away |
 | `Esc` | The menu, which holds every option and the data credits |
 | `M`, `H` | Sound on or off; frame rate and resolution |
 
-**On a touchscreen:** hold one finger down to move forward and slide it to steer. A second finger goes faster. Fly down onto the ground to walk, and look well up to take off. The `≡` button in the corner opens the menu, which has a **Stats** button in place of the `H` key. Touch control is experimental.
+**On a touchscreen:** tap a thing to ask how it is known. Hold one finger down to move forward and slide it to steer. A second finger goes faster. Fly down onto the ground to walk, and look well up to take off. The `≡` button in the corner opens the menu, which has a **Stats** button in place of the `H` key. Touch control is experimental.
 
 ### Detail levels
 
@@ -70,13 +71,14 @@ If loading crashes the tab, or the graphics device runs out of memory or gives u
 | Built | Where its record is |
 |---|---|
 | **The island:** the ring with its southern part restored, the bay, the island in the bay, and Profitis Ilias, from Copernicus and EMODnet elevation data reshaped by recorded edits | [`docs/terrain/README.md`](docs/terrain/README.md) |
-| **The town, from outside:** 19 excavated buildings redrawn from a public map of the excavation, 13 more reconstructed inside the excavated area, and 420 houses built by rule beyond its edge, to about 10 ha in all. Every building and street has a modern excavation label, because no ancient name is known | [`docs/town/README.md`](docs/town/README.md) |
-| **Plants and ground:** 22 plants placed by rule on eight kinds of ground (fields, groves, scrub and others), changing through the year | [`docs/plants/README.md`](docs/plants/README.md) |
+| **The town, from outside:** 19 excavated buildings redrawn from a public map of the excavation, 13 more reconstructed inside the excavated area, and 420 houses we added beyond its edge, laid out by a program, to about 10 ha in all. Every name shown for a building or a street is a modern one, because no ancient name is known | [`docs/town/README.md`](docs/town/README.md) |
+| **Plants and ground:** 22 plants, each placed by us, on eight kinds of ground (fields, groves, scrub and others), changing through the year | [`docs/plants/README.md`](docs/plants/README.md) |
 | **The sky:** the sun, the moon with its phase, the five planets the eye can see and 8,872 stars, computed for the town, the date and the hour. The sun, the moon and the planets are checked against NASA JPL's answers, and a sample of the stars against the catalogue. The Milky Way is drawn by eye along its real line, and the sun and the moon larger than life unless the visitor chooses their true size. The moon lights nothing yet | [`docs/sky/README.md`](docs/sky/README.md) |
 | **Layers and time:** two of the three layers, a date that moves, and a sun that follows the date. In the Found layer the excavated town can be stepped through the years of its excavation, 1967 to 1995, with a caption that names what was begun in each | [`docs/layers/README.md`](docs/layers/README.md) |
+| **How it is known:** press `Y`, or tap, and a card says what a building, the ground or something in the sky is, which layer it belongs to, its grade and the claims behind it. The menu lists every named place, change to the land and plant, with links to the checks. Homer's constellations can be joined by lines, marked as later Greek and not Minoan | [`docs/known/README.md`](docs/known/README.md) |
 | **The opening page** | [`docs/opening-page/README.md`](docs/opening-page/README.md) |
 
-**Not built yet:** people, animals, boats, the insides of buildings, the wall paintings, labels on what was found, the third layer (Imagined), and the years of the eruption. The Found layer is drawn in plain tones for now. Each of these waits for its own research and its own work order.
+**Not built yet:** people, animals, boats, the insides of buildings, the wall paintings, the third layer (Imagined), and the years of the eruption. The Found layer is drawn in plain tones for now. Each of these waits for its own research and its own work order.
 
 ## How it works
 
@@ -129,7 +131,7 @@ The same view of the town in each state, from the air to its north-east:
 | Found | Inferred | Inferred, with the excavated edge shown (key `L`) |
 |---|---|---|
 | ![The Found layer: a small cluster of excavated buildings on bare, plain land beside the sea](.github/screenshots/thera-layer-found.jpg) | ![The Inferred layer: the whole town, with fields, groves and scrub round it](.github/screenshots/thera-layer-inferred.jpg) | ![The Inferred layer with the excavated edge shown: the rule-built town is pale and the excavated buildings keep their colour](.github/screenshots/thera-layer-edge.jpg) |
-| Only the excavated buildings, on land in a plain tone. They stand whole, which is a recorded liberty. | The town built by rule beyond the excavation, and the fields, groves and scrub. | Everything built by rule turns pale, so the excavated buildings stand out in colour at the far end. |
+| Only the excavated buildings, on land in a plain tone. They stand whole, which is a recorded liberty. | The town we added beyond the excavation, and the fields, groves and scrub. | Everything we added turns pale, so the excavated buildings stand out in colour at the far end. |
 
 ### From a question to the world
 
@@ -169,7 +171,7 @@ The grades, the layers, the liberties table and the check of every report are th
 **Where it falls short,** most serious first:
 
 1. **No archaeologist or historian takes part, and nobody outside has reviewed the work.** The Seville Principles make this their first principle.
-2. **A viewer cannot find out from the page how a thing is known.** Nothing in the world is labelled yet, and the page does not link to these records. Most of what the standards ask to be shown to users exists only in this repository.
+2. **A viewer could not find out from the page how a thing is known.** Work order 012 has since answered this in part: a card names a thing, its layer, its grade and its claims, and the page links to these records. The audit has not been done again, and no viewer has tried the card.
 3. **The Found layer shows the excavated buildings whole,** so a viewer cannot tell walls that survive from walls restored above them.
 4. **The photoreal look now aimed for was chosen without being weighed against the aim** of telling found from added, which the Charter asks for. The audit says what the order that builds it must settle first.
 5. **The town is shown in one state:** whole, new and empty.

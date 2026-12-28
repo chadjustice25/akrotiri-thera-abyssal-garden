@@ -422,7 +422,152 @@ If a part cannot be done inside its limits, **stop that part and report** instea
 - Writing to anyone. The letter to the excavation is Chad's; the list of labels reaches it through the integrator.
 
 ## Result
-(To be filled in by the worker's report and the integrator.)
+
+**The closing report of Lane 012 (Claude Opus 5.6, effort high), 2026-12-28, as given.** Its words were proposals then; the Review says what changed.
+
+All five parts are built and committed on `task/012-how-it-is-known` (`23474d6` to `1a36f10`). One piece was stopped: naming the plant at a spot. Every new word on the page is **proposed; none is approved yet**. Nothing is pushed or merged.
+
+### What was built
+- **A, the links.** The About text and the opening page link to the public records.
+- **B, asking about a building.** Press **Y**, or tap, and a card says what is there and how it is known. The next press puts it away.
+- **C, the land.** The ground answers with the edit that shaped it. E0, E1, E2, E5 and the rock classes are in the list only.
+- **D, the list and `placeAt(lat, lon, dir)`.** The menu lists 42 places, 12 land records and 22 plants. Claims link to their check files where one exists, and each of the 42 places has "Go".
+- **E, the sky.** The sun, moon, five planets, 83 named stars, Pleiades, Hyades and Milky Way answer when the picture shows them. Homer's lines are a menu row, off at every visit.
+
+**Stopped: plants at the point asked.** The shader places plants with a `sin` hash that can differ between graphics chips, so a copy in the page could name the wrong plant on another device. Pressing planted ground names the ground.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| `checks/build.sh` | PASS |
+| `checks/views.mjs`, 9 views, floor 55 fps and 60% | PASS |
+| `tools/known/check.mjs --prove` | PASS; it failed on all 17 wrong inputs, as it must |
+| `tools/known/states.mjs` | 66 of 66 rows |
+| `tools/town/dig-check.mjs` | PASS, 27 rows |
+| Sky check and sky states | PASS; 48 of 48 cells |
+| `#measure` states (4 cases, on load and after) | as its table says |
+| Both generated files, built twice | the same each time |
+
+- **The nine views** match `main` within the noise of two runs. Views 1, 5 and 6 vary by themselves, because water and fish move.
+- **191 of the 201 claims shown have their row in a check file.** Eight name a correction and not a row. T3c_Claude#203 and #204 (plants) have no row.
+
+### Measurements (one Mac, headless Chrome)
+- **One press:** 0.2 to 0.9 ms the first time at views 7, 8 and 9, and up to 2.1 ms at the night sky. Repeated presses average under 0.1 ms.
+- **Frames:** every reading ran at 60 fps and full size. The longest frame was 20.7 ms, and none went over 33 ms. That covers the second after a press, and night with Homer's lines on and off, on High and Low.
+- **Memory:** presses add nothing that can be told from the page's own drift, after about 100 kB once.
+- **Page size:** 448,937 bytes, up from 412,712.
+
+### Every new word (all proposed)
+
+**The links**
+- About: "How each thing here is known is in the project's records: its evidence rules and its table of liberties, a check of this work against the London Charter and the Seville Principles, made by an AI agent, with the gaps it found, and everything else. No archaeologist has reviewed this work."
+- Opening page: "The records of how each thing here is known are open to read."
+
+**Menu and screen**
+- "How it is known"; "Show the list"; "Hide the list"; "Ask how a thing is known"; "Homer's lines"; "Hidden"; "Shown".
+- On screen with the lines: "The lines join the constellations Homer names, in Greek poems some nine centuries later than this sky. They are not Minoan."
+- About: "Homer's lines (the row above, off at first) join the stars after a modern figure: Homer names these constellations and does not say which stars make them."
+
+**Plain words for the builders' labels**
+- a house reconstructed by rule
+- unnamed building: north of the House of the Ladies; on the east side of Dactyls Street; between the House of the Ladies and the West House; south of the House of the Ladies; on the west side of Telchines Street; east of Double Horns Square; south of Xeste 2; south of Complex Beta; north of Xeste 4; north-west of Xeste 4; south of Curetes Street
+- Building Eta ("Porter's Lodge" on the public map) †
+- the porch at the entrance of Complex Delta, West house ("Pylon" on the public map) †
+- Xeste 5 †
+- "South Building" (its name on the public map) †
+- Complex Delta, East house, north part
+- Complex Delta, South house (with Delta 16) †
+- Double Horns Square, upper terrace ("Terrace 2" on the public map)
+- Double Horns Square, lower terrace ("Terrace 1" on the public map)
+- unnamed side street with cobbles †
+- a large stone jar (pithos)
+
+† These six also change the dig's caption.
+
+**Fixed words, card and list**
+- "not given"; "Layer"; "Found"; "Inferred"; "Imagined"; "the land is the same in every layer"
+- "Outline": "from the public map of the excavated walls"; "reconstructed, inside the public map of the excavation"; "reconstructed by rule, beyond the excavated walls"
+- "Part of"; "Excavation"; "Begun in"; "Not dated"; "taken with"; "Grade of that year"; "Grade of the thing itself"
+- "Claims"; "Claims checked by"; "AI agents, and no archaeologist"; "Liberty"
+- "The ground here"; "Edit that shaped it"; "Grade of the edit"
+- "The town, in the order its excavation was begun"; "The land, by the edit that shaped it"; "The plants that are drawn, each placed by rule"; "Grade on Thera"; "Go"; "not drawn at this step of the excavation"
+- Already in the caption, now in the list too: "not drawn in this layer"; "paving drawn with the houses beside it"
+
+**Fixed words, sky**
+- "today's name"; "later Greek"; "Place"; "Size, brightness and colour"; "Moon"; "Disc"; "drawn 2 (or 4) times as wide as in life"; "Name from"; "the IAU Catalog of Star Names"; "T16, section 3"
+- "Sun"; "Moon"; "Mercury"; "Venus"; "Mars"; "Jupiter"; "Saturn"
+- "computed for this hour from the Hipparcos catalogue · grade A"
+- "computed for this hour by a model fitted to NASA JPL's DE441 · grade A"; for the moon it ends "· grade B; its phase, grade A"
+- "along the galactic equator, turned with the stars; its clouds are placed by eye · grade C"
+- "made by eye · grade C"; "made by eye, the colour from the catalogue at half strength · grade C"; "made by eye, the brightness by today's formulas · grade C"
+
+**Sentences from T16 §3, word for word**
+- Everything in the sky: "No star name has been read in any Aegean script. Linear A and Cretan Hieroglyphic are undeciphered, and none is known from the Linear B tablets, which are palace accounts."
+- Pleiades: "Homer and Hesiod, some 900 years after 1628 BCE, call this cluster the Pleiades; for Hesiod its rising begins the harvest and its setting the ploughing."
+- Hyades: "Homer sets the Hyades beside the Pleiades and Orion on the shield of Achilles."
+- Orion: "Homer and Hesiod call these stars Orion" (cut there, as the order says)
+- The Bear: "Homer says that the Bear, which people also call the Wagon, turns in one place, watches Orion, and alone never bathes in the Ocean."
+- Bootes: "Odysseus steers by 'late-setting Bootes'; Homer may mean a whole figure or only its bright star, Arcturus."
+- Sirius and the Dog: "Homer calls this star the Dog of Orion, brightest of all and a sign of fever; the name Sirius is not in Homer, but it is in Hesiod."
+- Venus: "Homer names an evening star, Hesperos, and a morning star, Heosphoros; both are the planet Venus."
+- Arcturus: "Hesiod names Arcturus: its rising at dusk, sixty days after the winter solstice, comes just before spring. Homer does not use the name."
+- Milky Way: "Neither Homer nor Hesiod mentions the Milky Way; the Greek name is found only in later writers."
+
+The old names with their poems and lines, and today's star names, are in `tools/known/sky.json`. The labels kept as they were are in `docs/known/README.md` §3.
+
+### Liberties (grade C, for the standard's table)
+- **K-L1:** all 420 houses by rule give one card.
+- **K-L2:** Homer's lines and rings follow a modern figure.
+- **K-L3:** a building's parts are named as the data splits them.
+- **K-L4:** the words for places without a published name are ours.
+- **K-L5:** the border between two land edits is sharp on the card and blended in the ground.
+- **K-L6:** where "Go" stands, and which way it looks, is one rule for all places.
+- **K-L7:** how near a press must be to a star, and how far the star must have come out, are set by hand.
+
+The expected liberty about planted ground does not arise.
+
+### Spec conflict
+- **The shelter's centre is on a roof.** It lies inside Complex Delta, West house, so `placeAt` returns 2 (roof) there. Work order 015 needs to know.
+- **T16 gives the Milky Way sentence no claim number,** so its card says "T16, section 3".
+- **The IAU list has wrong positions for Mizar and Alsephina.** I used the Hipparcos catalogue's.
+- **Seven listed stars are left out:** six never rise at Akrotiri in these years, and Toliman is drawn as one point with Rigil Kentaurus.
+
+### Harness note
+- `tools/sky/states.mjs` and `tools/measure/states.mjs` rewrite data files in folders this order may not change. I put both files back.
+- In `dev.html` only, Y also flips work order 003's stand-in island.
+
+### Who looked
+Only I, Claude Opus 5.6, have looked at the pictures: the cards, list, caption, opening page, a phone-sized screen, and Homer's lines by night and day. The nine views I compared by numbers. Chad has not looked, no phone or iPad has run it, and no archaeologist or historian of astronomy or Greek has read it.
+
+The nine views before and after, with four stills of what is new, are in the private [Thera Views](https://claude.ai/artifact/EAM2iAgZHr4toJ39qt9C9L) page. The full record is `docs/known/README.md`.
 
 ## Review
-(To be filled in after the review by another maker's model, the integrator's check, and Chad's look.)
+
+**The branch was reviewed twice by Astra 6.3 (effort high, D72), mended by the integrator (Claude Opus 5.6, an AI agent) on `review/012-mended`, worded with Chad, and merged on 2026-12-28 at his word ("Merge it").** Every finding and its ruling is in `docs/known/README.md` §15; this is the account in short.
+
+### Review by another maker's model, 2026-12-28
+
+- **First look** (at `1a36f10`): "fix before acceptance", fourteen findings. The heaviest: the card said "checked by AI agents" over three claims that nobody had checked; the pick looked through the room on the West House's roof; a star behind a hill could answer; the lane's check of the words passed eleven of Astra's fifteen wrong inputs.
+- **Second look** (at `132a1aa`): "fix before acceptance". Six of the fourteen cured, eight partly, and thirteen points in all, some new: a constellation answered though its middle stood behind a wall, and a tap moved the viewer. All are mended but two, kept with their reasons: `placeAt()` may return 2 beside a building, and `town.liberty` was added outside the order's allowance.
+- **Not reviewed by Astra:** the mends after its second look, and the words Chad settled after it.
+
+The reports are `.harness/notes/review-012-astra.md` and `review-012b-astra.md` of the integrator's worktree (ignored by git).
+
+### Chad's own look, 2026-12-28
+
+All pages are private to Chad.
+
+1. **The words** (<https://claude.ai/artifact/KCNA6uu4yRo65meVbrNxjG>): all 62 entries, ten of them reworded, two stars left without a name, and the sentence on Aegean star names made a footnote (D110).
+2. **The cards, before and after** (<https://claude.ai/artifact/QCm9nxA4DFfDKg8Q2huaoK>): six of eight sets right, "Fix first". The ground's card did not say what it was about, and "by rule" means little to a reader.
+3. **The same page with those two mended:** all five sets right, "Merge it" (D111).
+
+These are looks at pictures from the Mac at High. No phone or iPad has run this version, and no archaeologist, historian of astronomy or reader of Greek has read a card.
+
+### What differs from the Result above
+
+- **The words.** The list in the Result is the lane's proposal. The approved words are in `docs/known/README.md` §1, §3 and §4.
+- **Named stars:** 81, not 83.
+- **Touch:** a tap asks and moves nobody; a finger held still moves the viewer on after about a third of a second.
+- **The checks:** `tools/known/check.mjs --prove` spoils 48 inputs, and `tools/known/states.mjs` has 84 rows. All pass on the merged page, as do the nine views at 55 fps and 60%, the sky's and the dig's checks and the gate. The page's own reading (`#measure`) was checked on the same page before the merge.
+- **Page size:** 451,782 bytes.

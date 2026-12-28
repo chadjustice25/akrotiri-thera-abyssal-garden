@@ -173,6 +173,18 @@ Departures from the evidence, made for the experience. One row each; nothing is 
 | V-L15 | A walker passes through every plant. | The plants exist only on the graphics card, so the page cannot ask where a trunk stands without work the engine laws forbid in the released page. | movement | work order 005; Chad's pick in its chooser, 2026-12-07 |
 | V-L16 | Flowers are flecks of colour, and no fruit is drawn except the ears of cereals and the plumes of the reed. | A plant's recipe has no flower or fruit shapes. | every plant | work order 005 |
 
+**The liberties of "how it is known"** (work order 012, recorded 2026-12-28). The record is `docs/known/README.md` §12. All are grade C.
+
+| # | Liberty | Why | Where | Decision |
+|---|---|---|---|---|
+| K-L1 | **A house we added answers as one kind, not as a house of its own.** All 420 give the same card. | Nothing is known of any one of them (A-L1). | `tools/town/build.mjs` | work order 012 |
+| K-L2 | **Homer's lines follow a modern figure.** Which stars are joined, the size of the rings and that there are lines at all are ours. | Homer gives names and no shape. Bootes may be a figure or Arcturus alone. | `tools/known/sky.json` | work order 012 |
+| K-L3 | **A building's parts are named as the data splits them:** the four houses of Complex Delta with their middle rooms, the parts of Beta, Gamma, Xeste 3 and Xeste 4. | The split was made to build them; not every division is published. | `tools/town/town.json` | work order 012 |
+| K-L4 | **The words for places without a published name are ours:** "unnamed building east of Double Horns Square", "a house we added", "a large stone jar (pithos)", "unnamed side street with cobbles". | The excavators' name for them, if there is one, is not known to us. | `layers.plainWords` | work order 012 |
+| K-L5 | **Where one edit of the land ends and the next begins** is a sharp line on the card; in the ground they blend. | The rule reads the edits' outlines and no more (`docs/known/README.md` §6). | `landAt()` | work order 012 |
+| K-L6 | **Where "Go" stands and which way it looks** is one rule for all places, not a view anyone chose. | The data gives no viewpoint. | `goTo()` in `main.js` | work order 012 |
+| K-L7 | **How near a press must be to a star,** and how far a star must have come out to answer, are set by hand. | A star is a point; a finger is not. | `REACHK`, `REACHF`, `SKSEE` in `main.js` | work order 012 |
+
 ## 7. Layers, dates and years
 How the world shows what is known and what is added (D31, D38), and how it moves in time (D33, D34, D36, D37).
 - **Three layers, each adding to the one before.**

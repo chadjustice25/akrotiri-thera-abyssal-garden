@@ -13,6 +13,8 @@ Durable lessons for this project, newest first. Only Chad's session edits this f
 - **A check of words does not see where the words stand.** The lane's check passed with two records exchanged, a grade under the wrong heading and an invented link sentence. Check the attachment, not only the vocabulary.
 - **"Has a row in the check file" is not "was checked".** Three claims stood under "checked by AI agents" whose rows say they could not be, or were not, checked. Read the verdict in the row.
 - **Run a new test on the page as it was.** It must fail there for the fault it names. One failed for another reason (the development panel lay under the finger), and that showed only because it failed on both pages.
+- **Approved in a list is not understood on the screen.** Chad marked all 62 words "good" one by one, "by rule" among them. Seeing the whole card he asked what the ground's was about and said "by rule" means nothing to a reader. Put each word to him in the finished card as well, and read every card once as someone who has never seen the project.
+- **A card must say why it is there before it says how sure it is.** The ground's card gave a name, a grade and a row of claims, and never that the land is not today's.
 
 ## Writing the eclipse order (2026-12-28)
 - **Ask the model before designing for it.** The order was planned as "show the eclipses". Running the page's own sky outside the page took a minute and showed that the year the page is fixed to has none to see. The question for Chad changed from how to draw one to whether the page may leave its year.
