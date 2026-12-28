@@ -128,7 +128,9 @@ h1 { margin: -.1em 0 0; font: 500 4.1em/.95 var(--d); letter-spacing: .1em; text
 #u { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1em .8em; margin-top: -.5em; padding-top: .65em; border-top: 2px solid var(--dt); font-style: italic; font-size: 1.08em; }
 #u b { font: 600 1.6em/1 var(--d); letter-spacing: .06em; color: var(--dt); white-space: nowrap; }
 #in { font-size: 1.15em; line-height: 1.4; text-wrap: pretty; }
-#pe { margin-top: -.6em; font-size: .92em; color: var(--so); }
+#kn, #pe { margin-top: -.6em; font-size: .92em; color: var(--so); }
+/* the links to the project's records (work order 012), here and in the notice: followed by the visitor, never by the page */
+#pl a { color: var(--lk); text-underline-offset: .15em; }
 
 /* the loading bar and the controls share one grid cell, so nothing jumps when they swap */
 #a { display: grid; }
@@ -167,10 +169,10 @@ button:active { transform: translateY(.1em); filter: brightness(.9); }
 #j, #h { margin-top: -.3em; font-size: .9em; font-style: italic; color: var(--so); }
 
 /* the controls: a label, then its choices side by side with the current one filled */
-#q, #t, #n, #sm, #v, #lk { display: flex; flex-wrap: wrap; align-items: center; }
+#q, #t, #n, #sm, #v, #ho, #lk { display: flex; flex-wrap: wrap; align-items: center; }
 /* (a label is set at .7em, so 7.7em of its own size is the 5.4em column the layer and date rows use) */
-#q span, #t span, #n span, #sm span, #v span, #lk span { flex: 0 0 7.7em; }
-#q button, #t button, #sm button, #v button, #lk button { flex: 1 1 auto; margin-left: -1px; }
+#q span, #t span, #n span, #sm span, #v span, #ho span, #lk span { flex: 0 0 7.7em; }
+#q button, #t button, #sm button, #v button, #ho button, #lk button { flex: 1 1 auto; margin-left: -1px; }
 /* the date: a slider a finger can drag, the date it stands at, and under them the moon of that date and hour and the four marks of the sun's year */
 #n input { flex: 1; min-width: 0; height: 2.2em; margin: 0; accent-color: var(--ac); touch-action: none; }
 #n b { width: 4.6em; font: 600 .9em/1 var(--d); text-align: right; }
@@ -192,6 +194,19 @@ button:active { transform: translateY(.1em); filter: brightness(.9); }
 #dg span { flex: 0 0 7.7em; }
 #dg i { flex: 1; display: flex; flex-wrap: wrap; font-style: normal; }
 #dg button { flex: 1 1 auto; margin: 0 0 -1px -1px; }
+
+/* how it is known (work order 012): the list of every place, edit and plant, opened in place under its row */
+#kl { display: flex; align-items: center; }
+#kl span { flex: 0 0 7.7em; }
+#ki { font-size: .92em; }
+#ki h2 { margin: 1.1em 0 .3em; font: 600 1.05em/1.3 var(--d); }
+#ki div { display: flex; align-items: center; gap: .8em; padding: .5em 0; border-top: 1px solid var(--ln); }
+#ki p { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#ki b { font-weight: 600; }
+#ki small { font-size: .88em; color: var(--so); }
+#pl #ki p span { font: inherit; letter-spacing: 0; text-transform: none; color: inherit; }
+#ki em { display: block; font-size: .92em; color: var(--so); }
+#pl #ki button { flex: none; min-width: 3.6em; }
 
 /* the keys, each kept beside its label */
 #k { padding-top: .8em; border-top: 1px solid var(--ln); font: 400 .8em/1.3 var(--d); }
@@ -234,7 +249,26 @@ summary { padding-top: .2em; cursor: pointer; }
 #dc b { display: block; margin-bottom: .25em; font-size: 1.2em; letter-spacing: .04em; }
 #dc p { margin: .12em 0 0; }
 #dc small { font-size: .9em; opacity: .78; }
-body:not(.g) #dc { display: none; }
+body:not(.g) #dc, body:not(.g) #ck, body:not(.g) #hl { display: none; }
+/* the line of text that stands on the screen while Homer's lines are shown (work order 012): under the stats line, over the card and the caption */
+#hl {
+  position: absolute; top: 3.1em; left: 50%; width: max-content; max-width: min(48em, 82%); transform: translateX(-50%); margin: 0; box-sizing: border-box;
+  padding: .3em .8em; background: #1b1a17b8; color: #ecebe5; font: 400 .78em/1.35 system-ui, sans-serif; text-align: center; pointer-events: none;
+}
+/* the card that says how a thing is known (work order 012): at the bottom left, clear of the caption, the stats line and the
+   menu button; the ring marks for a moment where the press asked */
+#ck { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+#ck div {
+  position: absolute; left: 1em; bottom: 1em; box-sizing: border-box; max-width: min(34em, 46%); max-height: calc(100% - 7em); overflow: hidden;
+  padding: .55em .85em .65em; border-left: 3px solid #7fa3dc; background: #1b1a17e6; color: #ecebe5; font: 400 .78em/1.35 system-ui, sans-serif;
+}
+#ck b { display: block; margin-bottom: .25em; font-size: 1.2em; }
+#ck p { text-wrap: pretty; margin: .12em 0 0; }
+#ck small { margin-right: .5em; font-size: .9em; opacity: .78; }
+#ck small:empty { display: none; }
+#ck .f { margin-top: .6em; padding-top: .45em; border-top: 1px solid #ecebe533; font-size: .86em; opacity: .78; }
+#ck i { position: absolute; width: 1.6em; height: 1.6em; margin: -.8em; box-sizing: border-box; border: 2px solid #ecebe5; border-radius: 50%; box-shadow: 0 0 3px #000; }
+#ck [hidden] { display: none; }
 /* #measure (work order 010; measure.js): the last screen of a reading: plain fixed-width text over everything, which
    measure.js sizes so that the window shows all of it */
 #ms {
@@ -255,6 +289,7 @@ body:not(.g) #dc { display: none; }
     <h1>Thera</h1>
     <p id=u><b>1628 BCE</b>The island and its town at Akrotiri, before the eruption</p>
     <p id=in>Walk the streets of a Bronze Age town before the eruption that buried it. Everything here is either tied to published evidence and graded, or listed as a guess.</p>
+    <p id=kn>The records of how each thing here is known are <a href="https://github.com/chadjustice25/akrotiri-thera-abyssal-garden" target=_blank rel=noopener>open to read</a>.</p>
     <p id=pe>Centred on 1628 BCE, on the high (radiocarbon) chronology. The hour and the season can be moved now, and the Found layer can be stepped through the years of the excavation. The years on either side of 1628 BCE, through the eruption, are to come.</p>
     <div id=a>
       <div id=l><div id=p><i id=b></i></div><p id=s>Opening…</p><p id=w hidden>Use Google Chrome for optimal experience</p></div>
@@ -270,7 +305,10 @@ body:not(.g) #dc { display: none; }
         <p id=n><span>Date</span><input id=f type=range max=364 aria-label="Day of the year"><b id=z></b><em id=zm></em><i><button>Spring equinox</button><button>Summer solstice</button><button>Autumn equinox</button><button>Winter solstice</button></i></p>
         <p id=sm><span>Sun and moon</span><button>True size</button><button>2 times</button><button>4 times</button></p>
         <p id=v><span>Excavated edge</span><button>Hidden</button><button>Shown</button></p>
+        <p id=ho><span>Homer's lines</span><button>Hidden</button><button>Shown</button></p>
         <p id=lk><span>Look</span><button>Plaster</button><button>Dark</button><button>Red ochre</button></p>
+        <p id=kl><span>How it is known</span><button>Show the list</button></p>
+        <div id=ki hidden></div>
         <p id=k>
           <u><i><b>W</b><b>A</b><b>S</b><b>D</b></i>Fly, swim, walk</u>
           <u><i><b>Q</b><b>E</b></i>Down, up</u>
@@ -283,6 +321,7 @@ body:not(.g) #dc { display: none; }
           <u><i><b>,</b><b>.</b></i>Year of the excavation</u>
           <u><i><b>R</b></i>Play the excavation</u>
           <u><i><b>L</b></i>Excavated edge</u>
+          <u><i><b>Y</b></i>Ask how a thing is known</u>
           <u><i><b>M</b></i>Mute</u>
           <u><i><b>H</b></i>Stats</u>
         </p>
@@ -291,7 +330,7 @@ body:not(.g) #dc { display: none; }
     </div>
     <details>
       <summary>About, sources and licences</summary>
-      <p id=x>Thera (Santorini) is the island's later name and Akrotiri a modern village's: the Bronze Age names of the island and of the town are not known, and every building, street and square is called by a modern excavation label. The three layers: Found shows only what was dug up, where it was found, with the land and those buildings whole and in one plain tone, because no colour is sourced and the height each wall survives to is not published; Inferred adds what the evidence points to, and Imagined, which will add what brings the place to life, holds nothing yet. In the Found layer the town can also be stepped through the years of its excavation (the Excavation row above, or the , . and R keys): each place appears whole from the year its excavation was begun, where "begun" means the first trench, shaft, tunnel or clearing that touched the place. The years were read from the excavators' yearly reports by AI agents for this project, and no archaeologist has checked them; for some places the year is an inference from those reports and from later plans. Places with no known year come last, as "Not dated", each year takes an equal step whatever the time between, and a street's paving comes with the houses beside it. A change of layer spreads outward from the excavated centre, for what is inferred and for the land, as a way of showing; what was found takes its colours in the order of the excavation. The date is a seasonal one: a day counted from the spring equinox and named as today's calendar names that time of year, not a date in any calendar of the time; the sun, the moon, the planets, the stars, the ground and the plants follow it. The sky is computed, not observed: a model works out where the sun, the moon, the five planets the eye can see and 8,872 stars stood for this place, year, day and hour. For the sun, the moon and the planets its answers lie within about an arcminute of NASA JPL's (the DE441 ephemeris), about as fine as the eye can tell, and the stars are carried back from the Hipparcos catalogue by their own measured motions (three it gives no motion for, from the Tycho-2 catalogue). How far the Earth had turned by a given moment that long ago is known only to about forty minutes of time: the sun keeps its hour here whatever that is, but the moon could stand two thirds of its true width from where it is drawn, and the stars and planets a few arcminutes. The sun and the moon are drawn larger than life: four times as wide when the page first opens, or twice as wide or at their true size, as you choose (the Sun and moon row above). A screen squeezes a wide view into a small space, so at their true size they look several times smaller here than in life. Where they stand, and how much of the moon is lit, stay as computed. The Milky Way lies along its real line in the sky, and its clouds are placed by eye after a photograph of the whole of it. The moon's markings and brightness, the colours, size and twinkle of the stars and planets, and a night far brighter than the eye would see it are made by eye; the moon lights nothing yet, and an eclipse the model computes is not shown. The town: its centre follows the excavated plan. Everything beyond the edge of the excavated walls (key L, or the switch above) is reconstruction by rule, to about 10 ha in all, and no colour of any wall, roof or paving is sourced. The town is shown from outside and empty: people, animals and interiors are still to come, and no harbour is built, because none has been found. The plants are modern stand-ins for what was found here as seeds, wood and charcoal: every size, colour and month is a living plant's in today's climate, and where each grows, like where the fields lie, is a rule, not a record. Liberties taken: colours are chosen by eye; the ground's yearly greening follows Crete's, set two weeks earlier for a drier island; three wheats are drawn as one plant, vines as low free-standing bushes, and flowers as flecks of colour; a deciduous oak whose kind is not known is drawn as one of today's; and a walker passes through plants. Excavated walls of Akrotiri digitised, rescaled, georeferenced and reinterpreted from "Akrotiri in the Bronze Age, about 1600 B.C." (File:Map Akrotiri 1600 BC-en.png) by Maximilian Dörrbecker, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Map_Akrotiri_1600_BC-en.png, licensed CC BY-SA 2.5 (https://creativecommons.org/licenses/by-sa/2.5/). Dörrbecker drew it from a Thera Foundation web map (2005) and other sources. This derived data is licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). The plan is placed on the centre of the modern shelter over the site, measured from OpenStreetMap (way 299988161), © OpenStreetMap contributors, Open Database License (https://www.openstreetmap.org/copyright). The town's outlines are under CC BY-SA 4.0, not the engine's MIT licence. The land and sea floor are a model of the past, not a survey: present-day data, changed to undo the eruption. Land: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. Sea floor: EMODnet Digital Bathymetry (DTM 2024). This data product was created by EMODnet ( https://emodnet.ec.europa.eu/en/ ), and is owned by the EU and licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) license. Licence: https://creativecommons.org/licenses/by/4.0/ · changed here · not for navigation. This data is not under the engine's MIT licence. Stars: the Hipparcos Catalogue (ESA, 1997), and three stars from the Tycho-2 Catalogue (Høg et al. 2000), through CDS/VizieR. Credit: ESA. Radial velocities of 222 of the stars: Gaia DR4 and DR3. Credit: ESA, Gaia DPAC. All three are licensed CC BY-NC 3.0 IGO (https://creativecommons.org/licenses/by-nc/3.0/igo/), for non-commercial use, and are changed here. The star data is not under the engine's MIT licence. Milky Way: its clouds are placed by eye after the panorama eso0932a (https://www.eso.org/public/images/eso0932a/). Credit: ESO/S. Brunier, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); redrawn here in code, and no part of the photograph is in the page. Engine: Abyssal Garden by Noniv (MIT).</p>
+      <p id=x>How each thing here is known is in the project's records: <a href="https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/HISTORICAL_STANDARD.md" target=_blank rel=noopener>its evidence rules and its table of liberties</a>, <a href="https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/STANDARDS_AUDIT.md" target=_blank rel=noopener>a check of this work against the London Charter and the Seville Principles, made by an AI agent, with the gaps it found</a>, and <a href="https://github.com/chadjustice25/akrotiri-thera-abyssal-garden" target=_blank rel=noopener>everything else</a>. No archaeologist has reviewed this work. Thera (Santorini) is the island's later name and Akrotiri a modern village's: the Bronze Age names of the island and of the town are not known, and every name shown for a building, street or square is a modern one: the excavators', the public map's, or a plain description of ours. The three layers: Found shows only what was dug up, where it was found, with the land and those buildings whole and in one plain tone, because no colour is sourced and the height each wall survives to is not published; Inferred adds what the evidence points to, and Imagined, which will add what brings the place to life, holds nothing yet. In the Found layer the town can also be stepped through the years of its excavation (the Excavation row above, or the , . and R keys): each place appears whole from the year its excavation was begun, where "begun" means the first trench, shaft, tunnel or clearing that touched the place. The years were read from the excavators' yearly reports by AI agents for this project, and no archaeologist has checked them; for some places the year is an inference from those reports and from later plans. Places with no known year come last, as "Not dated", each year takes an equal step whatever the time between, and a street's paving comes with the houses beside it. A change of layer spreads outward from the excavated centre, for what is inferred and for the land, as a way of showing; what was found takes its colours in the order of the excavation. The date is a seasonal one: a day counted from the spring equinox and named as today's calendar names that time of year, not a date in any calendar of the time; the sun, the moon, the planets, the stars, the ground and the plants follow it. The sky is computed, not observed: a model works out where the sun, the moon, the five planets the eye can see and 8,872 stars stood for this place, year, day and hour. For the sun, the moon and the planets its answers lie within about an arcminute of NASA JPL's (the DE441 ephemeris), about as fine as the eye can tell, and the stars are carried back from the Hipparcos catalogue by their own measured motions (three it gives no motion for, from the Tycho-2 catalogue). How far the Earth had turned by a given moment that long ago is known only to about forty minutes of time: the sun keeps its hour here whatever that is, but the moon could stand two thirds of its true width from where it is drawn, and the stars and planets a few arcminutes. The sun and the moon are drawn larger than life: four times as wide when the page first opens, or twice as wide or at their true size, as you choose (the Sun and moon row above). A screen squeezes a wide view into a small space, so at their true size they look several times smaller here than in life. Where they stand, and how much of the moon is lit, stay as computed. The Milky Way lies along its real line in the sky, and its clouds are placed by eye after a photograph of the whole of it. The moon's markings and brightness, the colours, size and twinkle of the stars and planets, and a night far brighter than the eye would see it are made by eye; the moon lights nothing yet, and an eclipse the model computes is not shown. Homer's lines (the row above, off at first) join the stars after a modern figure: Homer names these constellations and does not say which stars make them. The town: its centre follows the excavated plan. Everything beyond the edge of the excavated walls (key L, or the switch above) is our own reconstruction, laid out by a program, to about 10 ha in all, and no colour of any wall, roof or paving is sourced. The town is shown from outside and empty: people, animals and interiors are still to come, and no harbour is built, because none has been found. The plants are modern stand-ins for what was found here as seeds, wood and charcoal: every size, colour and month is a living plant's in today's climate, and where each grows, like where the fields lie, is a rule, not a record. Liberties taken: colours are chosen by eye; the ground's yearly greening follows Crete's, set two weeks earlier for a drier island; three wheats are drawn as one plant, vines as low free-standing bushes, and flowers as flecks of colour; a deciduous oak whose kind is not known is drawn as one of today's; and a walker passes through plants. Excavated walls of Akrotiri digitised, rescaled, georeferenced and reinterpreted from "Akrotiri in the Bronze Age, about 1600 B.C." (File:Map Akrotiri 1600 BC-en.png) by Maximilian Dörrbecker, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Map_Akrotiri_1600_BC-en.png, licensed CC BY-SA 2.5 (https://creativecommons.org/licenses/by-sa/2.5/). Dörrbecker drew it from a Thera Foundation web map (2005) and other sources. This derived data is licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). The plan is placed on the centre of the modern shelter over the site, measured from OpenStreetMap (way 299988161), © OpenStreetMap contributors, Open Database License (https://www.openstreetmap.org/copyright). The town's outlines are under CC BY-SA 4.0, not the engine's MIT licence. The land and sea floor are a model of the past, not a survey: present-day data, changed to undo the eruption. Land: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. Sea floor: EMODnet Digital Bathymetry (DTM 2024). This data product was created by EMODnet ( https://emodnet.ec.europa.eu/en/ ), and is owned by the EU and licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) license. Licence: https://creativecommons.org/licenses/by/4.0/ · changed here · not for navigation. This data is not under the engine's MIT licence. Stars: the Hipparcos Catalogue (ESA, 1997), and three stars from the Tycho-2 Catalogue (Høg et al. 2000), through CDS/VizieR. Credit: ESA. Radial velocities of 222 of the stars: Gaia DR4 and DR3. Credit: ESA, Gaia DPAC. All three are licensed CC BY-NC 3.0 IGO (https://creativecommons.org/licenses/by-nc/3.0/igo/), for non-commercial use, and are changed here. The star data is not under the engine's MIT licence. Milky Way: its clouds are placed by eye after the panorama eso0932a (https://www.eso.org/public/images/eso0932a/). Credit: ESO/S. Brunier, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); redrawn here in code, and no part of the photograph is in the page. Engine: Abyssal Garden by Noniv (MIT).</p>
     </details>
   </div>
   <p id=cp>A reconstruction · 1628 BCE</p>
@@ -299,6 +338,8 @@ body:not(.g) #dc { display: none; }
 <button id=o aria-label=Menu>≡</button>
 <pre id=i></pre>
 <div id=dc hidden></div>
+<p id=hl hidden>The lines join the constellations Homer names, in Greek poems some nine centuries later than this sky. They are not Minoan.</p>
+<div id=ck><i></i><div aria-live=polite></div></div>
 <div id=ms hidden><pre id=mt></pre><p><button id=mc>Copy</button><span>This reading has stayed on this device: nothing was sent and nothing was stored. It is yours to send, or not. To see the world, open this address without #measure.</span></p></div>
 <script>
 /*SCRIPT*/

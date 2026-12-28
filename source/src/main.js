@@ -154,6 +154,8 @@ const pSea = scenePipe(mSea, 'vs', 'fs', [vbGrid, ibLevel], { blend: BLEND, dw: 
 const pSky = scenePipe(mSky, 'vs', 'fs', [], { back: true });
 const pSpeck = scenePipe(mSky, 'vsP', 'fsP', [ibSpeck], { strip: true, blend: ADD });
 // the stars and the planets: points of light added to the sky, drawn straight after it and before the land, which hides them
+const ibLine = { arrayStride: 24, stepMode: 'instance', attributes: [A(0, 0, 'float32x3'), A(1, 12, 'float32x3')] };
+const pHomer = scenePipe(mSky, 'vsH', 'fsH', [ibLine], { strip: true, blend: ADD, back: true });
 const pStar = scenePipe(mSky, 'vsS', 'fsS', [ibStar], { strip: true, blend: ADD, back: true });
 const pShadow = device.createRenderPipeline({ layout: pl0, vertex: { module: mTerr, entryPoint: 'vsS' }, primitive: { cullMode: 'none' },
   depthStencil: { format: DEPTH, depthWriteEnabled: true, depthCompare: 'less', depthBias: 2, depthBiasSlopeScale: 2 } });
@@ -276,10 +278,19 @@ function showAll() {
 // Collision follows what is shown. The top of whatever is built at (x, z), or far below the ground where nothing is: a
 // hidden building is not there, and one that is part shown stands part of its height, so a viewer on its roof is let
 // down as it goes and lifted as it comes (or, with LIFT 0, is left inside it: ghost is the building they are in).
+// The top of building id at (x, z): its parapet, or the top of the room that stands on its roof there (the West House's).
+function topAt(id, x, z) {
+  for (let k = 0; k < TB.rooms.length; k++) {
+    const r = TB.rooms[k]; if (r[0] !== id) continue; let inn = true, s = 0;
+    for (let i = 1; i < 9; i += 2) { const j = i === 7 ? 1 : i + 2, c = (r[j] - r[i]) * (z - r[i + 1]) - (r[j + 1] - r[i + 1]) * (x - r[i]); if (s === 0) s = c; else if (c * s < 0) inn = false; }
+    if (inn) return r[9];
+  }
+  return TROW[id * 4 + 3];
+}
 function tAt(x, z) {
   const i = floor((x - TGX) / TCELL), j = floor((z - TGZ) / TCELL); if (i < 0 || j < 0 || i >= TGW || j >= TGH) return -1e9;
   const id = TGRID[j * TGW + i], s = SHOWN[id], o = id * 4;
-  return !id || s <= 0 || id === ghost ? -1e9 : s >= 1 ? TROW[o + 3] : LIFT || layTo < F[LAY] || digTo < F[DIG] ? TROW[o + 2] + (TROW[o + 3] - TROW[o + 2]) * s : -1e9;
+  return !id || s <= 0 || id === ghost ? -1e9 : s >= 1 ? topAt(id, x, z) : LIFT || layTo < F[LAY] || digTo < F[DIG] ? TROW[o + 2] + (topAt(id, x, z) - TROW[o + 2]) * s : -1e9;
 }
 function sAt(x, z) { const h = hAt(x, z), t = tAt(x, z); return t > h ? t : h; }
 // the same two, for a body 40 cm across (the narrowest street on the plan is about a metre between its walls)
@@ -299,6 +310,26 @@ const NSPECK = 6000 >> LV, ibSpecks = buf(Float32Array.from({ length: NSPECK * 4
 // The stars' own buffer: eight numbers each (sky.js, skyStars), the five planets first. It is filled again only when the
 // instant has moved by a season, which a star's own motion needs; the planets' five are written whenever the sky moves.
 const SKI = new Float32Array((5 + STARS.n) * 8), ibStars = buf(SKI, BU.VERTEX); let nStar = 0, starJd = -1e9, starOn = 0;
+// Homer's lines (work order 012, D104; SKYK in known-data.js): off at every visit. Each line between two stars, stopping short of
+// both, is cut into HCUT pieces, and each ring into HRING, so that a line follows the sky and is not lost whole when one end is behind the
+// viewer. Six numbers a piece: its two ends in the stars' own frame. Filled again whenever the stars' places are.
+const HLI = [], HRI = [], HCUT = 8, HRING = 56, HGAP = 0.012; let homer = 0;
+for (const k in SKYK.things) { const t = SKYK.things[k]; if (t.l) for (const [a, b] of t.l) HLI.push(a, b); if (t.r) HRI.push(t.r); }
+const NH = HLI.length / 2 * HCUT + HRI.length * HRING, HV = new Float32Array(NH * 6), ibHomer = buf(HV, BU.VERTEX), HC = new Float64Array(3);
+const ringAt = (r) => { if (r.length === 2) { const o = (5 + r[0]) * 8; HC[0] = SKI[o]; HC[1] = SKI[o + 1]; HC[2] = SKI[o + 2]; } else { const a = r[0] * PI / 180, d = r[1] * PI / 180; HC[0] = cos(d) * cos(a); HC[1] = cos(d) * sin(a); HC[2] = sin(d); } }; // the middle of a ring: a star, or a place (degrees)
+const homerPt = (o, x, y, z) => { const l = hypot(x, y, z); HV[o] = x / l; HV[o + 1] = y / l; HV[o + 2] = z / l; };
+function homerSet() {
+  let o = 0;
+  for (let i = 0; i < HLI.length; i += 2) {
+    const a = (5 + HLI[i]) * 8, b = (5 + HLI[i + 1]) * 8, dx = SKI[b] - SKI[a], dy = SKI[b + 1] - SKI[a + 1], dz = SKI[b + 2] - SKI[a + 2], g = min(HGAP / hypot(dx, dy, dz), 0.25);
+    for (let k = 0; k < HCUT; k++, o += 6) for (let e = 0; e < 2; e++) { const t = g + (1 - 2 * g) * (k + e) / HCUT; homerPt(o + e * 3, SKI[a] + dx * t, SKI[a + 1] + dy * t, SKI[a + 2] + dz * t); }
+  }
+  for (let i = 0; i < HRI.length; i++) {
+    const r = HRI[i], q = Math.tan(r[r.length - 1] * PI / 180); ringAt(r); const x = HC[0], y = HC[1], z = HC[2], l = hypot(x, y), ex = -y / l, ey = x / l, nx = -z * ey, ny = z * ex, nz = l;
+    for (let k = 0; k < HRING; k++, o += 6) for (let e = 0; e < 2; e++) { const t = TAU * (k + e) / HRING, c = cos(t) * q, s = sin(t) * q; homerPt(o + e * 3, x + ex * c + nx * s, y + ey * c + ny * s, z + nz * s); }
+  }
+  Q.writeBuffer(ibHomer, 0, HV);
+}
 
 // ---------------------------------------------------------------- camera state, viewpoints, the scripted path
 // per-frame float state lives in one preallocated array, so the frame loop allocates no heap numbers
@@ -389,6 +420,7 @@ let discs = 4; try { if (SIZES.includes(+localStorage.theraDiscs)) discs = +loca
 // the planets' colours, chosen by eye (liberty S-L7): Mercury, Venus, Mars, Jupiter, Saturn; red, green, blue with green at 1
 const PLANETS = [1.08, 1, 0.86, 1.02, 1, 0.94, 1.45, 1, 0.55, 1.08, 1, 0.84, 1.14, 1, 0.74];
 const MOONS = ['new moon', 'waxing crescent', 'first quarter', 'waxing gibbous', 'full moon', 'waning gibbous', 'last quarter', 'waning crescent'];
+const moonNow = () => (round(SK.ph * 4 / PI) % 8) * 100 + round(SK.age), moonSay = (k) => MOONS[floor(k / 100)] + ', ' + k % 100 + (k % 100 === 1 ? ' day old' : ' days old');
 function setSun() {
   skySet(F[YEAR], F[DAY], F[HOUR]);
   const el = SKALT[0], S = SKS, deg = el * 180 / PI, nt = sstep(-3, -11, deg);
@@ -409,14 +441,14 @@ function setSun() {
   sunLight(max(el, 0), V3); UB[124] = discs * 695700 / (SKD[0] * SK_AU); for (let i = 0; i < 3; i++) UB[125 + i] = V3[i] * 45;
   // the Date row's moon: its phase and its age in whole days, in the interface's own words (docs/WORLD_CLOCK.md §6 allows
   // the season and the moon's phase and no more). Written when a glide has ended, and only when it has changed.
-  if (F[HOUR] === hourTo && F[DAY] === dayTo && F[YEAR] === yearTo) { const k = (round(SK.ph * 4 / PI) % 8) * 100 + round(SK.age); if (k !== moonK) { moonK = k; $('zm').textContent = 'Moon: ' + MOONS[floor(k / 100)] + ', ' + k % 100 + (k % 100 === 1 ? ' day old' : ' days old'); } }
+  if (F[HOUR] === hourTo && F[DAY] === dayTo && F[YEAR] === yearTo) { const k = moonNow(); if (k !== moonK) { moonK = k; $('zm').textContent = 'Moon: ' + moonSay(k); } }
   { const x = SKW[0] * SKD[0] - SKW[3] * SKD[1], y = SKW[1] * SKD[0] - SKW[4] * SKD[1], z = SKW[2] * SKD[0] - SKW[5] * SKD[1], l = hypot(x, y, z); UB[116] = x / l; UB[117] = y / l; UB[118] = z / l; }
   sunLight(el, V3); UB[60] = V3[0]; UB[61] = V3[1]; UB[62] = V3[2];
   UB[63] = nt;
   // The stars' light. A star of magnitude STAR_M shows at STAR_D on the screen's scale at full night, and every other in
   // proportion to its catalogued light. This page's day is not as much brighter than its night as the real one is, so
   // the stars are also faded out by hand as the sun comes up to the horizon (liberty S-L8); the Milky Way sooner.
-  if (abs(SK.jd - starJd) > 90) { starJd = SK.jd; nStar = skyStars(SK.jd, SKI, 40, STARS.lim); Q.writeBuffer(ibStars, 160, SKI, 40, nStar * 8); }
+  if (abs(SK.jd - starJd) > 90) { starJd = SK.jd; nStar = skyStars(SK.jd, SKI, 40, STARS.lim); Q.writeBuffer(ibStars, 160, SKI, 40, nStar * 8); homerSet(); }
   // the planets: where the model puts them (already lifted by the air), as bright as Mallama and Hilton's formulas make them (sky.js)
   for (let b = 2; b < 7; b++) { const o = (b - 2) * 8; SKI[o] = SKW[b * 3]; SKI[o + 1] = SKW[b * 3 + 1]; SKI[o + 2] = SKW[b * 3 + 2]; SKI[o + 3] = 10 ** (-0.4 * SKMAG[b]); SKI[o + 4] = PLANETS[o / 8 * 3]; SKI[o + 5] = PLANETS[o / 8 * 3 + 1]; SKI[o + 6] = PLANETS[o / 8 * 3 + 2]; SKI[o + 7] = -b / 8; }
   Q.writeBuffer(ibStars, 0, SKI, 0, 40);
@@ -614,7 +646,7 @@ function render() {
   // scene: sky, land, sea, and specks in the water when the camera is in it
   r = e.beginRenderPass(passScene);
   r.setBindGroup(0, bg0); r.setPipeline(pSky); r.draw(3);
-  if (starOn > 0 && cy >= F[HSEA]) { r.setPipeline(pStar); r.setVertexBuffer(0, ibStars); r.draw(4, 5 + nStar); }
+  if (starOn > 0 && cy >= F[HSEA]) { r.setPipeline(pStar); r.setVertexBuffer(0, ibStars); r.draw(4, 5 + nStar); if (homer) { r.setPipeline(pHomer); r.setVertexBuffer(0, ibHomer); r.draw(4, NH); } }
   r.setVertexBuffer(0, vbMesh); r.setIndexBuffer(ibMesh, 'uint16');
   r.setPipeline(pTerrain); r.setVertexBuffer(1, ibTerr);
   r.drawIndexed(GM.nFull, 1, 0, 0, 0); if (nT > 1) r.drawIndexed(GM.nRing, nT - 1, GM.nFull, 0, 1);
@@ -684,6 +716,7 @@ function frame(now) {
     else if ((F[DHOLD] -= dt) <= 0) { setPlaying(0); digTo = DTODAY; digRate = 8; }
   }
   digShown();
+  if (knFade !== fading) { knFade = fading; if (!fading && !dKn.hidden) knState(); } // (the open list says what is drawn, once a change has ended)
   // (with LIFT 0: a viewer standing where a house is appearing is inside it, and it is not solid for them until they leave)
   if (!LIFT) { const i = floor((F[CX] - TGX) / TCELL), j = floor((F[CZ] - TGZ) / TCELL), id = i < 0 || j < 0 || i >= TGW || j >= TGH ? 0 : TGRID[j * TGW + i]; if (id && SHOWN[id] < 1 && (layTo > F[LAY] || digTo > F[DIG])) ghost = id; else if (id !== ghost) ghost = 0; } else ghost = 0;
   // The day glides to the one chosen, the short way round the year. A named moment follows the sun: if the hour is at
@@ -712,7 +745,8 @@ function frame(now) {
     // at upstream's swimming pace, in the air the pace grows with the height above the ground, so the whole island is a
     // short flight from anywhere. Coming down onto land puts the viewer on foot; E or Space takes off again; walking out of
     // one's depth becomes swimming.
-    const k = 1 - exp(-dt * 4.5), mf = tN ? 0.7 : kf - kb, mr = kr - kl, mu = ku - kd, cp = cos(pitch), sy = sin(yaw), cw = cos(yaw), fast = ks || tN > 1;
+    const k = 1 - exp(-dt * 4.5), go1 = tN && now - tapT > TAPMS, mf = go1 ? 0.7 : tN ? 0 : kf - kb, // (a finger that may still be a tap moves nobody: it steers at once, and goes on once it is a drag or is held)
+      mr = kr - kl, mu = ku - kd, cp = cos(pitch), sy = sin(yaw), cw = cos(yaw), fast = ks || tN > 1;
     let x = F[CX], y = F[CY], z = F[CZ], vx = F[VX], vy = F[VY], vz = F[VZ];
     if (walk) {
       // on foot: along the ground at a walking pace. A wall, or anything higher than a step, stops the walker.
@@ -728,7 +762,7 @@ function frame(now) {
       else { vy = 0; ft += (gr - ft) * (1 - exp(-dt * 14)); }
       F[FEET] = ft; y += (ft + TOWNR.eye - y) * (1 - exp(-dt * 12));
       // up and away (on a touch screen: look well up and keep going); or out of one's depth, and swimming
-      if (ku || (tN && pitch > 0.6)) { walk = 0; vy = 5; } else if (hAt(x, z) < 0.3 - TOWNR.eye) { walk = 0; vy = -2.5; }
+      if (ku || (go1 && pitch > 0.6)) { walk = 0; vy = 5; } else if (hAt(x, z) < 0.3 - TOWNR.eye) { walk = 0; vy = -2.5; }
     } else {
       const g0 = hAt(x, z), agl = y - (g0 > 0 ? g0 : 0), sp = (y < F[HSEA] ? 7 : 7 + min(max(agl, 0) * 0.45, 500)) * (fast ? 3.7 : 1);
       vx += ((sy * cp * mf + cw * mr) * sp - vx) * k; vy += ((sin(pitch) * mf + mu) * sp - vy) * k; vz += ((-cw * cp * mf + sy * mr) * sp - vz) * k;
@@ -749,6 +783,7 @@ function frame(now) {
     F[YAW] = yaw; F[PIT] = pitch; F[VX] = vx; F[VY] = vy; F[VZ] = vz; F[CX] = x; F[CY] = y; F[CZ] = z;
   }
   render();
+  if (askK) askHold(); // (after the sky and the layers have moved on, so that a card never says what this picture does not show)
   if (mst > 1) meStep(dtr);
   if (hud) {
     hN++; if (dtr > hMax_) hMax_ = dtr; if (dtr < hMin) hMin = dtr; if (dtr > hPer * 1.5) { hLate++; hTot++; }
@@ -770,6 +805,11 @@ const bShow = $('v').querySelectorAll('button');
 const setShow = (on) => { show = on ? 1 : 0; bShow.forEach((b, j) => { b.className = show === j ? 'on' : ''; }); };
 bShow.forEach((b, i) => { b.onclick = () => setShow(i); });
 setShow(0);
+// Homer's lines: the row and the line of text that stands on the screen while they are on. Off at every visit, and not kept.
+const bHom = $('ho').querySelectorAll('button');
+const setHomer = (on) => { homer = on ? 1 : 0; $('hl').hidden = !homer; bHom.forEach((b, j) => { b.className = homer === j ? 'on' : ''; }); };
+bHom.forEach((b, i) => { b.onclick = () => setHomer(i); });
+setHomer(0);
 // the size of the sun's and the moon's discs (D102): the menu's row alone, kept for the next visit when it is chosen
 const bDisc = $('sm').querySelectorAll('button');
 const setDiscs = (n) => { discs = n; setSun(); bDisc.forEach((b, j) => { b.className = SIZES[j] === n ? 'on' : ''; }); };
@@ -808,13 +848,14 @@ const playOrStop = () => { if (digWait === -2) { digWait = -1; setPlaying(0); } 
 const stepDig = (d) => setDig((digWait >= 0 ? digWait : playing ? capAt : digTo) + d);
 const cap = $('dc'), bDig = $('dg'), digB = [], DWORD = ['Not dated', 'Today'];
 let capAt = -1, capOn = -1;
+const KNOFF = ['not drawn in this layer', '', 'paving drawn with the houses beside it']; // (the caption's marks, and the list's)
 {
   // the menu's row: Play, a button for each year, what has no year, today
   const row = bDig.querySelector('i');
   bPlay.onclick = playOrStop;
   for (let k = 1; k <= DTODAY; k++) { const b = document.createElement('button'); b.textContent = k < DND ? TOWND.years[k - 1] : DWORD[k - DND]; b.onclick = () => setDig(k); row.append(b); digB[k] = b; }
   // the caption: one block for each step but today, built once, and shown one at a time
-  const marks = ['not drawn in this layer', '', 'paving drawn with the houses beside it'];
+  const marks = KNOFF;
   for (let k = 0; k < DTODAY; k++) {
     const d = document.createElement('div'), t = document.createElement('b');
     t.textContent = k === 0 ? 'Before ' + TOWND.years[0] : k < DND ? 'Begun in ' + TOWND.years[k - 1] : DWORD[0];
@@ -851,6 +892,206 @@ setDay(dayTo);
 // the stats line: key H, or the menu's Stats button on a touch screen
 const stat = () => { hud = !hud; hTot = 0; hPer = 1e9; info.textContent = ''; };
 $('y').onclick = stat;
+// ---------------------------------------------------------------- asking how a thing is known (work order 012; docs/known/README.md)
+// The key Y asks about what is under the middle of the view, and a tap about what is under the finger. One line is followed
+// from the eye, once, on the CPU: through the town's grid and over the ground's height, until it goes under a roof that is
+// drawn, or under the ground or the sea. The answer goes on one card, built once here and filled only when something is
+// asked. It never comes by itself and does not follow the view. A second press puts it away, and so does asking at
+// nothing, opening the menu, or the end of what it names being drawn. Every word on it is a field of the data (TOWNK, LANDK) or
+// one of the interface's fixed words, all of them in SAY.
+const SAY = {
+  none: 'not given', never: 'never dug, so what stood here is not known', no: 'none', unchecked: ' (not checked)', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], every: 'the land is the same in every layer',
+  how: 'Outline', hows: ['about half or more of it from the public map of the excavated walls', 'reconstructed, inside the public map of the excavation', 'drawn by us beyond the excavated walls, about the size of the houses found inside them'],
+  part: 'Part of', dug: 'Excavation', begun: 'Begun in ', undated: DWORD[0], as: 'taken with ', gradeYear: 'Grade of that year', grade: 'Grade',
+  claims: 'Claims', by: 'Claims checked by', who: 'AI agents, and no archaeologist', liberty: 'Liberty',
+  ground: 'The ground here', was: "This is today's land, changed back towards how it was before the eruption.", edit: 'What we changed here', gradeEdit: 'Grade of that change',
+  // the sky: what the names are, how a place is known, and what is made by eye (docs/sky/README.md, 5 and 12)
+  today: "today's name", greek: 'later Greek', place: 'Place', look: 'Size, brightness and colour', phase: 'Moon', disc: 'Disc', from: 'Name from', iau: 'the IAU Catalog of Star Names', t16: 'T16, section 3',
+  bodies: ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'],
+  hipp: 'computed for this hour from the Hipparcos catalogue · grade A', jpl: "computed for this hour by a model fitted to NASA JPL's DE441 · grade A", moonAt: "computed for this hour by a model fitted to NASA JPL's DE441 · grade B; its phase, grade A", band: 'along the galactic equator, turned with the stars; its clouds are placed by eye · grade C',
+  eye: 'made by eye · grade C', eyeStar: 'made by eye, the colour from the catalogue at half strength · grade C', eyePlanet: "made by eye, the brightness by today's formulas · grade C", times: ['drawn ', ' times as wide as in life'],
+  town: 'The town, in the order its excavation was begun', land: "The land, by what we changed from today's", plants: 'The plants that are drawn, each placed by us', gradeThera: 'Grade on Thera', go: 'Go', notYet: 'not drawn at this step of the excavation',
+  show: 'Show the list', hide: 'Hide the list', checks: 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/research/verification/',
+};
+// how a line is followed: the furthest a building and the ground can be asked about, in metres, and the step inside the town;
+// a tap: the longest it lasts, in milliseconds, and the furthest the finger moves, in the page's own pixels
+const ASKB = 3000, ASKG = 20000, ASKS = 0.2, TAPMS = 350, TAPPX = 12;
+const card = $('ck').lastElementChild, ring = $('ck').firstElementChild, ckT = document.createElement('b'), ckP = [];
+card.append(ckT);
+for (let i = 0; i < 12; i++) { const p = document.createElement('p'), s = document.createElement('small'), v = document.createElement('span'); p.append(s, v); card.append(p); ckP.push(p); }
+card.hidden = true; ring.hidden = true;
+const ringA = ring.animate([{ opacity: 1 }, { opacity: 0 }], 900); ringA.cancel(); ringA.onfinish = () => { ring.hidden = true; }; // (one, played again at each press)
+const recOf = new Uint8Array(NTB); for (const [a, b, r, on] of TOWNK.runs) for (let i = a; i <= b; i++) recOf[i] = on ? r + i - a : r;
+let TTOP = -1e9; for (let i = 1; i < NTB; i++) TTOP = max(TTOP, TROW[i * 4 + 3]); for (const r of TB.rooms) TTOP = max(TTOP, r[9]);
+// what is asked and answered: askK 0 nothing, 1 a row of the town's table, 2 the ground, 3 the sky; askN the row or the record
+let askK = 0, askN = 0, ckN = 0, askH = -1, askM = 0, askT = 0; const AO = new Float64Array(3); // (askH: the star of a figure that was asked at; askM: the moon's words as given; askT: the instant the sky was last looked at for the card; AO: where the line starts)
+ const AK = new Float64Array(4); // (the place the line ended, and how far off)
+// The line from (ox, oy, oz) along the unit direction (dx, dy, dz): 1 a building (its row in askR), 2 the ground, 3 the
+// sea, anything too far off to ask about, or a building only part shown (it is drawn full of holes, so nothing answers until the change has ended), 0 none of these: the sky. The world curves away under it as the shaders draw it.
+let askR = 0;
+function askRay(ox, oy, oz, dx, dy, dz) {
+  const wet = oy < 0, dh = hypot(dx, dz); let t = 0; askR = 0;
+  while (t < 5e4) {
+    const x = ox + dx * t, z = oz + dz * t, y = oy + dy * t + (dh * t) ** 2 / (2 * RE), i = floor((x - TGX) / TCELL), j = floor((z - TGZ) / TCELL), sq = abs(x) < DOM / 2 && abs(z) < DOM / 2, g = sq ? hAt(x, z) : -1e3;
+    AK[0] = x; AK[1] = y; AK[2] = z; AK[3] = t;
+    const town = i >= 0 && j >= 0 && i < TGW && j < TGH && y < TTOP;
+    if (town) { const id = TGRID[j * TGW + i]; if (id && SHOWN[id] > 0 && y < topAt(id, x, z)) { askR = id; return t > ASKB || SHOWN[id] < 1 ? 3 : 1; } }
+    if (y <= g) return t > ASKG ? 3 : 2;
+    if (wet ? y >= 0 : y <= 0) return 3;
+    t += town ? ASKS : min(max((y - max(g, wet ? -1e3 : 0)) * 0.3, ASKS), 40);
+    if (!sq && !wet && dy > 0) break;
+  }
+  return 0;
+}
+const ckF = document.createElement('p'); ckF.className = 'f'; card.append(ckF);
+const ckPut = (label, value) => { const p = ckP[ckN++]; p.firstChild.textContent = label; p.lastChild.textContent = value; };
+const ckShow = (title) => { ckT.textContent = title; for (let i = 0; i < ckP.length; i++) ckP[i].hidden = i >= ckN; card.hidden = false; };
+const ckMark = (c) => (UNCHK.includes(c) ? c + SAY.unchecked : c); // (a claim whose own check says it was not checked)
+const ckDone = (c) => !UNCHK.includes(c); // (where no claim was checked, the card does not say who checked them)
+const ckClaims = (r) => { ckPut(SAY.claims, r.c ? r.c.map(ckMark).join(', ') || SAY.no : SAY.none); if (r.c && r.c.some(ckDone)) ckPut(SAY.by, SAY.who); if (r.b) ckPut(SAY.liberty, r.b); };
+const ckBuilding = (r) => {
+  ckPut(SAY.layer, SAY.layers[r.l]); ckPut(SAY.how, r.h === undefined ? SAY.none : SAY.hows[r.h]); if (r.g) ckPut(SAY.part, r.g);
+  ckPut(SAY.dug, r.s === undefined ? SAY.never : (r.s < DND ? SAY.begun + TOWND.years[r.s - 1] : SAY.undated) + (r.w ? ' · ' + r.w : '') + (r.a ? ' · ' + SAY.as + r.a : ''));
+  if (r.s !== undefined) ckPut(SAY.gradeYear, r.y || SAY.none);
+  ckPut(SAY.grade, r.q || SAY.none); ckClaims(r); ckShow(r.n);
+};
+const ckLand = (r) => { ckPut('', SAY.was); ckPut(SAY.edit, r.s); ckPut(SAY.layer, SAY.every); ckPut(SAY.gradeEdit, r.q || SAY.none); ckClaims(r); ckShow(SAY.ground); };
+// ---- the sky (work order 012, Part E): asked only where the line meets no land, no sea and no building. What answers has a number:
+// 0 the sun, 1 the moon, 2 to 6 the planets, 10 the Milky Way, 20 on a group (SKG), 100 on a named star (SKYK.stars).
+const SKG = ['pleiades', 'hyades', 'bootes', 'dog', 'orion', 'bear'].map((k) => SKYK.things[k]), SKN = SKYK.stars.map((s) => s[1]);
+const SKL = SKN.map((n) => (SKYK.things.orion.l.flat().includes(n) ? 4 : SKYK.things.bear.l.flat().includes(n) ? 5 : -1)); // the group whose lines a named star is part of
+const SKT = SKN.map((n) => (n === SKYK.things.sirius.i ? SKYK.things.sirius : n === SKYK.things.arcturus.i ? SKYK.things.arcturus : null));
+// the reach round a point of light, for the key and for a finger; a star answers while its light (1 for magnitude 0) times how far the
+// stars have come out passes SKSEE; a group from SKGON of full night; the band within SKBAND of its middle and from SKBON of its full
+// light; the moon while more than MOONSEE of it is lit. Angles in radians.
+const REACHK = 0.0175, REACHF = 0.05, SKSEE = 0.02, SKGON = 0.3, SKBAND = 0.16, SKBON = 0.3, MOONSEE = 0.005, DV = new Float64Array(3);
+const skDip = () => -sqrt(2 * max(F[CY], 2) / RE);
+// a direction in the stars' frame, as the page draws it: turned to this instant and lifted by the air (vsS)
+const skTurn = (x, y, z) => { const S = SKS, a = S[0] * x + S[1] * y + S[2] * z, b = S[3] * x + S[4] * y + S[5] * z, c = S[6] * x + S[7] * y + S[8] * z, t = Math.asin(clamp(b, -1, 1)), h = t + skRefr(t), l = cos(h) / (hypot(a, c) + 1e-12); DV[0] = a * l; DV[1] = sin(h); DV[2] = c * l; };
+// is the thing of this number in the picture now? Leaves its direction in DV
+const skSeen = (n) => {
+  if (F[CY] < F[HSEA]) return false;
+  if (n < 2) { DV[0] = SKW[n * 3]; DV[1] = SKW[n * 3 + 1]; DV[2] = SKW[n * 3 + 2]; return DV[1] > skDip() - UB[n ? 111 : 124] && (!n || SK.lit > MOONSEE); }
+  if (n === 10) return UB[107] > SKBON * MILKY / 56.4;
+  let light = 1;
+  if (n < 7) { const o = (n - 2) * 8; DV[0] = SKI[o]; DV[1] = SKI[o + 1]; DV[2] = SKI[o + 2]; light = SKI[o + 3]; }
+  else if (n < 100) { const g = SKG[n - 20]; if (!homer && n > 21) return false; if (g.r) ringAt(g.r); else { const o = (5 + g.l[0][0]) * 8; HC[0] = SKI[o]; HC[1] = SKI[o + 1]; HC[2] = SKI[o + 2]; } skTurn(HC[0], HC[1], HC[2]); if (starOn < SKGON) return false; }
+  else { const o = (5 + SKN[n - 100]) * 8; skTurn(SKI[o], SKI[o + 1], SKI[o + 2]); light = SKI[o + 3]; }
+  return light * starOn > SKSEE && DV[1] > sin(skDip()) && hypot(DV[0] - UB[108], DV[1] - UB[109], DV[2] - UB[110]) > UB[111];
+};
+// what answers along a unit direction, or -1. Of points of light within reach the nearest answers, a brighter one from a little further
+// than a faint one. The line asked along is clear sky; a thing beside it answers only if the line to it is clear too (skClear).
+const skClear = () => askRay(AO[0], AO[1], AO[2], DV[0], DV[1], DV[2]) === 0;
+const skDisc = (n, dx, dy, dz, reach) => { if (!skSeen(n)) return 9; const d = hypot(DV[0] - dx, DV[1] - dy, DV[2] - dz), r = UB[n ? 111 : 124]; return d < r || (d < r + reach * 0.25 && skClear()) ? d / r : 9; };
+const askSky = (dx, dy, dz, reach) => {
+  if (F[CY] < F[HSEA]) return -1; askH = -1;
+  const s = skDisc(0, dx, dy, dz, reach), m = skDisc(1, dx, dy, dz, reach); if (min(s, m) < 9) return s < m ? 0 : 1;
+  let best = -1, score = 9;
+  for (let k = 0; k < 5 + SKN.length; k++) { const n = k < 5 ? k + 2 : k + 95; if (!skSeen(n)) continue; const a = hypot(DV[0] - dx, DV[1] - dy, DV[2] - dz) / reach; if (a > 1) continue; const w = a - 0.3 * Math.log10(SKI[k < 5 ? k * 8 + 3 : (5 + SKN[k - 5]) * 8 + 3]); if (w < score && skClear()) { score = w; best = n; } }
+  if (best >= 2 && best < 7) return best;
+  if (homer || best < 0) for (let g = 0; g < (homer ? 4 : 2); g++) if (skSeen(20 + g) && hypot(DV[0] - dx, DV[1] - dy, DV[2] - dz) < SKG[g].r[SKG[g].r.length - 1] * PI / 180 + reach * 0.15 && skClear()) return 20 + g; // (its middle in clear sky, as a star's own place must be)
+  if (best >= 0) { if (homer && SKL[best - 100] >= 0) { askH = best; return 20 + SKL[best - 100]; } return best; }
+  const S = SKS, p = SKYK.pole, ex = S[0] * dx + S[3] * dy + S[6] * dz, ey = S[1] * dx + S[4] * dy + S[7] * dz, ez = S[2] * dx + S[5] * dy + S[8] * dz;
+  return skSeen(10) && dy > 0 && abs(p[0] * ex + p[1] * ey + p[2] * ez) < SKBAND ? 10 : -1;
+};
+const ckSky = (n) => {
+  const T = SKYK.things, t = n === 3 ? T.venus : n === 10 ? T.milky : n >= 100 ? SKT[n - 100] : n >= 20 ? SKG[n - 20] : null, group = n >= 22 && n < 100, star = n >= 20;
+  // (Venus is the evening star when it stands east of the sun, the morning star when west)
+  const west = n === 3 && SKEQ[0] * SKEQ[10] - SKEQ[1] * SKEQ[9] < 0;
+  if (t && t.o) ckPut(group ? '' : SAY.greek, (group ? '' : (west ? t.o2 : t.o) + ' · ') + (west ? t.p2 : t.p));
+  if (t) ckPut('', t.s);
+  ckPut(SAY.place, n === 1 ? SAY.moonAt : n === 10 ? SAY.band : star ? SAY.hipp : SAY.jpl);
+  if (n === 1) { askM = moonNow(); ckPut(SAY.phase, moonSay(askM)); }
+  if (n < 2 && discs > 1) ckPut(SAY.disc, SAY.times[0] + discs + SAY.times[1]);
+  ckPut(SAY.look, star ? SAY.eyeStar : n > 1 && n < 7 ? SAY.eyePlanet : SAY.eye);
+  if (n >= 100) ckPut(SAY.from, SAY.iau);
+  ckPut(SAY.claims, t && t.c.length ? t.c.join(', ') : SAY.t16); ckPut(SAY.by, SAY.who);
+  ckF.textContent = SKYK.aegean; ckF.hidden = false; // (a footnote, the same on every card of the sky: Chad, 2026-12-28)
+  ckShow(group ? t.o + ' · ' + SAY.greek : (n < 7 ? SAY.bodies[n] : n >= 100 ? SKYK.stars[n - 100][0] : t.n) + ' · ' + SAY.today);
+};
+const askOff = () => { askK = 0; card.hidden = true; };
+// ask along a direction from a place: true if something answered
+const askFrom = (ox, oy, oz, dx, dy, dz, reach) => {
+  AO[0] = ox; AO[1] = oy; AO[2] = oz; const k = askRay(ox, oy, oz, dx, dy, dz); askOff(); ckN = 0; ckF.hidden = true;
+  if (k === 1) { askK = 1; askN = askR; ckBuilding(TOWNK.recs[recOf[askR]]); }
+  else if (k === 2) { const n = landAt(AK[0], AK[2], hAt(AK[0], AK[2])); if (n >= 0) { askK = 2; askN = n; ckLand(LANDK[n]); } }
+  else if (k === 0) { const n = askSky(dx, dy, dz, reach || REACHK); if (n >= 0) { askK = 3; askN = n; askT = askSkyAt(); ckSky(n); } }
+  return askK > 0;
+};
+// a press at a place on the screen (nx, ny: -1 to 1, right and up): puts an open card away, or asks. FLAT SCREEN: a
+// headset would ask along the hand's own line, by askFrom(). The ring marks for a moment where the press asked.
+const askAt = (nx, ny, reach) => {
+  if (askK) { askOff(); return; }
+  const a = nx * TANH * W / H, b = ny * TANH, dx = F[FX] + F[RX] * a + F[UX] * b, dy = F[FY] + F[UY] * b, dz = F[FZ] + F[RZ] * a + F[UZ] * b, l = hypot(dx, dy, dz);
+  askFrom(F[CX], F[CY], F[CZ], dx / l, dy / l, dz / l, reach);
+  ring.style.left = (nx + 1) * 50 + '%'; ring.style.top = (1 - ny) * 50 + '%'; ring.hidden = false; ringA.currentTime = 0; ringA.play();
+};
+// every frame while a card is open: is what it names still drawn?
+// (a body of the sky must also stand clear of land and walls from where the viewer is, looked at only when the sky has moved: a card stays
+// when it is the viewer who walks on)
+const askSkyAt = () => F[YEAR] * 8784 + F[DAY] * 24 + F[HOUR];
+const askHold = () => {
+  if (askK === 1) { if (SHOWN[askN] <= 0) askOff(); return; }
+  if (askK !== 3) return;
+  if (askH >= 0 ? !homer || !skSeen(askH) : !skSeen(askN) || (askN === 1 && moonNow() !== askM)) { askOff(); return; }
+  const at = askSkyAt(); if (at === askT) return; askT = at; if (askN === 10) return;
+  AO[0] = F[CX]; AO[1] = F[CY]; AO[2] = F[CZ]; if (!skClear()) askOff();
+};
+// ---------------------------------------------------------------- the one way to a place on the Earth (work order 012, Part D; D43, D45)
+// placeAt(lat, lon, dir): puts the viewer at a latitude and a longitude, in degrees north and east, looking level in the
+// direction dir, in degrees from true north through east. On land it is the ground of 1628 BCE at eye height, on foot; where a
+// building of the layer shown stands, its roof (D56, as a walker is lifted by a house that comes in); where the model has
+// sea, over the water. It takes no height. Any input can call it, without the menu. It returns 1 the ground, 2 the top of a building
+// or of the jar, there or within the 20 cm a body needs (the viewer then stands on it), 3 over the water, and 0 for a place outside the world's square, or for what is no number: then nothing has changed. No allocation.
+const SEAUP = 3; // metres above the sea's mean level, clear of the waves
+const placeAt = (lat, lon, dir) => {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || !Number.isFinite(dir)) return 0;
+  const x = geoX(lon), z = geoZ(lat), a = dir * PI / 180; if (!(abs(x) < DOM / 2 - 0.01 && abs(z) < DOM / 2 - 0.01 && abs(a) < 1e6)) return 0;
+  const g = hAt(x, z), t = solid(x, z), wet = t < 0, y = wet ? SEAUP : t + TOWNR.eye;
+  lookAt(x, y, z, x + sin(a), y, z - cos(a), wet ? 0 : 1); return wet ? 3 : wallAt(x, z) > g + 0.3 ? 2 : 1;
+};
+// ---------------------------------------------------------------- the list of the places, the land and the plants
+// Built from the same records the first time it is opened, behind the menu. "Go" stands the viewer by one rule: in the open,
+// the first of the distances GOM (metres) that can be stood at from the place's edge (its centre and size are the town's data), on the first of
+// GOB bearings, counted from the south through the west, from which a level line of view meets the place; a street or a square is stood in, looking the way that is
+// longest open. A place that is not drawn is faced from the same distance. It changes neither the layer nor the dig.
+const GOM = [9, 7, 5, 4, 3, 1.5, 0.5], GOB = 32, bKn = $('kl').querySelector('button'), dKn = $('ki');
+const open1 = (x, z) => tAt(x, z) < hAt(x, z) + 0.3 && solid(x, z) < hAt(x, z) + 0.3;
+const goTo = (p) => {
+  const lat = (z) => GEO[1] - z / GEO[3], lon = (x) => GEO[0] + x / GEO[2], up = TOWNR.eye; let best = -1, bx = p.x, bz = p.z, bd = 0;
+  const drawn = p.r.some((r) => SHOWN[r] > 0);
+  if (!p.d || p.m === 2) { // a street or a square: the open spot nearest its middle, and the longest way to look
+    for (let r = 0; r < 8 && best < 0; r += 0.5) for (let b = 0; b < GOB && best < 0; b++) { const a = b * 2 * PI / GOB, x = p.x + r * sin(a), z = p.z - r * cos(a); if (open1(x, z) || p.r.includes(TGRID[floor((z - TGZ) / TCELL) * TGW + floor((x - TGX) / TCELL)])) { best = 0; bx = x; bz = z; } }
+    for (let b = 0; b < GOB; b++) { const a = b * 2 * PI / GOB, y = solid(bx, bz) + up; askRay(bx, y, bz, sin(a), 0, -cos(a)); const l = min(AK[3], 60); if (l > best) { best = l; bd = b * 360 / GOB; } }
+  } else {
+    for (const m of GOM) for (let b = 0; b < GOB && best < 0; b++) {
+      const a = PI + b * 2 * PI / GOB; let s = p.d * 0.2; // walk out from the centre to the first open spot past the place's own walls
+      for (let r = s; r < p.d + 2; r += 0.25) { const i = floor((p.x + r * sin(a) - TGX) / TCELL), j = floor((p.z - r * cos(a) - TGZ) / TCELL); if (p.r.includes(TGRID[j * TGW + i])) s = r; }
+      const x = p.x + (s + m) * sin(a), z = p.z - (s + m) * cos(a); if (!open1(x, z)) continue;
+      askRay(x, solid(x, z) + up, z, -sin(a), 0, cos(a)); if (drawn ? p.r.includes(askR) : AK[3] > s + m) { best = 1; bx = x; bz = z; bd = (a * 180 / PI + 180) % 360; }
+    }
+  }
+  return placeAt(lat(bz), lon(bx), bd);
+};
+const knRows = []; let knFade = 0;
+const knState = () => { for (const [p, el] of knRows) el.textContent = p.m === 2 ? KNOFF[2] : p.r.some((r) => SHOWN[r] > 0) ? '' : F[LAY] < 0.5 && p.m ? SAY.notYet : KNOFF[0]; };
+const knList = () => {
+  const el = (t, text, to) => { const e = document.createElement(t); if (text) e.textContent = text; to.append(e); return e; };
+  const claims = (to, c) => { el('small', SAY.claims + ' ', to); if (!c.length) el('span', SAY.none, to); c.forEach((s, i) => { const l = s.split(/[# ]/)[0]; if (i) to.append(', '); if (LANEK.includes(l)) { const a = el('a', s, to); a.href = SAY.checks + l + '.md'; a.target = '_blank'; a.rel = 'noopener'; } else el('span', s, to); if (UNCHK.includes(s)) el('span', SAY.unchecked, to); }); };
+  const pair = (to, k, v) => { el('small', k + ' ', to); el('span', v + ' · ', to); };
+  el('p', SAY.by + ' ' + SAY.who + '.', dKn);
+  el('h2', SAY.town, dKn);
+  for (const p of TOWNK.list) {
+    const d = el('div', '', dKn), t = el('p', '', d), b = el('button', SAY.go, d); el('b', p.n, t); el('br', '', t);
+    el('span', (p.s < DND ? SAY.begun + TOWND.years[p.s - 1] : SAY.undated) + (p.w ? ' · ' + p.w : '') + ' · ', t); if (p.s < DND || p.y) pair(t, SAY.gradeYear, p.y || SAY.none);
+    claims(t, p.c); knRows.push([p, el('em', '', t)]); b.onclick = () => { goTo(p); go(); };
+  }
+  for (const [head, recs] of [[SAY.land, LANDK], [SAY.plants, PLANTK]]) {
+    el('h2', head, dKn);
+    for (const r of recs) { const t = el('p', '', el('div', '', dKn)); el('b', r.n, t); el('br', '', t); if (r.l !== undefined) pair(t, SAY.layer, SAY.layers[r.l]); pair(t, recs === LANDK ? SAY.gradeEdit : SAY.gradeThera, r.q || SAY.none); claims(t, r.c || []); if (r.b) { t.append(' · '); el('small', SAY.liberty + ' ', t); el('span', r.b, t); } }
+  }
+};
+bKn.onclick = () => { if (!knRows.length) knList(); dKn.hidden = !dKn.hidden; bKn.textContent = dKn.hidden ? SAY.show : SAY.hide; knState(); };
 const key = (e, v) => {
   switch (e.code) {
     case 'KeyW': kf = v; break; case 'KeyS': kb = v; break; case 'KeyA': kl = v; break; case 'KeyD': kr = v; break;
@@ -868,6 +1109,7 @@ const key = (e, v) => {
       else if (e.code === 'Comma') stepDig(-1);
       else if (e.code === 'Period') stepDig(1);
       else if (e.code === 'KeyR') playOrStop();
+      else if (e.code === 'KeyY') askAt(0, 0);
       else if (e.code >= 'Digit1' && e.code <= 'Digit9') lookAt(...POSES[e.code.charCodeAt(5) - 49]);
     }
   }
@@ -878,21 +1120,28 @@ addEventListener('keydown', (e) => {
   if (menu && e.code !== 'KeyH' && e.code !== 'KeyM') return; sound(); key(e, 1);
 });
 addEventListener('keyup', (e) => key(e, 0));
-const release = () => { kf = kb = kl = kr = ku = kd = ks = 0; tId = NaN; tN = 0; };
+const release = () => { kf = kb = kl = kr = ku = kd = ks = 0; tId = NaN; tN = 0; tapT = -1e9; };
 const capture = () => { if (mst > 1) return; sound(); const p = canvas.requestPointerLock({ unadjustedMovement: true }); if (p && p.catch) p.catch(() => canvas.requestPointerLock()).catch(() => 0); };
 canvas.addEventListener('click', capture);
 addEventListener('mousemove', (e) => { if (document.pointerLockElement === canvas) { mdx += e.movementX; mdy += e.movementY; } });
 addEventListener('blur', release);
 // (Safari numbers a finger with any whole number, below zero too: whether one is down is tN, never the sign of tId)
+let tapT = -1e9; // when the touch that may be a tap began
 const touch = (e) => {
-  e.preventDefault(); if (mst > 1) return; sound(); tN = e.touches.length;
-  let f = null, first = false; for (let i = 0; i < tN; i++) if (e.touches[i].identifier === tId) f = e.touches[i];
-  if (!f) { tId = NaN; if (tN) { f = e.touches[0]; tId = f.identifier; first = true; } }
+  e.preventDefault(); if (mst > 1) return; sound(); const on = e.targetTouches, was = tId; tN = on.length; // (only the fingers that went down on the picture)
+  let f = null, first = false; for (let i = 0; i < tN; i++) if (on[i].identifier === tId) f = on[i];
+  if (!f) { tId = NaN; if (tN) { f = on[0]; tId = f.identifier; first = true; } }
   if (f) {
     // the touch axes turn with the page when it lies on its side
     const x = rot.matches ? f.clientY : f.clientX, y = rot.matches ? -f.clientX : f.clientY, s = 1100 / min(innerWidth, innerHeight);
-    if (first) { tx0 = x; ty0 = y; } else { mdx += (x - tx) * s; mdy += (y - ty) * s; } // the view follows the finger at once
+    if (first) { tx0 = x; ty0 = y; tapT = tN === 1 && e.type === 'touchstart' ? e.timeStamp : -1e9; } else { mdx += (x - tx) * s; mdy += (y - ty) * s; } // the view follows the finger at once
     tx = x; ty = y;
+    if (tN > 1 || hypot(x - tx0, y - ty0) > TAPPX) tapT = -1e9; // a drag or a second finger is not a tap
+  } else {
+    const quick = e.type === 'touchend' && !menu && e.timeStamp - tapT < TAPMS; tapT = -1e9; let c = null; for (let i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].identifier === was) c = e.changedTouches[i];
+    if (!quick || !c || hypot((rot.matches ? c.clientY : c.clientX) - tx0, (rot.matches ? -c.clientX : c.clientY) - ty0) > TAPPX) return; // (called off, another finger, or lifted elsewhere with no move told)
+    const w = canvas.clientWidth, h = canvas.clientHeight; // (on a page turned on its side the finger's y runs from minus the page's height)
+    askAt(tx / w * 2 - 1, 1 - (rot.matches ? ty + innerWidth : ty) / h * 2, REACHF);
   }
 };
 for (const n of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) canvas.addEventListener(n, touch, { passive: false });
@@ -903,6 +1152,7 @@ let menu = true;
 const bDive = $('d');
 const ui = (m) => {
   if (dead) return;
+  if (m) { askOff(); if (!dKn.hidden) knState(); }
   menu = m; body.className = m ? 'm' : document.pointerLockElement ? 'g p' : 'g';
   // focus the start button so Enter works (delayed: it can't take focus while still hidden)
   if (m) { release(); setTimeout(() => menu && bDive.focus(), 100); } else document.activeElement.blur();

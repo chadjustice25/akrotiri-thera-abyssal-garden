@@ -49,10 +49,10 @@ const masses = TRC.buildings.map((t) => {
     if (!FEAT[f.type]) fail(`${t.id}: unknown feature ${f.type}`);
     return { type: f.type, edge: k, t: t01, param: f.sill !== undefined ? Math.round(f.sill * 100) : 0 };
   });
-  return { id: t.id, label: m.label, group: m.group || t.id, partOf: m.partOf || null, status, by: 'plan', share: t.shareOnDrawnWalls, outline: o, storeys: m.storeys, stone: m.stone, kind: m.kind, stringCourses: !!m.stringCourses, bigWindows: !!m.bigWindows, lowStorey: !!m.lowStorey, features, area: Math.abs(area(o)), dig: m.dig };
+  return { id: t.id, label: m.label, group: m.group || t.id, partOf: m.partOf || null, status, by: 'plan', share: t.shareOnDrawnWalls, outline: o, storeys: m.storeys, stone: m.stone, kind: m.kind, stringCourses: !!m.stringCourses, bigWindows: !!m.bigWindows, lowStorey: !!m.lowStorey, features, area: Math.abs(area(o)), dig: m.dig, claims: m.claims, grade: m.grade, liberty: m.liberty };
 });
 const edge = TRC.edge;
-const terraces = T.open.terraces.map((t) => ({ label: t.label, outline: t.outlinePx.map(toWorld), dig: t.dig }));
+const terraces = T.open.terraces.map((t) => ({ label: t.label, outline: t.outlinePx.map(toWorld), dig: t.dig, claims: t.claims }));
 for (const t of terraces) for (const m of masses) if (polysOverlap(t.outline, m.outline)) fail(`a terrace overlaps ${m.id}`);
 const pithos = toWorld(T.open.pithos.atPx);
 for (const m of masses) if (inPoly(m.outline, pithos[0], pithos[1])) fail(`the pithos stands inside ${m.id}`);
@@ -245,7 +245,12 @@ wave.pithosWin = windowOf(pithosDig); wave.pithosTurn = digTurn(pithosDig);
 // the range), and whether the Found layer draws it:
 // 1 drawn, 0 not drawn, 2 a street or square (its paving comes with the houses beside it, L-L10). A row that names
 // several separate buildings is given once for each layer, with how many.
-const caption = [], shownAs = DG.shownAs || {}, shown = (l) => shownAs[l] || l;
+// (work order 012, D77: a label the builders made up is shown through the plain words of layers.plainWords, here too, so
+// that the caption, the card and the list call one place by one name)
+const PW = T.layers.plainWords, shownAs = DG.shownAs || {}, usedWords = new Set();
+const shown = (l) => { if (shownAs[l]) return shownAs[l]; if (PW.words[l]) { usedWords.add(l); return PW.words[l]; } if (PW.kept.includes(l)) { usedWords.add(l); return l; } return fail(`the label "${l}" is neither in layers.plainWords.words nor among those kept`); };
+const noteOf = (r) => (r.sure === 'to the year' || r.sure === 'unknown' ? '' : `${r.day || (Array.isArray(r.begun) ? r.begun.join('–') : r.begun)} (${r.sure})`);
+const caption = [];
 for (const l of Object.keys(shownAs)) if (!allRecs.some((r) => r.label === l)) fail(`layers.dig.shownAs names "${l}", which is no record's label`);
 {
   const items = [...masses.map((m) => ({ r: m.dig, found: m.status === 'excavated', building: !m.partOf })), ...openRecs.map((r) => ({ r, open: true })), ...terraces.map((t) => ({ r: t.dig, found: true }))];
@@ -253,12 +258,55 @@ for (const l of Object.keys(shownAs)) if (!allRecs.some((r) => r.label === l)) f
   for (const n of [...byRow.keys()].sort((a, b) => a - b)) {
     const its = byRow.get(n), r = its[0].r, k = stepOf(r);
     for (const it of its) if (JSON.stringify(it.r) !== JSON.stringify(r)) fail(`row ${n} of T8 has two different records`);
-    const note = r.sure === 'to the year' || r.sure === 'unknown' ? '' : `${r.day || (Array.isArray(r.begun) ? r.begun.join('–') : r.begun)} (${r.sure})`;
+    const note = noteOf(r);
     const bs = its.filter((it) => it.building);
     if (bs.length > 1) { for (const f of [1, 0]) { const c = bs.filter((it) => +it.found === f).length; if (c) caption.push([k, shown(r.label), note, f, c]); } }
     else caption.push([k, shown(r.label), note, its.some((it) => it.found) ? 1 : its.some((it) => it.open) ? 2 : 0, 0]);
   }
 }
+
+// ---------------------------------------------------------------- how it is known: a record for each row of the page's table (work order 012)
+// The page's table has a row a building (1 ... all.length, in the packed order), then the terraces, then the pithos. `runs`
+// says which record a row shows: [first row, last row, record, 1 if the record moves on with the row]. A record holds
+// fields of town.json and nothing composed: i the id (not shown), n the label (through the plain words), g the larger
+// building it is part of, p the id of the mass it is a part of (not shown: xeste3_w's is xeste3_e, which is not a whole),
+// l the layer (0 Found, 1 Inferred), h how its outline was made (0 from the public map of the excavated walls, 1 reconstructed inside it,
+// 2 by rule), s the dig's step, w the day or the range with how sure, y the YEAR's grade, a the place whose year it takes,
+// c the claims, q the mass's own grade, b the liberty. A field the data does not have is left out, and the page says so.
+const usedGrades = new Set(), gradeOf = (g) => { if (!(g in PW.grades)) return g; usedGrades.add(g); return PW.grades[g]; }; // (a grade that also speaks of what the page does not show)
+const digOf = (r) => ({ s: stepOf(r), ...(noteOf(r) ? { w: noteOf(r) } : {}), ...(r.grade !== '—' ? { y: gradeOf(r.grade) } : {}) });
+const known = {
+  runs: [[1, masses.length, 1, 1], [masses.length + 1, masses.length + town.length, 0, 0], [masses.length + town.length + 1, masses.length + town.length + terraces.length + 1, masses.length + 1, 1]],
+  recs: [
+    { i: 'rule', n: shown('house by rule'), l: 1, h: 2, c: [], b: T.town.liberty },
+    ...masses.map((m) => ({ i: m.id, n: shown(m.label), ...(m.group !== m.id && shown(m.group) !== shown(m.label) && !m.label.includes(`(${m.group})`) ? { g: shown(m.group) } : {}), ...(m.partOf ? { p: m.partOf } : {}),
+      l: m.status === 'excavated' ? 0 : 1, h: m.status === 'excavated' ? 0 : 1, ...digOf(m.dig), ...(m.claims ? { c: m.claims } : {}), ...(m.grade ? { q: m.grade } : {}), ...(m.liberty ? { b: m.liberty } : {}) })),
+    ...terraces.map((t, k) => ({ i: 'terrace' + (k + 1), n: shown(t.label), l: 0, h: 0, ...digOf(t.dig), c: t.claims })),
+    { i: 'pithos', n: shown('pithos'), l: 0, ...digOf(pithosDig), a: shown(T.open.pithos.dig.takes), c: T.open.pithos.claims, b: T.open.pithos.dig.liberty },
+  ],
+  // The list of what was found (Part D): one entry for each place of T8's table, in the dig's order. A row of T8 that names
+  // several separate buildings gives one entry for each, under its own label. r the rows of the page's table that make it,
+  // m as in the caption (1 drawn in Found, 0 not drawn there, 2 a street or square), x, z its middle and d the reach of its
+  // outline from there, in the world's metres (0 where the data gives no size); s, w, y, c as above, every claim its parts cite.
+  list: (() => {
+    const out = [], id = (m) => masses.indexOf(m) + 1, uniq = (a) => [...new Set(a)], byT8 = new Map();
+    for (const m of masses) { const a = byT8.get(m.dig.t8) || []; a.push(m); byT8.set(m.dig.t8, a); }
+    for (const [t8, ms] of byT8) {
+      const root = (m) => ms.find((q) => q.id === m.partOf) || m, roots = uniq(ms.map(root));
+      for (const q of roots) {
+        const ps = ms.filter((m) => root(m) === q), w = ps.reduce((s, m) => s + m.area, 0), c = [0, 1].map((k) => ps.reduce((s, m) => s + centroid(m.outline)[k] * m.area, 0) / w);
+        out.push({ t8, n: shown(roots.length > 1 ? q.label : q.dig.label), ...digOf(q.dig), m: ps.some((m) => m.status === 'excavated') ? 1 : 0, r: ps.map(id), c: uniq(ps.flatMap((m) => m.claims || [])), x: r1(c[0]), z: r1(c[1]), d: r1(Math.max(...ps.flatMap((m) => m.outline.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))))) });
+      }
+    }
+    for (const o of [...T.open.squares, ...T.open.streets]) {
+      const its = terraces.map((q, k) => [q, masses.length + town.length + 1 + k]).filter(([q]) => q.label.startsWith(o.label + ',')), p = toWorld(o.atPx || o.alongPx[o.alongPx.length >> 1]);
+      out.push({ t8: o.dig.t8, n: shown(o.dig.label), ...digOf(o.dig), m: its.length ? 1 : 2, r: its.map((q) => q[1]), c: uniq([...o.claims, ...its.flatMap((q) => q[0].claims)]), x: r1(p[0]), z: r1(p[1]), d: o.acrossMetres ? o.acrossMetres[1] / 2 : 0 });
+    }
+    return out.sort((a, b) => a.s - b.s || a.t8 - b.t8 || a.r[0] - b.r[0]).map(({ t8, ...e }) => e);
+  })(),
+};
+for (const g of Object.keys(PW.grades)) if (!usedGrades.has(g)) fail(`layers.plainWords.grades names "${g}", which nothing shows`);
+for (const l of [...Object.keys(PW.words), ...PW.kept]) if (!usedWords.has(l)) fail(`layers.plainWords names "${l}", which nothing shows`);
 const play = { years, play: DG.playSeconds, plays: DG.plays, hold: DG.holdSeconds, down: DG.downSeconds, rows: caption };
 if (!['every', 'first', 'control'].includes(DG.plays)) fail(`layers.dig.plays: "${DG.plays}" is not every, first or control`);
 
@@ -311,7 +359,9 @@ writeFileSync(path.join(root, 'source', 'src', 'town-data.js'),
   + `const TOWN = '${b64}';\n`
   + `const TOWNR = ${JSON.stringify(rules).replace(/"(\w+)":/g, '$1:')};\n`
   + `// The dig (work order 009): its years, a play's settings, and the caption's entries (step, T8's label, how sure, drawn, how many)\n`
-  + `const TOWND = ${JSON.stringify(play).replace(/"(\w+)":/g, '$1:')};\n`);
+  + `const TOWND = ${JSON.stringify(play).replace(/"(\w+)":/g, '$1:')};\n`
+  + `// How each thing is known (work order 012): which record each row of the page's table shows, and the records (tools/town/build.mjs, "how it is known")\n`
+  + `const TOWNK = ${JSON.stringify(known).replace(/"(\w+)":/g, '$1:')};\n`);
 
 // ---------------------------------------------------------------- the report
 const houses = all.filter((m) => !m.partOf && m.kind !== 'porch'), count = (f) => houses.filter(f).length, areas = town.map((m) => m.area).sort((a, b) => a - b);

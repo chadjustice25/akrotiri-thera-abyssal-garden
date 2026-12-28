@@ -46,6 +46,10 @@ The label of the last switch was shortened from "Edge of the excavated walls" to
 
 The page claims no approval, support or link with the excavation (D46).
 
+## The line to the records (work order 012, 2026-12-28)
+
+One line was added under "Everything here is either tied to published evidence and graded, or listed as a guess.": **"The records of how each thing here is known are open to read."**, with one link, on "open to read", to the project's repository. It stands there because it is what that sentence rests on. It claims nothing of the excavation (D46). The words are proposed and not yet approved (`docs/known/README.md` §1). It is a new paragraph with an id of its own, `kn`; no id the script reads was changed. It is set in the small soft lettering of the line below it, and its link in the look's own link colour. Claude looked at it in the three looks at 1440 by 900 and at 700 by 900, where the panel takes the whole window: it reads clearly in all six, and pushes the controls down by one line.
+
 ## A liberty: the colours
 
 The page's colours are named for materials the wall-painters of Akrotiri used, as lane T6's check established them (`docs/research/verification/T6.md`): the white of bare lime plaster (#3), carbon black (#4), red and yellow ochre (#5) and Egyptian blue (#12, #14).

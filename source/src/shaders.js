@@ -831,7 +831,9 @@ struct VO { @builtin(position) cp: vec4f, @location(0) wp: vec3f, @location(1) o
 `;
 
 // ---------------------------------------------------------------- the sky behind everything, and specks drifting in the water
+const HOMERL = 0.014; // how bright Homer's lines are, against a star of magnitude 0
 const W_SKY = S_B + /*wgsl*/`
+const HOMERL = ${HOMERL};
 struct VO { @builtin(position) cp: vec4f, @location(0) rd: vec3f };
 @vertex fn vs(@builtin(vertex_index) i: u32) -> VO {
   var o: VO; let p = vec2f(f32(i & 1u), f32(i >> 1u)) * 4. - 1.;
@@ -951,6 +953,28 @@ struct SO { @builtin(position) cp: vec4f, @location(0) uv: vec2f, @location(1) @
   c += g.x1.yzw * ss(g.x1.x + sw, g.x1.x - sw, length(rd - g.sun.xyz));
   c += mn.rgb + milky(rd) * (1. - mn.a);
   return fin(c);
+}
+// HOMER'S LINES (work order 012, D104): the constellations Homer names, drawn after a modern figure (liberty K-L2): off
+// until the menu's row turns them on. Each piece runs between two directions in the catalogue's frame (homerSet in main.js), turned and
+// lifted as the stars are. Thin and faint: they fade with the stars, stop at the discs of the sun and the moon, and the land and the sea are drawn over them.
+struct LO { @builtin(position) cp: vec4f, @location(0) d: vec3f, @location(1) e: f32 };
+fn upS(a: vec3f) -> vec3f {
+  let d = vec3f(dot(g.s0.xyz, a), dot(g.s1.xyz, a), dot(g.s2.xyz, a)); let t = asin(clamp(d.y, -1., 1.)); let e = max(t * 57.29578, -1.);
+  let h = t + .000296706 / tan((e + 10.3 / (e + 5.11)) * .01745329); let hz = normalize(d.xz + vec2f(1e-9, 0.)) * cos(h); return vec3f(hz.x, sin(h), hz.y);
+}
+fn onS(d: vec3f) -> vec3f { let z = dot(d, g.fwd.xyz); return vec3f(dot(d, g.right.xyz) / (z * g.right.w), dot(d, g.up.xyz) / (z * g.up.w), z); }
+@vertex fn vsH(@builtin(vertex_index) vi: u32, @location(0) a: vec3f, @location(1) b: vec3f) -> LO {
+  var o: LO; let q = vec2f(f32(vi & 1u) * 2. - 1., f32(vi >> 1u)); let A = upS(a); let B = upS(b); let ca = onS(A); let cb = onS(B);
+  let px = (cb.xy - ca.xy) / g.res.zw; let n = normalize(vec2f(-px.y, px.x) + vec2f(1e-6, 0.)) * max(1.1, .0012 / g.res.w);
+  o.cp = vec4f(mix(ca.xy, cb.xy, q.y) + n * q.x * g.res.zw * 2., .5, 1.); o.d = mix(A, B, q.y); o.e = q.x;
+  if (ca.z < .05 || cb.z < .05 || g.cam.y < g.mis.w) { o.cp = vec4f(2., 2., 2., 1.); }
+  return o;
+}
+@fragment fn fsH(i: LO) -> @location(0) vec4f {
+  let bd = band(i.cp.x * g.res.z); if (bd == 4 || bd == 5) { return vec4f(0.); } // (as the stars: the seventh band shows them)
+  let rd = normalize(i.d); if (length(rd - g.mo.xyz) < g.mo.w || length(rd - g.sun.xyz) < g.x1.x) { return vec4f(0.); }
+  let low = ss(-sqrt(2. * max(g.cam.y, 2.) / RE), .02, rd.y);
+  return vec4f(vec3f(.55, .74, 1.) * (g.s0.w * HOMERL * low * (1. - i.e * i.e)), 0.);
 }
 struct PO { @builtin(position) cp: vec4f, @location(0) uv: vec2f, @location(1) @interpolate(flat) pr: vec2f };
 @vertex fn vsP(@builtin(vertex_index) vi: u32, @location(0) a: vec4f) -> PO {
