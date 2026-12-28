@@ -142,7 +142,7 @@ Whose a label is rests on T2b's check, "Which labels are what", on T8's check, c
 | "Found"; "Inferred"; "Imagined" | the card and the list |
 | "the land is the same in every layer" | the layer, of the ground |
 | "Outline" | the card |
-| "mostly from the public map of the excavated walls"; "reconstructed, inside the public map of the excavation"; "reconstructed by rule, beyond the excavated walls" | the card |
+| "about half or more of it from the public map of the excavated walls"; "reconstructed, inside the public map of the excavation"; "reconstructed by rule, beyond the excavated walls" | the card |
 | "Part of" | the card |
 | "Excavation" | the card |
 | "Begun in " | the card and the list |
@@ -504,7 +504,7 @@ Astra 6.3 read the branch at `1a36f10` and gave fourteen findings; the integrato
 | 6 | The moon's card gave the phase and age of before a glide | **Mended:** worked out at the press; the card is put away when they change |
 | 7 | A half-drawn building answered through its holes | **Mended:** while a building comes or goes it gives no answer |
 | 8 | A tap outlived the menu, and a finger lifted elsewhere still asked | **Mended.** That a short press may turn the view by a few pixels is kept: the view follows a finger at once, by an earlier choice |
-| 9 | "Outline" and "Grade of the thing itself" claim more than the data | **Settled:** "mostly from the public map of the excavated walls"; "Grade" |
+| 9 | "Outline" and "Grade of the thing itself" claim more than the data | **Settled:** "about half or more of it from the public map of the excavated walls" (first "mostly", which the second look found too strong); "Grade" |
 | 10 | Orion's card went when its first star was not up | **Mended:** the card holds by the star asked at. In `#diag` a body may be named in a band that does not draw it: kept, for that page is a tool |
 | 11 | `placeAt()` took two of the four edges and called a steep slope a roof | **Mended:** 0 on every edge and for anything that is no number; 2 only where a building stands |
 | 12 | Four stars match the list only with the corrections of `sky.json` | Kept: Alsephina's and Mizar's places and Acrux's magnitude are the list's faults or a double's, Rigil Kentaurus moves; each has its reason there |
@@ -525,7 +525,7 @@ Astra 6.3 read the branch at `1a36f10` and gave fourteen findings; the integrato
 | 4 | The West House's room lost its height while the house came or went | **Mended** in `tAt()`. A walker is still carried up over some tenths of a second (D56) |
 | 5 | A star's card stayed when the date had put it behind land | **Mended:** looked at again whenever the sky moves. When it is the viewer who walks on, the card stays, as the order has it |
 | 6 | `check.mjs` passed eleven more wrong inputs | **Mended,** but for one that only a running page can show: that is a row of `states.mjs` now ("A claim that was not checked, on the card and in the list") |
-| 7 | "Mostly" says too much for Xeste 2 (0.50 of its outline, 49.9% before rounding); and the About text says every building is called by a modern excavation label, which the houses by rule are not | Words: put to Chad |
+| 7 | "Mostly" says too much for Xeste 2 (0.50 of its outline, 49.9% before rounding); and the About text says every building is called by a modern excavation label, which the houses by rule are not | **Settled by Chad the same day:** "about half or more of it"; and in the About text "every name shown for a building, street or square is a modern one: the excavators', the public map's, or a plain description of ours" |
 | 8 | `placeAt()` may return 2 beside a building or the jar | **Kept,** and said rightly in §7: the viewer does stand up there. What is no number, a symbol too, gives 0 |
 | 9 | The moon's card went one frame late | **Mended:** looked at after the sky has moved |
 | 10 | A touch called off, another finger, or a finger on another part of the page | **Mended:** only the fingers on the picture count, and only the one that went down can ask |

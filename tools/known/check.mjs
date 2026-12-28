@@ -24,7 +24,7 @@ const VER = (lane) => path.join(root, 'docs', 'research', 'verification', lane +
 // changed in the page and not here is a failure, so that no sentence reaches a viewer unread.
 const FIXED = {
   none: 'not given', never: 'never dug; this house is placed here by rule', no: 'none', unchecked: ' (not checked)', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], every: 'the land is the same in every layer',
-  how: 'Outline', hows: ['mostly from the public map of the excavated walls', 'reconstructed, inside the public map of the excavation', 'reconstructed by rule, beyond the excavated walls'],
+  how: 'Outline', hows: ['about half or more of it from the public map of the excavated walls', 'reconstructed, inside the public map of the excavation', 'reconstructed by rule, beyond the excavated walls'],
   part: 'Part of', dug: 'Excavation', begun: 'Begun in ', undated: 'Not dated', as: 'taken with ', gradeYear: 'Grade of that year', grade: 'Grade',
   claims: 'Claims', by: 'Claims checked by', who: 'AI agents, and no archaeologist', liberty: 'Liberty',
   ground: 'The ground here', edit: "Change made to today's land in this area", gradeEdit: 'Grade of that change',
@@ -42,6 +42,7 @@ const UNCHECKED = ['T2b#35', 'T3c_Claude#203', 'T3c_Claude#204']; // (docs/resea
 const MARKS = ['not drawn in this layer', '', 'paving drawn with the houses beside it'];
 const REPO = 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden', link = (u, t) => `<a href="${REPO}${u}" target=_blank rel=noopener>${t}</a>`;
 const PAGE = [`<p id=kn>The records of how each thing here is known are ${link('', 'open to read')}.</p>`, `<p id=x>How each thing here is known is in the project's records: ${link('/blob/main/docs/HISTORICAL_STANDARD.md', 'its evidence rules and its table of liberties')}, ${link('/blob/main/docs/STANDARDS_AUDIT.md', 'a check of this work against the London Charter and the Seville Principles, made by an AI agent, with the gaps it found')}, and ${link('', 'everything else')}. No archaeologist has reviewed this work. Thera`,
+  "every name shown for a building, street or square is a modern one: the excavators', the public map's, or a plain description of ours.",
   'The lines join the constellations Homer names, in Greek poems some nine centuries later than this sky. They are not Minoan.', "<span>Homer's lines</span><button>Hidden</button><button>Shown</button>", '<span>How it is known</span><button>Show the list</button>', 'Ask how a thing is known',
   "Homer's lines (the row above, off at first) join the stars after a modern figure: Homer names these constellations and does not say which stars make them."];
 // what the code that writes the card and the list may hold besides: joins, element names and ids, none of them a word for a viewer

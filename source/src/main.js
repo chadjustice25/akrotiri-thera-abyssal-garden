@@ -901,7 +901,7 @@ $('y').onclick = stat;
 // one of the interface's fixed words, all of them in SAY.
 const SAY = {
   none: 'not given', never: 'never dug; this house is placed here by rule', no: 'none', unchecked: ' (not checked)', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], every: 'the land is the same in every layer',
-  how: 'Outline', hows: ['mostly from the public map of the excavated walls', 'reconstructed, inside the public map of the excavation', 'reconstructed by rule, beyond the excavated walls'],
+  how: 'Outline', hows: ['about half or more of it from the public map of the excavated walls', 'reconstructed, inside the public map of the excavation', 'reconstructed by rule, beyond the excavated walls'],
   part: 'Part of', dug: 'Excavation', begun: 'Begun in ', undated: DWORD[0], as: 'taken with ', gradeYear: 'Grade of that year', grade: 'Grade',
   claims: 'Claims', by: 'Claims checked by', who: 'AI agents, and no archaeologist', liberty: 'Liberty',
   ground: 'The ground here', edit: "Change made to today's land in this area", gradeEdit: 'Grade of that change',
