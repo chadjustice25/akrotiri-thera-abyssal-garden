@@ -185,6 +185,7 @@ function check(I, print = () => {}) {
   print(`the four numbers: ${D.GEO.join(', ')}; the shelter's centre comes to x ${g.x.toFixed(1)}, z ${g.z.toFixed(1)}`);
   print(`the fixed words: ${Object.values(FIXED).flat().length} in the card and the list, ${MARKS.length - 1} of the caption, ${PAGE.length} in the page's text; ${notes} notes in the data, none in the page`);
   print(`the sky: ${D.SKYK.stars.length} named stars, the furthest ${far.toFixed(2)} arcminutes and ${dim.toFixed(2)} magnitudes from the list's; not shown: ${left.map((s) => s[0]).join(', ')}`);
+  for (const h in K.corrections) if (h !== 'about') print(`  corrected against the list, ${K.corrections[h].name}: ${K.corrections[h].why}`);
   print('the old names, each beside its row of T16.md §3:\n' + table.join('\n'));
   print(`the claims: ${claims.size} shown, ${claims.size - lost} with their row found`, 'claims'); for (const [k, v] of lanes) print(`  docs/research/verification/${k}.md ${existsSync(VER(k)) ? 'found' : 'NOT FOUND'}: ${v.join(' ')}`, 'claims');
   return bad;
