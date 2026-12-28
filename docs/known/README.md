@@ -4,7 +4,7 @@ Work order 012 (`docs/tasks/012-how-it-is-known.md`), built by Lane 012 (Claude 
 
 ## 1. The words of the link
 
-**Status: proposed, not yet approved.** The words are Chad's to approve (D77).
+**Status: approved by Chad, 2026-12-28.** The words were his to approve (D77).
 
 **In the About text**, at the head of the notice, before "Thera (Santorini) is the island's later name":
 
@@ -50,7 +50,7 @@ The link goes to the repository. It stands there because it backs the sentence a
 
 The town's records are `TOWNK` in `source/src/town-data.js`, written by `tools/town/build.mjs`; the land's, the plants' and the sky's are in `source/src/known-data.js`, written by `tools/known/build.mjs`. A record holds fields of the data and nothing composed. A field the data lacks is shown as "not given", or its line is left out where the order allows it.
 
-**What it cost.** Nothing runs in a frame but one comparison while a card is open; one press is a fraction of a millisecond (§10).
+**What it cost.** With no card open, nothing of it runs in a frame but the drawing of Homer's lines where they are on. While a card is open, each frame looks whether its thing is still drawn; the end of a fade also goes once through the list, if it was built. A press makes a few short strings and small objects. One press is a fraction of a millisecond (§10).
 
 **In the development page only:** Y also flips work order 003's stand-in island (`source/src/spike-year.js` listens to the same key). The published page has no such listener.
 
@@ -58,36 +58,37 @@ The town's records are `TOWNK` in `source/src/town-data.js`, written by `tools/t
 
 ## 3. The labels, whose they are, and the plain words
 
-**Status of every plain word marked "proposed": not yet approved by Chad** (D77). They are in `tools/town/town.json`, `layers.plainWords`; nothing else in that file changed. Every label is a modern one. No ancient name is known for any building, street or square, or for the town (T2, "Names").
+**Status: approved by Chad, 2026-12-28.** The third column's "approved" is his mark on each plain word (D77). They are in `tools/town/town.json`, `layers.plainWords`; nothing else in that file changed. Every label is a modern one. No ancient name is known for any building, street or square, or for the town (T2, "Names").
 
 Whose a label is rests on T2b's check, "Which labels are what", on T8's check, corrections 8 and 10 (the plan of 1994 in the *Ergon* already carries the streets' and squares' names, Xeste 5 and Building Η), and on T2#7.
 
 | Label in the data | Shown as | Whose it is | Approved |
 |---|---|---|---|
-| house by rule | **a house reconstructed by rule** | the builders' | proposed |
-| unnamed, north of the House of the Ladies | **unnamed building north of the House of the Ladies** | the builders' | proposed |
-| unnamed, east side of Dactyls Street | **unnamed building on the east side of Dactyls Street** | the builders' | proposed |
-| unnamed, between the House of the Ladies and the West House | **unnamed building between the House of the Ladies and the West House** | the builders' | proposed |
-| unnamed, south of the House of the Ladies | **unnamed building south of the House of the Ladies** | the builders' | proposed |
-| unnamed, west side of Telchines Street | **unnamed building on the west side of Telchines Street** | the builders' | proposed |
-| unnamed, east of Double Horns Square | **unnamed building east of Double Horns Square** | the builders' | proposed |
-| unnamed, south of Xeste 2 | **unnamed building south of Xeste 2** | the builders' | proposed |
-| unnamed, south of Complex Beta | **unnamed building south of Complex Beta** | the builders' | proposed |
-| unnamed, north of Xeste 4 | **unnamed building north of Xeste 4** | the builders' | proposed |
-| unnamed, north-west of Xeste 4 | **unnamed building north-west of Xeste 4** | the builders' | proposed |
-| unnamed, south of Curetes Street | **unnamed building south of Curetes Street** | the builders' | proposed |
-| "Porter's Lodge" (the plan's label; Building Eta on the excavators' plan) | **Building Eta ("Porter's Lodge" on the public map)** | the excavators' (Building Η, 1994 plan); "Porter's Lodge" is the public map's | proposed |
-| "Porter's Lodge" (Building Eta) | **Building Eta ("Porter's Lodge" on the public map)** | the excavators' (Building Η, 1994 plan); "Porter's Lodge" is the public map's | proposed |
-| "Pylon" (the plan's label): the porch at Delta West's entrance | **the porch at the entrance of Complex Delta, West house ("Pylon" on the public map)** | the public map's, with the builders' words round it | proposed |
-| "Pylon": the porch at Delta West's entrance | **the porch at the entrance of Complex Delta, West house ("Pylon" on the public map)** | the public map's, with the builders' words round it | proposed |
-| "Xeste 5" (a label only) | **Xeste 5** | the excavators' (1994 plan) | proposed |
-| "South Building" (the plan's label) | **"South Building" (its name on the public map)** | the public map's, with the builders' words round it | proposed |
-| Complex Delta, East house (north part) | **Complex Delta, East house, north part** | the excavators', the part named by the builders | proposed |
-| Complex Delta, South house; South house (Delta 16) | **Complex Delta, South house (with Delta 16)** | the excavators', the part named by the builders | proposed |
-| Double Horns Square, upper terrace (the plan's "Terrace 2") | **Double Horns Square, upper terrace ("Terrace 2" on the public map)** | the square's name is the excavators', the terrace's the public map's | proposed |
-| Double Horns Square, lower terrace (the plan's "Terrace 1") | **Double Horns Square, lower terrace ("Terrace 1" on the public map)** | the square's name is the excavators', the terrace's the public map's | proposed |
-| cobbled side street | **unnamed side street with cobbles** | the builders' | proposed |
-| pithos | **a large stone jar (pithos)** | the builders' | proposed |
+| house by rule | **a house reconstructed by rule** | the builders' | approved |
+| unnamed, north of the House of the Ladies | **unnamed building north of the House of the Ladies** | the builders' | approved |
+| unnamed, east side of Dactyls Street | **unnamed building on the east side of Dactyls Street** | the builders' | approved |
+| unnamed, between the House of the Ladies and the West House | **unnamed building between the House of the Ladies and the West House** | the builders' | approved |
+| unnamed, south of the House of the Ladies | **unnamed building south of the House of the Ladies** | the builders' | approved |
+| unnamed, west side of Telchines Street | **unnamed building on the west side of Telchines Street** | the builders' | approved |
+| unnamed, east of Double Horns Square | **unnamed building east of Double Horns Square** | the builders' | approved |
+| unnamed, south of Xeste 2 | **unnamed building south of Xeste 2** | the builders' | approved |
+| unnamed, south of Complex Beta | **unnamed building south of Complex Beta** | the builders' | approved |
+| unnamed, north of Xeste 4 | **unnamed building north of Xeste 4** | the builders' | approved |
+| unnamed, north-west of Xeste 4 | **unnamed building north-west of Xeste 4** | the builders' | approved |
+| unnamed, south of Curetes Street | **unnamed building south of Curetes Street** | the builders' | approved |
+| "Porter's Lodge" (the plan's label; Building Eta on the excavators' plan) | **Building Eta ("Porter's Lodge" on the public map)** | the excavators' (Building Η, 1994 plan); "Porter's Lodge" is the public map's | approved |
+| "Porter's Lodge" (Building Eta) | **Building Eta ("Porter's Lodge" on the public map)** | the excavators' (Building Η, 1994 plan); "Porter's Lodge" is the public map's | approved |
+| "Pylon" (the plan's label): the porch at Delta West's entrance | **the porch at the entrance of Complex Delta, West house ("Pylon" on the public map)** | the public map's, with the builders' words round it | approved |
+| "Pylon": the porch at Delta West's entrance | **the porch at the entrance of Complex Delta, West house ("Pylon" on the public map)** | the public map's, with the builders' words round it | approved |
+| "Xeste 5" (a label only) | **Xeste 5** | the excavators' (1994 plan) | approved |
+| "South Building" (the plan's label) | **"South Building" (its name on the public map)** | the public map's, with the builders' words round it | approved |
+| Complex Delta, East house (north part) | **Complex Delta, East house, north part** | the excavators', the part named by the builders | approved |
+| Complex Delta, South house; South house (Delta 16) | **Complex Delta, South house (with Delta 16)** | the excavators', the part named by the builders | approved |
+| Double Horns Square, upper terrace (the plan's "Terrace 2") | **Double Horns Square, upper terrace ("Terrace 2" on the public map)** | the square's name is the excavators', the terrace's the public map's | approved |
+| Double Horns Square, lower terrace (the plan's "Terrace 1") | **Double Horns Square, lower terrace ("Terrace 1" on the public map)** | the square's name is the excavators', the terrace's the public map's | approved |
+| cobbled side street | **unnamed side street with cobbles** | the builders' | approved |
+| pithos | **a large stone jar (pithos)** | the builders' | approved |
+| Complex Beta, east wing | **Complex Beta, east part** | the excavators', the part named by the builders | approved |
 | unnamed masses | **unnamed buildings** (the caption only) | the builders' | approved 2026-12-08 (D70) |
 | Sector Alpha (Pithoi Storeroom) | the same | the excavators' | kept as it is |
 | House of the Ladies | the same | the excavators' | kept as it is |
@@ -101,7 +102,6 @@ Whose a label is rests on T2b's check, "Which labels are what", on T8's check, c
 | Xeste 2 | the same | the excavators' | kept as it is |
 | Building Gamma (Sector Gamma) | the same | the excavators' | kept as it is |
 | Complex Beta (Sector Beta) | the same | the excavators' | kept as it is |
-| Complex Beta, east wing | the same | the excavators', the part named by the builders | kept as it is |
 | Xeste 3, west part | the same | the excavators', the part named by the builders | kept as it is |
 | Xeste 3, east part | the same | the excavators', the part named by the builders | kept as it is |
 | Xeste 4 | the same | the excavators' | kept as it is |
@@ -130,30 +130,33 @@ Whose a label is rests on T2b's check, "Which labels are what", on T8's check, c
 
 ## 4. Every fixed word
 
-**Status: proposed, not yet approved,** but for the caption's. `tools/known/check.mjs` holds the same list a second time and fails when the page and the list differ. The dot between two parts of a line is " · ".
+**Status: approved by Chad, 2026-12-28.** `tools/known/check.mjs` holds the same list a second time and fails when the page and the list differ. The dot between two parts of a line is " · ".
 
 | Words | Where |
 |---|---|
 | "not given" | where the data has nothing |
+| "never dug; this house is placed here by rule" | the excavation, of a house by rule |
+| "none" | the claims, of a house by rule |
+| " (not checked)" | after a claim whose own check says it was not checked: `T2b#35`, `T3c_Claude#203`, `T3c_Claude#204` |
 | "Layer" | the card and the list |
 | "Found"; "Inferred"; "Imagined" | the card and the list |
 | "the land is the same in every layer" | the layer, of the ground |
 | "Outline" | the card |
-| "from the public map of the excavated walls"; "reconstructed, inside the public map of the excavation"; "reconstructed by rule, beyond the excavated walls" | the card |
+| "mostly from the public map of the excavated walls"; "reconstructed, inside the public map of the excavation"; "reconstructed by rule, beyond the excavated walls" | the card |
 | "Part of" | the card |
 | "Excavation" | the card |
 | "Begun in " | the card and the list |
 | "Not dated" | the card and the list |
 | "taken with " | the jar, which takes its square's year |
 | "Grade of that year" | the card and the list |
-| "Grade of the thing itself" | the card |
+| "Grade" | the card |
 | "Claims" | the card and the list |
 | "Claims checked by" | the card and the list |
 | "AI agents, and no archaeologist" | the card and the list |
 | "Liberty" | the card and the list |
 | "The ground here" | the card |
-| "Edit that shaped it" | the card |
-| "Grade of the edit" | the card and the list |
+| "Change made to today's land in this area" | the card |
+| "Grade of that change" | the card and the list |
 | "today's name" | after a name |
 | "later Greek" | before, or after, an old name |
 | "Place" | the card |
@@ -173,7 +176,7 @@ Whose a label is rests on T2b's check, "Which labels are what", on T8's check, c
 | "made by eye, the brightness by today's formulas · grade C" | the card |
 | "drawn "; " times as wide as in life" | round the number |
 | "The town, in the order its excavation was begun" | the list |
-| "The land, by the edit that shaped it" | the list |
+| "The land, by what we changed from today's" | the list |
 | "The plants that are drawn, each placed by rule" | the list |
 | "Grade on Thera" | the list, of a plant |
 | "Go" | the list |
@@ -191,6 +194,8 @@ In the page's text (`source/template.html`):
 - in the About text: "Homer's lines (the row above, off at first) join the stars after a modern figure: Homer names these constellations and does not say which stars make them.";
 - the words of the link (§1).
 
+On every card of the sky the sentence that no star name has been read in any Aegean script stands last, small, under a line: a footnote (Chad, 2026-12-28), for it is the same on each.
+
 The moon's phase and age are the menu's own words (work order 011).
 
 ## 5. The states, as built
@@ -199,7 +204,7 @@ The moon's phase and age are the menu's own words (work order 011).
 
 | State | What was asked | Expected | Came back |
 |---|---|---|---|
-| every building of the excavated town, in the layer that draws it | | 46 records, each its own | |
+| every building of the excavated town, in the layer that draws it | | 46 records, each its own | 46 of 46, each its own |
 | Inferred shown, at rest | the key, at a Found building | building beta_w | building beta_w · Complex Beta (Sector Beta) |
 | A second press | the key | nothing | nothing |
 | Inferred shown, at rest | the key, at a house by rule | building rule | building rule · a house reconstructed by rule |
@@ -302,7 +307,7 @@ The heights in the page are packed, which rounds them, so 451 fewer of the 93,39
 - **Returns** 1: on the ground of 1628 BCE at eye height, on foot. 2: on the roof of a building the layer shown draws there. 3: over the water, 3 m up, flying. 0: outside the world's square, or not a number; then nothing has changed.
 - The degrees become metres by plain multiplications with the four numbers of `tools/terrain/lib.mjs` (25.405 E, 36.405 N, 89,706 m and 110,966 m a degree), as the map was made.
 - **At the shelter's centre (36.3517 N, 25.40345 E) it returns 2, not 1:** that point is inside Complex Delta, West house, so the viewer stands on its roof. It comes to x −139.0, z 5,914.5.
-- It can be called from any input and allocates nothing. It does not leave the menu; the list's "Go" does that after it.
+- It can be called from any input and is no part of a frame. It does not leave the menu; the list's "Go" does that after it.
 
 **"Go"** uses it. By one rule for all: the viewer stands in the open at 9 m from the place's edge, or, where there is no room, at 7, 5, 4, 3, 1.5 or 0.5 m, on the first of 32 bearings, counted from the south through the west, from which a level look meets the place. In a street or square the viewer stands in it and looks the longest way. A place that is not drawn is faced from the same distance. "Go" changes neither the layer nor the dig's step. All 42 were tried in Found and in Inferred, and each was faced.
 
@@ -310,12 +315,12 @@ The heights in the page are packed, which rounds them, so 451 fewer of the 93,39
 
 **Asked only when the line meets no land, no sea and no building.** What answers, in this order: the sun or the moon, inside the disc as it is drawn and a little round it; the nearest planet or named star within 1° for the key and 2.9° for a finger, a brighter one winning over a slightly nearer faint one; the Pleiades or the Hyades inside their ring; the Milky Way within 9° of its middle line; else nothing. A thing answers only while the picture shows it: above the horizon, not under water, not behind the moon, and while the stars have come out far enough for that star. Its place is where it is drawn, lifted by the air.
 
-**The names.** `tools/known/sky.json` holds today's names from the IAU Catalog of Star Names (the names of the stars to magnitude 2.5, and those the lines need; read 2026-12-28), and the names in Homer and Hesiod from `docs/research/verification/T16.md` §3. No Mesopotamian or Egyptian name is in it. `tools/known/stars.mjs` matches each to the page's own star, within one arcminute and 0.3 of a magnitude, and refuses a doubtful match.
+**The names.** `tools/known/sky.json` holds today's names from the IAU Catalog of Star Names (the names of the stars to magnitude 2.5, and those the lines need; read 2026-12-28), and the names in Homer and Hesiod from `docs/research/verification/T16.md` §3. No Mesopotamian or Egyptian name reaches the page: two of today's names, Nunki and Uridim, are Mesopotamian words, and those two stars are drawn and answer with no name (Chad, 2026-12-28; `unnamed` in `sky.json`). `tools/known/stars.mjs` matches each to the page's own star, within one arcminute and 0.3 of a magnitude, and refuses a doubtful match.
 
-- **83 stars have a name on their card.** Six of the list never rise at Akrotiri in these years (Achernar, Miaplacidus, Alnair, Peacock, Tiaki, Ankaa). Toliman is drawn as one point with Rigil Kentaurus and is left out. Alcyone is fainter than the limit and only marks the middle of the Pleiades' ring.
+- **81 stars have a name on their card.** Six of the list never rise at Akrotiri in these years (Achernar, Miaplacidus, Alnair, Peacock, Tiaki, Ankaa). Toliman is drawn as one point with Rigil Kentaurus and is left out. Alcyone is fainter than the limit and only marks the middle of the Pleiades' ring.
 - **The list's own page has two wrong places** (Mizar's and Alsephina's right ascensions). The Hipparcos catalogue's were used; `corrections` in `sky.json` says so, star by star.
 - **Canopus only just rises:** 0.2° at its highest, lifted by the air.
-- **The sentences are T16 §3's, word for word.** Orion's stops at "these stars Orion", as the order says, for the rest is about Babylon.
+- **The sentences are T16 §3's, word for word.** Orion's stops at "these stars Orion", as the order says, for the rest is about Babylon; the full stop is ours.
 - **T16 gives the Milky Way's sentence no claim number,** so its card says "T16, section 3". So do the cards of the sun, the moon, four planets and most stars, for the sentence that no star name is read in any Aegean script.
 
 **The grades.** The place of a star, a planet and the sun is grade A, the moon's B and its phase A (`docs/sky/README.md`). Size, brightness and colour are made by eye, grade C (S-L5, S-L7, S-L8, S-L10, S-L11, S-L13).
@@ -360,7 +365,12 @@ The data's `note` fields are the builders' working remarks, unread by Chad, and 
 | `open.streets.3` | The Pithoi Storeroom is entered from it. |
 | `open.pithos` | A monolithic andesite pithos stood in Cenotaph Square before the Delta North front; where exactly is not published (liberty A-L10). |
 
-The land's and the plants' notes are in `tools/terrain/edits.json` and `tools/plants/plants.json`; none is in the page either.
+None of the others is in the page either. They are, by their place:
+
+- `tools/town/town.json` (16): `plan.note`, `trace.note`, `rules.year.note`, `rules.footprint.note`, `rules.colours.note`, `town.streetMetres.note`, `layers.wave.ruleNote`, `layers.wave.townShareNote`, `layers.wave.landScaleNote`, `layers.dig.playSecondsNote`, `layers.dig.playsNote`, `layers.dig.shownAsNote`, `layers.dig.holdNote`, `layers.dig.downNote`, `layers.plainWords.gradesNote`, `layers.plainWords.keptNote`.
+- `tools/terrain/edits.json` (21): `E0.note`, `E1.note`, `E2.note`, `E3.note`, `E3.atTown.note`, `E3.zonesNote`, `E4.note`, `E4.fromTheBayNote`, `E4.rimCrestNote`, `E4.shoreRule.note`, `E4.erosion.note`, `E5.note`, `E5.athiniosNote`, `E5.leastShareNote`, `E6.note`, `E7.note`, `E8.note`, `E8.ridge.note`, `E8.sourcedLevels.note`, `E9.note`, `rock.note`.
+- `tools/plants/rules.json` (27): `choices.cover.options.0.note`, `choices.cover.options.1.note`, `choices.cover.options.2.note`, `ground.soil.note`, `ground.bareRock.note`, `ground.herbs.note`, `where.levels.note`, `where.fields.note`, `where.wild.note`, `where.wet.note`, `plants.olive.heightBy.note`, `plants.olive.whereNote`, `plants.fig.heightBy.note`, `plants.vine.whereNote`, `plants.deciduous-oak.note`, `plants.pine.note`, `plants.giant-reed.note`, `plants.six-row-barley.note`, `plants.wheats.heightBy.note`, `plants.lathyrus-clymenum.note`, `plants.thyme.note`, `plants.savory.note`, `plants.thorny-burnet.note`, `plants.thymelaea.note`, `plants.lavender.note`, `plants.asphodel.note`, `plants.sharp-rush.note`.
+- `tools/known/sky.json` (4): `iau.faintestNote`, `things.venus.oldNote`, `things.venus.oldMorningNote`, `things.milky.claimsNote`.
 
 ## 10. Measurements
 
@@ -446,8 +456,8 @@ For the integrator to copy into `docs/HISTORICAL_STANDARD.md` §6. All are grade
 ## 13. The checks
 
 - `node tools/known/build.mjs --check`: the generated file is what the data gives.
-- `node tools/known/check.mjs`: every string of the card and the list against the data or the fixed words, every claim beside its check file, the four numbers, the rule for the land over the whole grid, the old names, passages and sentences against T16 §3, and every named star against the page's own. With `--prove` it spoils 17 inputs, one at a time, and must fail on each: a label, a builders' label, a year's grade, a claim, a grade, a fixed word, a sentence in the card's code, a note, one of the four numbers, the land's rule, a wrong star, a wrong line number (in the page; in the page and `sky.json` both), an added name (a star's; a thing's), a Babylonian name, a moved line.
-- **Two claims shown have no row in their check:** T3c_Claude#203 and #204, of the plants. Eight more name a correction and not a row. The card shows them as the data has them; mending them is the integrator's.
+- `node tools/known/check.mjs`: every string of the card and the list against the data or the fixed words, every claim beside its check file, the four numbers, the rule for the land over the whole grid, the old names, passages and sentences against T16 §3, and every named star against the page's own. With `--prove` it spoils 33 inputs, one at a time, and must fail on each. The lane's 17: a label, a builders' label, a year's grade, a claim, a grade, a fixed word, a sentence in the card's code, a note, one of the four numbers, the land's rule, a wrong star, a wrong line number (in the page; in the page and `sky.json` both), an added name (a star's; a thing's), a Babylonian name, a moved line. Eleven are the reviewer's and five are for what Chad settled (§15).
+- **Two claims shown have no row in their check:** T3c_Claude#203 and #204, of the plants, which the check lists as not attempted. The page marks them, and `T2b#35`, "(not checked)"; the list is worked out from the checks at each build. Eight more name a correction and not a row. Checking the three is the integrator's.
 - `node tools/known/states.mjs`: §5.
 
 ## 14. Who looked, and what nobody has
@@ -456,29 +466,31 @@ Pictures of the card (desk, night, upright phone size), the list, the caption be
 
 The nine views before and after, and four stills of what is new, are in the private **Thera Views** page.
 
-- **Chad has not looked,** and has approved no word above but the caption's.
+- **Chad approved the words on 2026-12-28,** from a private page that listed every one beside pictures of the cards. He has not yet seen them in the world itself.
 - **No phone, no iPad and no viewer has tried it.** Headless Chrome stood in for them.
 - **No archaeologist has read a label or a card, and no historian of astronomy or of Greek has read §8.**
 
 ## 15. What the review changed (2026-12-28)
 
-Astra 6.3 read the branch at `1a36f10` and gave fourteen findings; the integrator checked and mended them on `review/012-mended`. Where this section and one above differ, this one is right. Findings about words wait for Chad's answers and are not built yet.
+Astra 6.3 read the branch at `1a36f10` and gave fourteen findings; the integrator checked and mended them on `review/012-mended`. Where this section and one above differ, this one is right. The findings about words went to Chad, who settled them the same day.
 
 | # | Finding | What was done |
 |---|---|---|
-| 1 | "Claims checked by AI agents" stood over three claims whose check says they were not: `T2b#35` (could not check), `T3c_Claude#203` and `#204` (not attempted) | Words: put to Chad |
+| 1 | "Claims checked by AI agents" stood over three claims whose check says they were not: `T2b#35` (could not check), `T3c_Claude#203` and `#204` (not attempted) | **Settled:** "(not checked)" stands beside each of the three, on the card and in the list |
 | 2 | The pick and `placeAt()` did not know the room on the West House's roof | **Mended.** `topAt()` gives the room's top, so the pick meets it, `placeAt()` stands on it, and a walker on that roof is now stopped by its walls. The jar still answers within its cells of the grid, some 15 cm wider than it is drawn |
 | 3 | A finger beside a hill could name a star behind it | **Mended:** a body beside the line asked along answers only if the line to it is clear |
-| 4 | Four labels hold builders' words and were listed as kept | Words: put to Chad |
-| 5 | "Edit that shaped it" said more than the rule knows | E8 no longer answers for the 14 cells of its circle at half a metre or lower, which the terrain's builder leaves alone (E8: 600 cells of the page's grid). The rest is words: put to Chad |
+| 4 | Four labels hold builders' words and were listed as kept | **Settled:** "Complex Beta, east part"; the other three stay as they are, seen by Chad |
+| 5 | "Edit that shaped it" said more than the rule knows | E8 no longer answers for the 14 cells of its circle at half a metre or lower, which the terrain's builder leaves alone (E8: 600 cells of the page's grid). **Settled:** "Change made to today's land in this area", "Grade of that change" |
 | 6 | The moon's card gave the phase and age of before a glide | **Mended:** worked out at the press; the card is put away when they change |
 | 7 | A half-drawn building answered through its holes | **Mended:** while a building comes or goes it gives no answer |
 | 8 | A tap outlived the menu, and a finger lifted elsewhere still asked | **Mended.** That a short press may turn the view by a few pixels is kept: the view follows a finger at once, by an earlier choice |
-| 9 | "Outline" and "Grade of the thing itself" claim more than the data | Words: put to Chad |
+| 9 | "Outline" and "Grade of the thing itself" claim more than the data | **Settled:** "mostly from the public map of the excavated walls"; "Grade" |
 | 10 | Orion's card went when its first star was not up | **Mended:** the card holds by the star asked at. In `#diag` a body may be named in a band that does not draw it: kept, for that page is a tool |
 | 11 | `placeAt()` took two of the four edges and called a steep slope a roof | **Mended:** 0 on every edge and for anything that is no number; 2 only where a building stands |
 | 12 | Four stars match the list only with the corrections of `sky.json` | Kept: Alsephina's and Mizar's places and Acrux's magnitude are the list's faults or a double's, Rigil Kentaurus moves; each has its reason there |
 | 13 | "Go" could start `#measure`'s tour, and Homer's lines stayed on in it | **Mended:** the list is not offered there, and the tour puts the lines off |
 | 14 | "Allocates nothing" and "one comparison" were too broad | The ring is one animation now. A press on the sky and the filling of a card still make a few short strings and objects. While a card is open, each frame looks whether its thing is still drawn |
 
-`tools/known/check.mjs` passed eleven of the reviewer's fifteen wrong inputs. It now fails on each of the eleven, and `--prove` spoils 28 inputs. `tools/known/states.mjs` has nine more rows, the group `mended`. Run on the page as it was before, six of them failed for the fault they name. The row of the West House's room could not be tried there, for that page does not tell where the room is; Astra's own geometry showed the fault. Two rows are plain taps, which worked before too. The scripted finger of the older rows lifted without saying which finger it was, which no browser does; that is put right.
+`tools/known/check.mjs` passed eleven of the reviewer's fifteen wrong inputs. It now fails on each of the eleven, and `--prove` spoils 33 inputs with the five for Chad's answers. `tools/known/states.mjs` has nine more rows, the group `mended`. Run on the page as it was before, six of them failed for the fault they name. The row of the West House's room could not be tried there, for that page does not tell where the room is; Astra's own geometry showed the fault. Two rows are plain taps, which worked before too. The scripted finger of the older rows lifted without saying which finger it was, which no browser does; that is put right.
+
+**Chad's answers (2026-12-28).** He marked all 62 entries of the page of words "good", took the integrator's ten rewordings, left Nunki and Uridim without a name, and wrote one note: "The \"No star name has been read...\" lines should be footnotes since they are repeated so much. I don't think they need to be the first thing people read. The other information is more important." Besides what the table says, his answers changed these: a house by rule says it was never dug and names its liberty, A-L1; Cenotaph Square shows the grade of its year alone (`plainWords.grades`); Orion's sentence has its full stop.

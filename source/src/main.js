@@ -899,17 +899,17 @@ $('y').onclick = stat;
 // nothing, opening the menu, or the end of what it names being drawn. Every word on it is a field of the data (TOWNK, LANDK) or
 // one of the interface's fixed words, all of them in SAY.
 const SAY = {
-  none: 'not given', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], every: 'the land is the same in every layer',
-  how: 'Outline', hows: ['from the public map of the excavated walls', 'reconstructed, inside the public map of the excavation', 'reconstructed by rule, beyond the excavated walls'],
-  part: 'Part of', dug: 'Excavation', begun: 'Begun in ', undated: DWORD[0], as: 'taken with ', gradeYear: 'Grade of that year', grade: 'Grade of the thing itself',
+  none: 'not given', never: 'never dug; this house is placed here by rule', no: 'none', unchecked: ' (not checked)', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], every: 'the land is the same in every layer',
+  how: 'Outline', hows: ['mostly from the public map of the excavated walls', 'reconstructed, inside the public map of the excavation', 'reconstructed by rule, beyond the excavated walls'],
+  part: 'Part of', dug: 'Excavation', begun: 'Begun in ', undated: DWORD[0], as: 'taken with ', gradeYear: 'Grade of that year', grade: 'Grade',
   claims: 'Claims', by: 'Claims checked by', who: 'AI agents, and no archaeologist', liberty: 'Liberty',
-  ground: 'The ground here', edit: 'Edit that shaped it', gradeEdit: 'Grade of the edit',
+  ground: 'The ground here', edit: "Change made to today's land in this area", gradeEdit: 'Grade of that change',
   // the sky: what the names are, how a place is known, and what is made by eye (docs/sky/README.md, 5 and 12)
   today: "today's name", greek: 'later Greek', place: 'Place', look: 'Size, brightness and colour', phase: 'Moon', disc: 'Disc', from: 'Name from', iau: 'the IAU Catalog of Star Names', t16: 'T16, section 3',
   bodies: ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'],
   hipp: 'computed for this hour from the Hipparcos catalogue · grade A', jpl: "computed for this hour by a model fitted to NASA JPL's DE441 · grade A", moonAt: "computed for this hour by a model fitted to NASA JPL's DE441 · grade B; its phase, grade A", band: 'along the galactic equator, turned with the stars; its clouds are placed by eye · grade C',
   eye: 'made by eye · grade C', eyeStar: 'made by eye, the colour from the catalogue at half strength · grade C', eyePlanet: "made by eye, the brightness by today's formulas · grade C", times: ['drawn ', ' times as wide as in life'],
-  town: 'The town, in the order its excavation was begun', land: 'The land, by the edit that shaped it', plants: 'The plants that are drawn, each placed by rule', gradeThera: 'Grade on Thera', go: 'Go', notYet: 'not drawn at this step of the excavation',
+  town: 'The town, in the order its excavation was begun', land: "The land, by what we changed from today's", plants: 'The plants that are drawn, each placed by rule', gradeThera: 'Grade on Thera', go: 'Go', notYet: 'not drawn at this step of the excavation',
   show: 'Show the list', hide: 'Hide the list', checks: 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/research/verification/',
 };
 // how a line is followed: the furthest a building and the ground can be asked about, in metres, and the step inside the town;
@@ -942,12 +942,14 @@ function askRay(ox, oy, oz, dx, dy, dz) {
   }
   return 0;
 }
+const ckF = document.createElement('p'); ckF.className = 'f'; card.append(ckF);
 const ckPut = (label, value) => { const p = ckP[ckN++]; p.firstChild.textContent = label; p.lastChild.textContent = value; };
 const ckShow = (title) => { ckT.textContent = title; for (let i = 0; i < ckP.length; i++) ckP[i].hidden = i >= ckN; card.hidden = false; };
-const ckClaims = (r) => { ckPut(SAY.claims, r.c && r.c.length ? r.c.join(', ') : SAY.none); if (r.c && r.c.length) ckPut(SAY.by, SAY.who); if (r.b) ckPut(SAY.liberty, r.b); };
+const ckMark = (c) => (UNCHK.includes(c) ? c + SAY.unchecked : c); // (a claim whose own check says it was not checked)
+const ckClaims = (r) => { ckPut(SAY.claims, r.c ? r.c.map(ckMark).join(', ') || SAY.no : SAY.none); if (r.c && r.c.length) ckPut(SAY.by, SAY.who); if (r.b) ckPut(SAY.liberty, r.b); };
 const ckBuilding = (r) => {
   ckPut(SAY.layer, SAY.layers[r.l]); ckPut(SAY.how, r.h === undefined ? SAY.none : SAY.hows[r.h]); if (r.g) ckPut(SAY.part, r.g);
-  ckPut(SAY.dug, r.s === undefined ? SAY.none : (r.s < DND ? SAY.begun + TOWND.years[r.s - 1] : SAY.undated) + (r.w ? ' · ' + r.w : '') + (r.a ? ' · ' + SAY.as + r.a : ''));
+  ckPut(SAY.dug, r.s === undefined ? SAY.never : (r.s < DND ? SAY.begun + TOWND.years[r.s - 1] : SAY.undated) + (r.w ? ' · ' + r.w : '') + (r.a ? ' · ' + SAY.as + r.a : ''));
   if (r.s !== undefined) ckPut(SAY.gradeYear, r.y || SAY.none);
   ckPut(SAY.grade, r.q || SAY.none); ckClaims(r); ckShow(r.n);
 };
@@ -996,19 +998,19 @@ const ckSky = (n) => {
   const west = n === 3 && SKEQ[0] * SKEQ[10] - SKEQ[1] * SKEQ[9] < 0;
   if (t && t.o) ckPut(group ? '' : SAY.greek, (group ? '' : (west ? t.o2 : t.o) + ' · ') + (west ? t.p2 : t.p));
   if (t) ckPut('', t.s);
-  ckPut('', SKYK.aegean);
   ckPut(SAY.place, n === 1 ? SAY.moonAt : n === 10 ? SAY.band : star ? SAY.hipp : SAY.jpl);
   if (n === 1) { askM = moonNow(); ckPut(SAY.phase, moonSay(askM)); }
   if (n < 2 && discs > 1) ckPut(SAY.disc, SAY.times[0] + discs + SAY.times[1]);
   ckPut(SAY.look, star ? SAY.eyeStar : n > 1 && n < 7 ? SAY.eyePlanet : SAY.eye);
   if (n >= 100) ckPut(SAY.from, SAY.iau);
   ckPut(SAY.claims, t && t.c.length ? t.c.join(', ') : SAY.t16); ckPut(SAY.by, SAY.who);
+  ckF.textContent = SKYK.aegean; ckF.hidden = false; // (a footnote, the same on every card of the sky: Chad, 2026-12-28)
   ckShow(group ? t.o + ' · ' + SAY.greek : (n < 7 ? SAY.bodies[n] : n >= 100 ? SKYK.stars[n - 100][0] : t.n) + ' · ' + SAY.today);
 };
 const askOff = () => { askK = 0; card.hidden = true; };
 // ask along a direction from a place: true if something answered
 const askFrom = (ox, oy, oz, dx, dy, dz, reach) => {
-  AO[0] = ox; AO[1] = oy; AO[2] = oz; const k = askRay(ox, oy, oz, dx, dy, dz); askOff(); ckN = 0;
+  AO[0] = ox; AO[1] = oy; AO[2] = oz; const k = askRay(ox, oy, oz, dx, dy, dz); askOff(); ckN = 0; ckF.hidden = true;
   if (k === 1) { askK = 1; askN = askR; ckBuilding(TOWNK.recs[recOf[askR]]); }
   else if (k === 2) { const n = landAt(AK[0], AK[2], hAt(AK[0], AK[2])); if (n >= 0) { askK = 2; askN = n; ckLand(LANDK[n]); } }
   else if (k === 0) { const n = askSky(dx, dy, dz, reach || REACHK); if (n >= 0) { askK = 3; askN = n; ckSky(n); } }
@@ -1063,7 +1065,7 @@ const knRows = []; let knFade = 0;
 const knState = () => { for (const [p, el] of knRows) el.textContent = p.m === 2 ? KNOFF[2] : p.r.some((r) => SHOWN[r] > 0) ? '' : F[LAY] < 0.5 && p.m ? SAY.notYet : KNOFF[0]; };
 const knList = () => {
   const el = (t, text, to) => { const e = document.createElement(t); if (text) e.textContent = text; to.append(e); return e; };
-  const claims = (to, c) => { el('small', SAY.claims + ' ', to); if (!c.length) el('span', SAY.none, to); c.forEach((s, i) => { const l = s.split(/[# ]/)[0]; if (i) to.append(', '); if (LANEK.includes(l)) { const a = el('a', s, to); a.href = SAY.checks + l + '.md'; a.target = '_blank'; a.rel = 'noopener'; } else el('span', s, to); }); };
+  const claims = (to, c) => { el('small', SAY.claims + ' ', to); if (!c.length) el('span', SAY.none, to); c.forEach((s, i) => { const l = s.split(/[# ]/)[0]; if (i) to.append(', '); if (LANEK.includes(l)) { const a = el('a', s, to); a.href = SAY.checks + l + '.md'; a.target = '_blank'; a.rel = 'noopener'; } else el('span', s, to); if (UNCHK.includes(s)) el('span', SAY.unchecked, to); }); };
   const pair = (to, k, v) => { el('small', k + ' ', to); el('span', v + ' · ', to); };
   el('p', SAY.by + ' ' + SAY.who + '.', dKn);
   el('h2', SAY.town, dKn);

@@ -273,11 +273,12 @@ for (const l of Object.keys(shownAs)) if (!allRecs.some((r) => r.label === l)) f
 // l the layer (0 Found, 1 Inferred), h how its outline was made (0 from the public map of the excavated walls, 1 reconstructed inside it,
 // 2 by rule), s the dig's step, w the day or the range with how sure, y the YEAR's grade, a the place whose year it takes,
 // c the claims, q the mass's own grade, b the liberty. A field the data does not have is left out, and the page says so.
-const digOf = (r) => ({ s: stepOf(r), ...(noteOf(r) ? { w: noteOf(r) } : {}), ...(r.grade !== '—' ? { y: r.grade } : {}) });
+const usedGrades = new Set(), gradeOf = (g) => { if (!(g in PW.grades)) return g; usedGrades.add(g); return PW.grades[g]; }; // (a grade that also speaks of what the page does not show)
+const digOf = (r) => ({ s: stepOf(r), ...(noteOf(r) ? { w: noteOf(r) } : {}), ...(r.grade !== '—' ? { y: gradeOf(r.grade) } : {}) });
 const known = {
   runs: [[1, masses.length, 1, 1], [masses.length + 1, masses.length + town.length, 0, 0], [masses.length + town.length + 1, masses.length + town.length + terraces.length + 1, masses.length + 1, 1]],
   recs: [
-    { i: 'rule', n: shown('house by rule'), l: 1, h: 2 },
+    { i: 'rule', n: shown('house by rule'), l: 1, h: 2, c: [], b: T.town.liberty },
     ...masses.map((m) => ({ i: m.id, n: shown(m.label), ...(m.group !== m.id && shown(m.group) !== shown(m.label) && !m.label.includes(`(${m.group})`) ? { g: shown(m.group) } : {}), ...(m.partOf ? { p: m.partOf } : {}),
       l: m.status === 'excavated' ? 0 : 1, h: m.status === 'excavated' ? 0 : 1, ...digOf(m.dig), ...(m.claims ? { c: m.claims } : {}), ...(m.grade ? { q: m.grade } : {}), ...(m.liberty ? { b: m.liberty } : {}) })),
     ...terraces.map((t, k) => ({ i: 'terrace' + (k + 1), n: shown(t.label), l: 0, h: 0, ...digOf(t.dig), c: t.claims })),
@@ -304,6 +305,7 @@ const known = {
     return out.sort((a, b) => a.s - b.s || a.t8 - b.t8 || a.r[0] - b.r[0]).map(({ t8, ...e }) => e);
   })(),
 };
+for (const g of Object.keys(PW.grades)) if (!usedGrades.has(g)) fail(`layers.plainWords.grades names "${g}", which nothing shows`);
 for (const l of [...Object.keys(PW.words), ...PW.kept]) if (!usedWords.has(l)) fail(`layers.plainWords names "${l}", which nothing shows`);
 const play = { years, play: DG.playSeconds, plays: DG.plays, hold: DG.holdSeconds, down: DG.downSeconds, rows: caption };
 if (!['every', 'first', 'control'].includes(DG.plays)) fail(`layers.dig.plays: "${DG.plays}" is not every, first or control`);

@@ -539,6 +539,7 @@
   },
   "town": {
     "about": "The whole town. Beyond the edge of the excavated walls nothing is measured in any direction (T2b verification, section 6, answer 4): everything here is liberty A-L1.",
+    "liberty": "A-L1",
     "areaHectares": { "value": 10, "alternative": 20, "claims": ["T2#2", "T2#3", "T2b#66", "T2b#73"], "grade": "C (both)", "decision": "D22" },
     "limits": {
       "south": "nothing beyond the walls (T2b#61: an indicative shore 35-55 m away, grade C)",
@@ -601,9 +602,10 @@
     },
     "plainWords": {
       "about": "Work order 012 (D77): the words a viewer reads in place of a label the town's builders made up, on the card that answers a question, in the list of places and in the dig's caption. The labels above are not changed: they are the keys here, in the masses' form and in T8's. 'pithos' is the key of open.pithos, which has no label. A label that is neither under 'words' nor under 'kept' stops tools/town/build.mjs. Whose each label is: docs/known/README.md.",
-      "approved": "proposed, not yet approved",
+      "approved": "approved by Chad, 2026-12-28",
       "words": {
         "house by rule": "a house reconstructed by rule",
+        "Complex Beta, east wing": "Complex Beta, east part",
         "unnamed, north of the House of the Ladies": "unnamed building north of the House of the Ladies",
         "unnamed, east side of Dactyls Street": "unnamed building on the east side of Dactyls Street",
         "unnamed, between the House of the Ladies and the West House": "unnamed building between the House of the Ladies and the West House",
@@ -628,6 +630,8 @@
         "cobbled side street": "unnamed side street with cobbles",
         "pithos": "a large stone jar (pithos)"
       },
+      "gradesNote": "Cenotaph Square's record grades two things, its year (1967) and the pyre found there in 1969. The page shows the year alone, so it shows the year's grade alone (Chad, 2026-12-28).",
+      "grades": { "B (1967); A (1969 pyre)": "B" },
       "keptNote": "Labels shown as they stand: the excavators' own, or the T2, T2b and T8 checks' English for them.",
       "kept": [
         "Sector Alpha (Pithoi Storeroom)",
@@ -642,7 +646,6 @@
         "Xeste 2",
         "Building Gamma (Sector Gamma)",
         "Complex Beta (Sector Beta)",
-        "Complex Beta, east wing",
         "Xeste 3, west part",
         "Xeste 3, east part",
         "Xeste 4",

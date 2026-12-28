@@ -1,6 +1,6 @@
 {
- "about": "The names and passages the page may give for the sky (work order 012, Part E). Written by hand from two sources and nothing else: today's names of stars from the IAU Catalog of Star Names, and old names and passages from section 3, 'Safe to use', of docs/research/verification/T16.md. tools/known/build.mjs reads it; tools/known/check.mjs compares it with T16.md row by row. No Mesopotamian or Egyptian name is in it (the order, Part E3).",
- "approved": "proposed, not yet approved",
+ "about": "The names and passages the page may give for the sky (work order 012, Part E). Written by hand from two sources and nothing else: today's names of stars from the IAU Catalog of Star Names, and old names and passages from section 3, 'Safe to use', of docs/research/verification/T16.md. tools/known/build.mjs reads it; tools/known/check.mjs compares it with T16.md row by row. No Mesopotamian or Egyptian name reaches the page (the order, Part E3): two of today's names that are Mesopotamian words stand in the list and under 'unnamed'.",
+ "approved": "approved by Chad, 2026-12-28",
  "iau": {
   "source": "https://exopla.net/star-names/modern-iau-star-names/",
   "read": "2026-12-28",
@@ -109,6 +109,10 @@
   "60718": {"name": "Acrux", "mag": 0.77, "why": "The list's magnitude, 1.33, is the brighter star's of a close pair. The page draws the pair as one point with its joined light, 0.77 in the Hipparcos Catalogue."},
   "71683": {"name": "Rigil Kentaurus", "ra": 219.85892215, "de": -60.83163195, "mag": -0.28, "pma": -3639.95, "pmd": 700.4, "plx": 750.81, "rv": -22.3796, "epoch": 2458667.375, "why": "The page draws this star and Toliman as one point at their centre of mass, with their joined light (docs/sky/README.md section 7). Place and motion as tools/sky/reference/stars.json has them (Akeson et al. 2021): it moves so fast that it must be carried through space to be compared."},
   "71681": {"name": "Toliman", "leave": true, "why": "Drawn as one point with Rigil Kentaurus, whose name the point carries."}
+ },
+ "unnamed": {
+  "about": "Stars of the list above whose official name today is a Mesopotamian word. They are drawn like every other star, and the page gives them no name, so that nobody takes one for a local name (Chad, 2026-12-28).",
+  "names": ["Nunki", "Uridim"]
  },
  "aegean": {
   "text": "No star name has been read in any Aegean script. Linear A and Cretan Hieroglyphic are undeciphered, and none is known from the Linear B tablets, which are palace accounts.",
@@ -259,7 +263,7 @@
     }
    ],
    "card": "Orion",
-   "sentence": "Homer and Hesiod call these stars Orion",
+   "sentence": "Homer and Hesiod call these stars Orion.",
    "cut": "after \"these stars Orion\": what follows is about Babylon (the order, E3)",
    "lines": [
     [27989, 25336],
