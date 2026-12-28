@@ -99,7 +99,7 @@ function meEnd(why) {
       '"drawn at": the size the page\'s own scaler had chosen, and its share of the canvas\'s width (a range where it changed while measured). "shortest" shows the display\'s own pace.',
       `Fixed for the run: layer ${bLay[1].textContent}, time ${bTime[2].textContent}, date ${$('z').textContent}, excavation ${DWORD[1]}, excavated edge ${bShow[0].textContent}, sun and moon ${bDisc[2].textContent}.`);
   }
-  L.push(`Detail ${['High', 'Medium', 'Low'][LV]} · canvas ${DW}x${DH} · pixel ratio ${+devicePixelRatio.toFixed(3)} · ${FMT}`,
+  L.push(`Detail ${LV ? 'Low' : 'High'} · canvas ${DW}x${DH} · pixel ratio ${+devicePixelRatio.toFixed(3)} · ${FMT}`,
     `Adapter: ${[ai.vendor, ai.architecture, ai.device, ai.description].filter((x) => x).join(' | ') || 'not named'} · GPU timing ${hasTS ? 'offered' : 'not offered'}`,
     `Start, from the first script to the first frame: ${(meStart / 1000).toFixed(1)} s · device memory ${mem ? mem + ' GB' : 'not offered'} · JavaScript heap ${pm && meH > 0 ? mb(meH) + ' before the run, ' + mb(pm.usedJSHeapSize) + ' after' : 'not offered'}`,
     navigator.userAgent, `Page ${(h >>> 0).toString(16).padStart(8, '0')} (${src.length} characters of script)`);

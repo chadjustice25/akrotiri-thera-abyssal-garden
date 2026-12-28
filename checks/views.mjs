@@ -2,7 +2,7 @@
 // ============================================================================
 // check `views`: render the page in headless Chrome on this Mac's GPU and photograph the preset viewpoints
 // ============================================================================
-//   node checks/views.mjs [--page index.html] [--level high|medium|low] [--size 1600x900] [--out DIR] [--settle 2.5]
+//   node checks/views.mjs [--page index.html] [--level high|low] [--size 1600x900] [--out DIR] [--settle 2.5]
 //                         [--min-fps N] [--min-scale P]   smoothness limits: FAIL if any view's stats line shows fewer than
 //                         N fps, or a render resolution below P% (the page's own scaler lowers it when the GPU cannot keep up)
 //                         [--views N]   how many viewpoints the page has: keys 1 to N, from 1 to 9 (default 6)
@@ -30,9 +30,9 @@ const done = (code, line) => { console.log(line); process.exit(code); };
 const error = (msg) => done(3, `ERROR views: ${msg}`);
 
 const PAGE = path.resolve(ROOT, arg('page', 'index.html'));
-const LEVELS = { high: 0, medium: 1, low: 2 };
+const LEVELS = { high: 0, low: 2 };
 const LEVEL = arg('level', 'high');
-if (!(LEVEL in LEVELS)) error(`--level must be high, medium or low, not ${LEVEL}`);
+if (!(LEVEL in LEVELS)) error(`--level must be high or low, not ${LEVEL}`);
 const [W, H] = arg('size', '1600x900').split('x').map(Number);
 if (!(W > 0 && H > 0)) error('--size must look like 1600x900');
 const MINFPS = arg('min-fps') ? Number(arg('min-fps')) : null, MINSCALE = arg('min-scale') ? Number(arg('min-scale')) : null;

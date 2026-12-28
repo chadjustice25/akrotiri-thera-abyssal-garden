@@ -211,7 +211,7 @@ Work part by part and commit each. **If a part cannot be done inside its limits,
 3. **Where they stand.** A place rule for each, in `tools/plants/rules.json`, with its thickness and its reason. Where `T3d#52` or `T3d#54` gives a habitat (the crocus, the sea daffodil), the rule may follow it, graded C. Everything else about where they stand is a liberty, written once for the kind (D62), and said to be one in the recipe and in `docs/plants/README.md`. **No painting places a plant on the island** (law 2). Build each option of the choice below as one parameter.
 4. **Colour.** The plant's colour comes from its own cells in `tools/plants/plants.json`. A painted colour is not given to a living plant; the record says where painting and plant differ (the data file's flower cell for the crocus gives both).
 5. **The year.** Each of the four follows its months as 014's plants do (`plantsAt` in `source/src/main.js`). Take stills of each on the opening day and in its months of flower, from the same places, with `tools/town/shot.mjs`.
-6. **The measure: D79's condition.** With `tools/plants/measure.mjs`, against a page built from `main` in the same run, the whole set **twice**: at rest at the nine views on High, Medium and Low, with Imagined shown and with Inferred shown; a change of layer from Inferred to Imagined and back at views 1, 4 and 9; on foot where the four stand; the heap over three minutes. Read every figure against the budget in 010's table (`docs/measure/README.md`). **If the frame-pace floor does not hold at all three levels in both runs, inside that budget, at the leaning, stop here** (see "Build"). Options of the choice that fail it are shown as failed on the chooser, not left out.
+6. **The measure: D79's condition.** With `tools/plants/measure.mjs`, against a page built from `main` in the same run, the whole set **twice**: at rest at the nine views on High and Low, with Imagined shown and with Inferred shown; a change of layer from Inferred to Imagined and back at views 1, 4 and 9; on foot where the four stand; the heap over three minutes. Read every figure against the budget in 010's table (`docs/measure/README.md`). **If the frame-pace floor does not hold at all three levels in both runs, inside that budget, at the leaning, stop here** (see "Build"). Options of the choice that fail it are shown as failed on the chooser, not left out.
 
 Commit Part A with the four drawn in `dev.html` only if that can be done without changing the released page; otherwise commit the recipes and the measurements, and say why.
 
@@ -257,7 +257,7 @@ Build to the leaning, with the others kept as one parameter. Chad's answer, when
 
 ## Measure
 
-- The frame rate at the nine views: `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` with `--level high`, `--level medium` and `--level low`, each twice. It is D79's floor.
+- The frame rate at the nine views: `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` with `--level high` and `--level low`, each twice. It is D79's floor.
 - With `tools/plants/measure.mjs`: the set of Part A step 6, twice, against `main` in the same run. Report the runs that disagree. Mark a missing measurement as missing and claim nothing from it.
 - Each figure against the budget in 010's table. If 010's table does not split a figure this order needs, say so and measure it.
 - The page's size before and after (`cd source && npm run size`). It has no budget; report the figure.
@@ -279,7 +279,7 @@ Build to the leaning, with the others kept as one parameter. Chad's answer, when
 - `node tools/plants/build.mjs --check` passes: the plants' data builds the same twice.
 - Where work order 012 built it, `node tools/known/check.mjs` still exits 0.
 - `checks/build.sh` prints PASS. Run it on a line of its own.
-- **D79's condition:** `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` prints PASS with `--level high`, `--level medium` and `--level low`, in two runs each, and the figures sit inside 010's budget as `docs/plants/README.md` shows; the pictures of one High run are published to the Thera Views artifact.
+- **D79's condition:** `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` prints PASS with `--level high` and `--level low`, in two runs each, and the figures sit inside 010's budget as `docs/plants/README.md` shows; the pictures of one High run are published to the Thera Views artifact.
 - With the layer at Found and at Inferred, the nine views are the same pictures as before, within the noise of two runs on `main`: the four show in Imagined only. Say how they were compared (`node checks/views.mjs`).
 - The table of Imagined's ways in is filled for every cell from scripted runs of `node tools/town/shot.mjs` that read `dev.state()`, and is in `docs/layers/README.md`.
 - The chooser page **Thera Plants 027** exists with every option built, and its address is in the Result and in `docs/plants/README.md` (`git log --oneline main..HEAD -- docs/plants/` shows the commit that records it).

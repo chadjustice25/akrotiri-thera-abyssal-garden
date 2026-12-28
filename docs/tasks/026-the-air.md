@@ -199,7 +199,7 @@ Commit each part by itself. Stage by path, never `git add -A`. Take the baseline
 
 - **16-bit floats.** Every value written to a float target stays under 65,504 in the shader: the sky's radiance, the moon's light, any depth or distance. Say in the record where each is held.
 - **`#diag`.** Every new pass, and every pass that now writes something new to a float target, gets a band of its own or a colour in the fault band, and the list of names in `main.js` says what each shows. Keep the bands that are there working. Take one still of `#diag` at noon and one at night for the record.
-- **Detail levels.** The air holds on High, Medium and Low (`quality.js`). Say what each level gives up.
+- **Detail levels.** The air holds on High and Low (`quality.js`). Say what each level gives up.
 - **No allocation in a frame** (engine law 3).
 - **The page's words.** Change no sentence of the about text unless this order makes it untrue, and then report it; add one sentence that says the air is a model, grade C. List every sentence added or changed in the Result, word for word.
 
@@ -217,7 +217,7 @@ Add a section on the air to `docs/sky/README.md`: the model, its paper and its c
 Every time is this Mac's. Take the baseline in the same run, before any change, and run each set more than once.
 
 - The frame rate at the nine views: `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60`, before and after.
-- **Night and twilight, which the views check does not see:** at views 1, 3 and 9, at Dawn, Dusk and Night, with a full moon and with none, on High, Medium and Low: the mean frame time, the longest frame and the render scale, by 011's script in `tools/sky/` or one beside it. Report them against the same floor and against 010's headroom. A missing reading is marked missing.
+- **Night and twilight, which the views check does not see:** at views 1, 3 and 9, at Dawn, Dusk and Night, with a full moon and with none, on High and Low: the mean frame time, the longest frame and the render scale, by 011's script in `tools/sky/` or one beside it. Report them against the same floor and against 010's headroom. A missing reading is marked missing.
 - The cost of each new pass by itself, with the per-pass timing 010 built, if it gives it.
 - A glide of the hour through sunset and through moonrise, timed frame by frame: the longest frame, and how many ran over 33 ms.
 - The page's size before and after (`cd source && npm run size`). It has no budget; report the figure.

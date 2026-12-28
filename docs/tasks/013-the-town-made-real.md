@@ -242,7 +242,7 @@ Commit each part by itself. Stage by path, never `git add -A`.
 - **The sign, as decided (D78):** the edge of the excavated walls drawn on the ground at rest, fine, in every layer above Found, beside the candidate finishes. Its width, its tone and how it meets a wall are parameters and together one liberty; set them so that the line reads from the street and from the air and is not taken for a feature of the ground. Show it in the chooser's pictures, not as a choice.
 - **Found's land, as decided (D78):** a real finish for soil and rock in Found, with the grass and herb cover tied to Inferred (see the map). D78 does not name the sea floor: say what Found shows there, and why.
 - **The three options of the open choice** (below). Build every option, not only the leaning.
-- **Time every candidate** at views 7, 8 and 9 on High, Medium and Low, with the baseline taken in the same run, each set run twice; report the runs that disagree, and put no cost from a single run beside an option. The floor is the views check's: 55 frames a second at 60% resolution, inside the budget 010 set where it is merged. A candidate under the floor on this Mac is shown as failed, not left out.
+- **Time every candidate** at views 7, 8 and 9 on High and Low, with the baseline taken in the same run, each set run twice; report the runs that disagree, and put no cost from a single run beside an option. The floor is the views check's: 55 frames a second at 60% resolution, inside the budget 010 set where it is merged. A candidate under the floor on this Mac is shown as failed, not left out.
 - **The evaluation** (Charter 2.3), one page in `docs/layers/README.md`: for the decided sign, with the finish, what a viewer can tell at rest, on asking (work order 012's card), in a still picture taken out of the page, and in a headset (D43); which of the audit's five §5 points it answers and which it leaves. Say that it is an AI agent's reading and that no viewer has been tested (Seville 8.2). End it with the question a test with viewers would put, in a sentence, so that the integrator can either arrange one or put a decision accepting the gap to Chad (D78).
 - **The chooser** (below). **Then stop.** Write the checkpoint (D74): Part A done, the chooser's address, and that Part B waits for Chad's answer. The integrator tells the lane when he has answered.
 
@@ -294,7 +294,7 @@ Do not ask Chad what he saw on his own devices. A session is not woken by the pa
 
 Every time is this Mac's. Take the baseline in the same run, before any change.
 
-- The frame rate at the nine views on High, Medium and Low: `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60 --level high`, then the same with `--level medium` and `--level low`.
+- The frame rate at the nine views on High and Low: `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60 --level high`, then the same with `--level low`.
 - A change of layer and a play of the dig at views 7, 8 and 9, frame by frame, with `tools/town/layers.mjs`: the mean, the longest frame, and how many frames ran over 33 ms, before and after, at 3 seconds (D56, D69). Mark a missing measurement as missing.
 - Where 010 is merged, each figure against the share of its table that is the town's and the ground's.
 - The page's size before and after (`cd source && npm run size`). It has no budget; report the figure.
@@ -323,7 +323,7 @@ Part B and the whole order:
 
 - `node tools/town/dig-check.mjs` exits 0 unchanged (`git diff main -- tools/town/dig-check.mjs` is empty), and `node tools/town/build.mjs` writes the same `source/src/town-data.js` twice (compare with `shasum -a 256`).
 - `checks/build.sh` prints PASS.
-- `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` prints PASS with `--level high`, `--level medium` and `--level low`, and the pictures of the High run are published to the Thera Views artifact.
+- `node checks/views.mjs --views 9 --min-fps 55 --min-scale 60` prints PASS with `--level high` and `--level low`, and the pictures of the High run are published to the Thera Views artifact.
 - `cd source && npm run build:dev` builds a `dev.html`, and `node tools/town/shot.mjs --nohud` has taken, from the same places, views 7, 8 and 9 and one view of the excavated part from the air, in Found and in Inferred, with and without key `L`, at midday, at golden hour and at night, saved under `.harness/views/` and named in the Result.
 - In those pictures, Found shows no grass or herb cover and Inferred does; say which pictures show it (`node tools/town/shot.mjs`).
 - A table in `docs/layers/README.md` gives, for the sign and key `L`: each state (Found, Inferred, a change of layer under way, a play of the dig under way, `L` on or off, on foot or flying, High or Low) against each way in (the key, the menu, at rest), and what the viewer sees in every cell, filled from scripted runs of `node tools/town/shot.mjs`.

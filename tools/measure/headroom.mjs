@@ -4,7 +4,7 @@
 // ============================================================================
 //   cd source && node build.mjs --dev --only none --out dev-none.html      first: the development page without work
 //                                                                          order 003's prototypes (never committed)
-//   node tools/measure/headroom.mjs --run 1 [--levels high,medium,low] [--ms 1500] [--views 1,9] [--page dev-none.html]
+//   node tools/measure/headroom.mjs --run 1 [--levels high,low] [--ms 1500] [--views 1,9] [--page dev-none.html]
 //                                   [--size 1600x900] [--data docs/measure/data]
 // For each detail level it opens the page twice (through tools/town/shot.mjs), each time with the render scale held at
 // full size and again at 60% (the floor of the views check), at each of the nine views:
@@ -25,7 +25,7 @@ import { execSync } from 'node:child_process';
 import path from 'node:path';
 import { ROOT, arg, shot } from './lib.mjs';
 
-const RUN = arg('run'), LEVELS = arg('levels', 'high,medium,low').split(','), MS = Number(arg('ms', '1500')), PAGE = arg('page', 'dev-none.html'), SIZE = arg('size', '1600x900');
+const RUN = arg('run'), LEVELS = arg('levels', 'high,low').split(','), MS = Number(arg('ms', '1500')), PAGE = arg('page', 'dev-none.html'), SIZE = arg('size', '1600x900');
 const VIEWS = arg('views', '1,2,3,4,5,6,7,8,9').split(',').map(Number), DATA = path.resolve(ROOT, arg('data', path.join('docs', 'measure', 'data')));
 if (!RUN) { console.error('say which run this is: --run 1'); process.exit(3); }
 const KINDS = ['town', 'plants', 'sea', 'land', 'sky'], LAYERS = ['Found', 'Inferred'], UNCAP = '--disable-frame-rate-limit --disable-gpu-vsync';

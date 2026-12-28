@@ -51,11 +51,11 @@ if (DG) {
 }
 const device = await adapter.requestDevice({ requiredFeatures: hasTS ? ['timestamp-query'] : [] });
 device.addEventListener('uncapturederror', (e) => { console.error('GPU: ' + e.error.message); if (DG) dgNote.textContent += '\nGPU: ' + e.error.message; });
-// out of memory or a GPU timeout: reload a level lower, or on Low say what happened
+// out of memory or a GPU timeout: reload at Low, or on Low say what happened
 device.lost.then((l) => {
   if (l.reason === 'destroyed') return; // the page is closing
   if (mst > 1) { meEnd(3); return; } // a reading under way is ended as interrupted; one already shown stays as it is
-  if (LV < 2 && !MS) { keep('abyssal', LV + 1); location.reload(); } // (a page opened to measure stores no lower level: it says what happened)
+  if (!LV && !MS) { keep('abyssal', 2); location.reload(); } // (a page opened to measure stores no lower level: it says what happened)
   dead = body.className = 'l e'; $('s').textContent = 'The graphics device was lost. Reload the page to try again.';
 });
 const ctx = canvas.getContext('webgpu'), FMT = navigator.gpu.getPreferredCanvasFormat();
@@ -914,8 +914,8 @@ const go = () => {
   if (mst === 1) meGo(); else if (!mob) capture(); // (a tour takes no mouse: it flies by itself)
 };
 bDive.onclick = go; $('o').onclick = () => ui(true);
-// detail buttons: the current level is lit, the others reload the page with theirs
-$('q').querySelectorAll('button').forEach((b, i) => { if (i === 2 - LV) b.className = 'on'; else b.onclick = () => { keep('abyssal', 2 - i); location.reload(); }; });
+// detail buttons, Low and High: the current level is lit, the other reloads the page with its own
+$('q').querySelectorAll('button').forEach((b, i) => { if ((i ? 0 : 2) === LV) b.className = 'on'; else b.onclick = () => { keep('abyssal', i ? 0 : 2); location.reload(); }; });
 document.addEventListener('pointerlockchange', () => ui(!document.pointerLockElement));
 
 // draw the first frame and wait for the GPU to finish it (pipelines get compiled on first use) before the reveal

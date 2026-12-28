@@ -4,7 +4,7 @@
 // ============================================================================
 //   cd source && node build.mjs --dev --only none --out dev-none.html     first: the development page without work order
 //                                                                         003's prototypes (never committed)
-//   node tools/town/layers.mjs [--out DIR] [--page dev-none.html] [--levels high,medium,low] [--rest-ms 2500] [--quick]
+//   node tools/town/layers.mjs [--out DIR] [--page dev-none.html] [--levels high,low] [--rest-ms 2500] [--quick]
 // It drives the page with tools/town/shot.mjs, once for each detail level, and prints two tables in Markdown:
 //   rest      the frame rate and the GPU's time for a frame at each of the nine views, in Found, Inferred and Imagined
 //   change    at views 7, 8 and 9: Inferred to Found and back, with every frame timed until the change is over: the GPU's
@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
-const OUT = path.resolve(arg('out', path.join(ROOT, '.harness', 'layers'))), PAGE = arg('page', 'dev-none.html'), LEVELS = arg('levels', 'high,medium,low').split(','), REST = Number(arg('rest-ms', '2500'));
+const OUT = path.resolve(arg('out', path.join(ROOT, '.harness', 'layers'))), PAGE = arg('page', 'dev-none.html'), LEVELS = arg('levels', 'high,low').split(','), REST = Number(arg('rest-ms', '2500'));
 const VIEWS = process.argv.includes('--quick') ? [7, 9] : [1, 2, 3, 4, 5, 6, 7, 8, 9], LAYERS = ['Found', 'Inferred', 'Imagined'];
 mkdirSync(OUT, { recursive: true });
 const steps = [{ run: 'dev.hold(1)', wait: 300 }];

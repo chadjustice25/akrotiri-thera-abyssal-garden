@@ -93,7 +93,7 @@ Estimates only, in kB of page, uncompressed.
 | Labels and the text of what was found | 10–20 | Still a guess |
 | **Total** | **about 300–390** | **about 310–410** |
 
-There is a second budget the first draft did not have: **GPU memory.** A second island's maps take 133 MB on High and 37 MB on Medium and Low, so they should be made only when the year comes near them.
+There is a second budget the first draft did not have: **GPU memory.** A second island's maps take 133 MB on High and 37 MB on Low, so they should be made only when the year comes near them.
 
 So one 256 kB page will not hold the whole plan. Three ways to answer that:
 

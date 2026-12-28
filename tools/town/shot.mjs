@@ -3,7 +3,7 @@
 // Development pictures and scripted moves: drives dev.html in headless Chrome on this Mac's GPU
 // ============================================================================
 //   cd source && npm run build:dev        first: writes ../dev.html (never committed)
-//   node tools/town/shot.mjs --out DIR --steps 'JSON' [--size 1600x900] [--level high|medium|low] [--page dev.html]
+//   node tools/town/shot.mjs --out DIR --steps 'JSON' [--size 1600x900] [--level high|low] [--page dev.html]
 //        [--steps-file FILE]  the steps from a file      [--json FILE]  also write what every step returned, as JSON
 //        [--device 820x1180]  a touch device of that size (so the menu can be looked at as an iPad or a phone shows it)
 //        [--menu]             save DIR/menu.jpg before diving in      [--nohud]  leave the stats line out of the pictures
@@ -42,7 +42,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const arg = (name, dflt) => { const i = process.argv.indexOf('--' + name); return i > 0 ? process.argv[i + 1] : dflt; };
 const PAGE = path.resolve(ROOT, arg('page', 'dev.html')), OUT = path.resolve(arg('out', path.join(ROOT, '.harness', 'views', 'dev'))); // (.harness/views/ is ignored by git)
-const [W, H] = arg('size', '1600x900').split('x').map(Number), LEVEL = { high: 0, medium: 1, low: 2 }[arg('level', 'high')];
+const [W, H] = arg('size', '1600x900').split('x').map(Number), LEVEL = { high: 0, low: 2 }[arg('level', 'high')];
+if (LEVEL === undefined) { console.error('--level must be high or low'); process.exit(3); }
 const STEPS = JSON.parse(arg('steps-file') ? readFileSync(arg('steps-file'), 'utf8') : arg('steps', '[]'));
 const flag = (name) => process.argv.includes('--' + name), DEVICE = arg('device'), results = [], pngs = new Map();
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';

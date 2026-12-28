@@ -316,6 +316,6 @@ Also looked at: Xeste 3's dressed front with its bench, Telchines Street looking
 - **The town is small from far off** (views 1 and 3): it is low, earth-coloured and seen through a wide lens.
 - **Walls repeat.** Every window of a kind is the same size, every door is the same door, and nothing hangs, leans or stands in the streets.
 - **Street shade is flat.** The light thrown back between walls is a rule of thumb, and a wall's share of sky is one value along its whole length.
-- **Shadows** of the town are one map of about 0.15 m a texel on High and 0.3 m on Medium and Low: soft at arm's length.
+- **Shadows** of the town are one map of about 0.15 m a texel on High and 0.3 m on Low: soft at arm's length.
 - **The ridge is gentle** where the excavator describes a sheer fall at Xeste 4.
 - **Walking** uses a 0.25 m grid: a walker can stand within a hand of a wall, and the narrowest street is tight.

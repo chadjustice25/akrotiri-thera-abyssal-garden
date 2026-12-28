@@ -387,3 +387,9 @@ Chad reloaded the page of §14 on the iPhone. The run was meant to be a second o
 His words: "On the iPad moving night is smooth on Low but a bit jittery on High. Low Detail looks better on both iPad and iPhone. I did notice a weird line in the sky on Medium Detail and Medium looked the worst of all".
 
 **The line has not been found.** The integrator took the sky with the development page in headless Chrome on the Mac, as a touch screen of 1366x959: 24 directions on a summer night at full size, and 25 pictures at about 250,000 pixels (596x418, what a device draws at Medium) over a summer and a winter night, a full moon, dusk and day. In each, Medium's sky is High's to a tenth of a level in the mean, away from the land, and no line shows. Medium and High share all of the sky's own code, so nothing in it could be Medium's alone. The iOS 26.5 simulator offers no WebGPU adapter, so Safari could not be tried here. What is left is the device itself or the picture in motion; a screenshot from it would say where to look.
+
+## 17. Medium is gone (D106, 2026-12-27)
+
+The page has two levels now, Low and High. Every section above was written while there were three, and its readings of Medium stand as the record. The runs `s9` of the table of states go from High to Low and from Low to High, and `s9-medium` opens a page on which Medium is stored from an earlier visit: it comes up at Low, and Medium's pixel count is not taken over.
+
+**Checked on the Mac, 2026-12-27:** the runs `s1`, `s5-hidden`, `s9`, `s9-high`, `s9-medium`, `s10` and `s12` all showed what the table says; the nine views held 55 frames a second or more at 60% or more of the width on High and on Low; the fingers and the sky's two checks pass. No phone or tablet has opened this version.

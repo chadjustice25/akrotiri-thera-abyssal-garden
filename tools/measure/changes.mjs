@@ -3,7 +3,7 @@
 // Long frames during a change (work order 010, Part C): many changes of layer and many plays of the dig, every frame timed
 // ============================================================================
 //   cd source && node build.mjs --dev --only none --out dev-none.html      first (never committed)
-//   node tools/measure/changes.mjs --run 1 [--levels high,medium,low] [--changes 20] [--plays3 12] [--plays8 8]
+//   node tools/measure/changes.mjs --run 1 [--levels high,low] [--changes 20] [--plays3 12] [--plays8 8]
 //                                  [--views 7,8,9] [--page dev-none.html] [--data docs/measure/data]
 // For each detail level it opens the page once, holds the render scale at full size (as tools/town/layers.mjs does, and
 // as work order 004 was measured), and at each view: --changes times Inferred to Found and back (dev.change), then, from
@@ -16,7 +16,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, arg, shot } from './lib.mjs';
 
-const RUN = arg('run'), LEVELS = arg('levels', 'high,medium,low').split(','), NC = Number(arg('changes', '20')), N3 = Number(arg('plays3', '12')), N8 = Number(arg('plays8', '8'));
+const RUN = arg('run'), LEVELS = arg('levels', 'high,low').split(','), NC = Number(arg('changes', '20')), N3 = Number(arg('plays3', '12')), N8 = Number(arg('plays8', '8'));
 const VIEWS = arg('views', '7,8,9').split(',').map(Number), PAGE = arg('page', 'dev-none.html'), DATA = path.resolve(ROOT, arg('data', path.join('docs', 'measure', 'data')));
 if (!RUN) { console.error('say which run this is: --run 1'); process.exit(3); }
 const steps = [{ run: 'dev.hold(1)', wait: 300 }];

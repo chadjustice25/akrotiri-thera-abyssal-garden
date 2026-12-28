@@ -83,7 +83,7 @@ for (const w of ['load', 'after']) {
   add('s8', 'the page fails to start (no WebGPU)', w, 'the browser has no WebGPU', [...A().args, '--init', NO_GPU], [...A().steps, obs('failed'), { name: 'failed', wait: 0 }],
     (r, o) => { const f = o.saw.failed; if (f.state !== 'l e' || f.line || f.last || !/^This scene needs WebGPU\. Try a current Chrome or Edge\. Nothing was measured\. This browser: Mozilla/.test(f.loading)) o.wrong.push('the failure screen: ' + JSON.stringify(f)); });
   // 9: the detail level was changed in the menu before the run
-  { const lvl = w === 'load' ? ['Medium', 2] : ['Low', 1];
+  { const lvl = ['Low', 1];
     add('s9', 'the detail level was changed in the menu before the run', w, `a click on ${lvl[0]} in the menu's Detail row, which loads the page again; then a click on "Enter 1628 BCE" and the whole tour`,
       A().args, [...A().steps, obs('menu'), { run: "document.getElementById('q').scrollIntoView({block:'center'})", wait: 400 }, { click: `#q button:nth-of-type(${lvl[1]})`, wait: 5000 }, obs('at the level'), ...press('click'), ...tour],
       (r, o) => { whole(r, o, lvl[0]); const m = o.saw['at the level']; if (m.state !== 'm' || !m.line || m.hash !== '#measure') o.wrong.push('after the change of level: ' + JSON.stringify(m)); }); }
@@ -101,9 +101,13 @@ add('s11', 'the timestamps stop coming back during the tour', 'load', 'from view
 // ... the graphics device is lost while the menu is up: the page says so, does not load again and stores nothing
 add('s12', 'the graphics device is lost before the press', 'load', 'the browser\'s GPU process is killed while the opening page is up', ['--hash', 'measure'], [{ run: 'window.__mark=1', wait: 0 }, obs('menu'), { cdp: ['Browser.crashGpuProcess', {}], wait: 4000 }, obs('end')],
   (r, o) => { const x = o.saw.end; if (x.state !== 'l e' || !/graphics device was lost/.test(x.loading) || x.mark !== 1) o.wrong.push('after the loss: ' + JSON.stringify(x)); if (/"abyssal/.test(x.stored)) o.wrong.push('something was stored: ' + x.stored); });
+// 9 again: a visitor who had chosen Medium, which D106 took out: the page opens at Low and does not take Medium's pixel count
+add('s9-medium', 'the detail level was changed in the menu before the run', 'load', 'Medium is stored with its pixel count as on an earlier visit, and the page loaded again',
+  ['--hash', 'measure'], [{ run: "localStorage.abyssal='1,250000'", wait: 100 }, { cdp: ['Page.reload', {}], wait: 4000 }, obs('end')],
+  (r, o) => { const x = o.saw.end; if (x.state !== 'm' || x.detail !== 'Low') o.wrong.push('the page did not open at Low: ' + JSON.stringify(x)); });
 // 9 again: High chosen in the menu, on a page that opens at Low because Low was stored on an earlier visit
 add('s9-high', 'the detail level was changed in the menu before the run', 'load', 'Low is stored as on an earlier visit and the page loaded again; a click on High in the menu\'s Detail row, which loads the page again; then a click on "Enter 1628 BCE" and the whole tour',
-  ['--hash', 'measure'], [{ run: "localStorage.abyssal='2'", wait: 100 }, { cdp: ['Page.reload', {}], wait: 4000 }, obs('menu'), { run: "document.getElementById('q').scrollIntoView({block:'center'})", wait: 400 }, { click: '#q button:nth-of-type(3)', wait: 5000 }, obs('at the level'), ...press('click'), ...tour],
+  ['--hash', 'measure'], [{ run: "localStorage.abyssal='2'", wait: 100 }, { cdp: ['Page.reload', {}], wait: 4000 }, obs('menu'), { run: "document.getElementById('q').scrollIntoView({block:'center'})", wait: 400 }, { click: '#q button:nth-of-type(2)', wait: 5000 }, obs('at the level'), ...press('click'), ...tour],
   (r, o) => { whole(r, o, 'High'); if (o.saw.menu.detail !== 'Low') o.wrong.push('the page did not open at Low: ' + o.saw.menu.detail); const m = o.saw['at the level']; if (m.state !== 'm' || !m.line || m.hash !== '#measure' || m.detail !== 'High') o.wrong.push('after the change of level: ' + JSON.stringify(m)); });
 // what every run owes: added after load, the page before was the ordinary one; and nothing went wrong in the browser's log,
 // but for the runs that take the graphics device or WebGPU away

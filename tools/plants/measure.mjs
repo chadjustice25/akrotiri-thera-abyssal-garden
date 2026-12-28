@@ -4,7 +4,7 @@
 // ============================================================================
 //   cd source && node build.mjs --dev --only none        first: this branch's development page, dev.html (never committed)
 //   and a development page built the same way from main  (git archive main source | tar -x -C SCRATCH, then build there)
-//   node tools/plants/measure.mjs --base SCRATCH/dev.html [--out DIR] [--levels high,medium,low] [--runs 2] [--only speed|memory]
+//   node tools/plants/measure.mjs --base SCRATCH/dev.html [--out DIR] [--levels high,low] [--runs 2] [--only speed|memory]
 // It drives both pages with tools/town/shot.mjs, in turn, in the same run, and does the whole of it --runs times:
 //   rest      the frame rate and the GPU's time for a frame at each of the nine views (late May, Inferred)
 //   counts    how many plants are in each of the five lists (placed and drawn are the same: what is out of sight is
@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
-const OUT = path.resolve(arg('out', path.join(ROOT, '.harness', 'plants'))), BASE = arg('base'), LEVELS = arg('levels', 'high,medium,low').split(','), RUNS = Number(arg('runs', '2')), ONLY = arg('only', '');
+const OUT = path.resolve(arg('out', path.join(ROOT, '.harness', 'plants'))), BASE = arg('base'), LEVELS = arg('levels', 'high,low').split(','), RUNS = Number(arg('runs', '2')), ONLY = arg('only', '');
 if (!BASE) { console.error('give --base, a development page built from main'); process.exit(3); }
 const PAGES = { main: path.resolve(BASE), plants: path.join(ROOT, 'dev.html') }, VIEWS = [1, 2, 3, 4, 5, 6, 7, 8, 9], MOVING = [1, 4, 9], REST = 2500;
 const PLACE = { walk: [-1990, 1.5, 3004, -1500, 0, 2500, 1], above: [-2000, 30, 3000, -1500, 0, 2500, 0] }, COVER = ['thin', 'open', 'thick'];

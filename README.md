@@ -36,7 +36,7 @@ It is built on the engine of **[Abyssal Garden](https://github.com/Noniv/abyssal
 ## Open it
 
 1. Open the **[live page](https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/)**, or download [`index.html`](index.html) and open the file. Nothing is installed and nothing is fetched while it runs.
-2. Use a browser with **WebGPU**: Chrome or Edge on a computer. It also opens on an iPad and an iPhone, where touch control is experimental. It opens there at Low detail, which held 55 to 60 frames a second on the one iPad and the one iPhone measured so far; Medium and High are slow on them (`docs/measure/README.md`, sections 12 and 13). (With `#measure` added to its address the page times itself on the device it is on and shows the figures on one screen; it sends and stores none of them.)
+2. Use a browser with **WebGPU**: Chrome or Edge on a computer. It also opens on an iPad and an iPhone, where touch control is experimental. It opens there at Low detail, which held 55 to 60 frames a second on the one iPad and the one iPhone measured before the sky was added, and 52 to 60 with it; High is slow on them (`docs/measure/README.md`, sections 12 to 15). (With `#measure` added to its address the page times itself on the device it is on and shows the figures on one screen; it sends and stores none of them.)
 3. Press **Enter 1628 BCE**.
 
 | Key | What it does |
@@ -56,13 +56,12 @@ It is built on the engine of **[Abyssal Garden](https://github.com/Noniv/abyssal
 
 ### Detail levels
 
-**Low**, **Medium** and **High** in the menu are the same world, drawn with less. Changing the level reloads the page.
+**Low** and **High** in the menu are the same world; Low draws it with less. Changing the level reloads the page.
 
 | Level | What it is | Picked on a first visit for |
 |---|---|---|
 | **High** | The full world | Computers |
-| **Medium** | The land's height and shading maps at half the resolution, and a smaller shadow map | Phones and tablets that report more than 7 GB of memory |
-| **Low** | Medium, and also no anti-aliasing, a coarser mesh for the land and the sea, cheaper filtering and fewer steps in the light shafts | Other phones and tablets, and computers with 4 GB of memory or less |
+| **Low** | The land's height and shading maps at half the resolution, smaller shadow maps, no anti-aliasing, a coarser mesh for the land and the sea, cheaper filtering and fewer steps in the light shafts | Phones and tablets, and computers with 4 GB of memory or less |
 
 If loading crashes the tab, or the graphics device runs out of memory or gives up, the page starts again one level lower. Your browser remembers the level and the resolution the page settled on.
 

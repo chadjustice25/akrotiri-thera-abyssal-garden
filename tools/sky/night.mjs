@@ -3,7 +3,7 @@
 // Night and twilight, timed: what the views check does not see (work order 011, "Measure")
 // ============================================================================
 //   cd source && npm run build:dev            first: writes ../dev.html (never committed)
-//   node tools/sky/night.mjs --tag NAME [--levels high,medium,low] [--views 1,3,9] [--case name=day ...] [--page dev.html]
+//   node tools/sky/night.mjs --tag NAME [--levels high,low] [--views 1,3,9] [--case name=day ...] [--page dev.html]
 // At each view and each of Dawn, Dusk and Night it lets the hour glide there, waits, and then times every frame for three
 // seconds with the page's own stats (dev.time() in source/src/dev.js): the mean frame, the longest frame, the engine's GPU
 // figure and the size the scaler drew at. The scaler runs as in a visit. A --case sets the date first (a day counted from
@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const all = (n) => process.argv.flatMap((a, i) => (a === '--' + n ? [process.argv[i + 1]] : []));
-const TAG = arg('tag', 'run'), LEVELS = arg('levels', 'high,medium,low').split(','), VIEWS = arg('views', '1,3,9').split(',').map(Number), PAGE = arg('page', 'dev.html');
+const TAG = arg('tag', 'run'), LEVELS = arg('levels', 'high,low').split(','), VIEWS = arg('views', '1,3,9').split(',').map(Number), PAGE = arg('page', 'dev.html');
 const CASES = all('case').map((c) => { const [name, day] = c.split('='); return { name, day: Number(day) }; }); if (!CASES.length) CASES.push({ name: 'the day the world opens on', day: null });
 const MOMENTS = [['Dawn', 0], ['Dusk', 4], ['Night', 5]];
 const tmp = mkdtempSync(path.join(tmpdir(), 'night-')), out = { tag: TAG, page: PAGE, when: new Date().toISOString(), size: '1600x900', floor: { fps: 55, scale: 60 }, rows: [] };
