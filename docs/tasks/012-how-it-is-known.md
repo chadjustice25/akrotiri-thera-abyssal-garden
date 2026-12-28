@@ -7,7 +7,7 @@ Written on 2026-12-11 by a session Chad asked for the next work orders, from the
 
 **Two things wait on Chad's words.** The lane proposes plain words for every label the town's builders made up, the words of the link and the sentences of Part E; Chad approves or changes them (D77). The branch is not merged until he has, and his words go in as he gives them. **By D71 it runs after 010 and 011 and before 013;** 013 is not merged until this order's labels and link are (D78).
 
-It runs as **Lane 012** on Claude Opus 5.5 at effort high (D77, D72): it is data and interface work, not shader work, as 009 was. Its branch is reviewed by another maker's model, Astra 6.3 at effort high (D72; unghost's `ROUTING.md` §4), before the integrator checks it. The first review confirms Astra's exact model name when it starts (D72).
+It runs as **Lane 012** on Claude Opus 5.6 at effort high (D107, D77, D72): it is data and interface work, not shader work, as 009 was. Its branch is reviewed by another maker's model, Astra 6.3 at effort high (D72; unghost's `ROUTING.md` §4), before the integrator checks it. The first review confirms Astra's exact model name when it starts (D72).
 
 **Pausing.** The lane follows "Pausing and resuming" in `docs/tasks/README.md` (D74). Its checkpoint file is `.harness/notes/012-checkpoint.md` in its worktree (git ignores `.harness/notes/`, so the file stays in the worktree).
 
@@ -18,7 +18,7 @@ It runs as **Lane 012** on Claude Opus 5.5 at effort high (D77, D72): it is data
  "family": "code",
  "task_type": "procedural-world",
  "status": "open",
- "assignee": {"person": "Chad", "agent": "claude-code", "model": "claude-opus-5-5"},
+ "assignee": {"person": "Chad", "agent": "claude-code", "model": "claude-opus-5-6"},
  "branch": "task/012-how-it-is-known",
  "owns": [
   "index.html",
@@ -137,9 +137,9 @@ This order gives the page that answer, from the data it is already built from:
 | | |
 |---|---|
 | D25, D42 | D25 is about finds: marking and labelling objects, wall paintings and statues waits for its own order. D42 makes "how do we know?" where the viewer stands central to the project. **This order reads D25 with D42 and labels places and kinds of thing.** Objects, wall paintings and statues are not in the world yet and stay out |
-| D77 | This order runs on Opus 5.5 at high. **The card appears only at a key or a tap, never by itself, and holds everything at once.** Labels the town's builders made up (such as "house by rule", or "unnamed, east side of Dactyls Street") reach a viewer only through plainer words that Chad approves, as "unnamed buildings" did (D70); the lane lists every label the page can show, and the list is also put to the archaeologists in the letter (O8). **The link to the records** stands in the About text and as one line on the opening page, in words Chad approves |
+| D77, D107 | This order runs on Opus 5.6 at high. **The card appears only at a key or a tap, never by itself, and holds everything at once.** Labels the town's builders made up (such as "house by rule", or "unnamed, east side of Dactyls Street") reach a viewer only through plainer words that Chad approves, as "unnamed buildings" did (D70); the lane lists every label the page can show, and the list is also put to the archaeologists in the letter (O8). **The link to the records** stands in the About text and as one line on the opening page, in words Chad approves |
 | D71 | The builds run one at a time: 010, 011, 012, 013, 014 (Parts A and B), 022, 017, 015, the painted plants, 018's year control, 023 |
-| D72 | Astra 6.3 at effort high reviews the branch of every build order (amends D68, which named Astra 6.2 for 009 only). 012 is one of the exceptions to D14, on Opus 5.5 at high |
+| D72 | Astra 6.3 at effort high reviews the branch of every build order (amends D68, which named Astra 6.2 for 009 only). 012 is one of the exceptions to D14, on Opus 5.6 at high (D107) |
 | D73 | A chooser page is built only where pictures decide. This order's choices were answered in words (D77): build to them and ask nothing more |
 | D74 | Every lane can be paused and resumed without loss (`docs/tasks/README.md`, "Pausing and resuming") |
 | D78 | 013 (the town made real) merges only after this order's labels and link |

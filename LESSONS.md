@@ -185,5 +185,7 @@ Durable lessons for this project, newest first. Only Chad's session edits this f
 - **The other projects' sessions use the same GPU.** Before a timing run, look for headless browsers that are not yours, wait for them or say they were there, and never stop them.
 
 ## Research agents (2026-11-18)
+- **A computed figure in a report needs its method checked, not only its arithmetic** (2026-12-27). T16's star heights agreed with the page's own sky to 0.1° for seven stars and were a degree out for the eighth, α Centauri: the report had left out the stars' own motions, which matter only for a near star.
+- **Ask the check what a source does not say.** T16's report called every one of Homer's constellations certain. The check, told to say what would justify a line between two stars, found that Homer describes no shape and that Bootes may be one star. That changed what is drawn.
 - Running each lane as its own named Claude agent worked. All nine reports came back complete, and the separate checks found no invented sources. Every check found real corrections: misread numbers, grades set too high, and the wrong scholar credited. Checking with a separate agent is worth what it costs.
 - **A verification agent saved 30 downloaded PDFs and text copies (about 54 MB) into `docs/research/claude/`, and a commit picked them up.** They were caught before the push. `.gitignore` now ignores PDFs and `.txt` files under `docs/research/`. Every research or check prompt must say: "Save downloads only in your scratchpad, never in the repo."
