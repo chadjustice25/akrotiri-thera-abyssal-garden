@@ -324,3 +324,32 @@ Chad ran `#measure` again about an hour and a half later, on page `bee8ed86` (th
 - **O36 is open again.** The iPhone's GPU figure is about 12 ms at all nine views at one size, although on Medium the same views differed by more than two to one. That fits a chip that slows itself to fill the time it has, so the figure would not show the room that is left. The scaler rests anywhere between 9.8 and 13.6 ms, so it stopped at 59% of the width and looked no further. This is the pattern §5 named. It is an inference: whether the iPhone could hold 60 at a larger size has not been tried.
 
 **What they do not show:** how long either device keeps this up (each run is under two minutes), and any other model. The start took 6.0 s on the iPhone (20.4 before) and 2.1 s on the iPad.
+
+## 14. The same devices at Low with the sky in the page (2026-12-28 UTC, the evening of the 27th in Chad's time)
+
+Chad ran `#measure` on both devices on the published page with the sky of work order 011 (`e75f6c2c`, which is `index.html` at `5e3e6de`). The screens are in `data/devices/`; `read.mjs` passes both. **One run on each device. The tour runs in the afternoon, so nothing here says what the night costs.**
+
+| view | iPad: fps | slowest ms | width drawn | GPU ms | iPhone: fps | slowest ms | width drawn | GPU ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 54.9 | 21 | 47% | 12.6 | 60.0 | 17 | 38% | 11.8 |
+| 2 | 58.0 | 31 | 47% | 11.5 | 60.0 | 18 | 38% | 11.7 |
+| 3 | 52.7 | 46 | 42% | 13.3 | 60.0 | 18 | 38% | 11.8 |
+| 4 | 60.0 | 19 | 42% | 10.3 | 60.0 | 17 | 38% | 11.8 |
+| 5 | 60.0 | 19 | 42% | 10.3 | 60.0 | 17 | 38% | 11.6 |
+| 6 | 60.0 | 19 | 42% | 10.7 | 60.0 | 18 | 38% | 11.8 |
+| 7 | 60.0 | 18 | 42% | 10.0 | 60.0 | 18 | 38% | 11.5 |
+| 8 | 60.0 | 23 | 61% | 10.4 | 60.0 | 17 | 38% | 11.7 |
+| 9 | 52.2 | 21 | 61% | 13.4 | 60.0 | 17 | 38% | 11.7 |
+| 9 layer | 49.4 | 44 | 30-61% | 13.8 | 58.8 | 232 | 38% | 11.8 |
+| 9 dig | 59.0 | 98 | 29-41% | 9.7 | 60.0 | 17 | 38% | 11.7 |
+
+**What they show**
+- **By day the sky costs the iPad next to nothing.** For each millisecond of the GPU's figure it draws as many pixels as before the sky, view by view: 0.94 to 1.04 of §13's number at the nine views.
+- **The iPhone draws a softer picture than the evening before, and the figure does not say why.** It drew 351,000 pixels where it had drawn 840,000, at the same 60 frames a second, and its GPU figure is the same to within a millisecond (11.5 to 11.8, against 11.9 to 12.4). So on this phone the figure does not follow the number of pixels. The iPad's readings rule out a sky that could cost that much by day, unless the two chips differ in it.
+- **A single step of the scaler would explain it.** With nothing stored, Low starts at 410,000 pixels. One reading of 13.7 ms there, just over the 13.6 at which the scaler acts, gives exactly 958x366; the figure then sat in the middle of the band and nothing moved again. This is worked out from the code, not seen.
+- **On the iPad the same rule errs the other way.** At views 1, 3 and 9 the figure is 12.6 to 13.4 ms, inside the band, so the scaler rests while the page runs at 52 to 55 frames a second.
+- **Order 031's target for Low is missed on both,** narrowly: three views of the iPad are under 55 frames a second (54.9, 52.7, 52.2), and the iPhone draws 38% of the width and not 59%.
+- **The long frame in a change of layer** is still there on the iPhone (232 ms). The iPad had none over 44 ms this time, and 16 over 33; its one play of the excavation held a frame of 98 ms.
+- **The start:** 17.4 s on the iPhone (6.0 and 20.4 before) and 0.9 s on the iPad (2.1 and 1.7). A candidate, not tested: Safari compiles the page's drawing programs at the first visit to a new version and keeps them for later ones.
+
+**What they do not show:** the night, how much a second run on the same page would differ, and how long either device keeps this up.

@@ -2,7 +2,7 @@
 
 **Start here (2026-12-27, evening).** **The sky (011) is published, with D102 built in it.** The integrator ran the push at Chad's word on 2026-12-27: GitHub's `main` and the main folder stand at `5e3e6de`, and the page at the public address was read back and is byte for byte `index.html` (412,732 bytes, SHA-256 `c11530f7…9dbdb6`). Chad judged the finished pictures (<https://claude.ai/artifact/TdaU9qLDAMi22RowaMB55W>): the moon, the sun, the Milky Way and the menu "Good", and "Merge it". Astra 6.3 read D102's commit after that and found five things, all mended; the whole account is in order 011's Review. The next steps, in order:
 
-1. **Chad is testing the sky on his iPad and iPhone** (he said so with the push). No device had shown it before. Write down what he says; a `#measure` screen from each goes to `docs/measure/data/devices/` and is read against the readings at Low of the same day, taken before the sky (order 031 wants it).
+1. **Chad is testing the sky on his iPad and iPhone.** His two `#measure` screens are in and read (`docs/measure/README.md` §14): by day the sky costs the iPad next to nothing; both miss order 031's target for Low narrowly, and the scaler's rule looks to be the cause (O36, with the integrator's advice, is his to decide). **Still to come from him: how the night sky looks and moves on each device.** The tour runs in the afternoon and does not measure it.
 2. **Write the sky part of work order 012** (D103, D104), then start Lane 012. After it, 031 and 013.
 3. **Research lane T16, the constellations of the Bronze Age:** Chad runs `docs/research/prompts/T16-bronze-age-constellations.md` on Gemini Neon; check the report before any word or line of it is used.
 4. **The eclipse order** can be written now (O37 first).

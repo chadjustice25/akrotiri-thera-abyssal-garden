@@ -128,6 +128,8 @@ Read from the code on 2026-12-27; check it before you rely on it.
 - **A change of layer held one frame for 534 ms on the iPad; on the iPhone 27 frames took over 100 ms, the longest 332.** The Mac showed none in 216 changes. **A candidate, not tested:** the town has drawing programs used only while something fades (`pTownF` and `pTownShF` in `main.js`), and the tour's warm-up never fades anything, so the first change is their first use.
 - **The iPhone took 20.4 s from the first script to the first frame, the iPad 1.7 s.** Why is not known. It may have been one slow start.
 - **At Low each device drew several times as many pixels as at its higher level, and faster** (§13). So what is dear is among the things Low drops: anti-aliasing, 8x filtering, the soft shadow filter, the longer light shafts.
+- **With the sky in the page, Low missed the target below on both devices, narrowly** (`docs/measure/README.md` §14): the iPad under 55 at views 1, 3 and 9, the iPhone at 38% of the width. The sky by day is not the cause on the iPad; the scaler's rule looks to be, on both (O36). The night has not been measured on a device.
+- **The iPhone's start was 17.4 s on the first page with the sky,** 6.0 s the evening before, 20.4 s before that. A candidate: programs compiled at the first visit to a new version.
 - **One run each at each level.** View 9 on the iPhone at Medium came after more than a minute of load, so heat may be in its figure.
 
 ## You may change
