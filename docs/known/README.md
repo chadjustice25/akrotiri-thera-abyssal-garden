@@ -36,3 +36,424 @@ The link goes to the repository. It stands there because it backs the sentence a
 | No archaeologist has reviewed the work | `README.md`: "**No archaeologist has reviewed it yet,**"; `docs/STANDARDS_AUDIT.md`: "No archaeologist and no outside reviewer has checked it." |
 
 **How they behave.** They are plain anchors that open in a new tab, the first in the page. The page never follows one by itself and nothing is fetched ahead: no `preconnect` or `prefetch` was added, `checks/build.sh` passes, and `checks/views.mjs`, which fails on any address the page asks for by itself, passes. In the world the mouse is locked to the view, so a link can be followed only with the menu open; both stand in the menu.
+
+## 2. How asking works
+
+**What a viewer does.** The key **Y** asks at the middle of the view; a **tap** on the canvas asks where the finger was. A tap is one finger that stays within 12 pixels and lifts within 350 ms; a drag, a held finger or a second finger is not one. A ring marks for a moment where the press asked. A card then says what is there and how it is known. The next press puts it away, and so do the menu, and the thing itself when the picture stops showing it. The card stays when the viewer moves. It is one element made once at load, and it takes no clicks.
+
+**What it asks.** One line from the eye, followed once, at the press:
+
+1. through the town's own table of buildings (`TGRID`, 0.2 m steps, up to 3,000 m), and only a building the layer and the dig's step draw;
+2. to the ground (up to 20,000 m), with the curve of the Earth;
+3. the sea answers nothing;
+4. if it meets none of these, the sky (§8).
+
+The town's records are `TOWNK` in `source/src/town-data.js`, written by `tools/town/build.mjs`; the land's, the plants' and the sky's are in `source/src/known-data.js`, written by `tools/known/build.mjs`. A record holds fields of the data and nothing composed. A field the data lacks is shown as "not given", or its line is left out where the order allows it.
+
+**What it cost.** Nothing runs in a frame but one comparison while a card is open; one press is a fraction of a millisecond (§10).
+
+**In the development page only:** Y also flips work order 003's stand-in island (`source/src/spike-year.js` listens to the same key). The published page has no such listener.
+
+**The list.** The menu row "How it is known" opens a list of the 42 places of the town in the order their excavation was begun, the 12 records of the land and the 22 plants, each with its grade and claims. A claim whose lane has a check file is a link to it. Beside each place is "Go" (§7). The list is built the first time it is opened.
+
+## 3. The labels, whose they are, and the plain words
+
+**Status of every plain word marked "proposed": not yet approved by Chad** (D77). They are in `tools/town/town.json`, `layers.plainWords`; nothing else in that file changed. Every label is a modern one. No ancient name is known for any building, street or square, or for the town (T2, "Names").
+
+Whose a label is rests on T2b's check, "Which labels are what", on T8's check, corrections 8 and 10 (the plan of 1994 in the *Ergon* already carries the streets' and squares' names, Xeste 5 and Building Η), and on T2#7.
+
+| Label in the data | Shown as | Whose it is | Approved |
+|---|---|---|---|
+| house by rule | **a house reconstructed by rule** | the builders' | proposed |
+| unnamed, north of the House of the Ladies | **unnamed building north of the House of the Ladies** | the builders' | proposed |
+| unnamed, east side of Dactyls Street | **unnamed building on the east side of Dactyls Street** | the builders' | proposed |
+| unnamed, between the House of the Ladies and the West House | **unnamed building between the House of the Ladies and the West House** | the builders' | proposed |
+| unnamed, south of the House of the Ladies | **unnamed building south of the House of the Ladies** | the builders' | proposed |
+| unnamed, west side of Telchines Street | **unnamed building on the west side of Telchines Street** | the builders' | proposed |
+| unnamed, east of Double Horns Square | **unnamed building east of Double Horns Square** | the builders' | proposed |
+| unnamed, south of Xeste 2 | **unnamed building south of Xeste 2** | the builders' | proposed |
+| unnamed, south of Complex Beta | **unnamed building south of Complex Beta** | the builders' | proposed |
+| unnamed, north of Xeste 4 | **unnamed building north of Xeste 4** | the builders' | proposed |
+| unnamed, north-west of Xeste 4 | **unnamed building north-west of Xeste 4** | the builders' | proposed |
+| unnamed, south of Curetes Street | **unnamed building south of Curetes Street** | the builders' | proposed |
+| "Porter's Lodge" (the plan's label; Building Eta on the excavators' plan) | **Building Eta ("Porter's Lodge" on the public map)** | the excavators' (Building Η, 1994 plan); "Porter's Lodge" is the public map's | proposed |
+| "Porter's Lodge" (Building Eta) | **Building Eta ("Porter's Lodge" on the public map)** | the excavators' (Building Η, 1994 plan); "Porter's Lodge" is the public map's | proposed |
+| "Pylon" (the plan's label): the porch at Delta West's entrance | **the porch at the entrance of Complex Delta, West house ("Pylon" on the public map)** | the public map's, with the builders' words round it | proposed |
+| "Pylon": the porch at Delta West's entrance | **the porch at the entrance of Complex Delta, West house ("Pylon" on the public map)** | the public map's, with the builders' words round it | proposed |
+| "Xeste 5" (a label only) | **Xeste 5** | the excavators' (1994 plan) | proposed |
+| "South Building" (the plan's label) | **"South Building" (its name on the public map)** | the public map's, with the builders' words round it | proposed |
+| Complex Delta, East house (north part) | **Complex Delta, East house, north part** | the excavators', the part named by the builders | proposed |
+| Complex Delta, South house; South house (Delta 16) | **Complex Delta, South house (with Delta 16)** | the excavators', the part named by the builders | proposed |
+| Double Horns Square, upper terrace (the plan's "Terrace 2") | **Double Horns Square, upper terrace ("Terrace 2" on the public map)** | the square's name is the excavators', the terrace's the public map's | proposed |
+| Double Horns Square, lower terrace (the plan's "Terrace 1") | **Double Horns Square, lower terrace ("Terrace 1" on the public map)** | the square's name is the excavators', the terrace's the public map's | proposed |
+| cobbled side street | **unnamed side street with cobbles** | the builders' | proposed |
+| pithos | **a large stone jar (pithos)** | the builders' | proposed |
+| unnamed masses | **unnamed buildings** (the caption only) | the builders' | approved 2026-12-08 (D70) |
+| Sector Alpha (Pithoi Storeroom) | the same | the excavators' | kept as it is |
+| House of the Ladies | the same | the excavators' | kept as it is |
+| West House | the same | the excavators' | kept as it is |
+| House of the Anchor | the same | the excavators' | kept as it is |
+| Complex Delta, West house | the same | the excavators' | kept as it is |
+| Complex Delta, North house | the same | the excavators' | kept as it is |
+| Complex Delta, East house | the same | the excavators' | kept as it is |
+| Complex Delta, South house | the same | the excavators' | kept as it is |
+| Complex Delta, South house (Delta 16) | the same | the excavators' | kept as it is |
+| Xeste 2 | the same | the excavators' | kept as it is |
+| Building Gamma (Sector Gamma) | the same | the excavators' | kept as it is |
+| Complex Beta (Sector Beta) | the same | the excavators' | kept as it is |
+| Complex Beta, east wing | the same | the excavators', the part named by the builders | kept as it is |
+| Xeste 3, west part | the same | the excavators', the part named by the builders | kept as it is |
+| Xeste 3, east part | the same | the excavators', the part named by the builders | kept as it is |
+| Xeste 4 | the same | the excavators' | kept as it is |
+| Triangle Square | the same | the excavators' | kept as it is |
+| Cenotaph Square | the same | the excavators' | kept as it is |
+| Double Horns Square (and its two terraces) | the same | the excavators', with the builders' words in brackets | kept as it is |
+| Millhouse Square | the same | the excavators' | kept as it is |
+| Telchines Street | the same | the excavators' | kept as it is |
+| Dactyls Street | the same | the excavators' | kept as it is |
+| Curetes Street | the same | the excavators' | kept as it is |
+| Complex Delta | the same | the excavators' | kept as it is |
+| Sector Gamma | the same | the excavators' | kept as it is |
+| Sector Beta | the same | the excavators' | kept as it is |
+| Xeste 3 | the same | the excavators' | kept as it is |
+
+**The caption of the dig changed with them,** because the caption, the card and the list call one place by one name. Six of its entries read differently now:
+
+| Before | Now |
+|---|---|
+| "Porter's Lodge" (Building Eta) | Building Eta ("Porter's Lodge" on the public map) |
+| cobbled side street | unnamed side street with cobbles |
+| Complex Delta, South house; South house (Delta 16) | Complex Delta, South house (with Delta 16) |
+| "Pylon": the porch at Delta West's entrance | the porch at the entrance of Complex Delta, West house ("Pylon" on the public map) |
+| "Xeste 5" (a label only) | Xeste 5 |
+| "South Building" (the plan's label) | "South Building" (its name on the public map) |
+
+## 4. Every fixed word
+
+**Status: proposed, not yet approved,** but for the caption's. `tools/known/check.mjs` holds the same list a second time and fails when the page and the list differ. The dot between two parts of a line is " · ".
+
+| Words | Where |
+|---|---|
+| "not given" | where the data has nothing |
+| "Layer" | the card and the list |
+| "Found"; "Inferred"; "Imagined" | the card and the list |
+| "the land is the same in every layer" | the layer, of the ground |
+| "Outline" | the card |
+| "from the public map of the excavated walls"; "reconstructed, inside the public map of the excavation"; "reconstructed by rule, beyond the excavated walls" | the card |
+| "Part of" | the card |
+| "Excavation" | the card |
+| "Begun in " | the card and the list |
+| "Not dated" | the card and the list |
+| "taken with " | the jar, which takes its square's year |
+| "Grade of that year" | the card and the list |
+| "Grade of the thing itself" | the card |
+| "Claims" | the card and the list |
+| "Claims checked by" | the card and the list |
+| "AI agents, and no archaeologist" | the card |
+| "Liberty" | the card and the list |
+| "The ground here" | the card |
+| "Edit that shaped it" | the card |
+| "Grade of the edit" | the card and the list |
+| "today's name" | after a name |
+| "later Greek" | before, or after, an old name |
+| "Place" | the card |
+| "Size, brightness and colour" | the card |
+| "Moon" | the card |
+| "Disc" | the card |
+| "Name from" | the card |
+| "the IAU Catalog of Star Names" | the card |
+| "T16, section 3" | the card |
+| "Sun"; "Moon"; "Mercury"; "Venus"; "Mars"; "Jupiter"; "Saturn" | the card |
+| "computed for this hour from the Hipparcos catalogue · grade A" | the card |
+| "computed for this hour by a model fitted to NASA JPL's DE441 · grade A" | the card |
+| "computed for this hour by a model fitted to NASA JPL's DE441 · grade B; its phase, grade A" | the card |
+| "along the galactic equator, turned with the stars; its clouds are placed by eye · grade C" | the card |
+| "made by eye · grade C" | the card |
+| "made by eye, the colour from the catalogue at half strength · grade C" | the card |
+| "made by eye, the brightness by today's formulas · grade C" | the card |
+| "drawn "; " times as wide as in life" | round the number |
+| "The town, in the order its excavation was begun" | the list |
+| "The land, by the edit that shaped it" | the list |
+| "The plants that are drawn, each placed by rule" | the list |
+| "Grade on Thera" | the list, of a plant |
+| "Go" | the list |
+| "not drawn at this step of the excavation" | the list |
+| "Show the list" | the menu row |
+| "Hide the list" | the menu row |
+| "https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/research/verification/" | the address a claim links to, followed by the lane and .md |
+| "not drawn in this layer"; "paving drawn with the houses beside it" | the dig's caption, as before this order; now the list too |
+
+In the page's text (`source/template.html`):
+
+- the menu row: "How it is known", "Show the list"; the menu row "Homer's lines", "Hidden", "Shown";
+- the key list: "Y", "Ask how a thing is known";
+- on the screen while Homer's lines are shown: "The lines join the constellations Homer names, in Greek poems some nine centuries later than this sky. They are not Minoan.";
+- in the About text: "Homer's lines (the row above, off at first) join the stars after a modern figure: Homer names these constellations and does not say which stars make them.";
+- the words of the link (§1).
+
+The moon's phase and age are the menu's own words (work order 011).
+
+## 5. The states, as built
+
+`node tools/known/states.mjs` runs every row below in headless Chrome and prints what came back beside what was expected; it takes about a minute. The last run is this table. "The key" is Y at the middle of the view. Where the order's table asks for each input, the key was run at a desk size and the finger on a touch screen, wide and upright.
+
+| State | What was asked | Expected | Came back |
+|---|---|---|---|
+| every building of the excavated town, in the layer that draws it | | 46 records, each its own | |
+| Inferred shown, at rest | the key, at a Found building | building beta_w | building beta_w · Complex Beta (Sector Beta) |
+| A second press | the key | nothing | nothing |
+| Inferred shown, at rest | the key, at a house by rule | building rule | building rule · a house reconstructed by rule |
+| Found shown, the dig at today | where a house by rule stood | building in Inferred, then ground in Found | building in Inferred, then ground E8 in Found |
+| Found shown, the dig at today | at a Found building | building beta_w | building beta_w · Complex Beta (Sector Beta) |
+| Found shown, the dig stopped on a year | at a place not yet begun, in 1968 | anything but delta_s16 (begun in 1971) | ground E8 |
+| Found shown, the dig stopped on a year | the same place in 1971 | building delta_s16 | building delta_s16 · Complex Delta, South house (Delta 16) |
+| The dig's caption shown | | card and caption both shown, the card over nothing | {"open":true,"caption":5,"over":""} |
+| A step of the dig back, the card open | | nothing | nothing |
+| A play of the dig running | a card already open | open while any of it is drawn, then nothing, while it still plays | {"was":"delta_s16","playing":1,"gone":true,"now":"nothing","disagreed":0} |
+| A play of the dig running | asking | delta_s16 only if any of it is drawn | {"playing":1,"id":"delta_w","shown":0.3333333432674408,"itself":0} |
+| A change of layer under way | | the card and the answer agree with what is drawn | {"was":"rule","layer":0.86,"shown":1,"card":"building","asked":"rule","row":200} |
+| A change of layer, ended | | the card is put away | {"card":"nothing","shown":0} |
+| The menu open | an open card is put away | nothing | nothing |
+| The menu open | the key | nothing | nothing |
+| On foot, in a street | | building delta_s16, the wall faced, on foot | building delta_s16, walk 1 |
+| On foot, on a roof | looking down | building beta_w, on foot | building beta_w, walk 1 |
+| Flying high over the town | 900 m up | building beta_w | building beta_w · Complex Beta (Sector Beta) |
+| Flying high over the town | 4,000 m up, beyond the longest distance | nothing | nothing |
+| The viewer moves on after asking | the card stays | building beta_w | building beta_w · Complex Beta (Sector Beta) |
+| Under water | | nothing (no edit is named for the sea floor here) | nothing, at -3.0 m |
+| Excavated edge shown | the key | building beta_w | building beta_w, edge 1 |
+| Night | the key | building beta_w | building beta_w, at 1.0 h |
+| #diag in the address | the key | building beta_w | building beta_w · Complex Beta (Sector Beta) |
+| Touch | a tap at the left | row 28, touched at 380,213 | building gamma_s, row 28 |
+| Touch | a tap at the middle | row 22, touched at 425,172 | building delta_s, row 22 |
+| Touch | a tap at the right | row 25, touched at 473,172 | building xeste2, row 25 |
+| Touch | a finger held 0.7 s | nothing | nothing |
+| Touch | a drag | nothing, and the view turns | nothing, turned 24.7 degrees |
+| Touch | a second finger down | nothing | nothing |
+| A phone held upright | a tap at the left | row 28, touched at 380,213 | building gamma_s, row 28, the page turned |
+| A phone held upright | a tap at the middle | row 22, touched at 425,172 | building delta_s, row 22, the page turned |
+| A phone held upright | a tap at the right | row 25, touched at 473,172 | building xeste2, row 25, the page turned |
+| A phone held upright | a finger held 0.7 s | nothing | nothing |
+| A phone held upright | a drag | nothing, and the view turns | nothing, turned 25.1 degrees |
+| A phone held upright | a second finger down | nothing | nothing |
+| dev.place | the shelter's centre, in Found | x -139, z 5,914, facing 90; on a roof (2), for the point is in Complex Delta, West house (row 15) | {"returned":2,"place":{"lat":36.3517,"lon":25.40345,"dir":90},"x":-139,"y":32.66,"z":5914.5,"above":7.24,"walk":1,"off":0,"building":15,"ground":25.4} |
+| dev.place | on land, north of the town | on the ground (1) at eye height, facing 90 | {"returned":1,"place":{"lat":36.36,"lon":25.40345,"dir":90},"x":-139,"y":54.82,"z":4993.5,"above":1.52,"walk":1,"off":0,"building":0,"ground":53.3} |
+| dev.place | inside Complex Beta, in Inferred | on the roof (2) of row 30, facing 200 | {"returned":2,"place":{"lat":36.351399,"lon":25.403385,"dir":200},"x":-144.9,"y":31.74,"z":5947.9,"above":7.29,"walk":1,"off":0,"building":30,"ground":24.4} |
+| dev.place | at sea, south of the town | over the water (3), north | {"returned":3,"place":{"lat":36.33,"lon":25.40345,"dir":0},"x":-139,"y":3,"z":8322.5,"above":136.63,"walk":0,"off":0,"building":0,"ground":-133.6} |
+| dev.place | outside the square (Heraklion), and what is no number | nothing changed (0), three times | {"returned":[0,0,0],"moved":0} |
+| Go, to every place of the list | in Inferred | 42 places: a drawn building is met by the level line of view; a street or square is stood in with 3 m or more to look down | 42 of 42 |
+| Go, to every place of the list | in Found | 42 places: a drawn building is met by the level line of view; a street or square is stood in with 3 m or more to look down | 42 of 42 |
+| Night, on every named star and planet | | 83 stars and 5 planets, each its own name | 88 of 88; never up in the hours tried: none |
+| Night, on the moon | drawn 4 times as wide | the moon at nine places over the disc, and not outside it | Moon; 2.4 degrees off: milky; Moon · today's name / No star name has been read in any Aegean script. Linear A and Cretan Hieroglyphic are undeciphered, and none is k … |
+| Night, on the moon | drawn 2 times as wide | the moon at nine places over the disc, and not outside it | Moon; 1.8 degrees off: milky; Moon · today's name / No star name has been read in any Aegean script. Linear A and Cretan Hieroglyphic are undeciphered, and none is k … |
+| Night, on the moon | drawn 1 times as wide | the moon at nine places over the disc, and not outside it | Moon; 1.5 degrees off: milky; Moon · today's name / No star name has been read in any Aegean script. Linear A and Cretan Hieroglyphic are undeciphered, and none is k … |
+| Night, on a group | pleiades | sky pleiades | sky pleiades · Pleiades · today's name |
+| Night, on a group | hyades | sky hyades | sky hyades · Hyades · today's name |
+| Night, on a planet | Venus | Venus, with one of its two old names | Venus · today's name / later Greek: Hesperos · Homer, Iliad 22.318 / Homer names an evening star, Hesperos, and a morning star, Heosphoros; both are the planet Venus … |
+| Venus's two old names | | Hesperos after sunset, Heosphoros before sunrise | [[66,20.4,"west of the sky","Hesperos"],[300,6,"east of the sky","Heosphoros"],[130,20.6,"west of the sky","Hesperos"],[250,5.5,"east of the sky","Heosphoros"]] |
+| Night, between stars, off the Milky Way | | nothing for most of the sky, the band for part of it | of 4,000 places over the sky: nothing 3162, the Milky Way 805, 6 named things the rest |
+| Night, on the Milky Way | | sky milky | sky milky · Milky Way · today's name |
+| Day, where a bright star stands unseen | | nothing | 46 named stars above the horizon at noon; something answered at 0: [] |
+| Day, on the sun | | sky Sun | sky Sun · Sun · today's name |
+| Day, on the moon by day | | the moon, with the sun up | sky Moon, at 15 h, the sun 47.265 degrees up |
+| A roof in front of the moon | | a building, never the moon | building beta_w |
+| A hill in front of the moon | | the land (Profitis Ilias), never the moon | ground E9, the moon 13.4 degrees up behind it |
+| The card open on a star while the hour glides to day | | the card is put away before the sun is up | Vega; put away at 4.9 h, the sun 0.5 degrees up |
+| Under water, at night | | nothing | nothing |
+| Homer's lines on, at a star a line joins and inside a ring | | each group's card | Betelgeuse: orion; Mintaka: orion; Dubhe: bear; Alkaid: bear; Arcturus: bootes; Sirius: dog; Aldebaran: hyades; pleiades: pleiades |
+| Homer's lines on: the text on the screen | | by night, by day and under water; not over the menu | {"night":true,"day":true,"under water":true,"menu":false} |
+| The text covers neither the card nor what the card may not cover | a wide screen | card, caption, stats, menu button and text apart, and no line of the card cut off | {"open":true,"caption":9,"over":[],"cut":false} |
+| Homer's lines switched off | | the star's own card, and no text | sky Betelgeuse |
+| The text covers neither the card nor what the card may not cover | a phone held upright | card, caption, stats, menu button and text apart, and no line of the card cut off | {"open":true,"caption":9,"over":[],"cut":false} |
+
+Read with them:
+
+- **Of the buildings each was asked in the layer that draws it.** Five named places and nine unnamed buildings of the excavation's plan are drawn only in Inferred, because the public map draws no wall of theirs; from Found, the line passes where they would be and meets the ground.
+- **By day and under water the text of Homer's lines still stands** while they are switched on, though the lines themselves are not to be seen: the text says what is switched on. The menu hides it.
+- **In the Hyades a finger near Aldebaran gets Aldebaran.** A star that has a name answers before the group, unless Homer's lines are on; the rest of the ring gives the group.
+- **An open card is put away when its star fades out of the picture:** for Vega when the sun is about 1.5° to 2° below the horizon, where a picture of it shows the star just gone; a fainter star goes sooner. (The scripted row moves the hour in steps of six minutes and sees the card gone a step later.)
+
+## 6. The land and the plants
+
+**The land, by a rule of the edits' own fields.** The elevation tool keeps no record of which edit made which cell. The page tells it from `tools/terrain/edits.json` alone (`landAt()` in `source/src/world.js`): E8 within its radius and blend round the site; E7 within its ellipse; then the outlines of E6, E4 and E9; other land above the sea is what E3 left. The rule was compared, cell by cell, with rebuilds of the terrain in which one edit at a time was changed slightly (in a scratch folder, with the tool as it stands):
+
+| Edit | Cells of land the rule gives it | Of these, changed by that edit |
+|---|---|---|
+| E8, Akrotiri and the south coast | 623 | 591 |
+| E7, Pre-Kameni | 9,538 | 9,538 |
+| E4, the ring island on the caldera side | 29,143 | 27,990; 953 by E5; 961 by none |
+| E6, the opening to the sea | 1,874 | 1,748 |
+| E9, Profitis Ilias and Mesa Vouno | 4,039 | — (the marble that stood out of the deposits: named by its outline) |
+| E3, the deposits stripped | 48,176 | stripped by less than 5 cm: 354; under 0.5 m: 1,115; under 2 m: 3,245; under 10 m: 10,611; more: 32,851 |
+
+The heights in the page are packed, which rounds them, so 451 fewer of the 93,393 cells are land there; `check.mjs` holds the page's own counts.
+
+- **E0, E1, E2, E5 and the rock classes are in the list only.** They touch the whole surface, or the sea's floor, or have no field that says where; the card never names them.
+- **E9 has two outlines.** The second is named by its own key in the data, "Mesa Vouno", and not by the first hill's name.
+- **The floor of the sea answers nothing,** but where E4's or E6's outline covers it under water.
+
+**The plants: this part was stopped at the point asked, and they are in the list only.** What stands at a spot is decided in the shader, by strips whose hash is `fract(sin(x * 127.1) * 43758.5)`. WGSL promises `sin` only to 2⁻¹¹, so that number differs between graphics chips. A copy of the rule in JavaScript could agree on this Mac and name the wrong plant on another device, and no comparison here would show it. The rule also reads slopes and the town's cover from textures the processor does not hold. Reaching them needs work in the engine outside this order. So a press on planted ground names the ground, and the 22 plants stand in the list with their grade on Thera, claims and liberties. The liberty the order expected ("asking on planted ground names what the rule may place") does not arise.
+
+## 7. The one function that puts the viewer at a place (for work order 015)
+
+`placeAt(lat, lon, dir)` in `source/src/main.js`; `dev.place` in the development page.
+
+- **Takes** degrees north, degrees east and a bearing in degrees from true north through east. It takes no height, no layer and no date.
+- **Returns** 1: on the ground of 1628 BCE at eye height, on foot. 2: on the roof of a building the layer shown draws there. 3: over the water, 3 m up, flying. 0: outside the world's square, or not a number; then nothing has changed.
+- The degrees become metres by plain multiplications with the four numbers of `tools/terrain/lib.mjs` (25.405 E, 36.405 N, 89,706 m and 110,966 m a degree), as the map was made.
+- **At the shelter's centre (36.3517 N, 25.40345 E) it returns 2, not 1:** that point is inside Complex Delta, West house, so the viewer stands on its roof. It comes to x −139.0, z 5,914.5.
+- It can be called from any input and allocates nothing. It does not leave the menu; the list's "Go" does that after it.
+
+**"Go"** uses it. By one rule for all: the viewer stands in the open at 9 m from the place's edge, or, where there is no room, at 7, 5, 4, 3, 1.5 or 0.5 m, on the first of 32 bearings, counted from the south through the west, from which a level look meets the place. In a street or square the viewer stands in it and looks the longest way. A place that is not drawn is faced from the same distance. "Go" changes neither the layer nor the dig's step. All 42 were tried in Found and in Inferred, and each was faced.
+
+## 8. The sky
+
+**Asked only when the line meets no land, no sea and no building.** What answers, in this order: the sun or the moon, inside the disc as it is drawn and a little round it; the nearest planet or named star within 1° for the key and 2.9° for a finger, a brighter one winning over a slightly nearer faint one; the Pleiades or the Hyades inside their ring; the Milky Way within 9° of its middle line; else nothing. A thing answers only while the picture shows it: above the horizon, not under water, not behind the moon, and while the stars have come out far enough for that star. Its place is where it is drawn, lifted by the air.
+
+**The names.** `tools/known/sky.json` holds today's names from the IAU Catalog of Star Names (the names of the stars to magnitude 2.5, and those the lines need; read 2026-12-28), and the names in Homer and Hesiod from `docs/research/verification/T16.md` §3. No Mesopotamian or Egyptian name is in it. `tools/known/stars.mjs` matches each to the page's own star, within one arcminute and 0.3 of a magnitude, and refuses a doubtful match.
+
+- **83 stars have a name on their card.** Six of the list never rise at Akrotiri in these years (Achernar, Miaplacidus, Alnair, Peacock, Tiaki, Ankaa). Toliman is drawn as one point with Rigil Kentaurus and is left out. Alcyone is fainter than the limit and only marks the middle of the Pleiades' ring.
+- **The list's own page has two wrong places** (Mizar's and Alsephina's right ascensions). The Hipparcos catalogue's were used; `corrections` in `sky.json` says so, star by star.
+- **Canopus only just rises:** 0.2° at its highest, lifted by the air.
+- **The sentences are T16 §3's, word for word.** Orion's stops at "these stars Orion", as the order says, for the rest is about Babylon.
+- **T16 gives the Milky Way's sentence no claim number,** so its card says "T16, section 3". So do the cards of the sun, the moon, four planets and most stars, for the sentence that no star name is read in any Aegean script.
+
+**The grades.** The place of a star, a planet and the sun is grade A, the moon's B and its phase A (`docs/sky/README.md`). Size, brightness and colour are made by eye, grade C (S-L5, S-L7, S-L8, S-L10, S-L11, S-L13).
+
+**Homer's lines (D104).** A menu row, off at every visit and not remembered. Orion has 8 lines, the Bear 7; the Pleiades, the Hyades, Bootes (round Arcturus) and the Dog (round Sirius) have a ring. They are drawn after the stars, turn and lift with them, stop short of each star, fade when the stars do, and are hidden by the land, the sea, the sun and the moon. Asking at a joined star or inside a ring then gives the group's card, titled by its old name. In `#diag` they are part of the seventh band, with the stars.
+
+## 9. The notes that were left out
+
+The data's `note` fields are the builders' working remarks, unread by Chad, and no note is in the page. Those of the town that say something a viewer might want, for a later order to choose from:
+
+| Where | The note |
+|---|---|
+| `masses.alpha` | Long from north to south, entered from a cobbled side street to its south; a large window under 1 m above the street; an upper floor (loom weights fell from it). |
+| `masses.eta` | Probably of the last town, not excavated: built as an ordinary house (work order). |
+| `masses.nhol` | The House of the Ladies is the only excavated building of a complex of at least two. Only this building's east wall on Dactyls Street is drawn. |
+| `masses.ladies` | Three storeys, west side of Dactyls Street. The town's one known light-well, drawn as an opening in its roof. |
+| `masses.de1` | Unexcavated buildings face the House of the Ladies; the torrent damaged both sides of the street. Filled in by rule from the wall stubs the plan draws. |
+| `masses.de3` | No wall is drawn here: a gap left by the torrent, filled in by rule. |
+| `masses.west` | Free-standing on the north side of Triangle Square. Two storeys are certain; a partial third (a room at the north-east corner and a shelter at the stair head) is inferred, grade B. A very large first-floor window to the square; pier-and-window walls on the west and north of its corner room. |
+| `masses.anchor` | Only its front on Triangle Square is excavated, with tuff frames of a door and windows; the body behind it is reconstruction. |
+| `masses.tw1` | The plan draws no wall here: the street's west side is unexcavated, though it lies inside the plan's limits of the excavation site, between the House of the Anchor and Building Gamma. Two houses are put there by rule so that the street has its two sides. They stand no further west than the buildings to their north and south. |
+| `masses.delta_c` | Which of the four houses these middle rooms belong to is read from the plan, not published. |
+| `masses.delta_e_n` | Delta East was cut in two by the torrent; only its east wall is drawn here. |
+| `masses.delta_e` | A small two-storey building; its entrance on the first terrace of Double Horns Square. Carved tuff horns found outside "seem to have crowned" the entrance: grade B, shown. |
+| `masses.delta_s` | Delta 15 has the usual door-and-window front on Millhouse Square. |
+| `masses.delta_s16` | One low storey on Telchines Street, its floor about 1 m below the street and its large window's sill 10 cm above the paving. |
+| `masses.xeste5` | Nothing describes it: built as an ordinary house (work order). |
+| `masses.xeste2` | No plan or size is published. Its north front and a west block are drawn; its depth is inferred (liberty A-L10). The north front has rows of dressed tuff at each floor. |
+| `masses.gamma_s` | Oblong, entered from Telchines Street. |
+| `masses.beta_w` | Ground-floor rooms became semi-basements when Telchines Street was raised; their small windows were blocked. |
+| `masses.beta_e` | The torrent destroyed the whole east wing; filled in by rule. |
+| `masses.xeste3_w` | Ordinary rubble walls and auxiliary rooms. |
+| `masses.xeste3_e` | A front of large dressed ignimbrite blocks with large windows; the entrance in the east wing, with stone benches outside it. Where the dressed front ends and the rubble begins is read from the plan (liberty A-L10). |
+| `masses.xeste4_w` | Over 30 m long from north-west to south-east, in courses of whitish dressed tuff, entered from Curetes Street. Three storeys are built; "probably more" in the east wing is grade B and is not shown. |
+| `masses.south` | Probably of the last town, not excavated: built as an ordinary house (work order). |
+| `masses.swx_e` | Two unexcavated buildings on the street's south side form terraces in front of Xeste 4. |
+| `open.squares.1` | The cairn the square is named after holds objects a thousand years older; the open space is kept and no monument is built. The strip the plan calls "Terrace 3" is unexplained and is left open ground. |
+| `open.squares.2` | Terraced; the plan's "Terrace 1" and "Terrace 2". The large public square before Xeste 2's stepped north front. |
+| `open.squares.3` | In front of Delta 15. Its place is read from the plan's open ground south of Complex Delta (liberty A-L10). |
+| `open.streets.1` | A sewer runs under it. |
+| `open.streets.2` | Steep, and a cul-de-sac before Xeste 4. |
+| `open.streets.3` | The Pithoi Storeroom is entered from it. |
+| `open.pithos` | A monolithic andesite pithos stood in Cenotaph Square before the Delta North front; where exactly is not published (liberty A-L10). |
+
+The land's and the plants' notes are in `tools/terrain/edits.json` and `tools/plants/plants.json`; none is in the page either.
+
+## 10. Measurements
+
+One Mac, headless Chrome on its own graphics chip, `node tools/known/measure.mjs` (`docs/known/data/measure.json`). **No phone and no iPad was measured.**
+
+**Homer's lines, at 23.5 h, 300 days after the equinox** (1600 × 900; each reading 3 seconds; two rounds, both given). `main` is the page before this order.
+
+| View | Level | Page | Mean frame, ms | Longest, ms | Over 33 ms | GPU, ms | Drawn at |
+|---|---|---|---|---|---|---|---|
+| 1 | high | main | 16.67 / 16.67 | 18.2 / 18.6 | 0 / 0 | 10.38 / 12.07 | 1600x812 / 1600x812 |
+| 1 | high | lines off | 16.66 / 16.66 | 17.9 / 17.8 | 0 / 0 | 12.11 / 11.53 | 1600x812 / 1600x812 |
+| 1 | high | lines on | 16.67 / 16.67 | 18 / 19.3 | 0 / 0 | 12.02 / 11.71 | 1600x812 / 1600x812 |
+| 1 | low | main | 16.67 / 16.67 | 17.9 / 18.1 | 0 / 0 | 5.85 / 5.78 | 1600x812 / 1600x812 |
+| 1 | low | lines off | 16.67 / 16.66 | 17.8 / 17.7 | 0 / 0 | 5.41 / 5.55 | 1600x812 / 1600x812 |
+| 1 | low | lines on | 16.66 / 16.67 | 17.9 / 17.4 | 0 / 0 | 4.95 / 5.79 | 1600x812 / 1600x812 |
+| 3 | high | main | 16.66 / 16.67 | 17.8 / 17.8 | 0 / 0 | 9.44 / 10.8 | 1600x812 / 1600x812 |
+| 3 | high | lines off | 16.67 / 16.67 | 17.8 / 17.8 | 0 / 0 | 11 / 11.07 | 1600x812 / 1600x812 |
+| 3 | high | lines on | 16.67 / 16.67 | 17.8 / 18 | 0 / 0 | 10.83 / 11.42 | 1600x812 / 1600x812 |
+| 3 | low | main | 16.67 / 16.66 | 17.9 / 18 | 0 / 0 | 6.87 / 6.88 | 1600x812 / 1600x812 |
+| 3 | low | lines off | 16.67 / 16.67 | 17.6 / 17.1 | 0 / 0 | 6.32 / 6.71 | 1600x812 / 1600x812 |
+| 3 | low | lines on | 16.67 / 16.67 | 17.9 / 17.1 | 0 / 0 | 6.39 / 6.74 | 1600x812 / 1600x812 |
+| 9 | high | main | 16.66 / 16.67 | 19.5 / 17.7 | 0 / 0 | 8.36 / 7.78 | 1600x812 / 1600x812 |
+| 9 | high | lines off | 16.67 / 16.67 | 17.9 / 20.7 | 0 / 0 | 8.32 / 8.18 | 1600x812 / 1600x812 |
+| 9 | high | lines on | 16.67 / 16.67 | 17.7 / 17.8 | 0 / 0 | 8.35 / 8.33 | 1600x812 / 1600x812 |
+| 9 | low | main | 16.67 / 16.66 | 17.7 / 17.8 | 0 / 0 | 4.84 / 4.65 | 1600x812 / 1600x812 |
+| 9 | low | lines off | 16.66 / 16.67 | 17.5 / 17.1 | 0 / 0 | 4.81 / 4.61 | 1600x812 / 1600x812 |
+| 9 | low | lines on | 16.67 / 16.67 | 17.8 / 17.7 | 0 / 0 | 4.78 / 4.38 | 1600x812 / 1600x812 |
+| towards Orion | high | main | 16.67 / 16.67 | 17.7 / 17.8 | 0 / 0 | 5.37 / 5.53 | 1600x812 / 1600x812 |
+| towards Orion | high | lines off | 16.67 / 16.67 | 17.6 / 17.6 | 0 / 0 | 5.95 / 6.27 | 1600x812 / 1600x812 |
+| towards Orion | high | lines on | 16.65 / 16.66 | 18 / 18 | 0 / 0 | 6.12 / 6.33 | 1600x812 / 1600x812 |
+| towards Orion | low | main | 16.67 / 16.67 | 17.8 / 17.7 | 0 / 0 | 3.5 / 3.58 | 1600x812 / 1600x812 |
+| towards Orion | low | lines off | 16.67 / 16.67 | 17.6 / 17.7 | 0 / 0 | 3.55 / 3.11 | 1600x812 / 1600x812 |
+| towards Orion | low | lines on | 16.67 / 16.67 | 17.8 / 17.8 | 0 / 0 | 3.6 / 3.52 | 1600x812 / 1600x812 |
+
+**One press** (High; two rounds). "The second after" is five seconds each of its own, beside five with no press.
+
+| Where | The first press, ms | Mean of 200, ms | What answered | The second after: mean / longest frame, ms; over 33 ms | With no press |
+|---|---|---|---|---|---|
+| view 7 | 0.8 / 0.9 | 0.0295 / 0.036 | beta_w | 16.66 / 17.8; 0 (10 of 10 read) | 16.67 / 19.2; 0 (10 of 10 read) |
+| view 8 | 0.2 / 0.3 | 0.036 / 0.021 | xeste2 | 16.66 / 18.9; 0 (10 of 10 read) | 16.67 / 18.2; 0 (10 of 10 read) |
+| view 9 | 0.4 / 0.5 | 0.048 / 0.0365 | rule | 16.67 / 17.9; 0 (10 of 10 read) | 16.67 / 18.6; 0 (10 of 10 read) |
+| the night sky | 1.4 / 2.1 | 0.0605 / 0.061 | milky | 16.67 / 18.3; 0 (10 of 10 read) | 16.66 / 18.2; 0 (10 of 10 read) |
+
+**The JavaScript heap**, after collecting garbage each time:
+
+| When | Bytes |
+|---|---|
+| before | 1,653,812 |
+| after 200 presses | 1,761,176 |
+| after 400 presses | 1,781,404 |
+| after 600 presses | 1,805,804 |
+| the same time with no press, 1 | 1,837,292 |
+| the same time with no press, 2 | 1,879,880 |
+| the night sky, before | 1,800,888 |
+| the night sky, after 200 presses | 1,821,080 |
+
+**The page:** 448,937 bytes, 438.4 kB (412,712 bytes, 403.0 kB, before this order); 254.7 kB gzipped (242.8 before). It has no size budget (D62).
+
+**The heap** grows by some 20 to 40 kB each time it is read, whether or not anything was pressed in between, so 200 presses add nothing that can be told from the page's own drift. The first 200 also load what a press needs (about 100 kB, once).
+
+**What these figures say.** Nothing slows: every reading runs at 60 frames a second and full size, with no frame over 33 ms, and Homer's lines on differ from off by no more than repeated readings of one page differ from each other.
+
+## 11. What depends on a flat screen (D43)
+
+- `askAt(nx, ny)` turns a place on the screen into a direction. A headset would call `askFrom()` with the hand's own line; everything after it is the same.
+- The tap, the ring that marks a press, the card, the list and the text of Homer's lines are parts of the page laid over the picture.
+- `placeAt()` depends on no screen.
+
+## 12. Liberties
+
+For the integrator to copy into `docs/HISTORICAL_STANDARD.md` §6. All are grade C.
+
+| # | Liberty | Why | Where |
+|---|---|---|---|
+| K-L1 | **A house reconstructed by rule answers as one kind, not as a house of its own.** All 420 give the same card. | Nothing is known of any one of them (A-L1). | `tools/town/build.mjs` |
+| K-L2 | **Homer's lines follow a modern figure.** Which stars are joined, the size of the rings and that there are lines at all are ours. | Homer gives names and no shape. Bootes may be a figure or Arcturus alone. | `tools/known/sky.json` |
+| K-L3 | **A building's parts are named as the data splits them:** the four houses of Complex Delta with their middle rooms, the parts of Beta, Gamma, Xeste 3 and Xeste 4. | The split was made to build them; not every division is published. | `tools/town/town.json` |
+| K-L4 | **The words for places without a published name are ours:** "unnamed building east of Double Horns Square", "a house reconstructed by rule", "a large stone jar (pithos)", "unnamed side street with cobbles". | The excavators' name for them, if there is one, is not known to us. | `layers.plainWords` |
+| K-L5 | **Where one edit of the land ends and the next begins** is a sharp line on the card; in the ground they blend. | The rule reads the edits' outlines and no more (§6). | `landAt()` |
+| K-L6 | **Where "Go" stands and which way it looks** is one rule for all places, not a view anyone chose. | The data gives no viewpoint. | `goTo()` in `main.js` |
+| K-L7 | **How near a press must be to a star,** and how far a star must have come out to answer, are set by hand. | A star is a point; a finger is not. | `REACHK`, `REACHF`, `SKSEE` in `main.js` |
+
+## 13. The checks
+
+- `node tools/known/build.mjs --check`: the generated file is what the data gives.
+- `node tools/known/check.mjs`: every string of the card and the list against the data or the fixed words, every claim beside its check file, the four numbers, the rule for the land over the whole grid, the old names, passages and sentences against T16 §3, and every named star against the page's own. With `--prove` it spoils 17 inputs, one at a time, and must fail on each: a label, a builders' label, a year's grade, a claim, a grade, a fixed word, a sentence in the card's code, a note, one of the four numbers, the land's rule, a wrong star, a wrong line number (in the page; in the page and `sky.json` both), an added name (a star's; a thing's), a Babylonian name, a moved line.
+- **Two claims shown have no row in their check:** T3c_Claude#203 and #204, of the plants. Eight more name a correction and not a row. The card shows them as the data has them; mending them is the integrator's.
+- `node tools/known/states.mjs`: §5.
+
+## 14. Who looked, and what nobody has
+
+Pictures of the card (desk, night, upright phone size), the list, the caption beside the card, Homer's lines (two hours, two dates, both layers, by day) and the opening page were looked at by **Claude Opus 5.6, an AI agent**. The nine views were compared by the numbers with two runs of `main`: views 3, 4, 7 and 8 are the same picture, view 2 and 9 the same within a quarter of a grey level, and views 1, 5 and 6, where water and fish move, differ from `main` by as much as two runs of `main` differ from each other. The opening page's new line is in none of them.
+
+- **Chad has not looked,** and has approved no word above but the caption's.
+- **No phone, no iPad and no viewer has tried it.** Headless Chrome stood in for them.
+- **No archaeologist has read a label or a card, and no historian of astronomy or of Greek has read §8.**

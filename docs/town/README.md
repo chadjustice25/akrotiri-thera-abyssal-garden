@@ -270,6 +270,17 @@ The town's plan, its rules and its look at rest are as they were. What changed i
 
 **Part D was stopped** (the paving of each street and square by its own year): `open.streets` and `open.squares` do not say where each lies well enough. The reason and what would be needed are in `docs/layers/README.md` §10.
 
+## 7d. What work order 012 changed: a record for each place (2026-12-28)
+
+The town's plan, its rules, its years and its look are as they were: the packed outlines are the same, byte for byte. What was added is words and an index to them.
+
+- **`town.json` gained one entry, `layers.plainWords`:** the words a viewer sees for each label the builders made up, and the list of the labels that are shown as they stand. No label, year, grade or claim in the file changed, and `node tools/town/dig-check.mjs` still agrees on all 27 rows. The words are **proposed, not yet approved** (`docs/known/README.md` §3). The build stops at a label that is in neither list, and at a word for a label nothing shows.
+- **`build.mjs` writes `TOWNK`** into `source/src/town-data.js`: which record each row of the page's table shows (43 masses, one record for the 420 houses by rule, two terraces and the jar), the 47 records, and the list of 42 places in the order of the dig, with the middle and the reach of each. A record holds fields of the data and nothing composed.
+- **The caption of the dig uses the plain words too.** Six of its entries read differently (`docs/known/README.md` §3).
+- `docs/town/build-report.json` was written again by the build.
+
+How a building is asked, and what each state gives, is in `docs/known/README.md`.
+
 ## 8. Walking, and how it was tested
 
 The viewer swims, flies and walks (D12). Flying down onto land on purpose (`Q` or `X`, or flying forwards and downwards) puts the viewer on foot: the camera follows the ground, the terraces and the roofs at eye height, and anything higher than a step stops it. `E` or `Space` takes off. Walking out of one's depth becomes swimming, and a swimmer who touches bottom in the shallows walks out. In the air the houses are solid from every side: a wall stops the camera and a roof carries it. On a touch screen: fly down onto the ground to walk, and look well up while moving to take off.
