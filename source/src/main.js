@@ -290,7 +290,7 @@ function topAt(id, x, z) {
 function tAt(x, z) {
   const i = floor((x - TGX) / TCELL), j = floor((z - TGZ) / TCELL); if (i < 0 || j < 0 || i >= TGW || j >= TGH) return -1e9;
   const id = TGRID[j * TGW + i], s = SHOWN[id], o = id * 4;
-  return !id || s <= 0 || id === ghost ? -1e9 : s >= 1 ? topAt(id, x, z) : LIFT || layTo < F[LAY] || digTo < F[DIG] ? TROW[o + 2] + (TROW[o + 3] - TROW[o + 2]) * s : -1e9;
+  return !id || s <= 0 || id === ghost ? -1e9 : s >= 1 ? topAt(id, x, z) : LIFT || layTo < F[LAY] || digTo < F[DIG] ? TROW[o + 2] + (topAt(id, x, z) - TROW[o + 2]) * s : -1e9;
 }
 function sAt(x, z) { const h = hAt(x, z), t = tAt(x, z); return t > h ? t : h; }
 // the same two, for a body 40 cm across (the narrowest street on the plan is about a metre between its walls)
@@ -716,7 +716,6 @@ function frame(now) {
     else if ((F[DHOLD] -= dt) <= 0) { setPlaying(0); digTo = DTODAY; digRate = 8; }
   }
   digShown();
-  if (askK) askHold();
   if (knFade !== fading) { knFade = fading; if (!fading && !dKn.hidden) knState(); } // (the open list says what is drawn, once a change has ended)
   // (with LIFT 0: a viewer standing where a house is appearing is inside it, and it is not solid for them until they leave)
   if (!LIFT) { const i = floor((F[CX] - TGX) / TCELL), j = floor((F[CZ] - TGZ) / TCELL), id = i < 0 || j < 0 || i >= TGW || j >= TGH ? 0 : TGRID[j * TGW + i]; if (id && SHOWN[id] < 1 && (layTo > F[LAY] || digTo > F[DIG])) ghost = id; else if (id !== ghost) ghost = 0; } else ghost = 0;
@@ -746,7 +745,8 @@ function frame(now) {
     // at upstream's swimming pace, in the air the pace grows with the height above the ground, so the whole island is a
     // short flight from anywhere. Coming down onto land puts the viewer on foot; E or Space takes off again; walking out of
     // one's depth becomes swimming.
-    const k = 1 - exp(-dt * 4.5), mf = tN ? 0.7 : kf - kb, mr = kr - kl, mu = ku - kd, cp = cos(pitch), sy = sin(yaw), cw = cos(yaw), fast = ks || tN > 1;
+    const k = 1 - exp(-dt * 4.5), go1 = tN && now - tapT > TAPMS, mf = go1 ? 0.7 : tN ? 0 : kf - kb, // (a finger that may still be a tap moves nobody: it steers at once, and goes on once it is a drag or is held)
+      mr = kr - kl, mu = ku - kd, cp = cos(pitch), sy = sin(yaw), cw = cos(yaw), fast = ks || tN > 1;
     let x = F[CX], y = F[CY], z = F[CZ], vx = F[VX], vy = F[VY], vz = F[VZ];
     if (walk) {
       // on foot: along the ground at a walking pace. A wall, or anything higher than a step, stops the walker.
@@ -762,7 +762,7 @@ function frame(now) {
       else { vy = 0; ft += (gr - ft) * (1 - exp(-dt * 14)); }
       F[FEET] = ft; y += (ft + TOWNR.eye - y) * (1 - exp(-dt * 12));
       // up and away (on a touch screen: look well up and keep going); or out of one's depth, and swimming
-      if (ku || (tN && pitch > 0.6)) { walk = 0; vy = 5; } else if (hAt(x, z) < 0.3 - TOWNR.eye) { walk = 0; vy = -2.5; }
+      if (ku || (go1 && pitch > 0.6)) { walk = 0; vy = 5; } else if (hAt(x, z) < 0.3 - TOWNR.eye) { walk = 0; vy = -2.5; }
     } else {
       const g0 = hAt(x, z), agl = y - (g0 > 0 ? g0 : 0), sp = (y < F[HSEA] ? 7 : 7 + min(max(agl, 0) * 0.45, 500)) * (fast ? 3.7 : 1);
       vx += ((sy * cp * mf + cw * mr) * sp - vx) * k; vy += ((sin(pitch) * mf + mu) * sp - vy) * k; vz += ((-cw * cp * mf + sy * mr) * sp - vz) * k;
@@ -783,6 +783,7 @@ function frame(now) {
     F[YAW] = yaw; F[PIT] = pitch; F[VX] = vx; F[VY] = vy; F[VZ] = vz; F[CX] = x; F[CY] = y; F[CZ] = z;
   }
   render();
+  if (askK) askHold(); // (after the sky and the layers have moved on, so that a card never says what this picture does not show)
   if (mst > 1) meStep(dtr);
   if (hud) {
     hN++; if (dtr > hMax_) hMax_ = dtr; if (dtr < hMin) hMin = dtr; if (dtr > hPer * 1.5) { hLate++; hTot++; }
@@ -923,7 +924,7 @@ const ringA = ring.animate([{ opacity: 1 }, { opacity: 0 }], 900); ringA.cancel(
 const recOf = new Uint8Array(NTB); for (const [a, b, r, on] of TOWNK.runs) for (let i = a; i <= b; i++) recOf[i] = on ? r + i - a : r;
 let TTOP = -1e9; for (let i = 1; i < NTB; i++) TTOP = max(TTOP, TROW[i * 4 + 3]); for (const r of TB.rooms) TTOP = max(TTOP, r[9]);
 // what is asked and answered: askK 0 nothing, 1 a row of the town's table, 2 the ground, 3 the sky; askN the row or the record
-let askK = 0, askN = 0, ckN = 0, askH = -1, askM = 0; const AO = new Float64Array(3); // (askH: the star of a figure that was asked at; askM: the moon's words as given; AO: where the line starts)
+let askK = 0, askN = 0, ckN = 0, askH = -1, askM = 0, askT = 0; const AO = new Float64Array(3); // (askH: the star of a figure that was asked at; askM: the moon's words as given; askT: the instant the sky was last looked at for the card; AO: where the line starts)
  const AK = new Float64Array(4); // (the place the line ended, and how far off)
 // The line from (ox, oy, oz) along the unit direction (dx, dy, dz): 1 a building (its row in askR), 2 the ground, 3 the
 // sea, anything too far off to ask about, or a building only part shown (it is drawn full of holes, so nothing answers until the change has ended), 0 none of these: the sky. The world curves away under it as the shaders draw it.
@@ -946,7 +947,8 @@ const ckF = document.createElement('p'); ckF.className = 'f'; card.append(ckF);
 const ckPut = (label, value) => { const p = ckP[ckN++]; p.firstChild.textContent = label; p.lastChild.textContent = value; };
 const ckShow = (title) => { ckT.textContent = title; for (let i = 0; i < ckP.length; i++) ckP[i].hidden = i >= ckN; card.hidden = false; };
 const ckMark = (c) => (UNCHK.includes(c) ? c + SAY.unchecked : c); // (a claim whose own check says it was not checked)
-const ckClaims = (r) => { ckPut(SAY.claims, r.c ? r.c.map(ckMark).join(', ') || SAY.no : SAY.none); if (r.c && r.c.length) ckPut(SAY.by, SAY.who); if (r.b) ckPut(SAY.liberty, r.b); };
+const ckDone = (c) => !UNCHK.includes(c); // (where no claim was checked, the card does not say who checked them)
+const ckClaims = (r) => { ckPut(SAY.claims, r.c ? r.c.map(ckMark).join(', ') || SAY.no : SAY.none); if (r.c && r.c.some(ckDone)) ckPut(SAY.by, SAY.who); if (r.b) ckPut(SAY.liberty, r.b); };
 const ckBuilding = (r) => {
   ckPut(SAY.layer, SAY.layers[r.l]); ckPut(SAY.how, r.h === undefined ? SAY.none : SAY.hows[r.h]); if (r.g) ckPut(SAY.part, r.g);
   ckPut(SAY.dug, r.s === undefined ? SAY.never : (r.s < DND ? SAY.begun + TOWND.years[r.s - 1] : SAY.undated) + (r.w ? ' · ' + r.w : '') + (r.a ? ' · ' + SAY.as + r.a : ''));
@@ -987,7 +989,7 @@ const askSky = (dx, dy, dz, reach) => {
   let best = -1, score = 9;
   for (let k = 0; k < 5 + SKN.length; k++) { const n = k < 5 ? k + 2 : k + 95; if (!skSeen(n)) continue; const a = hypot(DV[0] - dx, DV[1] - dy, DV[2] - dz) / reach; if (a > 1) continue; const w = a - 0.3 * Math.log10(SKI[k < 5 ? k * 8 + 3 : (5 + SKN[k - 5]) * 8 + 3]); if (w < score && skClear()) { score = w; best = n; } }
   if (best >= 2 && best < 7) return best;
-  if (homer || best < 0) for (let g = 0; g < (homer ? 4 : 2); g++) if (skSeen(20 + g) && hypot(DV[0] - dx, DV[1] - dy, DV[2] - dz) < SKG[g].r[SKG[g].r.length - 1] * PI / 180 + reach * 0.15) return 20 + g;
+  if (homer || best < 0) for (let g = 0; g < (homer ? 4 : 2); g++) if (skSeen(20 + g) && hypot(DV[0] - dx, DV[1] - dy, DV[2] - dz) < SKG[g].r[SKG[g].r.length - 1] * PI / 180 + reach * 0.15 && skClear()) return 20 + g; // (its middle in clear sky, as a star's own place must be)
   if (best >= 0) { if (homer && SKL[best - 100] >= 0) { askH = best; return 20 + SKL[best - 100]; } return best; }
   const S = SKS, p = SKYK.pole, ex = S[0] * dx + S[3] * dy + S[6] * dz, ey = S[1] * dx + S[4] * dy + S[7] * dz, ez = S[2] * dx + S[5] * dy + S[8] * dz;
   return skSeen(10) && dy > 0 && abs(p[0] * ex + p[1] * ey + p[2] * ez) < SKBAND ? 10 : -1;
@@ -1013,7 +1015,7 @@ const askFrom = (ox, oy, oz, dx, dy, dz, reach) => {
   AO[0] = ox; AO[1] = oy; AO[2] = oz; const k = askRay(ox, oy, oz, dx, dy, dz); askOff(); ckN = 0; ckF.hidden = true;
   if (k === 1) { askK = 1; askN = askR; ckBuilding(TOWNK.recs[recOf[askR]]); }
   else if (k === 2) { const n = landAt(AK[0], AK[2], hAt(AK[0], AK[2])); if (n >= 0) { askK = 2; askN = n; ckLand(LANDK[n]); } }
-  else if (k === 0) { const n = askSky(dx, dy, dz, reach || REACHK); if (n >= 0) { askK = 3; askN = n; ckSky(n); } }
+  else if (k === 0) { const n = askSky(dx, dy, dz, reach || REACHK); if (n >= 0) { askK = 3; askN = n; askT = askSkyAt(); ckSky(n); } }
   return askK > 0;
 };
 // a press at a place on the screen (nx, ny: -1 to 1, right and up): puts an open card away, or asks. FLAT SCREEN: a
@@ -1025,16 +1027,26 @@ const askAt = (nx, ny, reach) => {
   ring.style.left = (nx + 1) * 50 + '%'; ring.style.top = (1 - ny) * 50 + '%'; ring.hidden = false; ringA.currentTime = 0; ringA.play();
 };
 // every frame while a card is open: is what it names still drawn?
-const askHold = () => { if (askK === 1 ? SHOWN[askN] <= 0 : askK === 3 && (askH >= 0 ? !homer || !skSeen(askH) : !skSeen(askN) || (askN === 1 && moonNow() !== askM))) askOff(); };
+// (a body of the sky must also stand clear of land and walls from where the viewer is, looked at only when the sky has moved: a card stays
+// when it is the viewer who walks on)
+const askSkyAt = () => F[YEAR] * 8784 + F[DAY] * 24 + F[HOUR];
+const askHold = () => {
+  if (askK === 1) { if (SHOWN[askN] <= 0) askOff(); return; }
+  if (askK !== 3) return;
+  if (askH >= 0 ? !homer || !skSeen(askH) : !skSeen(askN) || (askN === 1 && moonNow() !== askM)) { askOff(); return; }
+  const at = askSkyAt(); if (at === askT) return; askT = at; if (askN === 10) return;
+  AO[0] = F[CX]; AO[1] = F[CY]; AO[2] = F[CZ]; if (!skClear()) askOff();
+};
 // ---------------------------------------------------------------- the one way to a place on the Earth (work order 012, Part D; D43, D45)
 // placeAt(lat, lon, dir): puts the viewer at a latitude and a longitude, in degrees north and east, looking level in the
 // direction dir, in degrees from true north through east. On land it is the ground of 1628 BCE at eye height, on foot; where a
 // building of the layer shown stands, its roof (D56, as a walker is lifted by a house that comes in); where the model has
-// sea, over the water. It takes no height. Any input can call it, without the menu. It returns 1 the ground, 2 a roof,
-// 3 over the water, and 0 for a place outside the world's square, or for what is no number: then nothing has changed. No allocation.
+// sea, over the water. It takes no height. Any input can call it, without the menu. It returns 1 the ground, 2 the top of a building
+// or of the jar, there or within the 20 cm a body needs (the viewer then stands on it), 3 over the water, and 0 for a place outside the world's square, or for what is no number: then nothing has changed. No allocation.
 const SEAUP = 3; // metres above the sea's mean level, clear of the waves
 const placeAt = (lat, lon, dir) => {
-  const x = geoX(lon), z = geoZ(lat), a = dir * PI / 180; if (!Number.isFinite(lat) || !Number.isFinite(lon) || !Number.isFinite(dir) || !(abs(x) < DOM / 2 - 0.01 && abs(z) < DOM / 2 - 0.01 && abs(a) < 1e6)) return 0;
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || !Number.isFinite(dir)) return 0;
+  const x = geoX(lon), z = geoZ(lat), a = dir * PI / 180; if (!(abs(x) < DOM / 2 - 0.01 && abs(z) < DOM / 2 - 0.01 && abs(a) < 1e6)) return 0;
   const g = hAt(x, z), t = solid(x, z), wet = t < 0, y = wet ? SEAUP : t + TOWNR.eye;
   lookAt(x, y, z, x + sin(a), y, z - cos(a), wet ? 0 : 1); return wet ? 3 : wallAt(x, z) > g + 0.3 ? 2 : 1;
 };
@@ -1116,17 +1128,18 @@ addEventListener('blur', release);
 // (Safari numbers a finger with any whole number, below zero too: whether one is down is tN, never the sign of tId)
 let tapT = -1e9; // when the touch that may be a tap began
 const touch = (e) => {
-  e.preventDefault(); if (mst > 1) return; sound(); tN = e.touches.length;
-  let f = null, first = false; for (let i = 0; i < tN; i++) if (e.touches[i].identifier === tId) f = e.touches[i];
-  if (!f) { tId = NaN; if (tN) { f = e.touches[0]; tId = f.identifier; first = true; } }
+  e.preventDefault(); if (mst > 1) return; sound(); const on = e.targetTouches, was = tId; tN = on.length; // (only the fingers that went down on the picture)
+  let f = null, first = false; for (let i = 0; i < tN; i++) if (on[i].identifier === tId) f = on[i];
+  if (!f) { tId = NaN; if (tN) { f = on[0]; tId = f.identifier; first = true; } }
   if (f) {
     // the touch axes turn with the page when it lies on its side
     const x = rot.matches ? f.clientY : f.clientX, y = rot.matches ? -f.clientX : f.clientY, s = 1100 / min(innerWidth, innerHeight);
     if (first) { tx0 = x; ty0 = y; tapT = tN === 1 && e.type === 'touchstart' ? e.timeStamp : -1e9; } else { mdx += (x - tx) * s; mdy += (y - ty) * s; } // the view follows the finger at once
     tx = x; ty = y;
     if (tN > 1 || hypot(x - tx0, y - ty0) > TAPPX) tapT = -1e9; // a drag or a second finger is not a tap
-  } else if (e.type === 'touchend' && !menu && e.timeStamp - tapT < TAPMS) {
-    tapT = -1e9; const c = e.changedTouches[0]; if (c && hypot((rot.matches ? c.clientY : c.clientX) - tx0, (rot.matches ? -c.clientX : c.clientY) - ty0) > TAPPX) return; // (lifted elsewhere, with no move told)
+  } else {
+    const quick = e.type === 'touchend' && !menu && e.timeStamp - tapT < TAPMS; tapT = -1e9; let c = null; for (let i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].identifier === was) c = e.changedTouches[i];
+    if (!quick || !c || hypot((rot.matches ? c.clientY : c.clientX) - tx0, (rot.matches ? -c.clientX : c.clientY) - ty0) > TAPPX) return; // (called off, another finger, or lifted elsewhere with no move told)
     const w = canvas.clientWidth, h = canvas.clientHeight; // (on a page turned on its side the finger's y runs from minus the page's height)
     askAt(tx / w * 2 - 1, 1 - (rot.matches ? ty + innerWidth : ty) / h * 2, REACHF);
   }
