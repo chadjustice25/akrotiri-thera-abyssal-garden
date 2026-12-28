@@ -1,7 +1,7 @@
 # 032-the-eclipses: a visitor can go to an eclipse of the sun or the moon and watch it over the town
 **Status:** open · **Branch:** `task/032-the-eclipses`
 
-Written on 2026-12-28 by the integrator, after work order 011 put a computed sky in the page (Chad, 2026-12-26: "Wait for 011."). It is a draft waiting for Chad's answers to the four questions marked **O-new** below and for its turn among the builds. Each part is written to the integrator's leaning, and says so.
+Written on 2026-12-28 by the integrator, after work order 011 put a computed sky in the page (Chad, 2026-12-26: "Wait for 011."). **Chad answered its four questions the same day (D108, D109), and it is built as decided.** It waits for its turn: after 013 and before 014, with 011, 012, 031 and 013 merged. Read it against those as merged before the lane starts.
 
 It runs as **Lane 032** on Claude Fable 5.2 at effort high (D14: it changes what the world looks like). Astra 6.3 at high reviews its branch (D72); the integrator starts that review. Its checkpoint file is `.harness/notes/032-checkpoint.md` in its worktree (D74).
 
@@ -103,23 +103,18 @@ It is a computation, not a record. Nothing in it says that anyone on Thera saw i
 | D75 | A computed sky's grades. Every eclipse as seen from the town is **B**: it turns on the clock error |
 | D91 (4) | The hour is local solar time |
 | D102 | The sun and the moon are drawn at true size, 2 times or 4 times, by the visitor's choice, and open at 4 times, "so that eclipses can look right" |
-| D91 (2), D97 | No year control in the published page until 028's Part B is merged. **O-new 2 asks for one exception** |
+| D108 | An eclipse of the sun is drawn with the gap at the same scale as the discs (it closed O37) |
+| D109 | The published page may leave 1628 BCE for the four eclipses below and comes back; 032 runs after 013 and before 014 |
+| D91 (2), D97 | No year control in the published page until 028's Part B is merged. D109 is the one exception, for the eclipses only |
 | D83, `docs/WORLD_CLOCK.md` §1 | The town is whole from 1628 BCE to about 1623 BCE, the earliest it can have stood damaged |
 | D62, engine law 6 | The look aimed for is photorealism |
-| D73 | Chad answers in words; a chooser only where pictures decide. O-new 1 has one, made by the integrator |
-
-## The four questions for Chad
-
-1. **O-new 1 (this is O37): how a solar eclipse is drawn with discs larger than life.** Leaning: **the gap between the sun and the moon is drawn to the same scale as the discs** (Part B). The other two ways are to bring both discs to true size for the eclipse, or to leave the gap true.
-2. **O-new 2: may the published page go to these few years before there is a year control?** Leaning: yes, for the eclipses only. No eclipse can be seen in 1628 BCE (below), and nothing in the world is dated between 1628 and about 1623 BCE, so the town shown is the right one.
-3. **O-new 3: which eclipses.** Leaning: the four of the table below.
-4. **O-new 4: when it runs.** Leaning: after 013, before 014. It needs 011 and 012 merged, and 031's page on phones.
+| D73 | Chad answers in words; a chooser only where pictures decide. This order's choices are made |
 
 ## Read first
 
 Everything in the header's `read_first`. What matters most in each:
 
-- The rules and the decisions: `AGENTS.md`, `HANDOFF.md`, `LESSONS.md`, `docs/tasks/README.md`, `docs/DECISIONS.md` (the table above, and O37), `docs/HISTORICAL_STANDARD.md` (§3 on a computed sky, §4, §6), `docs/WORLD_CLOCK.md` (§1 and §6).
+- The rules and the decisions: `AGENTS.md`, `HANDOFF.md`, `LESSONS.md`, `docs/tasks/README.md`, `docs/DECISIONS.md` (the table above), `docs/HISTORICAL_STANDARD.md` (§3 on a computed sky, §4, §6), `docs/WORLD_CLOCK.md` (§1 and §6).
 - The sky as built: `docs/sky/README.md` whole, `docs/tasks/011-the-sky.md` (its Result and Review), `source/src/sky.js`, `setSun()` in `source/src/main.js`, `moon()` and the sky's `fs` in `source/src/shaders.js`, `source/src/dev.js`, `source/template.html`.
 - The evidence: `docs/research/verification/T9.md` (§2 before §3), then Table 3B of `docs/research/claude/T9b_Claude.md`.
 - The neighbours: `docs/tasks/012-how-it-is-known.md` as merged, `docs/tasks/018-the-years-of-the-end.md`, `docs/tasks/026-the-air.md`, `docs/measure/README.md`.
@@ -198,7 +193,7 @@ Four parts, each its own commit.
 ### Part B: the eclipse of the sun
 
 1. **The moon covers the sun** (the sky's `fs` in `source/src/shaders.js`). Where the moon's disc lies over the sun's, the sun's disc is gone. Nothing of the dark moon shows outside the sun's disc, because the bright sky is in front of it.
-2. **The gap to scale (O-new 1; leaning, not decided),** in `setSun()` in `source/src/main.js`. With the discs drawn N times as wide (N is 1, 2 or 4), the moon is drawn N times its true gap from the sun, along the same line. So at every size the picture is a true enlargement: contact, depth and end come at the computed moments.
+2. **The gap to scale (decided, D108),** in `setSun()` in `source/src/main.js`. With the discs drawn N times as wide (N is 1, 2 or 4), the moon is drawn N times its true gap from the sun, along the same line. So at every size the picture is a true enlargement: contact, depth and end come at the computed moments.
    - Let T be the gap at which the true discs touch, and s the true gap. Up to 1.2 T draw N × s. From there bring the drawn gap back to the true one smoothly, reaching it at s = 2.5 N T, without ever going backwards. The drawn discs then touch only when the true ones do: N × s reaches N × T exactly at s = T.
    - The most the moon is moved is some two degrees, beside the sun and by day, where a new moon cannot be seen. At true size nothing is moved.
    - Everything that uses the moon's drawn direction (`UB[108]` to `UB[110]`: the disc, and the stars it hides) uses the one moved direction. The Date row's phase and age, and 012's card, use the true one.
@@ -210,7 +205,7 @@ Four parts, each its own commit.
 
 ### Part C: the eclipse of the moon
 
-1. **The shadow falls on the moon's face, point by point,** in `moon()` in `source/src/shaders.js`, by each point's place against the shadow's centre, counted in the moon's own radii. So it is right at every size, and O-new 1 does not touch it. The shadow's edge is curved and soft, and some 2.6 times the moon's own radius.
+1. **The shadow falls on the moon's face, point by point,** in `moon()` in `source/src/shaders.js`, by each point's place against the shadow's centre, counted in the moon's own radii. So it is right at every size, and D108 does not touch it. The shadow's edge is curved and soft, and some 2.6 times the moon's own radius.
 2. **Its colours** (`source/src/shaders.js`): the half shadow dims gently; the full shadow is dark, red to copper, brighter toward its edge. How dark and how red an eclipsed moon is depends on the air of that year, which nobody knows. It is a liberty, grade C, chosen by eye from a source on how eclipsed moons look, named in the record.
 3. **The exposure of the moon's face** (`MOONL` in `source/src/main.js`) must take both a lit edge and a dark red one in the same disc. Stills at first contact, half, the start of totality, the deepest, and the end, at each size.
 4. **The stars near it** (`vsS` in `source/src/shaders.js`) are hidden by the disc as they are today. The land does not darken and the stars do not brighten (S-L4). Say so in the record and in the page's sentence.

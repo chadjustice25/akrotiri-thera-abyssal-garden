@@ -1,17 +1,17 @@
 # Handoff
 
-**Start here (written 2026-12-27, night, for the morning of 2026-12-28).** GitHub's `main`, the main folder and Lane 012's new worktree all stand at the commit that carries this page: Chad approved the push that night. It published the removal of the Medium detail level (D106), his device readings, D105 to D107, research lane T16 with its check, and work order 012 with its sky part. If in doubt, compare `git ls-remote origin main` with `git log -1`.
+**Start here (written 2026-12-27, night, for the morning of 2026-12-28).** GitHub's `main`, the main folder and Lane 012's new worktree all stand at the commit that carries this page: Chad approved the push that night. It published the removal of the Medium detail level (D106), his device readings, D105 to D107, research lane T16 with its check, and work order 012 with its sky part. If in doubt, compare `git ls-remote origin main` with `git log -1`. **Since the morning of 2026-12-28 the integrator's branch is ahead of `main`,** with order 032 and D108 and D109, which are records only; they go up with Chad's next push.
 
 1. **Lane 012 starts first** (how it is known, the sky included; Opus 5.6 at high, D107). Its worktree `~/Developer/akrotiri-thera-012` is made, on `task/012-how-it-is-known`, with the build tools installed. Chad starts it, or resumes it after a stop, with one line in a new terminal window:
    `bash ~/Developer/akrotiri-thera-004/.harness/notes/start-012.sh`
-2. **While it runs, the integrator** has written the eclipse order (2026-12-28): `docs/tasks/032-the-eclipses.md`, a draft that waits for Chad. **Lane 012 was seen running that morning** (started 9:37). What the order found:
+2. **While it runs, the integrator** has written the eclipse order (2026-12-28): `docs/tasks/032-the-eclipses.md`. **Lane 012 was seen running that morning** (started 9:37). What the order found:
    - **The page's year 1628 BCE has no eclipse that can be seen from the town,** so an eclipse needs the year to move, and the published page has no year control (D91, D97). Four eclipses fall in the years the town can be shown whole: one of the sun (1627 BCE, 86% covered) and three total ones of the moon (1626, 1625 and early 1622 BCE).
    - The page's model was run against T9's whole eclipse table and agrees with it (the order has the figures). The scripts are in `.harness/notes/eclipses-032/`.
-   - **Chad's four questions:** O37 in the page <https://claude.ai/artifact/SKUmdRKAF6SZ2KEiK14R5o> (its storage slug is `cd08f7c7-998c-475d-8914-dab152b33cee`, and his answer is the document `answers/o37`); the other three in words (the order's "The four questions for Chad"). His answers become decisions, and the order is corrected from them.
+   - **Chad answered its four questions the same day:** the gap between the sun and the moon is drawn to the scale of the discs (D108), and the published page may leave 1628 BCE for the four eclipses, built after 013 and before 014 (D109). The chooser was <https://claude.ai/artifact/SKUmdRKAF6SZ2KEiK14R5o>.
    A fresh integrator session starts with
    `bash ~/Developer/akrotiri-thera-004/.harness/notes/integrator.sh`
 3. **When Lane 012 reports:** the integrator starts Astra 6.3's review (D72), checks the branch, and puts to Chad the words that wait for his approval: the plain labels, the words of the link, the one sentence about Aegean star names, the cards' sentences and the line of text shown with Homer's lines. No merge before that.
-4. **Then order 031** (lighter on phones and tablets; D100, D105, D106), then 013.
+4. **Then order 031** (lighter on phones and tablets; D100, D105, D106), then 013, then 032 (the eclipses; D109), then 014.
 
 **Waiting on Chad, at no hurry:** a screenshot if he sees "a weird line in the sky" again. He saw it on Medium; it could not be reproduced on the Mac, and High shares that code (`docs/measure/README.md` §16). No phone or tablet has opened the page without Medium yet.
 
