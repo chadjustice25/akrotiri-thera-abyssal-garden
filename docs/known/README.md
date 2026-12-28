@@ -130,7 +130,7 @@ Whose a label is rests on T2b's check, "Which labels are what", on T8's check, c
 
 ## 4. Every fixed word
 
-**Status: approved by Chad, 2026-12-28.** `tools/known/check.mjs` holds the same list a second time and fails when the page and the list differ. The dot between two parts of a line is " · ".
+**Status: approved by Chad, 2026-12-28, but for the words of the ground, of a house we added and of the plants' heading, reworded at his verdict the same day and waiting for him (§15).** `tools/known/check.mjs` holds the same list a second time and fails when the page and the list differ. The dot between two parts of a line is " · ".
 
 | Words | Where |
 |---|---|
