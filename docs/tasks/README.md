@@ -30,6 +30,7 @@ Orders 018 to 025 were written the same day in a second sitting of a few minutes
 
 | # | Order | Status |
 |---|---|---|
+| 033 | `033-moving-by-touch.md`: on a phone or a tablet, looking and moving are two different things; a trial on Chad's devices first (Fable 5.2, effort high; O39) | **draft,** written 2026-12-28 from Chad's iPad test; waits for his three answers. Proposed place: before 031 |
 | 032 | `032-the-eclipses.md`: a visitor goes to an eclipse of the sun or the moon, watches it over the town and comes back (Fable 5.2, effort high; D33, D102, D108, D109) | written 2026-12-28; its four questions answered by Chad the same day; not started. **Runs after 013 and before 014** (D109) |
 | 031 | `031-lighter-on-phones-and-tablets.md`: Low kept fast and made to look better on an iPad and an iPhone, the page's choice of size put right, and the pause in a change of layer found (Fable 5.2, effort high; D100) | written 2026-12-27; not started. **Runs after 011 and before 013;** its target is set from the devices' readings at Low. Since 2026-12-27 it also changes how the page chooses the size it draws at (D105) |
 | 030 | `030-the-peoples-data.md`: the people's data file, copied from the T4 check and later T14, written by Gemini 4 Neon and checked cell by cell by a Claude agent (D84, as 008) | draft, written 2026-12-17 from 019's Part A; not started. Read against T14's check 2026-12-26: **both parts can be written once the integrator has written `tools/people/check.mjs`** (its rules are in the order) |
