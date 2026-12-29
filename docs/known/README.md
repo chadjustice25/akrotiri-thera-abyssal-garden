@@ -137,7 +137,7 @@ Whose a label is rests on T2b's check, "Which labels are what", on T8's check, c
 | "not given" | where the data has nothing |
 | "never dug, so what stood here is not known" | the excavation, of a house by rule |
 | "none" | the claims, of a house by rule |
-| " (not checked)" | after a claim whose own check says it was not checked: `T2b#35`, `T3c_Claude#203`, `T3c_Claude#204` |
+| " (not checked)" | after a claim whose own check says it was not checked. None is marked since 2026-12-28, when the last three were checked: `T2b#35`, `T3c_Claude#203`, `T3c_Claude#204` |
 | "Layer" | the card and the list |
 | "Found"; "Inferred"; "Imagined" | the card and the list |
 | "the land is the same in every layer" | the layer, of the ground |
@@ -299,7 +299,7 @@ The moon's phase and age are the menu's own words (work order 011).
 | A tap in the air |  | the viewer does not move | 0 |
 | A finger held in the air |  | the viewer goes on, and nothing is asked | {"moved":57,"asked":"nothing"} |
 | A touch called off, then an end that is not its own |  | nothing, twice | ["nothing","nothing"] |
-| A claim that was not checked, on the card and in the list |  | marked on both; the card with no checked claim does not say who checked it | {"card":true,"who":false,"list":[4,1,1],"all":6} |
+| A claim that was not checked, on the card and in the list |  | no mark now, and the card says who checked; with two claims put in as not checked, both marked, and the card with no checked claim does not say who checked it | {"before":[0,false,true],"card":true,"who":false,"list":[4,1],"all":5} |
 
 Read with them:
 
@@ -488,8 +488,8 @@ For the integrator to copy into `docs/HISTORICAL_STANDARD.md` §6. All are grade
 ## 13. The checks
 
 - `node tools/known/build.mjs --check`: the generated file is what the data gives.
-- `node tools/known/check.mjs`: every string of the card and the list against the data or the fixed words, every claim beside its check file, the four numbers, the rule for the land over the whole grid, the old names, passages and sentences against T16 §3, and every named star against the page's own. With `--prove` it spoils 48 inputs, one at a time, and must fail on each. The lane's 17: a label, a builders' label, a year's grade, a claim, a grade, a fixed word, a sentence in the card's code, a note, one of the four numbers, the land's rule, a wrong star, a wrong line number (in the page; in the page and `sky.json` both), an added name (a star's; a thing's), a Babylonian name, a moved line. The rest are the reviewer's, from both looks, and five for what Chad settled (§15).
-- **Two claims shown have no row in their check:** T3c_Claude#203 and #204, of the plants, which the check lists as not attempted. The page marks them, and `T2b#35`, "(not checked)"; the list is worked out from the checks at each build (`tools/known/verdicts.mjs`), which stops at a verdict it does not know; `check.mjs` holds the three by name and looks for others in its own way. Eight more name a correction and not a row. Checking the three is the integrator's.
+- `node tools/known/check.mjs`: every string of the card and the list against the data or the fixed words, every claim beside its check file, the four numbers, the rule for the land over the whole grid, the old names, passages and sentences against T16 §3, and every named star against the page's own. With `--prove` it spoils 49 inputs, one at a time, and must fail on each. The lane's 17: a label, a builders' label, a year's grade, a claim, a grade, a fixed word, a sentence in the card's code, a note, one of the four numbers, the land's rule, a wrong star, a wrong line number (in the page; in the page and `sky.json` both), an added name (a star's; a thing's), a Babylonian name, a moved line. The rest are the reviewer's, from both looks, and five for what Chad settled (§15).
+- **Every claim shown is now checked.** Three were not when the order was merged, and the page marked them "(not checked)": `T2b#35`, `T3c_Claude#203` and `#204`. The integrator's session checked them on 2026-12-28 (`T2b.md` row 35, `T3c_Claude.md` §7): #204 holds, at second hand; `T2b#35` and #203 hold in part, and nothing the page draws or says rests on the parts that do not. The list of marks is worked out from the checks at each build (`tools/known/verdicts.mjs`), which stops at a verdict it does not know; `check.mjs` looks for others in its own way, and both it and `states.mjs` put an unchecked claim in to see it marked. Eight claims name a correction and not a row.
 - `node tools/known/states.mjs`: §5.
 
 ## 14. Who looked, and what nobody has
@@ -508,7 +508,7 @@ Astra 6.3 read the branch at `1a36f10` and gave fourteen findings; the integrato
 
 | # | Finding | What was done |
 |---|---|---|
-| 1 | "Claims checked by AI agents" stood over three claims whose check says they were not: `T2b#35` (could not check), `T3c_Claude#203` and `#204` (not attempted) | **Settled:** "(not checked)" stands beside each: `T2b#35` on two cards and in the list, the two of the plants in the list, for a plant has no card. A card with no checked claim no longer says who checked its claims |
+| 1 | "Claims checked by AI agents" stood over three claims whose check says they were not: `T2b#35` (could not check), `T3c_Claude#203` and `#204` (not attempted) | **Settled:** "(not checked)" stands beside each: `T2b#35` on two cards and in the list, the two of the plants in the list, for a plant has no card. A card with no checked claim no longer says who checked its claims. The three were checked later the same day (§13), and the marks are gone |
 | 2 | The pick and `placeAt()` did not know the room on the West House's roof | **Mended.** `topAt()` gives the room's top, so the pick meets it, `placeAt()` stands on it, and a walker on that roof is now stopped by its walls. The jar still answers within its cells of the grid, up to 44 cm beyond its drawn side |
 | 3 | A finger beside a hill could name a star behind it | **Mended:** a body beside the line asked along answers only if the line to it is clear |
 | 4 | Four labels hold builders' words and were listed as kept | **Settled:** "Complex Beta, east part"; the other three stay as they are, seen by Chad |

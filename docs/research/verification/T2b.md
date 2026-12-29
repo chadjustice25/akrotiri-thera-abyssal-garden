@@ -12,10 +12,10 @@ Grades are judged against `docs/HISTORICAL_STANDARD.md` §3 and the window rule 
 
 ## 1. Verdict summary
 
-- **Claims checked: 86 of 89 rows** against their sources. That covers every row with a number, every licence, rights and authorship row, every grade-A row, every INFERENCE row and every surprising row. Three rows could not be checked:
+- **Claims checked: 87 of 89 rows** (86 at first; #35 on 2026-12-28) against their sources. That covers every row with a number, every licence, rights and authorship row, every grade-A row, every INFERENCE row and every surprising row. Three rows could not be checked at first:
   - #22 and #23: Springer served a bot challenge, so Markellou 2023 could not be opened (I checked the law's own text instead, §4).
-  - #35: the street widths were not re-measured.
-- **Confirmed 79. Partly 7** (#6, #20, #26, #31, #32, #61, #71). **Not supported 0. Could not check 3** (#22, #23, #35).
+  - #35: the street widths were not re-measured then. **They were on 2026-12-28** (the row below), by the integrator's session.
+- **Confirmed 79. Partly 8** (#6, #20, #26, #31, #32, #35, #61, #71). **Not supported 0. Could not check 2** (#22, #23).
 - **No fabrication found.** All the sources I could open exist, are the works cited, and say what the report says. The report's identification of the plan is exactly right: its SHA-1 matches, and so do its author, licence and date. Its own measurements are honest and mostly reproduce. Three numbers do not:
   - the shelter's "175 × 122 m along its own axes" is wrong (158 × 119 m);
   - the Xeste 3 hull area does not reproduce (about 133,000 px², not 157,900);
@@ -69,7 +69,7 @@ Short names: Commons-en / -de = the two Commons file pages; CC = the CC BY-SA 2.
 | 32 | Bearing Xeste 3 to House of the Ladies 23° on Dörrbecker, 25° on Doumas p. 23; agree within about 2°; plan-up = true north ±5° | yes | **Partly.** Dörrbecker reproduces at 22.5° (centroids of the wall masses). On Birtacha Fig. 35.1, whose own plan-up I tied to true north (correction 4), the same line bears 20.2°. Agreement is therefore 2–3°, and the true value is within about ±3°. | close | C ok | See correction 4. |
 | 33 | Dörrbecker may be stretched N–S up to about 10% | yes | Confirmed independently against Birtacha's plan: about 20.0–20.7 px/m E–W against 21.6–22.4 px/m N–S. The stretch is inherited from the TF map (#10). | close | C ok | — |
 | 34 | Walls drawn as uniform strokes about 11–13 px | yes | Confirmed by inspection | close | C ok | — |
-| 35 | Telchines Street 1.2–2.2 m between drawn faces; 4.8–5.9 m strip; Triangle Square 8–12 m | yes | **Could not check** (not re-measured) | — | C | Low confidence; it is a tracing of a simplification. |
+| 35 | Telchines Street 1.2–2.2 m between drawn faces; 4.8–5.9 m strip; Triangle Square 8–12 m | yes | **Partly.** Measured again on 2026-12-28 on the same file (SHA-1 matches), row by row between the yellow wall faces, at 20.4 px/m east–west (correction 3). Beta–Gamma, y 2280–2480: 32–47 px where a wall stands on both sides, 1.6–2.3 m (1.3–2.0 m less the drawn outlines): reproduces. Triangle Square: 7.4–11.3 m from wall to wall, y 1555–1780: reproduces. **The strip beside Delta reproduces only in part:** 87–127 px, 4.3–6.2 m, narrowing southwards (y 1820–2060), not 105–130 px. No wall is drawn on its west side, where the plan has only the grey excavation border. | close | C ok | Low confidence stays: it is a tracing of a simplification. The town uses the street's and the square's widths, not the strip's. |
 | 36 | PS 65N same row as 1B, at the east end; floor 18.10–18.20, wall top 21.15, hearths 19.24 m asl; protruded about 1 m above road; 1B near west boundary | yes | Confirmed (Birtacha) | exact | A ok | Summary's "at the east edge" means the row's east end (row Δ6, beside Xeste 2 on Fig. 35.1). |
 | 37 | Shafts traced growth on the ridge; Delta West on the crest; Delta North entrance on the crest | yes | Confirmed (Doumas pp. 25, 62, 66) | — | A ok | — |
 | 38 | Xeste 4: "sheer eastward slope"; Curetes Street steep, cul-de-sac; two unexcavated buildings to its south | yes | Confirmed (Doumas p. 42) | — | A/B ok | — |

@@ -173,7 +173,7 @@ Each rule is in `town.json` (`rules`, `town`) with its numbers. "Page" means the
 | **Walls of piers and windows** | 4 m long with four openings (page), where the record puts them | T2#34, T2#35 | A (West House) |
 | **Large low window** | 1.9 × 1.1 m, sill 0.6 m above the street, 0.1 m at Delta 16 (page) | T2#56, T2#58 | A for the sill; width: A-L6 |
 | **Roofs** | Flat terraces of earth with pebbles, 0.2 m thick, inside a parapet 0.55 m high and 0.4 m thick, with one terracotta spout 0.45 m long (page) | T2#70, T2#71, T2#73; T2 correction 6 | A for earth roofs, parapets and spouts. Both earth figures are recorded (10–15 cm, and about 20 cm); the rest: A-L7 |
-| **Streets of the excavated part** | Where the plan leaves them. Telchines Street 1.2–2.2 m between wall faces, Triangle Square 8–12 m across | T2#7, T2b#35 | C (read off the plan, not re-measured) |
+| **Streets of the excavated part** | Where the plan leaves them. Telchines Street 1.2–2.2 m between wall faces, Triangle Square 8–12 m across | T2#7, T2b#35 | C (read off the plan; measured again 2026-12-28: 1.6–2.3 m and 7.4–11.3 m) |
 | **Paving** | Large flagstones wherever houses stand close | T2#11 | A for the rebuilt streets; elsewhere and its look: A-L14 |
 | **Streets by rule** | Main streets 2.4–3.2 m, streets 1.6–2.2 m, alleys 1.1–1.5 m, some of them blind | T2#9, T2#10 | The 1.1 m is the one measured alley (A); the rest: A-L1 |
 | **The ground** | The terrace of the terrain's edit E8, reshaped by this order into a ridge: 23.2 m under Xeste 3 (sourced: 23.1), 23.6 m at the east edge by Xeste 2 (sourced there: a basement floor at 21.7–21.8 m) | T2#19, T2#80, T2b#36, T2b#37, T2b#38 | The form: terrain liberty T-L6 (`docs/terrain/README.md`) |

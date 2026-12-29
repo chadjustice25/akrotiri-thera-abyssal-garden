@@ -1,6 +1,6 @@
 # Handoff
 
-**Start here (written 2026-12-27, night, for the morning of 2026-12-28).** GitHub's `main`, the main folder and Lane 012's new worktree all stand at the commit that carries this page: Chad approved the push that night. It published the removal of the Medium detail level (D106), his device readings, D105 to D107, research lane T16 with its check, and work order 012 with its sky part. If in doubt, compare `git ls-remote origin main` with `git log -1`. **Since the morning of 2026-12-28 the integrator's branch is ahead of `main`,** with work order 012 and its page, order 032 and D108 to D111; they go up with Chad's next push.
+**Start here (written 2026-12-27, night, for the morning of 2026-12-28).** GitHub's `main`, the main folder and Lane 012's new worktree all stand at the commit that carries this page: Chad approved the push that night. It published the removal of the Medium detail level (D106), his device readings, D105 to D107, research lane T16 with its check, and work order 012 with its sky part. If in doubt, compare `git ls-remote origin main` with `git log -1`. **On 2026-12-28 at 17:32 Chad approved the next push:** `main` went to `31df1d1`, with work order 012 and its page, order 032 and D108 to D111. The public page was read back and was byte for byte `index.html`.
 
 1. **Lane 012 starts first** (how it is known, the sky included; Opus 5.6 at high, D107). Its worktree `~/Developer/akrotiri-thera-012` is made, on `task/012-how-it-is-known`, with the build tools installed. Chad starts it, or resumes it after a stop, with one line in a new terminal window:
    `bash ~/Developer/akrotiri-thera-004/.harness/notes/start-012.sh`
@@ -10,10 +10,10 @@
    - **Chad answered its four questions the same day:** the gap between the sun and the moon is drawn to the scale of the discs (D108), and the published page may leave 1628 BCE for the four eclipses, built after 013 and before 014 (D109). The chooser was <https://claude.ai/artifact/SKUmdRKAF6SZ2KEiK14R5o>.
    A fresh integrator session starts with
    `bash ~/Developer/akrotiri-thera-004/.harness/notes/integrator.sh`
-3. **Work order 012, how it is known, is finished and merged into the integrator's branch (2026-12-28), and not pushed.** Chad judged the words and the cards and chose "Merge it" (D110, D111). The account is the order's Review; the rulings on Astra's two looks are `docs/known/README.md` §15. **What is left of it:**
-   - **the push,** which waits for Chad's word (the one line under "Commands"). It publishes the page and every record since `e59111c`. Afterwards read the public page back and compare it with `index.html` (451,782 bytes);
-   - Chad's own try of the card on his iPad and iPhone, tap included: no device has run it;
-   - **three claims shown as "(not checked)"** still want a check: `T2b#35`, `T3c_Claude#203` and `#204`. When their check files say so, the next build takes the mark off by itself;
+3. **Work order 012, how it is known, is finished, merged and published (2026-12-28).** Chad judged the words and the cards and chose "Merge it" (D110, D111). The account is the order's Review; the rulings on Astra's two looks are `docs/known/README.md` §15. **What is left of it:**
+   - Chad's own try of the card on his iPad and iPhone, tap included: he said on 2026-12-28 that he does it next;
+   - **Astra 6.3's third look,** at the merged commit, started at 17:32 that day at his word (`.harness/notes/review-012c.sh`; the report lands beside it as `review-012c-astra.md`);
+   - **the three claims shown as "(not checked)" are checked** (`T2b#35` and `T3c_Claude#203` hold in part, `#204` holds at second hand; the verdicts are in their check files), so the next build carries no mark. This is on the integrator's branch and goes up with the next push;
    - order 015 must know that `placeAt()` may return 2 beside a building (`docs/known/README.md` §7).
 4. **Then order 031** (lighter on phones and tablets; D100, D105, D106), then 013, then 032 (the eclipses; D109), then 014.
 

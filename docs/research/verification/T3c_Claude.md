@@ -15,11 +15,11 @@ Four requests were refused or served nothing, and I did not work around them: th
 ## 1. Verdict summary
 
 - **Counts (318 claim rows):**
-  - **Checked 270**: all 65 openable grade-A and grade-B rows, and a sample of **205** grade-C rows (listed in §7).
+  - **Checked 272** (270 at first; #203 and #204 on 2026-12-28, by the integrator's session): all 65 openable grade-A and grade-B rows, and a sample of **207** grade-C rows (listed in §7).
     - **5 wrong** (#64, #112, #114, #217, and #224 in part).
     - **2 regraded**, both too high in part (#8, #10).
   - **Could not check 5** (#232, #258, #259, #260, #300): the pages would not serve.
-  - **Not attempted 43** (listed in §7). These include every remaining `[snippet only]` row; a snippet cannot be checked by rule.
+  - **Not attempted 41** (listed in §7). These include every remaining `[snippet only]` row but #204; a snippet cannot be checked by rule, and #204 was checked against a paper opened in full.
 - **No fabrication found.** Every source I opened exists, is the work cited, and says what the report puts on the row, with these exceptions:
   - **#112 and #114 misread the crop calendar** (Table 1.24, page image).
     - The "March" sowing and "May" harvest given for *L. clymenum* belong to the millet row above it.
@@ -295,7 +295,7 @@ Short names: S87 = Sarpaki 1987 (m = main text, t = tables); B04 = Bottema-Mac G
 | 298 | Ivy as a frieze zone and on pots | checked | Doumas 2016: "the fourth with an ivy branch" | B ok | — |
 | 302 | Reeds: Xeste 3 "Reed Bed"; most popular wild plant on pots | checked | Doumas 2016: "the most popular are the reeds" | B ok | The same page says some of these vases may be Middle Cycladic survivals. |
 
-**Grade-C rows checked (205).** All are grade C and the grade stands. "checked" unless the Verdict says otherwise.
+**Grade-C rows checked (207).** All are grade C and the grade stands. "checked" unless the Verdict says otherwise.
 
 | # | Verdict | Evidence |
 |---|---|---|
@@ -402,6 +402,8 @@ Short names: S87 = Sarpaki 1987 (m = main text, t = tables); B04 = Bottema-Mac G
 | 269 | checked | Baumann: "Juli bis September" (July to September) |
 | 270, 271 | checked in part | Pouris 2020: "flowering period (June–August)"; leaves "from December to June"; "senescent leaves in July". The 38.6° N not seen |
 | 273, 277 | checked | E31 rows: *Pancratium* all regions but NPi; *Cyperus longus* all regions; no *C. papyrus* entry |
+| 203 | partly | Halácsy III p. 215, page image (2026-12-28). *A. fistulosus*: "caule erecto, fistuloso"; "perigonii albi vel carnei"; islands "Aegina, Mykonos, Tenos, Jos (Heldr.), Syra (Weiss)", and Thera is not named; "Mart. Maio". **"Annual" is not in the source:** Halácsy prints the sign for a perennial, puts the plant under "Monocarpici", and says that the next species, *A. tenuifolius*, differs from it by an annual root. That Thera is not named is not a proof of absence. The page shows *A. aestivus*, so nothing drawn changes |
+| 204 | checked | Arslan et al. 2019 (*Eskişehir Technical Univ. J. Sci. Tech. C* 8(1): 32–39, <https://dergipark.org.tr/en/download/article-file/646517>), PDF opened 2026-12-28, citing Pantis et al. 1994: the active phase "begins with leaf emergence at early autumn and ends up with senescence of the above-ground plant parts at late spring"; an "inactive (summer) phase". This is at second hand: it rests on the 2019 paper's words alone, not on the 1994 paper itself nor on the 2014 paper the claim links. The plants studied in 2019 grew at Bursa, Turkey, where the same paper puts senescence in June |
 | 276 | checked | Nugent: "Papyrus is not native to Greece, but Warren argues…" |
 | 282, 283 | checked | B04 §1.2, §1.3.1 |
 | 284, 285 | checked | E31: *P. theophrasti* "?" Kik, x KK; note 8 (Vai; "Some additional small groups") |
@@ -413,8 +415,8 @@ Short names: S87 = Sarpaki 1987 (m = main text, t = tables); B04 = Bottema-Mac G
 
 **Could not check (5):** #232 (Schweizerbart page served nothing), #258 and #259 (the *J. Exp. Bot.* page served a bot check; T3 #30 confirmed them on 2026-11-18), #260 (above), #300 (the FloraVeg factsheet served nothing).
 
-**Not attempted (43):** #6, #7, #79, #87, #90, #91, #124, #136, #147, #150, #155, #164–#170, #177, #203, #204, #210, #218–#221, #239, #240, #272, #278, #279, #286–#293, #299, #303, #304, #314.
-- Of these, #79, #155, #169, #170, #204, #218, #279, #292, #293 and #314 are the report's own `[snippet only]` rows.
+**Not attempted (41):** #6, #7, #79, #87, #90, #91, #124, #136, #147, #150, #155, #164–#170, #177, #210, #218–#221, #239, #240, #272, #278, #279, #286–#293, #299, #303, #304, #314.
+- Of these, #79, #155, #169, #170, #218, #279, #292, #293 and #314 are the report's own `[snippet only]` rows.
 
 ## 8. Inferred, queried and snippet cells: are they marked in the tables?
 

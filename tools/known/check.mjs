@@ -38,7 +38,7 @@ const FIXED = {
 const NOSTAR = ['Achernar', 'Alcyone', 'Alnair', 'Ankaa', 'Miaplacidus', 'Nunki', 'Peacock', 'Tiaki', 'Toliman', 'Uridim']; // (docs/known/README.md, 8: why each is left out)
 // which field stands under which words, in the code that writes the card: a field under another heading would pass every test of the words alone
 const UNDER = ['ckPut(SAY.layer, SAY.layers[r.l])', 'SAY.hows[r.h]', 'ckPut(SAY.part, r.g)', 'ckPut(SAY.gradeYear, r.y || SAY.none)', 'ckPut(SAY.grade, r.q || SAY.none)', 'ckPut(SAY.liberty, r.b)', "ckPut('', SAY.was)", 'ckPut(SAY.edit, r.s)', 'ckPut(SAY.gradeEdit, r.q || SAY.none)', 'ckPut(SAY.by, SAY.who)', 'r.c.some(ckDone)', 'const ckDone = (c) => !UNCHK.includes(c);', '(n < 7 ? SAY.bodies[n] : n >= 100 ? SKYK.stars[n - 100][0] : t.n)', 'r.c.map(ckMark)', '(UNCHK.includes(c) ? c + SAY.unchecked : c)', "if (UNCHK.includes(s)) el('span', SAY.unchecked, to)", 'ckF.textContent = SKYK.aegean; ckF.hidden = false;', 'pair(t, SAY.gradeYear, p.y || SAY.none)', 'pair(t, recs === LANDK ? SAY.gradeEdit : SAY.gradeThera, r.q || SAY.none)'];
-const UNCHECKED = ['T2b#35', 'T3c_Claude#203', 'T3c_Claude#204']; // (docs/research/verification/T2b.md row 35; T3c_Claude.md section 7, "Not attempted")
+const UNCHECKED = []; // (T2b#35 and T3c_Claude#203 and #204 stood here until they were checked, 2026-12-28)
 const MARKS = ['not drawn in this layer', '', 'paving drawn with the houses beside it'];
 const REPO = 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden', link = (u, t) => `<a href="${REPO}${u}" target=_blank rel=noopener>${t}</a>`;
 const PAGE = [`<p id=kn>The records of how each thing here is known are ${link('', 'open to read')}.</p>`, `<p id=x>How each thing here is known is in the project's records: ${link('/blob/main/docs/HISTORICAL_STANDARD.md', 'its evidence rules and its table of liberties')}, ${link('/blob/main/docs/STANDARDS_AUDIT.md', 'a check of this work against the London Charter and the Seville Principles, made by an AI agent, with the gaps it found')}, and ${link('', 'everything else')}. No archaeologist has reviewed this work. Thera`,
@@ -203,7 +203,7 @@ function check(I, print = () => {}) {
     const r = I.ver(lane).split('\n').filter((l) => l.startsWith('|') && cellRows(l.split('|')[1]).includes(row)); if (!r.length) { if (!UNCHECKED.includes(c)) say(`${c} has no row in its check`); return true; }
     return r.some((l) => NEG.test(l.replace(/[*_`]/g, '')));
   }).sort();
-  eq(not, UNCHECKED, 'the claims whose checks say they were not checked, against the three known by name');
+  eq(not, UNCHECKED, 'the claims whose checks say they were not checked, against those known by name');
   eq(D.UNCHK, not, 'the claims marked "(not checked)"');
   for (const n of K.unnamed.names) if (D.SKYK.stars.some((s) => s[0] === n)) say(`${n} is a Mesopotamian word and the page gives it as a star's name`);
   for (const k of lanes.keys()) if (D.LANEK.includes(k) !== existsSync(VER(k)) && !/^T16$/.test(k)) say(`the page ${D.LANEK.includes(k) ? 'links' : 'does not link'} ${k}, whose check is ${existsSync(VER(k)) ? 'there' : 'not there'}`);
@@ -215,7 +215,7 @@ function check(I, print = () => {}) {
   print(`the fixed words: ${Object.values(FIXED).flat().length} in the card and the list, ${MARKS.length - 1} of the caption, ${PAGE.length} in the page's text; ${notes} notes in the data, none in the page`);
   print(`the sky: ${D.SKYK.stars.length} named stars, the furthest ${far.toFixed(2)} arcminutes and ${dim.toFixed(2)} magnitudes from the list's; not shown: ${left.map((s) => s[0]).join(', ')}`);
   for (const h in K.corrections) if (h !== 'about') print(`  corrected against the list, ${K.corrections[h].name}: ${K.corrections[h].why}`);
-  print(`marked "(not checked)": ${not.join(', ')}; stars left without a name: ${K.unnamed.names.join(', ')}`);
+  print(`marked "(not checked)": ${not.join(', ') || 'none'}; stars left without a name: ${K.unnamed.names.join(', ')}`);
   print('the old names, each beside its row of T16.md §3:\n' + table.join('\n'));
   print(`the claims: ${claims.size} shown, ${claims.size - lost} with their row found`, 'claims'); for (const [k, v] of lanes) print(`  docs/research/verification/${k}.md ${existsSync(VER(k)) ? 'found' : 'NOT FOUND'}: ${v.join(' ')}`, 'claims');
   return bad;
@@ -226,6 +226,8 @@ for (const m of bad) console.log('BAD  ' + m);
 let missed = 0;
 if (process.argv.includes('--prove')) {
   const sub = (f, a, b) => (I) => { if (!I[f].includes(a)) throw new Error(`the proof's text is not in ${f}: ${a}`); I[f] = I[f].replace(a, b); };
+  // the fifth cell, "Supports", of a row of T2b's table given other words
+  const spoilRow = (t, n, w) => { const l = t.split('\n'), i = l.findIndex((x) => x.startsWith(`| ${n} |`)), c = l[i].split('|'); c[4] = ` ${w} `; l[i] = c.join('|'); return l.join('\n'); };
   const proofs = [
     ["a building's label changed in the generated data", sub('town', 'n:"West House"', 'n:"The Admiral\'s House"')],
     ["a builders' label shown as it is", sub('town', 'n:"a house we added"', 'n:"house by rule"')],
@@ -257,7 +259,8 @@ if (process.argv.includes('--prove')) {
     ['two steps of the caption exchanged', (I) => { I.town = I.town.replace('[4,"West House"', '[5,"West House"').replace('[5,"House of the Ladies"', '[4,"House of the Ladies"'); }],
     ["a builders' label given as its own plain words", (I) => { I.T.layers.plainWords.words['house by rule'] = 'house by rule'; I.town = I.town.replace('n:"a house we added"', 'n:"house by rule"'); }],
     // (and these for what Chad settled on 2026-12-28)
-    ['a claim that was not checked, left unmarked', (I) => { const m = /const UNCHK = \["[^"]*",/.exec(I.known); I.known = I.known.replace(m[0], 'const UNCHK = ['); }],
+    ['a claim that was not checked, left unmarked', (I) => { const v = I.ver; I.ver = (l) => (l === 'T2b' ? spoilRow(v(l), 35, '**Could not check** (not re-measured)') : v(l)); }],
+    ['a claim that was checked, marked as if it was not', sub('known', 'const UNCHK = [', 'const UNCHK = ["T2b#35"')],
     ['the mark taken out of the card', sub('main', 'r.c.map(ckMark)', 'r.c')],
     ['a star given its Mesopotamian name', (I) => { const s = matchStars(I.K, SKY).find((q) => q.name === 'Nunki'); I.known = I.known.replace('stars:[', `stars:[["Nunki",${s.i}],`); }],
     ["the rule's houses without their liberty", sub('town', 'h:2,c:[],b:"A-L1"', 'h:2,c:[]')],
@@ -278,7 +281,7 @@ if (process.argv.includes('--prove')) {
     ['the sentences of two changes to the land exchanged', (I) => { const s = I.L.changed; I.known = I.known.replace(s.E4, '@').replace(s.E6, s.E4).replace('@', s.E6); }],
     ['a sentence of the land left out', (I) => { I.known = I.known.replace(`s:${JSON.stringify(I.L.changed.E8)},`, ''); }],
     ['a sentence of the land reworded in the page only', sub('known', 'is our estimate', 'was measured')],
-    ['a verdict reworded, and the page no longer marking it', (I) => { const v = I.ver; I.ver = (l) => (l === 'T2b' ? v(l).replace('**Could not check** (not re-measured)', 'Unable to verify') : v(l)); I.known = I.known.replace('const UNCHK = ["T2b#35",', 'const UNCHK = ['); }],
+    ['a verdict reworded, and the page no longer marking it', (I) => { const v = I.ver; I.ver = (l) => (l === 'T2b' ? spoilRow(v(l), 35, 'Unable to verify') : v(l)); }],
   ];
   console.log('\nmade to fail, one wrong input at a time:');
   for (const [what, spoil] of proofs) { const I = inputs(); let r; try { spoil(I); r = check(I).filter((m) => !bad.includes(m)); } catch (e) { r = null; console.log(`  ERROR ${what}: ${e.message}`); missed++; continue; } if (!r.length) missed++; console.log(`  ${r.length ? 'failed, as it must' : 'NOT CAUGHT'}: ${what}${r.length ? ` -> ${r[0].slice(0, 170)}` : ''}`); }

@@ -254,6 +254,7 @@
     // THE ONE WAY TO A PLACE (work order 012, Part D): what placeAt() returns, and the list's Go to the place numbered k
     place: placeAt, go: (k) => goTo(TOWNK.list[k]),
     askOff: () => { askOff(); return 1; },
+    unchecked: UNCHK, // (the claims marked "(not checked)": a test puts one in)
     // THE SKY at the instant shown (work order 011): the instant in both forms of the date, and where each body stands.
     // year: the year BCE the sky is computed for (held: the page's year is outside 1800 to 1500 BCE and the sky is held
     // at the nearer end). julian: the date in the Julian calendar carried backwards, in dynamical time (TT) and in
