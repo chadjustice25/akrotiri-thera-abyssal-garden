@@ -44,7 +44,7 @@ It is built on the engine of **[Abyssal Garden](https://github.com/Noniv/abyssal
 ## Open it
 
 1. Open the **[live page](https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/)**, or download [`index.html`](index.html) and open the file. Nothing is installed and nothing is fetched while it runs.
-2. Use a browser with **WebGPU**: Chrome or Edge on a computer. It also opens on an iPad and an iPhone, where touch control is experimental. It opens there at Low detail, which held 55 to 60 frames a second on the one iPad and the one iPhone measured before the sky was added, and 52 to 60 with it; High is slow on them (`docs/measure/README.md`, sections 12 to 15). (With `#measure` added to its address the page times itself on the device it is on and shows the figures on one screen; it sends and stores none of them.)
+2. Use a browser with **WebGPU**: Chrome or Edge on a computer. It also opens on an iPad and an iPhone, where touch control is experimental. It opens there at Low detail, which held 52 frames a second or more at the nine viewpoints, by day, on the one iPad and the one iPhone measured; High is slow on them (`docs/measure/README.md`, sections 12 to 15). (With `#measure` added to its address the page times itself on the device it is on and shows the figures on one screen; it sends and stores none of them.)
 3. Press **Enter 1628 BCE**.
 
 | Key | What it does |
@@ -97,7 +97,7 @@ Nothing in the page is a picture or a model. It holds numbers and rules, and bui
 - **The town** is 463 building outlines and the numbers its houses are built from. A generator raises every house from its outline when the page loads. No house is stored as a model.
 - **The plants** are not stored at all. Every frame, the graphics card looks at each small patch of ground round the viewer, works out what kind of ground it is from the land itself, decides which plant stands there, and draws it. Nothing is kept from one frame to the next, and no JavaScript runs for any one plant.
 - **The sky** is a model fitted to NASA JPL's DE441 ephemeris, with the stars of ESA's Hipparcos catalogue carried back by their own motions. It agrees with JPL's answers to about an arcminute. How far the Earth had turned by a given moment is known only to about 40 minutes, so the moon could stand two thirds of its own width from where it is drawn. The same day of the year moves the ground and the plants through their months.
-- **A change of layer, date or time never reloads the world.** Things fade in and out, and a change of layer spreads outward from the excavated centre over three seconds. What was found comes in by the year its excavation began. On the iPad and the iPhone measured, a change of layer has held a single frame for up to half a second; the cause is being looked for.
+- **A change of layer, date or time never reloads the world.** Things fade in and out, and a change of layer spreads outward from the excavated centre over three seconds. What was found comes in by the year its excavation began. On the iPad and the iPhone measured, a change of layer has held a single frame for up to half a second; the cause is not known yet (work order 031).
 - **The drawing** is done with WebGPU directly. No game engine or 3D library is used. The water, the light shafts and the look under the sea are the original engine's.
 - **The sound** is made live with the Web Audio API, and so far only under the sea. There is none above the water yet.
 - **Speed.** The page aims for 60 frames a second, and once a second it changes how many pixels it draws to hold that. On the Mac that runs the project's checks, all nine viewpoints hold 60 frames a second at full resolution on High. At the same viewpoints, by day, Low held 52 to 60 on the one iPad measured and 60 on the one iPhone, with a softer picture, before the cards were added; High is slow on both ([`docs/measure/README.md`](docs/measure/README.md)).
@@ -202,7 +202,7 @@ Start a research lane from [`docs/research/prompts/TEMPLATE-site.md`](docs/resea
 
 One person decided what to build, answered the design questions, looked at the results and decided what was published. AI agents did the research, the checking and the record-keeping, and wrote the code. What makes that workable is the structure around the models. The rules, the orders, the decisions and the records are in the repository; the program that checks the form of an order is a separate project.
 
-Two words used below: the **integrator** is an AI session that writes the orders, checks the finished work and keeps the records, and a **lane** is one agent with one piece of work.
+Two words used below: the **integrator** is an AI session that writes or corrects the orders, checks the finished work and keeps the records, and a **lane** is one piece of work, given to one agent or more.
 
 | | |
 |---|---|
@@ -212,7 +212,7 @@ Two words used below: the **integrator** is an AI session that writes the orders
 | Numbered decisions, each with who decided, when and why | 116 |
 | Research reports, and written checks | 30, and 31 |
 | Recorded liberties in force | 77 |
-| Engine source, upstream's and this fork's together | About 3,500 lines of JavaScript and WGSL, without the generated data and the development tools, and with no engine or 3D library |
+| Engine source, upstream's and this fork's together | About 3,500 lines of JavaScript and WGSL (the graphics card's language), without the generated data and the development tools, and with no engine or 3D library |
 
 ```mermaid
 flowchart TB
@@ -241,13 +241,13 @@ flowchart TB
 - **One rulebook for every model.** [`AGENTS.md`](AGENTS.md) holds the rules; `CLAUDE.md` and `GEMINI.md` only import it. Every session is told to start with the handoff, the lessons and the decisions, and to read the historical standard before it writes anything a viewer will see.
 - **Work orders as contracts.** Each task is one file in [`docs/tasks/`](docs/tasks/): the goal, what to read first, which paths the worker may change and which it may not, the check it must pass, and when it is done. An order cannot give its worker the order itself or its gate to change: a program that checks the order's form refuses it. The worker's result and the integrator's review are written into the same file afterwards.
 - **A worktree for each worker.** A worker gets its own session and its own copy of the files (a git worktree), so sessions working at the same time cannot sweep each other's files into a commit.
-- **Checks a model cannot talk its way past.**
+- **Checks a model cannot talk its way past.** The first of these is the gate, run before every commit that touches the page.
   - [`checks/build.sh`](checks/build.sh) rebuilds the page from source in a scratch folder and requires the committed page to match byte for byte, with nothing loaded at run time.
   - [`checks/views.mjs`](checks/views.mjs) opens the page in headless Chrome on a real GPU, visits nine viewpoints, and saves a picture of each. Run with its speed limits, as visual orders require, it fails any view below 55 frames a second or below 60% of full resolution.
   - The sky, the cards, the excavation's years, the plants' data and the page's reading of its own speed each have a check of their own, listed in [`AGENTS.md`](AGENTS.md) §6 and in their records.
-- **A reviewer from another maker.** Since work order 009, a finished branch of the page is read by a model from a different company than the one that wrote it. The reviewer changes nothing and is asked what a visitor would see. The integrator rules on each finding against the code, and both are kept in the order. The first such review found eleven real faults in work the integrator had passed. The review of the cards found three claims marked "checked" that nobody had checked. The last changes to the cards, made after its third look, have not been reviewed yet.
+- **A reviewer from another maker.** Since work order 009, a finished branch of the page is read by a model from a different company than the one that wrote it. The reviewer changes nothing and is asked what a visitor would see. The integrator rules on each finding against the code, and both are kept in the order. The first such review found eleven real faults in work the integrator had passed. The review of the cards found three claims marked "checked" that nobody had checked. The last changes to the cards, and a few small mends, have not been reviewed.
 - **A pass is not a look.** The views check proves the page drew something. It does not prove the picture is right. So the rule is that a record says who looked at the pictures, an agent or the person, and that no one reports a visual result nobody saw.
-- **Decisions, lessons and a handoff, kept as files.** [`docs/DECISIONS.md`](docs/DECISIONS.md) changes by new decisions that name the old ones; small corrections are made in place, and git keeps them. [`LESSONS.md`](LESSONS.md) holds what went wrong and the rule that came of it. [`HANDOFF.md`](HANDOFF.md) says where things stand, so a new session, or a recovery after a lost one, starts from the repository and not from a chat. It has been tested: after a power cut the integrator's session could not be recovered, and the work was picked up from these files and one other session's log.
+- **Decisions, lessons and a handoff, kept as files.** [`docs/DECISIONS.md`](docs/DECISIONS.md) changes by new decisions that name the old ones; corrections and additions are sometimes made in place, and git keeps them. [`LESSONS.md`](LESSONS.md) holds what went wrong and the rule that came of it. [`HANDOFF.md`](HANDOFF.md) says where things stand, so a new session, or a recovery after a lost one, starts from the repository and not from a chat. It has been tested: after a power cut the integrator's session could not be recovered, and the work was picked up from these files and one other session's log.
 - **The person decides the irreversible steps.** Nothing is merged into `main` or pushed without the person's word. Sometimes they run the command an agent has prepared, and sometimes an agent runs it once they have approved it. Since the repository is public, a push is a publication.
 - **Design choices come as a chooser.** When a choice is a matter of taste (how thick the scrub is, how a layer fades in), the agent builds one small page with each option shown and defined, the person picks in the page, and the session reads the answer back.
 
