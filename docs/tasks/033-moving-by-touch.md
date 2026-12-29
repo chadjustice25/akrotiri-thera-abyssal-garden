@@ -123,10 +123,13 @@ Only Chad's fingers can say whether that is reached. So the order builds a trial
 
 Everything in the header's `read_first`. What matters most in each:
 
+- The rules: `AGENTS.md`, `HANDOFF.md`, `LESSONS.md`, `docs/tasks/README.md`, `docs/DECISIONS.md` (the table above).
 - `source/src/main.js`: the frame's block "touch: holding the finger away from where it went down keeps turning", the walking and flying below it, `touch()`, `askAt()`, `ckPress()`, `ui()`, `release()`, `rot`, `mob`. Find them by name; line numbers move.
 - `source/template.html`: the card (`#ck`), the caption of the dig (`#dc`), the line over Homer's figures (`#hl`), the menu button (`#o`), the hint (`#h`).
 - `docs/known/README.md` §5, §7 and §15: what a tap must do, and every touch fault found so far.
 - `docs/tasks/015-standpoints-and-position.md`: it will add standpoints and turning with the device. Nothing here may stand in its way.
+- `docs/tasks/031-lighter-on-phones-and-tablets.md` and `docs/measure/README.md`: what a phone and a tablet can draw, and what `#measure` flies through.
+- The tools: `source/src/dev.js`, `tools/touch/check.mjs`, `tools/known/states.mjs`, `tools/known/states-steps.mjs`, `tools/town/shot.mjs`, and the checks, which the lane reads and may not change: `checks/build.sh`, `checks/views.mjs`.
 
 ## What is known
 
@@ -145,7 +148,9 @@ Everything in the header's `read_first`. What matters most in each:
 
 ## You may change
 
-The paths in the header's `owns`. `docs/touch/README.md` is new: this order's record.
+- `source/src/main.js`, `source/src/dev.js`, `source/template.html`, and `index.html` as their fresh build.
+- `tools/touch/`, `tools/known/states-steps.mjs`, and `tools/known/check.mjs` only where a fixed word or a line of the card's code moves.
+- `docs/touch/`, new: this order's record.
 
 ## Build
 
