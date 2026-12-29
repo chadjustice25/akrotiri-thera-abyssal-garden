@@ -249,6 +249,25 @@ summary { padding-top: .2em; cursor: pointer; }
 #dc b { display: block; margin-bottom: .25em; font-size: 1.2em; letter-spacing: .04em; }
 #dc p { margin: .12em 0 0; }
 #dc small { font-size: .9em; opacity: .78; }
+/* a screen for fingers: the menu, its list, the notice and the caption in sizes that do not shrink with the window, and
+   buttons a finger can hit. --lb is the column of the labels */
+@media (pointer: coarse) {
+  #pl { --lb: 116px; min-width: min(34em, 100%); font-size: 16px; }
+  #pl #t button { padding-inline: .35em; }
+  #cp { font-size: 12px; }
+  #ey, #pl span, summary, #s, #w { font-size: 13px; letter-spacing: .07em; }
+  #kn, #pe, #j, #h, #r em, #n em, #ki, #ki em, #ki small, #x { font-size: 15px; }
+  #pl button { min-height: 44px; font-size: 15px; }
+  #pl #n button { font-size: 15px; }
+  #pl #d { font-size: 18px; }
+  #r small { font-size: 12px; }
+  #q span, #t span, #n span, #sm span, #v span, #ho span, #lk span, #dg span, #kl span { flex-basis: var(--lb); }
+  #r { grid-template-columns: var(--lb) auto 1fr; }
+  #n em, #n i { padding-left: var(--lb); }
+  #pl #ki p span { font-size: inherit; }
+  summary { padding: .9em 0; }
+  #dc { font-size: 13px; }
+}
 body:not(.g) #dc, body:not(.g) #ck, body:not(.g) #hl { display: none; }
 /* the line of text that stands on the screen while Homer's lines are shown (work order 012): under the stats line, over the card and the caption */
 #hl {
@@ -275,6 +294,8 @@ body:not(.g) #dc, body:not(.g) #ck, body:not(.g) #hl { display: none; }
 #ck dl { margin: .5em 0 .2em; }
 #ck dt { font-weight: 600; margin-top: .55em; }
 #ck dd { margin: 0; overflow-wrap: anywhere; }
+#ck dd div { margin: 0 0 .5em; }
+#ck a { color: #9cc0f2; text-underline-offset: .15em; }
 #ck dl + div { position: sticky; bottom: 0; display: flex; justify-content: space-between; gap: 1em; margin: 0 -1em; padding: 0 1em .2em; background: #1b1a17; border-radius: 0 0 .7em .7em; }
 #ck button { min-height: 44px; padding: .3em 0; border: 0; background: none; box-shadow: none; clip-path: none; color: #9cc0f2; font: 600 1em/1.2 system-ui, sans-serif; letter-spacing: 0; text-transform: none; text-align: left; cursor: pointer; }
 #ck > i { position: absolute; width: 1.6em; height: 1.6em; margin: -.8em; box-sizing: border-box; border: 2px solid #ecebe5; border-radius: 50%; box-shadow: 0 0 3px #000; }

@@ -30,7 +30,7 @@ const FIXED = {
   sure: 'How sure', weigh: { A: 'strong evidence', B: 'partial evidence', C: 'no direct evidence', 'B/C': 'partial or no direct evidence' }, graded: [' (grade ', ')'], theYear: 'The date of the digging: ', itself: 'The building: ', noGrade: 'No grade is given.', noHouse: 'We have no evidence for this house itself.',
   when: 'When digging began', as: ', taken with ', shown: 'Shown in', shownIn: ['Found, the layer of what was dug up, and in Inferred.', 'Inferred only. In Found it is not there.', 'Every layer: the land is the same in all of them.'],
   part: 'Part of', name: 'Name', modern: 'A modern one. Its ancient name is not known.',
-  sources: 'Sources', ai: 'Checked by AI agents. No archaeologist has checked them yet.', written: ['Written down as liberty ', ' in our records.'], nothing: 'None.',
+  sources: 'Sources', ai: 'What we took from them was checked by AI agents. No archaeologist has checked it yet.', why: ['Where we had to choose for ourselves, ', 'our records give the reason', ' under ', '.'], nothing: 'None.', rules: 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/HISTORICAL_STANDARD.md#6-liberties',
   ground: 'The ground here', whole: 'The land as a whole', was: "It is today's land, changed back towards how it was before the eruption.", thisEdit: 'This change: ',
   today: "today's name", greek: 'later Greek', greekName: 'Later Greek name', greekIn: 'Named in', bodies: ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'],
   star: 'The star stands where it stood at this date and hour. Its size and brightness are made by eye.', planet: "The planet stands where it stood at this date and hour. Its size and colour are made by eye, and its brightness follows today's formulas.",
@@ -41,16 +41,17 @@ const FIXED = {
   sureSun: "Its place: strong evidence (grade A), by a model fitted to NASA JPL's DE441. Its size, brightness and colour: made by eye (grade C).",
   sureMoon: "Its phase: strong evidence (grade A). Its place: partial evidence (grade B), by a model fitted to NASA JPL's DE441. Its size, brightness and colour: made by eye (grade C).",
   sureBand: 'It lies along the galactic equator and turns with the stars. Its clouds, brightness and colour: made by eye (grade C).',
-  scripts: 'Linear A and Cretan Hieroglyphic are undeciphered, and no star name is known from the Linear B tablets, which are palace accounts.', iau: 'From the IAU Catalog of Star Names. ', t16: 'T16, section 3',
-  none: 'not given', unchecked: ' (not checked)', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], begun: 'Begun in ', undated: 'Not dated', gradeYear: 'Grade of that year', gradeEdit: 'Grade of that change', claims: 'Claims', by: 'Claims checked by', who: 'AI agents, and no archaeologist', liberty: 'Liberty',
+  scripts: 'Linear A and Cretan Hieroglyphic are undeciphered, and no star name is known from the Linear B tablets, which are palace accounts.', iau: 'From the IAU Catalog of Star Names. ',
+  none: 'not given', unchecked: ' (not checked)', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], begun: 'Begun in ', undated: 'Not dated', gradeYear: 'Grade of that year', gradeEdit: 'Grade of that change', claims: 'Our checks', by: 'Claims checked by', who: 'AI agents, and no archaeologist', codes: ' Each code, such as T2#58, opens our check of the claim with that number.', liberty: 'Our own choice, entry',
   town: 'The town, in the order its excavation was begun', land: "The land, by what we changed from today's", plants: 'The plants that are drawn, each placed by us', gradeThera: 'Grade on Thera', go: 'Go', notYet: 'not drawn at this step of the excavation',
   show: 'Show the list', hide: 'Hide the list', checks: 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/research/verification/',
 };
 const NOSTAR = ['Achernar', 'Alcyone', 'Alnair', 'Ankaa', 'Miaplacidus', 'Nunki', 'Peacock', 'Tiaki', 'Toliman', 'Uridim']; // (docs/known/README.md, 8: why each is left out)
 // which field stands under which words, in the code that writes the card: a field under another heading would pass every test of the words alone
-const UNDER = ["ckPut(SAY.shown, SAY.shownIn[r.l])", "ckSay(SAY.hows[r.h])", "ckPut(SAY.part, r.g)", "r.y ? SAY.theYear + ckGrade(r.y) : ''", "r.q ? SAY.itself + ckGrade(r.q) : ''", "ckPut(SAY.sure, r.h === 2 ? SAY.noHouse : [", "ckSay(y ? SAY.dugIn[0] + y + SAY.dugIn[1] : SAY.noYear)", "const y = r.s < DND ? TOWND.years[r.s - 1] : 0", "(b ? ' ' + SAY.written[0] + b + SAY.written[1] : '')", "ckPut(SAY.whole, SAY.was)", "ckSay(r.s);", "r.q ? SAY.thisEdit + ckGrade(r.q) : SAY.noGrade", "ckShow(SAY.ground, '', 2)", "ckClaims(r.c, r.b); ckShow(r.n, '', r.l);", "c.some(ckDone) ? SAY.ai : ''", "const ckDone = (c) => !UNCHK.includes(c);", "c.map(ckMark)", "(UNCHK.includes(c) ? c + SAY.unchecked : c)", "return SAY.weigh[g] + SAY.graded[0] + g + SAY.graded[1]", "ckS.lastChild.textContent = SAY.signs[sign]", "n < 7 ? SAY.bodies[n] : n >= 100 ? SKYK.stars[n - 100][0] : t.n", "group ? SAY.greek : SAY.today, n === 10 ? 4 : 3)", "ckSay(n === 0 ? SAY.sun : t ? t.s : star ? SAY.star : SAY.planet)", "ckSay(ckUp(moonSay(askM)) + SAY.moon)", "n < 2 ? (discs > 1 ? SAY.wide[0] + discs + SAY.wide[1] : SAY.trueSize) : SKYK.aegean.slice(0, AEG)", "n === 0 ? SAY.sureSun : n === 1 ? SAY.sureMoon : n === 10 ? SAY.sureBand : star ? SAY.sureStar : SAY.surePlanet", "(n < 2 ? SKYK.aegean : SAY.scripts)", "ckClaims(t && t.c.length ? t.c : [SAY.t16])", "t = n === 3 ? T.venus : n === 10 ? T.milky : n >= 100 ? SKT[n - 100] : n >= 20 ? SKG[n - 20] : null", "ckBuilding(TOWNK.recs[recOf[askR]])", "const n = landAt(AK[0], AK[2], hAt(AK[0], AK[2])); if (n >= 0) { askK = 2; askN = n; ckLand(LANDK[n]); }", "if (UNCHK.includes(s)) el('span', SAY.unchecked, to)", "pair(t, SAY.gradeYear, p.y || SAY.none)", "pair(t, recs === LANDK ? SAY.gradeEdit : SAY.gradeThera, r.q || SAY.none)", "SAY.by + ' ' + SAY.who"];
+const UNDER = ["ckPut(SAY.shown, SAY.shownIn[r.l])", "ckSay(SAY.hows[r.h])", "ckPut(SAY.part, r.g)", "r.y ? SAY.theYear + ckGrade(r.y) : ''", "r.q ? SAY.itself + ckGrade(r.q) : ''", "ckPut(SAY.sure, r.h === 2 ? SAY.noHouse : [", "ckSay(y ? SAY.dugIn[0] + y + SAY.dugIn[1] : SAY.noYear)", "const y = r.s < DND ? TOWND.years[r.s - 1] : 0", "line.append(' ' + SAY.why[0]); ckLink(line, SAY.why[1], SAY.rules); line.append(SAY.why[2] + b + SAY.why[3])", "ckPut(SAY.whole, SAY.was)", "ckSay(r.s);", "r.q ? SAY.thisEdit + ckGrade(r.q) : SAY.noGrade", "ckShow(SAY.ground, '', 2)", "ckClaims(r.c, r.b, [...(r.h === 0 ? SRCK.g.map : []), ...(r.s < DND ? SRCK.g.years : [])]); ckShow(r.n, '', r.l);", "!works.size ? SAY.nothing : !c || !c.length || c.some(ckDone) ? SAY.ai : ''", "const ckDone = (c) => !UNCHK.includes(c);", "for (const s of c || []) for (const w of SRCK.c[s]) works.set(w, works.get(w) || !ckDone(s));", "ckLink(line, SRCK.w[w][0], SRCK.w[w][2]); line.append(', ' + SRCK.w[w][1] + (un ? SAY.unchecked : '') + '. ')", "return SAY.weigh[g] + SAY.graded[0] + g + SAY.graded[1]", "ckS.lastChild.textContent = SAY.signs[sign]", "n < 7 ? SAY.bodies[n] : n >= 100 ? SKYK.stars[n - 100][0] : t.n", "group ? SAY.greek : SAY.today, n === 10 ? 4 : 3)", "ckSay(n === 0 ? SAY.sun : t ? t.s : star ? SAY.star : SAY.planet)", "ckSay(ckUp(moonSay(askM)) + SAY.moon)", "n < 2 ? (discs > 1 ? SAY.wide[0] + discs + SAY.wide[1] : SAY.trueSize) : SKYK.aegean.slice(0, AEG)", "n === 0 ? SAY.sureSun : n === 1 ? SAY.sureMoon : n === 10 ? SAY.sureBand : star ? SAY.sureStar : SAY.surePlanet", "(n < 2 ? SKYK.aegean : SAY.scripts)", "ckClaims(t && t.c, '', [...(n === 10 ? SRCK.g.band : star ? SRCK.g.star : SRCK.g.solar), ...(n >= 100 ? SRCK.g.named : []), ...SRCK.g.scripts])", "t = n === 3 ? T.venus : n === 10 ? T.milky : n >= 100 ? SKT[n - 100] : n >= 20 ? SKG[n - 20] : null", "ckBuilding(TOWNK.recs[recOf[askR]])", "const n = landAt(AK[0], AK[2], hAt(AK[0], AK[2])); if (n >= 0) { askK = 2; askN = n; ckLand(LANDK[n]); }", "if (UNCHK.includes(s)) el('span', SAY.unchecked, to)", "pair(t, SAY.gradeYear, p.y || SAY.none)", "pair(t, recs === LANDK ? SAY.gradeEdit : SAY.gradeThera, r.q || SAY.none)", "SAY.by + ' ' + SAY.who"];
 // what each sentence of the ground must speak of, so that two of them exchanged in land.json itself are seen
 const GROUND = { E3: /ash and pumice.*our estimate/, E4: /sea here today was land/, E6: /strait.*channel/, E7: /island stood in the bay/, E8: /the town.*ridge/, E9: /this old mountain/, E9b: /this old hill/ };
+const OWN = ['Our own calculation', 'Revised Minoan eruption volume as benchmark for large volcanic eruptions', 'Osadnictwo na wyspie Thira (Santoryn) od neolitu po późną epokę brązu'], GIVEN = { map: ['Map Akrotiri 1600 BC'], years: ["The excavators' yearly reports"], star: ['The Hipparcos Catalogue'], named: ['IAU Catalog of Star Names'], solar: ['Horizons, with the ephemeris DE441'], band: ['The Hipparcos Catalogue'], scripts: ['SigLA, a database of Linear A', 'Documents in Mycenaean Greek'] };
 const UNCHECKED = []; // (T2b#35 and T3c_Claude#203 and #204 stood here until they were checked, 2026-12-28)
 const MARKS = ['not drawn in this layer', '', 'paving drawn with the houses beside it'];
 const REPO = 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden', link = (u, t) => `<a href="${REPO}${u}" target=_blank rel=noopener>${t}</a>`;
@@ -66,8 +67,9 @@ const CELLS = { E3: 47878, E4: 29034, E6: 1844, E7: 9534, E8: 600, E9: 3552, E9b
 
 const inputs = () => ({
   town: read('source', 'src', 'town-data.js'), known: read('source', 'src', 'known-data.js'), main: read('source', 'src', 'main.js'), world: read('source', 'src', 'world.js'), page: read('index.html'),
-  T: JSON.parse(read('tools', 'town', 'town.json')), E: JSON.parse(read('tools', 'terrain', 'edits.json')), P: JSON.parse(read('tools', 'plants', 'plants.json')), R: JSON.parse(read('tools', 'plants', 'rules.json')), K: JSON.parse(read('tools', 'known', 'sky.json')), L: JSON.parse(read('tools', 'known', 'land.json')), t16: read('docs', 'research', 'verification', 'T16.md'), traced: JSON.parse(read('tools', 'town', 'traced.json')), rep: JSON.parse(read('docs', 'terrain', 'build-report.json')), ver: (lane) => (VERS[lane] ||= readFileSync(VER(lane), 'utf8')),
+  T: JSON.parse(read('tools', 'town', 'town.json')), E: JSON.parse(read('tools', 'terrain', 'edits.json')), P: JSON.parse(read('tools', 'plants', 'plants.json')), R: JSON.parse(read('tools', 'plants', 'rules.json')), K: JSON.parse(read('tools', 'known', 'sky.json')), L: JSON.parse(read('tools', 'known', 'land.json')), t16: read('docs', 'research', 'verification', 'T16.md'), S: JSON.parse(read('tools', 'known', 'sources.json')), skyDoc: read('docs', 'sky', 'README.md'), report: (lane) => (REPS[lane] ||= read('docs', 'research', ...REPORT[lane].split('/'))), traced: JSON.parse(read('tools', 'town', 'traced.json')), rep: JSON.parse(read('docs', 'terrain', 'build-report.json')), ver: (lane) => (VERS[lane] ||= readFileSync(VER(lane), 'utf8')),
 });
+const REPS = {}, REPORT = { T1: 'claude/T1_Claude.md', T1b: 'claude/T1b_Claude.md', T1c: 'claude/T1c_Claude.md', T2: 'claude/T2_Claude.md', T2b: 'claude/T2b_Claude.md', T16: 'neon/T16_Neon.md' };
 const VERS = {}, cellRows = (s) => s.replace(/[*`\s]/g, '').split(',').flatMap((v) => { const m = /^([A-Z]?)(\d+)–\1(\d+)$/.exec(v); return m ? Array.from({ length: m[3] - m[2] + 1 }, (_, k) => m[1] + (+m[2] + k)) : [v]; });
 // the rows a check file's tables hold, by the first cell: "19–22" and "1, 3, 4" are the rows they name
 const ROWS = {}, rowsOf = (lane) => (ROWS[lane] ||= new Set(readFileSync(VER(lane), 'utf8').split('\n').filter((l) => l.startsWith('|')).flatMap((l) => l.split('|')[1].replace(/[*`\s]/g, '').split(',').flatMap((s) => { const m = /^(\d+)–(\d+)$/.exec(s); return m ? Array.from({ length: m[2] - m[1] + 1 }, (_, i) => String(+m[1] + i)) : [s]; }))));
@@ -76,7 +78,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), run = (code, ret
 
 function check(I, print = () => {}) {
   const bad = [], say = (m) => { if (!bad.includes(m)) bad.push(m); }, eq = (a, b, m) => { if (!same(a, b)) say(`${m}: the page has ${JSON.stringify(a)}, the data ${JSON.stringify(b)}`); };
-  const { TOWND, TOWNK } = run(I.town, '{ TOWND, TOWNK }'), D = run(I.known, '{ GEO, LANDK, LANDR, PLANTK, LANEK, UNCHK, SKYK }'), { T, E, P, R, K } = I;
+  const { TOWND, TOWNK } = run(I.town, '{ TOWND, TOWNK }'), D = run(I.known, '{ GEO, LANDK, LANDR, PLANTK, LANEK, UNCHK, SKYK, SRCK }'), { T, E, P, R, K } = I;
   const shown = []; // every string that can be shown, with where
 
   // ---- the town: each record against its mass, field by field; labels only as plain words or as kept
@@ -163,6 +165,31 @@ function check(I, print = () => {}) {
   for (const k in CELLS) if (n[k] !== CELLS[k]) say(`the rule gives ${k} ${n[k]} cells of land, not the ${CELLS[k]} of the record`);
   if ((n.none || 0) !== NONE) say(`the rule names nothing on ${n.none || 0} cells of land, not on the ${NONE} low ones by the town's shore`);
 
+  // ---- the works under Sources: each claim's row in its report is read again here, and its addresses must be those of the works the card names
+  {
+    const flat = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), W = D.SRCK.w, title = (i) => (W[i] || ['no work'])[0];
+    const card = new Set([...TOWNK.recs, ...D.LANDK.filter((r) => r.at), ...Object.values(D.SKYK.things)].flatMap((r) => r.c || [])), cited = new Map();
+    eq(Object.keys(D.SRCK.c).sort(), [...card].sort(), 'the claims that have works');
+    eq(W, I.S.works.map((w) => [w.title, w.by, w.url]), 'the works and their addresses');
+    for (const w of W) { shown.push([`work ${w[0]}`, w[0]], [`work ${w[0]}, by`, w[1]]); if (w[2] && !/^https?:\/\/[^\s"<>]+$/.test(w[2])) say(`"${w[0]}" leads to ${w[2]}, which is no address`); }
+    for (const c of card) {
+      const [lane, n] = c.split('#'), row = REPORT[lane] && I.report(lane).split('\n').map((l) => l.split('|').map((q) => q.trim())).find((q) => q[0] === '' && q[1] === n); if (!row) { say(`${c} has no row in ${REPORT[lane]}`); continue; }
+      const at = [...row.join(' ').matchAll(/https?:\/\/\S+/g)].map((m) => m[0].replace(/[;,]$/, '')), has = (D.SRCK.c[c] || []).map(title);
+      if (!at.length) { if (c !== 'T1c#19') say(`${c} names no address and the card names ${has.join(', ')}`); else eq(has, OWN, `the works of ${c}, our own calculation`); continue; }
+      eq([...has].sort(), [...new Set(at.map((u) => { const w = I.S.works.find((q) => (q.from || []).includes(u)); if (w) cited.set(w, [...(cited.get(w) || []), [lane, u, row]]); return w ? w.title : `(${u})`; }))].sort(), `the works of ${c}`);
+    }
+    // each title, its first author and its year stand together in the report's own source list, on the line of the address the claim gives; a poem's in the claim's own row
+    for (const [w, uses] of cited) for (const [lane, u, row] of uses) {
+      const poem = /^(Iliad|Odyssey), book (\d+)$/.exec(w.title), year = /\b(1[89]|20)\d\d\b/.exec(w.by), who = flat(w.by.split(',')[0].replace(/ and .*/, '')).split(' ').pop();
+      if (poem) { if (!new RegExp(`\\*${poem[1]}\\* ${poem[2]}\\.`).test(row[2])) say(`"${w.title}" is not in the row it is named for`); continue; }
+      const lines = I.report(lane).split('\n').filter((l) => !l.startsWith('|') && l.includes(u)).map(flat);
+      if (!lines.some((l) => l.includes(flat(w.title)) && (w.id === 'copernicus' || w.id === 'nature1978' || l.includes(who)) && (!year || l.includes(year[0])))) say(`"${w.title}", ${w.by}: ${REPORT[lane]} has no such line for ${u}`);
+    }
+    // what stands beside the claims, written here by hand
+    eq(Object.fromEntries(Object.entries(D.SRCK.g).map(([k, a]) => [k, a.map(title)])), GIVEN, 'the works given beside the claims');
+    for (const s of ['Hipparcos Catalogue (ESA 1997', 'JPL DE441 ephemeris, through JPL Horizons']) if (!I.skyDoc.includes(s)) say(`docs/sky/README.md no longer names "${s}"`);
+    if (!I.t16.includes('Ventris & Chadwick 1956') || !I.t16.includes('SigLA (the Linear A database)')) say('T16.md no longer names the two works on the scripts');
+  }
   // ---- the fixed words, and that nothing else is written
   const sayText = /const SAY = (\{[\s\S]*?\n\});/.exec(I.main), dword = /DWORD = (\[[^\]]*\])/.exec(I.main), marks = /const KNOFF = (\[[^\]]*\])/.exec(I.main), S = run(`const DWORD = ${dword[1]}, KNOFF = ${marks[1]}, SAY = ${sayText[1]};`, '{ SAY, KNOFF }');
   for (const k of new Set([...Object.keys(S.SAY), ...Object.keys(FIXED)])) eq(S.SAY[k], FIXED[k], `the fixed words "${k}"`);
@@ -286,7 +313,14 @@ if (process.argv.includes('--prove')) {
     // (and these for what Chad settled on 2026-12-28)
     ['a claim that was not checked, left unmarked', (I) => { const v = I.ver; I.ver = (l) => (l === 'T2b' ? spoilRow(v(l), 35, '**Could not check** (not re-measured)') : v(l)); }],
     ['a claim that was checked, marked as if it was not', sub('known', 'const UNCHK = [', 'const UNCHK = ["T2b#35"')],
-    ['the mark taken out of the card', sub('main', 'c.map(ckMark)', 'c')],
+    ['the mark taken out of the card', sub('main', "(un ? SAY.unchecked : '')", "''")],
+    ['a claim given another work', sub('known', '"T2#58":[0]', '"T2#58":[1]')],
+    ['a work with another title, in both', (I) => { I.S.works[0].title = 'Prehistoric Crete'; I.known = I.known.replace('"Prehistoric Thera"', '"Prehistoric Crete"'); }],
+    ['a work of another year, in both', (I) => { I.S.works[0].by = 'C. Doumas, 2015'; I.known = I.known.replace('"C. Doumas, 2016"', '"C. Doumas, 2015"'); }],
+    ['a work by another author, in both', (I) => { I.S.works[4].by = 'J. Evans, 2004'; I.known = I.known.replace('"J. W. Shaw, 2004"', '"J. Evans, 2004"'); }],
+    ['a work that leads elsewhere', sub('known', 'https://doi.org/10.1017/S0068245400017068', 'https://doi.org/10.1017/S0')],
+    ['a book of the Iliad exchanged, in both', (I) => { for (const w of I.S.works) if (w.id === 'iliad18') w.title = 'Iliad, book 19'; I.known = I.known.replace('"Iliad, book 18"', '"Iliad, book 19"'); }],
+    ['the reports left off a building with a year', sub('main', '...(r.s < DND ? SRCK.g.years : [])', '')],
     ['a star given its Mesopotamian name', (I) => { const s = matchStars(I.K, SKY).find((q) => q.name === 'Nunki'); I.known = I.known.replace('stars:[', `stars:[["Nunki",${s.i}],`); }],
     ["the rule's houses without their liberty", sub('town', 'h:2,c:[],b:"A-L1"', 'h:2,c:[]')],
     ["a grade of something the page does not show", (I) => { if (!/n:"Cenotaph Square",s:1,y:"B"/.test(I.town)) throw new Error('no such place'); I.town = I.town.replace('n:"Cenotaph Square",s:1,y:"B"', 'n:"Cenotaph Square",s:1,y:"B (1967); A (1969 pyre)"'); }],
@@ -315,7 +349,7 @@ if (process.argv.includes('--prove')) {
     ["two houses' rows, claims and places exchanged in the list", (I) => { const i = I.town.indexOf('list:['), l = I.town.slice(i), f = (n) => new RegExp(`\\{n:"${n}"[^{}]*\\}`).exec(l)[0], a = f('West House'), b = f('House of the Ladies'), tail = (s) => s.slice(s.indexOf('m:')); I.town = I.town.slice(0, i) + l.replace(a, '@').replace(b, b.replace(tail(b), tail(a))).replace('@', a.replace(tail(a), tail(b))); }],
     ['every ground answered as one', sub('main', 'ckLand(LANDK[n])', 'ckLand(LANDK[3])')],
     ['every building answered as one', sub('main', 'TOWNK.recs[recOf[askR]]', 'TOWNK.recs[10]')],
-    ["every body of the sky given Orion's claims", sub('main', 'ckClaims(t && t.c.length ? t.c', 'ckClaims(t && t.c.length ? T.orion.c')],
+    ["every body of the sky given Orion's claims", sub('main', 'ckClaims(t && t.c, ', 'ckClaims(t && T.orion.c, ')],
     ['two sentences of the ground exchanged in both', (I) => { const c = I.L.changed, a = c.E3, b = c.E7; I.known = I.known.replace(a, '@').replace(b, a).replace('@', b); I.L.changed = { ...c, E3: b, E7: a }; }],
     ['a summit raised by another height than the sentence says', (I) => { I.rep.edits.E9.summits['Mesa Vouno'].raisedByMetres = 3; }],
     ['a verdict that opens like a yes: "Checked? No"', (I) => { const v = I.ver; I.ver = (l) => (l === 'T16' ? v(l).replace('| C50 | Confirmed |', '| C50 | Checked? No |') : v(l)); }],
@@ -327,7 +361,7 @@ if (process.argv.includes('--prove')) {
     ['the layers a thing is shown in exchanged', sub('main', 'SAY.shownIn[r.l]', 'SAY.shownIn[1 - r.l]')],
     ["the Milky Way said to be computed", sub('main', 'n === 10 ? 4 : 3', '3')],
     ['the reason for the larger discs left out', sub('main', 'because a screen squeezes a wide view into a small space: ', '')],
-    ['the liberty left off the card', sub('main', "(b ? ' ' + SAY.written[0] + b + SAY.written[1] : '')", "''")],
+    ['the liberty left off the card', sub('main', 'line.append(SAY.why[2] + b + SAY.why[3])', 'line.append(SAY.why[3])')],
   ];
   console.log('\nmade to fail, one wrong input at a time:');
   for (const [what, spoil] of proofs) { const I = inputs(); let r; try { spoil(I); r = check(I).filter((m) => !bad.includes(m)); } catch (e) { r = null; console.log(`  ERROR ${what}: ${e.message}`); missed++; continue; } if (!r.length) missed++; console.log(`  ${r.length ? 'failed, as it must' : 'NOT CAUGHT'}: ${what}${r.length ? ` -> ${r[0].slice(0, 170)}` : ''}`); }

@@ -1,0 +1,386 @@
+{
+ "about": "The works a card names under Sources, in place of our claims' numbers (Chad, 2026-12-28: the codes confused a reader). Written by hand from the source lists of docs/research/claude/ and docs/research/neon/T16_Neon.md, docs/sky/README.md 3 and docs/research/verification/T16.md. `from` is the address a claim's own row gives in its report; `url` is where a visitor is sent. tools/known/build.mjs finds each claim's works by those addresses and stops at one it does not know; tools/known/check.mjs does it again on its own and looks for each title in the reports.",
+ "reports": {
+  "T1": "claude/T1_Claude.md",
+  "T1b": "claude/T1b_Claude.md",
+  "T1c": "claude/T1c_Claude.md",
+  "T2": "claude/T2_Claude.md",
+  "T2b": "claude/T2b_Claude.md",
+  "T16": "neon/T16_Neon.md"
+ },
+ "works": [
+  {
+   "id": "doumas",
+   "title": "Prehistoric Thera",
+   "by": "C. Doumas, 2016",
+   "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf",
+   "from": [
+    "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+   ]
+  },
+  {
+   "id": "ephorate",
+   "title": "The Archaeological Site of Akrotiri of Thera",
+   "by": "Ephorate of Antiquities of Cyclades",
+   "url": "https://cyclades.culture.gov.gr/en/location/the-archaeological-site-of-akrotiri-of-thera/",
+   "from": [
+    "https://cyclades.culture.gov.gr/en/location/the-archaeological-site-of-akrotiri-of-thera/"
+   ]
+  },
+  {
+   "id": "palyvou2012",
+   "title": "Wall painting and architecture in the Aegean Bronze Age",
+   "by": "C. Palyvou, 2012",
+   "url": "https://books.openedition.org/pucl/2835",
+   "from": [
+    "https://books.openedition.org/pucl/2835"
+   ]
+  },
+  {
+   "id": "palyvou1986",
+   "title": "Notes on the town plan of Late Cycladic Akrotiri, Thera",
+   "by": "C. Palyvou, 1986",
+   "url": "https://www.cambridge.org/core/journals/annual-of-the-british-school-at-athens/article/notes-on-the-town-plan-of-late-cycladic-akrotiri-thera/14849934D207F3498A81BF1B156A4B5D",
+   "from": [
+    "https://www.cambridge.org/core/journals/annual-of-the-british-school-at-athens/article/notes-on-the-town-plan-of-late-cycladic-akrotiri-thera/14849934D207F3498A81BF1B156A4B5D"
+   ]
+  },
+  {
+   "id": "shaw",
+   "title": "Roof drains and parapets in the southern Aegean",
+   "by": "J. W. Shaw, 2004",
+   "url": "https://doi.org/10.1017/S0068245400017068",
+   "from": [
+    "https://www.cambridge.org/core/journals/annual-of-the-british-school-at-athens/article/abs/roof-drains-and-parapets-in-the-southern-aegean1/057DBEAA16D9FD656499B0B5DDA5AEAC"
+   ]
+  },
+  {
+   "id": "fotou",
+   "title": "Problems of interpretation in the study of Neopalatial architecture",
+   "by": "V. Fotou and A. Michailidou, 2006",
+   "url": "https://helios.eie.gr/helios/bitstream/10442/8479/1/Fotou%20%26%20Michailidou_2006.pdf",
+   "from": [
+    "https://helios.eie.gr/helios/bitstream/10442/8479/1/Fotou%20%26%20Michailidou_2006.pdf"
+   ]
+  },
+  {
+   "id": "birtacha",
+   "title": "\"Cooking\" installations in LC IA Akrotiri on Thera",
+   "by": "K. Birtacha, 2008",
+   "url": "https://www.aegeussociety.org/wp-content/uploads/2021/12/Birtacha-2008-Cooking.pdf",
+   "from": [
+    "https://www.aegeussociety.org/wp-content/uploads/2021/12/Birtacha-2008-Cooking.pdf"
+   ]
+  },
+  {
+   "id": "map",
+   "title": "Map Akrotiri 1600 BC",
+   "by": "M. Dörrbecker, Wikimedia Commons, 2007",
+   "url": "https://commons.wikimedia.org/wiki/File:Map_Akrotiri_1600_BC-en.png",
+   "from": [
+    "https://commons.wikimedia.org/wiki/File:Map_Akrotiri_1600_BC-en.png"
+   ]
+  },
+  {
+   "id": "karatson2018",
+   "title": "Towards reconstruction of the lost Late Bronze Age intra-caldera island of Santorini, Greece",
+   "by": "D. Karátson and others, 2018",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5935677/",
+   "from": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5935677/"
+   ]
+  },
+  {
+   "id": "karatson2020",
+   "title": "Constraining the landscape of Late Bronze Age Santorini prior to the Minoan eruption",
+   "by": "D. Karátson and others, 2020",
+   "url": "https://doi.org/10.1016/j.jvolgeores.2020.106911",
+   "from": [
+    "https://edit.elte.hu/bitstreams/27f88788-231c-4bbe-9684-3921db3aae4b/download",
+    "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.jvolgeores.2020.106911?fields=title,abstract"
+   ]
+  },
+  {
+   "id": "nomikou2016",
+   "title": "Post-eruptive flooding of Santorini caldera and implications for tsunami generation",
+   "by": "P. Nomikou and others, 2016",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5105177/",
+   "from": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5105177/"
+   ]
+  },
+  {
+   "id": "druitt2015",
+   "title": "Field guide to Santorini Volcano",
+   "by": "T. H. Druitt, 2015",
+   "url": "https://bpb-us-e1.wpmucdn.com/blogs.uoregon.edu/dist/a/15544/files/2018/02/SantoriniFieldGuide2015-q4fikc.pdf",
+   "from": [
+    "https://bpb-us-e1.wpmucdn.com/blogs.uoregon.edu/dist/a/15544/files/2018/02/SantoriniFieldGuide2015-q4fikc.pdf"
+   ]
+  },
+  {
+   "id": "drymoni",
+   "title": "Field-trip guide to Santorini volcanic complex",
+   "by": "K. Drymoni and P. Nomikou, 2018",
+   "url": "https://blogs.uoregon.edu/staples2018/files/2018/08/Santorini-School-March-2018-K.D.P.N.-UPDATED-zrk2ec.pdf",
+   "from": [
+    "https://blogs.uoregon.edu/staples2018/files/2018/08/Santorini-School-March-2018-K.D.P.N.-UPDATED-zrk2ec.pdf"
+   ]
+  },
+  {
+   "id": "pfeiffer",
+   "title": "The Minoan eruption",
+   "by": "T. Pfeiffer, 2004",
+   "url": "http://www.decadevolcano.net/santorini/minoaneruption.htm",
+   "from": [
+    "http://www.decadevolcano.net/santorini/minoaneruption.htm"
+   ]
+  },
+  {
+   "id": "nomikou2019",
+   "title": "The morphodynamic evolution of Santorini volcanic complex",
+   "by": "P. Nomikou and others, 2019",
+   "url": "https://www.geomorph.org/wp-content/uploads/2020/03/Santorini-Field-Trip-September-2019_RCG.pdf",
+   "from": [
+    "https://www.geomorph.org/wp-content/uploads/2020/03/Santorini-Field-Trip-September-2019_RCG.pdf"
+   ]
+  },
+  {
+   "id": "nature1978",
+   "title": "Conference report on the 1978 Thera congress",
+   "by": "Nature 275, 1978",
+   "url": "https://www.nature.com/articles/275272a0",
+   "from": [
+    "https://www.nature.com/articles/275272a0.pdf"
+   ]
+  },
+  {
+   "id": "hooft",
+   "title": "Seismic imaging of Santorini",
+   "by": "E. E. E. Hooft and others, 2019",
+   "url": "https://par.nsf.gov/servlets/purl/10283618",
+   "from": [
+    "https://par.nsf.gov/servlets/purl/10283618"
+   ]
+  },
+  {
+   "id": "karstens",
+   "title": "Revised Minoan eruption volume as benchmark for large volcanic eruptions",
+   "by": "J. Karstens and others, 2023",
+   "url": "https://www.nature.com/articles/s41467-023-38176-3",
+   "from": [
+    "https://www.nature.com/articles/s41467-023-38176-3.pdf"
+   ]
+  },
+  {
+   "id": "hojen",
+   "title": "Miniatures of meaning",
+   "by": "A. Højen Sørensen and others, 2013",
+   "url": "https://geo.au.dk/fileadmin/www.geo.au.dk/02_Forskning/Publikationer/hoejen-soerensen_satz_1600.pdf",
+   "from": [
+    "https://geo.au.dk/fileadmin/www.geo.au.dk/02_Forskning/Publikationer/hoejen-soerensen_satz_1600.pdf"
+   ]
+  },
+  {
+   "id": "strasser",
+   "title": "Location and perspective in the Theran Flotilla Fresco",
+   "by": "T. F. Strasser, 2010",
+   "url": "https://web.archive.org/web/2020id_/https://art.providence.edu/files/2018/03/strasser-flotilla-fresco.pdf",
+   "from": [
+    "https://web.archive.org/web/2020id_/https://art.providence.edu/files/2018/03/strasser-flotilla-fresco.pdf"
+   ]
+  },
+  {
+   "id": "kufel",
+   "title": "Osadnictwo na wyspie Thira (Santoryn) od neolitu po późną epokę brązu",
+   "by": "M. Kufel, 2011, in Polish",
+   "url": "https://pressto.amu.edu.pl/index.php/fpp/article/download/15790/15576/31925",
+   "from": [
+    "https://pressto.amu.edu.pl/index.php/fpp/article/download/15790/15576/31925"
+   ]
+  },
+  {
+   "id": "theodorakopoulou",
+   "title": "A geoarchaeological approach for the localization of the prehistoric harbor of Akrotiri, Thera",
+   "by": "K. Theodorakopoulou and others, 2018",
+   "url": "https://doi.org/10.1007/978-3-319-25316-9_15",
+   "from": [
+    "https://link.springer.com/chapter/10.1007/978-3-319-25316-9_15",
+    "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/978-3-319-25316-9_15?fields=title,abstract,year,authors,venue"
+   ]
+  },
+  {
+   "id": "vlachopoulos",
+   "title": "Κόκκινο Βουνό: μία πέριξ του άστεως εγκατάσταση στο Ακρωτήρι",
+   "by": "A. G. Vlachopoulos, 2019, in Greek",
+   "url": "https://kokkino-vouno.project.uoi.gr/kokkino_vouno.html",
+   "from": [
+    "https://kokkino-vouno.project.uoi.gr/kokkino_vouno.html"
+   ]
+  },
+  {
+   "id": "lion2018a",
+   "title": "The Santorini Detachment, Cyclades, Greece",
+   "by": "A. Lion and others, 2018",
+   "url": "https://meetingorganizer.copernicus.org/EGU2018/EGU2018-5191.pdf",
+   "from": [
+    "https://meetingorganizer.copernicus.org/EGU2018/EGU2018-5191.pdf"
+   ]
+  },
+  {
+   "id": "lion2018b",
+   "title": "Thermochronologic and geochronologic investigations of the pre-volcanic crystalline basement of Thera (Santorini), Greece",
+   "by": "A. Lion, 2018",
+   "url": "https://ruor.uottawa.ca/bitstreams/b44778c5-41a0-4daf-a72d-130376dddde1/download",
+   "from": [
+    "https://ruor.uottawa.ca/bitstreams/b44778c5-41a0-4daf-a72d-130376dddde1/download"
+   ]
+  },
+  {
+   "id": "alean",
+   "title": "Profitis Elias",
+   "by": "J. Alean and others, 2021",
+   "url": "https://www.swisseduc.ch/stromboli/perm/sant/profitiselias-en.html",
+   "from": [
+    "https://www.swisseduc.ch/stromboli/perm/sant/profitiselias-en.html"
+   ]
+  },
+  {
+   "id": "copernicus",
+   "title": "Copernicus DEM",
+   "by": "height data from the European Union's Copernicus programme",
+   "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+   "from": [
+    "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N36_00_E025_00_DEM/Copernicus_DSM_COG_10_N36_00_E025_00_DEM.tif"
+   ]
+  },
+  {
+   "id": "iliad18",
+   "title": "Iliad, book 18",
+   "by": "Homer, translated by A. T. Murray",
+   "url": "https://www.theoi.com/Text/HomerIliad18.html",
+   "from": [
+    "https://www.theoi.com/Text/HomerIliad18.html"
+   ]
+  },
+  {
+   "id": "iliad22",
+   "title": "Iliad, book 22",
+   "by": "Homer, translated by A. T. Murray",
+   "url": "https://www.theoi.com/Text/HomerIliad22.html",
+   "from": [
+    "https://www.theoi.com/Text/HomerIliad22.html"
+   ]
+  },
+  {
+   "id": "iliad23",
+   "title": "Iliad, book 23",
+   "by": "Homer, translated by A. T. Murray",
+   "url": "https://www.theoi.com/Text/HomerIliad23.html",
+   "from": [
+    "https://oll.libertyfund.org/titles/mair-the-poems-and-fragments"
+   ]
+  },
+  {
+   "id": "odyssey5",
+   "title": "Odyssey, book 5",
+   "by": "Homer, translated by A. T. Murray",
+   "url": "https://www.theoi.com/Text/HomerOdyssey5.html",
+   "from": [
+    "https://books.openbookpublishers.com/10.11647/obp.0249/ch6.xhtml"
+   ]
+  },
+  {
+   "id": "works",
+   "title": "Works and Days",
+   "by": "Hesiod, translated by H. G. Evelyn-White",
+   "url": "https://www.theoi.com/Text/HesiodWorksDays.html",
+   "from": [
+    "https://www.theoi.com/Text/HesiodWorksDays.html"
+   ]
+  },
+  {
+   "id": "theogony",
+   "title": "Theogony",
+   "by": "Hesiod, translated by H. G. Evelyn-White",
+   "url": "https://www.theoi.com/Text/HesiodTheogony.html",
+   "from": [
+    "https://www.theoi.com/Text/HesiodTheogony.html"
+   ]
+  },
+  {
+   "id": "ours",
+   "title": "Our own calculation",
+   "by": "from the volume and the area in the works named here",
+   "url": ""
+  },
+  {
+   "id": "years",
+   "title": "The excavators' yearly reports",
+   "by": "as listed for each date in our records",
+   "url": "https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/research/verification/T8.md"
+  },
+  {
+   "id": "hipparcos",
+   "title": "The Hipparcos Catalogue",
+   "by": "European Space Agency, 1997",
+   "url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=I/239"
+  },
+  {
+   "id": "iau",
+   "title": "IAU Catalog of Star Names",
+   "by": "International Astronomical Union",
+   "url": "https://exopla.net/star-names/modern-iau-star-names/"
+  },
+  {
+   "id": "jpl",
+   "title": "Horizons, with the ephemeris DE441",
+   "by": "NASA JPL",
+   "url": "https://ssd.jpl.nasa.gov/horizons/"
+  },
+  {
+   "id": "sigla",
+   "title": "SigLA, a database of Linear A",
+   "by": "for the undeciphered script",
+   "url": "https://sigla.phis.me/"
+  },
+  {
+   "id": "ventris",
+   "title": "Documents in Mycenaean Greek",
+   "by": "M. Ventris and J. Chadwick, 1956, for Linear B",
+   "url": ""
+  }
+ ],
+ "byHand": {
+  "T1c#19": [
+   "ours",
+   "karstens",
+   "kufel"
+  ]
+ },
+ "given": {
+  "about": "what a card names beside its claims: the plan its outline was traced from, the reports its year comes from, and what the sky is computed and named from",
+  "map": [
+   "map"
+  ],
+  "years": [
+   "years"
+  ],
+  "star": [
+   "hipparcos"
+  ],
+  "named": [
+   "iau"
+  ],
+  "solar": [
+   "jpl"
+  ],
+  "band": [
+   "hipparcos"
+  ],
+  "scripts": [
+   "sigla",
+   "ventris"
+  ]
+ }
+}

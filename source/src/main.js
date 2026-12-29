@@ -911,7 +911,8 @@ const SAY = {
   sure: 'How sure', weigh: { A: 'strong evidence', B: 'partial evidence', C: 'no direct evidence', 'B/C': 'partial or no direct evidence' }, graded: [' (grade ', ')'], theYear: 'The date of the digging: ', itself: 'The building: ', noGrade: 'No grade is given.', noHouse: 'We have no evidence for this house itself.',
   when: 'When digging began', as: ', taken with ', shown: 'Shown in', shownIn: ['Found, the layer of what was dug up, and in Inferred.', 'Inferred only. In Found it is not there.', 'Every layer: the land is the same in all of them.'],
   part: 'Part of', name: 'Name', modern: 'A modern one. Its ancient name is not known.',
-  sources: 'Sources', ai: 'Checked by AI agents. No archaeologist has checked them yet.', written: ['Written down as liberty ', ' in our records.'], nothing: 'None.',
+  sources: 'Sources', ai: 'What we took from them was checked by AI agents. No archaeologist has checked it yet.', why: ['Where we had to choose for ourselves, ', 'our records give the reason', ' under ', '.'], nothing: 'None.',
+  rules: 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/HISTORICAL_STANDARD.md#6-liberties',
   // the ground
   ground: 'The ground here', whole: 'The land as a whole', was: "It is today's land, changed back towards how it was before the eruption.", thisEdit: 'This change: ',
   // the sky: what the names are, how a place is known, and what is made by eye (docs/sky/README.md, 5 and 12)
@@ -924,9 +925,9 @@ const SAY = {
   sureSun: "Its place: strong evidence (grade A), by a model fitted to NASA JPL's DE441. Its size, brightness and colour: made by eye (grade C).",
   sureMoon: "Its phase: strong evidence (grade A). Its place: partial evidence (grade B), by a model fitted to NASA JPL's DE441. Its size, brightness and colour: made by eye (grade C).",
   sureBand: 'It lies along the galactic equator and turns with the stars. Its clouds, brightness and colour: made by eye (grade C).',
-  scripts: 'Linear A and Cretan Hieroglyphic are undeciphered, and no star name is known from the Linear B tablets, which are palace accounts.', iau: 'From the IAU Catalog of Star Names. ', t16: 'T16, section 3',
+  scripts: 'Linear A and Cretan Hieroglyphic are undeciphered, and no star name is known from the Linear B tablets, which are palace accounts.', iau: 'From the IAU Catalog of Star Names. ',
   // the list
-  none: 'not given', unchecked: ' (not checked)', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], begun: 'Begun in ', undated: DWORD[0], gradeYear: 'Grade of that year', gradeEdit: 'Grade of that change', claims: 'Claims', by: 'Claims checked by', who: 'AI agents, and no archaeologist', liberty: 'Liberty',
+  none: 'not given', unchecked: ' (not checked)', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], begun: 'Begun in ', undated: DWORD[0], gradeYear: 'Grade of that year', gradeEdit: 'Grade of that change', claims: 'Our checks', by: 'Claims checked by', who: 'AI agents, and no archaeologist', codes: ' Each code, such as T2#58, opens our check of the claim with that number.', liberty: 'Our own choice, entry',
   town: 'The town, in the order its excavation was begun', land: "The land, by what we changed from today's", plants: 'The plants that are drawn, each placed by us', gradeThera: 'Grade on Thera', go: 'Go', notYet: 'not drawn at this step of the excavation',
   show: 'Show the list', hide: 'Hide the list', checks: 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/research/verification/',
 };
@@ -981,9 +982,18 @@ const ckShow = (title, small, sign) => { // (sign: a number of SAY.signs, which 
   ckT.firstChild.data = ckUp(title); ckM.textContent = small; ckS.className = 's s' + sign; ckS.lastChild.textContent = SAY.signs[sign];
   ckP.forEach((p, i) => { p.hidden = i >= ckN; }); ckD.forEach(([t, d], i) => { t.hidden = d.hidden = i >= ckK; }); ckMore(false); card.hidden = false;
 };
-const ckMark = (c) => (UNCHK.includes(c) ? c + SAY.unchecked : c); // (a claim whose own check says it was not checked)
 const ckDone = (c) => !UNCHK.includes(c); // (where no claim was checked, the card does not say who checked them)
-const ckClaims = (c, b) => ckPut(SAY.sources, (c && c.length ? c.map(ckMark).join(', ') + '. ' + (c.some(ckDone) ? SAY.ai : '') : SAY.nothing) + (b ? ' ' + SAY.written[0] + b + SAY.written[1] : ''));
+const ckLink = (to, text, url) => { const a = ckNew(url ? 'a' : 'span', to); a.textContent = text; if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } };
+// Sources: the works behind the claims c, each once, then those given beside them (g: numbers of SRCK.w), who checked them, and the liberty b.
+// (a work is marked where a claim taken from it was not checked)
+const ckClaims = (c, b, g) => {
+  ckPut(SAY.sources, ''); const d = ckD[ckK - 1][1], works = new Map(); let line = d;
+  for (const s of c || []) for (const w of SRCK.c[s]) works.set(w, works.get(w) || !ckDone(s));
+  for (const w of g) if (!works.has(w)) works.set(w, false);
+  for (const [w, un] of works) { line = ckNew('div', d); ckLink(line, SRCK.w[w][0], SRCK.w[w][2]); line.append(', ' + SRCK.w[w][1] + (un ? SAY.unchecked : '') + '. '); }
+  ckNew('div', d).textContent = !works.size ? SAY.nothing : !c || !c.length || c.some(ckDone) ? SAY.ai : '';
+  if (b) { line = ckNew('div', d); line.append(' ' + SAY.why[0]); ckLink(line, SAY.why[1], SAY.rules); line.append(SAY.why[2] + b + SAY.why[3]); }
+};
 // a grade as the data has it ("B", "A (range)", "B for three storeys (official summary)") in words; what follows the letter is kept, but for "(range)"
 const ckGrade = (q) => { const g = q.split(' ')[0], rest = q.slice(g.length); return SAY.weigh[g] + SAY.graded[0] + g + SAY.graded[1] + (rest && !rest.startsWith(' (') ? ',' + rest : '') + '.'; };
 const ckBuilding = (r) => {
@@ -994,9 +1004,9 @@ const ckBuilding = (r) => {
   if (day || r.a) ckPut(SAY.when, day + (y ? (day ? ' ' : '') + y : '') + (r.a ? SAY.as + r.a : ''));
   ckPut(SAY.shown, SAY.shownIn[r.l]); if (r.g) ckPut(SAY.part, r.g);
   if (/^[A-Z"]/.test(r.n)) ckPut(SAY.name, SAY.modern); // (what we only describe, "unnamed building" or "a house we added", begins with a small letter in the data)
-  ckClaims(r.c, r.b); ckShow(r.n, '', r.l);
+  ckClaims(r.c, r.b, [...(r.h === 0 ? SRCK.g.map : []), ...(r.s < DND ? SRCK.g.years : [])]); ckShow(r.n, '', r.l);
 };
-const ckLand = (r) => { ckSay(r.s); ckPut(SAY.whole, SAY.was); ckPut(SAY.sure, r.q ? SAY.thisEdit + ckGrade(r.q) : SAY.noGrade); ckPut(SAY.shown, SAY.shownIn[2]); ckClaims(r.c, r.b); ckShow(SAY.ground, '', 2); };
+const ckLand = (r) => { ckSay(r.s); ckPut(SAY.whole, SAY.was); ckPut(SAY.sure, r.q ? SAY.thisEdit + ckGrade(r.q) : SAY.noGrade); ckPut(SAY.shown, SAY.shownIn[2]); ckClaims(r.c, r.b, []); ckShow(SAY.ground, '', 2); };
 // ---- the sky (work order 012, Part E): asked only where the line meets no land, no sea and no building. What answers has a number:
 // 0 the sun, 1 the moon, 2 to 6 the planets, 10 the Milky Way, 20 on a group (SKG), 100 on a named star (SKYK.stars).
 const SKG = ['pleiades', 'hyades', 'bootes', 'dog', 'orion', 'bear'].map((k) => SKYK.things[k]), SKN = SKYK.stars.map((s) => s[1]);
@@ -1045,7 +1055,7 @@ const ckSky = (n) => {
   ckPut(SAY.sure, n === 0 ? SAY.sureSun : n === 1 ? SAY.sureMoon : n === 10 ? SAY.sureBand : star ? SAY.sureStar : SAY.surePlanet);
   if (t && t.o) ckPut(group ? SAY.greekIn : SAY.greekName, (group ? '' : (west ? t.o2 : t.o) + ' · ') + (west ? t.p2 : t.p));
   ckPut(SAY.name, (n >= 100 ? SAY.iau : '') + (n < 2 ? SKYK.aegean : SAY.scripts));
-  ckClaims(t && t.c.length ? t.c : [SAY.t16]);
+  ckClaims(t && t.c, '', [...(n === 10 ? SRCK.g.band : star ? SRCK.g.star : SRCK.g.solar), ...(n >= 100 ? SRCK.g.named : []), ...SRCK.g.scripts]);
   ckShow(group ? t.o : n < 7 ? SAY.bodies[n] : n >= 100 ? SKYK.stars[n - 100][0] : t.n, group ? SAY.greek : SAY.today, n === 10 ? 4 : 3);
 };
 const askOff = () => { askK = 0; card.hidden = true; };
@@ -1126,7 +1136,7 @@ const knList = () => {
   const el = (t, text, to) => { const e = document.createElement(t); if (text) e.textContent = text; to.append(e); return e; };
   const claims = (to, c) => { el('small', SAY.claims + ' ', to); if (!c.length) el('span', SAY.none, to); c.forEach((s, i) => { const l = s.split(/[# ]/)[0]; if (i) to.append(', '); if (LANEK.includes(l)) { const a = el('a', s, to); a.href = SAY.checks + l + '.md'; a.target = '_blank'; a.rel = 'noopener'; } else el('span', s, to); if (UNCHK.includes(s)) el('span', SAY.unchecked, to); }); };
   const pair = (to, k, v) => { el('small', k + ' ', to); el('span', v + ' · ', to); };
-  el('p', SAY.by + ' ' + SAY.who + '.', dKn);
+  el('p', SAY.by + ' ' + SAY.who + '.' + SAY.codes, dKn);
   el('h2', SAY.town, dKn);
   for (const p of TOWNK.list) {
     const d = el('div', '', dKn), t = el('p', '', d), b = el('button', SAY.go, d); el('b', p.n, t); el('br', '', t);
