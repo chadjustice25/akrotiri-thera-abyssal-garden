@@ -897,35 +897,65 @@ $('y').onclick = stat;
 // The key Y asks about what is under the middle of the view, and a tap about what is under the finger. One line is followed
 // from the eye, once, on the CPU: through the town's grid and over the ground's height, until it goes under a roof that is
 // drawn, or under the ground or the sea. The answer goes on one card, built once here and filled only when something is
-// asked. It never comes by itself and does not follow the view. A second press puts it away, and so does asking at
+// asked. It shows the name, whether the thing was found or is ours, and a few sentences; a button on it opens how we know (D113), and the
+// key Y a second time does the same. It never comes by itself and does not follow the view. Asking again puts it away, and so does asking at
 // nothing, opening the menu, or the end of what it names being drawn. Every word on it is a field of the data (TOWNK, LANDK) or
 // one of the interface's fixed words, all of them in SAY.
 const SAY = {
-  none: 'not given', never: 'never dug, so what stood here is not known', no: 'none', unchecked: ' (not checked)', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], every: 'the land is the same in every layer',
-  how: 'Outline', hows: ['about half or more of it from the public map of the excavated walls', 'reconstructed, inside the public map of the excavation', 'drawn by us beyond the excavated walls, about the size of the houses found inside them'],
-  part: 'Part of', dug: 'Excavation', begun: 'Begun in ', undated: DWORD[0], as: 'taken with ', gradeYear: 'Grade of that year', grade: 'Grade',
-  claims: 'Claims', by: 'Claims checked by', who: 'AI agents, and no archaeologist', liberty: 'Liberty',
-  ground: 'The ground here', was: "This is today's land, changed back towards how it was before the eruption.", edit: 'What we changed here', gradeEdit: 'Grade of that change',
+  // the card: what shows whether a thing was found or is ours, and the button that opens the rest
+  signs: ['Found by excavation', 'Our reconstruction', "Today's land, changed by us", 'Computed for this hour', 'Drawn by eye along its real line'],
+  more: 'How we know', less: 'Show less', close: 'Close', key: ' (Y)',
+  // a building
+  dugIn: ['Digging began here in ', '.'], noYear: 'We have no exact year for any digging here.',
+  hows: ['About half or more of this outline follows the public map of the excavated walls. The rest is our reconstruction.', 'It stands inside the public map of the excavation, but its outline is our reconstruction.', 'Nobody has dug here, so what stood here is not known. We drew this house about the size of the houses found inside the excavated walls.'],
+  sure: 'How sure', weigh: { A: 'strong evidence', B: 'partial evidence', C: 'no direct evidence', 'B/C': 'partial or no direct evidence' }, graded: [' (grade ', ')'], theYear: 'The date of the digging: ', itself: 'The building: ', noGrade: 'No grade is given.', noHouse: 'We have no evidence for this house itself.',
+  when: 'When digging began', as: ', taken with ', shown: 'Shown in', shownIn: ['Found, the layer of what was dug up, and in Inferred.', 'Inferred only. In Found it is not there.', 'Every layer: the land is the same in all of them.'],
+  part: 'Part of', name: 'Name', modern: 'A modern one. Its ancient name is not known.',
+  sources: 'Sources', ai: 'Checked by AI agents. No archaeologist has checked them yet.', written: ['Written down as liberty ', ' in our records.'], nothing: 'None.',
+  // the ground
+  ground: 'The ground here', whole: 'The land as a whole', was: "It is today's land, changed back towards how it was before the eruption.", thisEdit: 'This change: ',
   // the sky: what the names are, how a place is known, and what is made by eye (docs/sky/README.md, 5 and 12)
-  today: "today's name", greek: 'later Greek', place: 'Place', look: 'Size, brightness and colour', phase: 'Moon', disc: 'Disc', from: 'Name from', iau: 'the IAU Catalog of Star Names', t16: 'T16, section 3',
-  bodies: ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'],
-  hipp: 'computed for this hour from the Hipparcos catalogue · grade A', jpl: "computed for this hour by a model fitted to NASA JPL's DE441 · grade A", moonAt: "computed for this hour by a model fitted to NASA JPL's DE441 · grade B; its phase, grade A", band: 'along the galactic equator, turned with the stars; its clouds are placed by eye · grade C',
-  eye: 'made by eye · grade C', eyeStar: 'made by eye, the colour from the catalogue at half strength · grade C', eyePlanet: "made by eye, the brightness by today's formulas · grade C", times: ['drawn ', ' times as wide as in life'],
+  today: "today's name", greek: 'later Greek', greekName: 'Later Greek name', greekIn: 'Named in', bodies: ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'],
+  star: 'The star stands where it stood at this date and hour. Its size and brightness are made by eye.', planet: "The planet stands where it stood at this date and hour. Its size and colour are made by eye, and its brightness follows today's formulas.",
+  sun: 'The sun stands where it stood at this date and hour.', moon: '. Its place and its phase are computed for this date and hour.',
+  wide: ['We draw it ', ' times as wide as in life, because a screen squeezes a wide view into a small space: at its true size it would look several times smaller than in life. You can choose its size in the menu.'], trueSize: 'We draw it at its true size, which looks several times smaller on a screen than in life. You can choose its size in the menu.',
+  sureStar: 'Its place: strong evidence (grade A), from the Hipparcos catalogue. Its size, brightness and colour: made by eye (grade C), the colour from the catalogue at half strength.',
+  surePlanet: "Its place: strong evidence (grade A), by a model fitted to NASA JPL's DE441. Its size, brightness and colour: made by eye (grade C), the brightness by today's formulas.",
+  sureSun: "Its place: strong evidence (grade A), by a model fitted to NASA JPL's DE441. Its size, brightness and colour: made by eye (grade C).",
+  sureMoon: "Its phase: strong evidence (grade A). Its place: partial evidence (grade B), by a model fitted to NASA JPL's DE441. Its size, brightness and colour: made by eye (grade C).",
+  sureBand: 'It lies along the galactic equator and turns with the stars. Its clouds, brightness and colour: made by eye (grade C).',
+  scripts: 'Linear A and Cretan Hieroglyphic are undeciphered, and no star name is known from the Linear B tablets, which are palace accounts.', iau: 'From the IAU Catalog of Star Names. ', t16: 'T16, section 3',
+  // the list
+  none: 'not given', unchecked: ' (not checked)', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], begun: 'Begun in ', undated: DWORD[0], gradeYear: 'Grade of that year', gradeEdit: 'Grade of that change', claims: 'Claims', by: 'Claims checked by', who: 'AI agents, and no archaeologist', liberty: 'Liberty',
   town: 'The town, in the order its excavation was begun', land: "The land, by what we changed from today's", plants: 'The plants that are drawn, each placed by us', gradeThera: 'Grade on Thera', go: 'Go', notYet: 'not drawn at this step of the excavation',
   show: 'Show the list', hide: 'Hide the list', checks: 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/research/verification/',
 };
 // how a line is followed: the furthest a building and the ground can be asked about, in metres, and the step inside the town;
 // a tap: the longest it lasts, in milliseconds, and the furthest the finger moves, in the page's own pixels
 const ASKB = 3000, ASKG = 20000, ASKS = 0.2, TAPMS = 350, TAPPX = 12;
-const card = $('ck').lastElementChild, ring = $('ck').firstElementChild, ckT = document.createElement('b'), ckP = [];
-card.append(ckT);
-for (let i = 0; i < 12; i++) { const p = document.createElement('p'), s = document.createElement('small'), v = document.createElement('span'); p.append(s, v); card.append(p); ckP.push(p); }
+const ckNew = (t, to, c) => { const e = document.createElement(t); if (c) e.className = c; to.append(e); return e; };
+const card = $('ck').lastElementChild, ring = $('ck').firstElementChild, ckT = ckNew('b', card), ckM = ckNew('small', ckT), ckS = ckNew('p', card, 's'), ckP = [], ckD = [];
+ckT.prepend(''); ckNew('i', ckS); ckNew('span', ckS);
+for (let i = 0; i < 3; i++) ckP.push(ckNew('p', card));
+const ckL = ckNew('dl', card), ckR = ckNew('div', card), ckB = ckNew('button', ckR), ckX = ckNew('button', ckR);
+for (let i = 0; i < 7; i++) ckD.push([ckNew('dt', ckL), ckNew('dd', ckL)]);
+const ckMore = (o) => { ckL.hidden = !o; ckB.textContent = (o ? SAY.less : SAY.more) + (mob ? '' : SAY.key); card.scrollTop = 0; };
+// (a browser makes no click while another finger is down, as with the menu button, so the finger's own lifting presses; one that has
+// moved was scrolling the card. The click that may follow a lifting is not a second press. The card can lie over the thing that was asked
+// at, so a finger can close it on the card itself; where the mouse is held by the picture, the key Y does both)
+let ckY = 0;
+const ckPress = (b, f) => {
+  let at = -1e9; const press = (e) => { if (e.timeStamp - at < 350) return; at = e.timeStamp; b.blur(); f(); };
+  b.onclick = press; b.addEventListener('touchstart', (e) => { ckY = card.scrollTop; }, { passive: true });
+  b.addEventListener('touchend', (e) => { const c = e.changedTouches[0]; if (e.cancelable) e.preventDefault(); if (card.scrollTop === ckY && document.elementFromPoint(c.clientX, c.clientY) === b) press(e); });
+};
+ckPress(ckB, () => ckMore(ckL.hidden)); ckPress(ckX, () => askOff()); ckX.textContent = SAY.close; ckX.hidden = !mob;
 card.hidden = true; ring.hidden = true;
 const ringA = ring.animate([{ opacity: 1 }, { opacity: 0 }], 900); ringA.cancel(); ringA.onfinish = () => { ring.hidden = true; }; // (one, played again at each press)
 const recOf = new Uint8Array(NTB); for (const [a, b, r, on] of TOWNK.runs) for (let i = a; i <= b; i++) recOf[i] = on ? r + i - a : r;
 let TTOP = -1e9; for (let i = 1; i < NTB; i++) TTOP = max(TTOP, TROW[i * 4 + 3]); for (const r of TB.rooms) TTOP = max(TTOP, r[9]);
 // what is asked and answered: askK 0 nothing, 1 a row of the town's table, 2 the ground, 3 the sky; askN the row or the record
-let askK = 0, askN = 0, ckN = 0, askH = -1, askM = 0, askT = 0; const AO = new Float64Array(3); // (askH: the star of a figure that was asked at; askM: the moon's words as given; askT: the instant the sky was last looked at for the card; AO: where the line starts)
+let askK = 0, askN = 0, ckN = 0, ckK = 0, askH = -1, askM = 0, askT = 0; const AO = new Float64Array(3); // (askH: the star of a figure that was asked at; askM: the moon's words as given; askT: the instant the sky was last looked at for the card; AO: where the line starts)
  const AK = new Float64Array(4); // (the place the line ended, and how far off)
 // The line from (ox, oy, oz) along the unit direction (dx, dy, dz): 1 a building (its row in askR), 2 the ground, 3 the
 // sea, anything too far off to ask about, or a building only part shown (it is drawn full of holes, so nothing answers until the change has ended), 0 none of these: the sky. The world curves away under it as the shaders draw it.
@@ -944,19 +974,29 @@ function askRay(ox, oy, oz, dx, dy, dz) {
   }
   return 0;
 }
-const ckF = document.createElement('p'); ckF.className = 'f'; card.append(ckF);
-const ckPut = (label, value) => { const p = ckP[ckN++]; p.firstChild.textContent = label; p.lastChild.textContent = value; };
-const ckShow = (title) => { ckT.textContent = title; for (let i = 0; i < ckP.length; i++) ckP[i].hidden = i >= ckN; card.hidden = false; };
+const ckSay = (text) => { ckP[ckN++].textContent = text; }; // a sentence of the card's face
+const ckPut = (label, value) => { const [t, d] = ckD[ckK++]; t.textContent = label; d.textContent = value; }; // a line of what the button opens
+const ckUp = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const ckShow = (title, small, sign) => { // (sign: a number of SAY.signs, which also picks the mark's colour)
+  ckT.firstChild.data = ckUp(title); ckM.textContent = small; ckS.className = 's s' + sign; ckS.lastChild.textContent = SAY.signs[sign];
+  ckP.forEach((p, i) => { p.hidden = i >= ckN; }); ckD.forEach(([t, d], i) => { t.hidden = d.hidden = i >= ckK; }); ckMore(false); card.hidden = false;
+};
 const ckMark = (c) => (UNCHK.includes(c) ? c + SAY.unchecked : c); // (a claim whose own check says it was not checked)
 const ckDone = (c) => !UNCHK.includes(c); // (where no claim was checked, the card does not say who checked them)
-const ckClaims = (r) => { ckPut(SAY.claims, r.c ? r.c.map(ckMark).join(', ') || SAY.no : SAY.none); if (r.c && r.c.some(ckDone)) ckPut(SAY.by, SAY.who); if (r.b) ckPut(SAY.liberty, r.b); };
+const ckClaims = (c, b) => ckPut(SAY.sources, (c && c.length ? c.map(ckMark).join(', ') + '. ' + (c.some(ckDone) ? SAY.ai : '') : SAY.nothing) + (b ? ' ' + SAY.written[0] + b + SAY.written[1] : ''));
+// a grade as the data has it ("B", "A (range)", "B for three storeys (official summary)") in words; what follows the letter is kept, but for "(range)"
+const ckGrade = (q) => { const g = q.split(' ')[0], rest = q.slice(g.length); return SAY.weigh[g] + SAY.graded[0] + g + SAY.graded[1] + (rest && !rest.startsWith(' (') ? ',' + rest : '') + '.'; };
 const ckBuilding = (r) => {
-  ckPut(SAY.layer, SAY.layers[r.l]); ckPut(SAY.how, r.h === undefined ? SAY.none : SAY.hows[r.h]); if (r.g) ckPut(SAY.part, r.g);
-  ckPut(SAY.dug, r.s === undefined ? SAY.never : (r.s < DND ? SAY.begun + TOWND.years[r.s - 1] : SAY.undated) + (r.w ? ' · ' + r.w : '') + (r.a ? ' · ' + SAY.as + r.a : ''));
-  if (r.s !== undefined) ckPut(SAY.gradeYear, r.y || SAY.none);
-  ckPut(SAY.grade, r.q || SAY.none); ckClaims(r); ckShow(r.n);
+  const y = r.s < DND ? TOWND.years[r.s - 1] : 0, day = r.w ? r.w.split(' (')[0] : '';
+  if (r.s !== undefined) ckSay(y ? SAY.dugIn[0] + y + SAY.dugIn[1] : SAY.noYear);
+  if (r.h !== undefined) ckSay(SAY.hows[r.h]);
+  ckPut(SAY.sure, r.h === 2 ? SAY.noHouse : [r.y ? SAY.theYear + ckGrade(r.y) : '', r.q ? SAY.itself + ckGrade(r.q) : ''].filter(Boolean).join(' ') || SAY.noGrade);
+  if (day || r.a) ckPut(SAY.when, day + (y ? (day ? ' ' : '') + y : '') + (r.a ? SAY.as + r.a : ''));
+  ckPut(SAY.shown, SAY.shownIn[r.l]); if (r.g) ckPut(SAY.part, r.g);
+  if (/^[A-Z"]/.test(r.n)) ckPut(SAY.name, SAY.modern); // (what we only describe, "unnamed building" or "a house we added", begins with a small letter in the data)
+  ckClaims(r.c, r.b); ckShow(r.n, '', r.l);
 };
-const ckLand = (r) => { ckPut('', SAY.was); ckPut(SAY.edit, r.s); ckPut(SAY.layer, SAY.every); ckPut(SAY.gradeEdit, r.q || SAY.none); ckClaims(r); ckShow(SAY.ground); };
+const ckLand = (r) => { ckSay(r.s); ckPut(SAY.whole, SAY.was); ckPut(SAY.sure, r.q ? SAY.thisEdit + ckGrade(r.q) : SAY.noGrade); ckPut(SAY.shown, SAY.shownIn[2]); ckClaims(r.c, r.b); ckShow(SAY.ground, '', 2); };
 // ---- the sky (work order 012, Part E): asked only where the line meets no land, no sea and no building. What answers has a number:
 // 0 the sun, 1 the moon, 2 to 6 the planets, 10 the Milky Way, 20 on a group (SKG), 100 on a named star (SKYK.stars).
 const SKG = ['pleiades', 'hyades', 'bootes', 'dog', 'orion', 'bear'].map((k) => SKYK.things[k]), SKN = SKYK.stars.map((s) => s[1]);
@@ -995,25 +1035,23 @@ const askSky = (dx, dy, dz, reach) => {
   const S = SKS, p = SKYK.pole, ex = S[0] * dx + S[3] * dy + S[6] * dz, ey = S[1] * dx + S[4] * dy + S[7] * dz, ez = S[2] * dx + S[5] * dy + S[8] * dz;
   return skSeen(10) && dy > 0 && abs(p[0] * ex + p[1] * ey + p[2] * ez) < SKBAND ? 10 : -1;
 };
+const AEG = SKYK.aegean.indexOf('.') + 1; // (its first sentence stands on the face of every card of the sky but the sun's and the moon's, which give all of it under "Name")
 const ckSky = (n) => {
   const T = SKYK.things, t = n === 3 ? T.venus : n === 10 ? T.milky : n >= 100 ? SKT[n - 100] : n >= 20 ? SKG[n - 20] : null, group = n >= 22 && n < 100, star = n >= 20;
   // (Venus is the evening star when it stands east of the sun, the morning star when west)
   const west = n === 3 && SKEQ[0] * SKEQ[10] - SKEQ[1] * SKEQ[9] < 0;
-  if (t && t.o) ckPut(group ? '' : SAY.greek, (group ? '' : (west ? t.o2 : t.o) + ' · ') + (west ? t.p2 : t.p));
-  if (t) ckPut('', t.s);
-  ckPut(SAY.place, n === 1 ? SAY.moonAt : n === 10 ? SAY.band : star ? SAY.hipp : SAY.jpl);
-  if (n === 1) { askM = moonNow(); ckPut(SAY.phase, moonSay(askM)); }
-  if (n < 2 && discs > 1) ckPut(SAY.disc, SAY.times[0] + discs + SAY.times[1]);
-  ckPut(SAY.look, star ? SAY.eyeStar : n > 1 && n < 7 ? SAY.eyePlanet : SAY.eye);
-  if (n >= 100) ckPut(SAY.from, SAY.iau);
-  ckPut(SAY.claims, t && t.c.length ? t.c.map(ckMark).join(', ') : SAY.t16); if (!t || !t.c.length || t.c.some(ckDone)) ckPut(SAY.by, SAY.who);
-  ckF.textContent = SKYK.aegean; ckF.hidden = false; // (a footnote, the same on every card of the sky: Chad, 2026-12-28)
-  ckShow(group ? t.o + ' · ' + SAY.greek : (n < 7 ? SAY.bodies[n] : n >= 100 ? SKYK.stars[n - 100][0] : t.n) + ' · ' + SAY.today);
+  if (n === 1) { askM = moonNow(); ckSay(ckUp(moonSay(askM)) + SAY.moon); } else ckSay(n === 0 ? SAY.sun : t ? t.s : star ? SAY.star : SAY.planet);
+  ckSay(n < 2 ? (discs > 1 ? SAY.wide[0] + discs + SAY.wide[1] : SAY.trueSize) : SKYK.aegean.slice(0, AEG));
+  ckPut(SAY.sure, n === 0 ? SAY.sureSun : n === 1 ? SAY.sureMoon : n === 10 ? SAY.sureBand : star ? SAY.sureStar : SAY.surePlanet);
+  if (t && t.o) ckPut(group ? SAY.greekIn : SAY.greekName, (group ? '' : (west ? t.o2 : t.o) + ' · ') + (west ? t.p2 : t.p));
+  ckPut(SAY.name, (n >= 100 ? SAY.iau : '') + (n < 2 ? SKYK.aegean : SAY.scripts));
+  ckClaims(t && t.c.length ? t.c : [SAY.t16]);
+  ckShow(group ? t.o : n < 7 ? SAY.bodies[n] : n >= 100 ? SKYK.stars[n - 100][0] : t.n, group ? SAY.greek : SAY.today, n === 10 ? 4 : 3);
 };
 const askOff = () => { askK = 0; card.hidden = true; };
 // ask along a direction from a place: true if something answered
 const askFrom = (ox, oy, oz, dx, dy, dz, reach) => {
-  AO[0] = ox; AO[1] = oy; AO[2] = oz; const k = askRay(ox, oy, oz, dx, dy, dz); askOff(); ckN = 0; ckF.hidden = true;
+  AO[0] = ox; AO[1] = oy; AO[2] = oz; const k = askRay(ox, oy, oz, dx, dy, dz); askOff(); ckN = 0; ckK = 0;
   if (k === 1) { askK = 1; askN = askR; ckBuilding(TOWNK.recs[recOf[askR]]); }
   else if (k === 2) { const n = landAt(AK[0], AK[2], hAt(AK[0], AK[2])); if (n >= 0) { askK = 2; askN = n; ckLand(LANDK[n]); } }
   else if (k === 0) { const n = askSky(dx, dy, dz, reach || REACHK); if (n >= 0) { askK = 3; askN = n; askT = askSkyAt(); ckSky(n); } }
@@ -1023,10 +1061,10 @@ const askFrom = (ox, oy, oz, dx, dy, dz, reach) => {
 // the card away; on anything else it asks about that (Chad on his iPad, 2026-12-28: the ground gave no card after a building's). FLAT SCREEN: a
 // headset would ask along the hand's own line, by askFrom(). The ring marks for a moment where the press asked.
 const AD = new Float64Array(3), askAim = (nx, ny) => { const a = nx * TANH * W / H, b = ny * TANH, dx = F[FX] + F[RX] * a + F[UX] * b, dy = F[FY] + F[UY] * b, dz = F[FZ] + F[RZ] * a + F[UZ] * b, l = hypot(dx, dy, dz); AD[0] = dx / l; AD[1] = dy / l; AD[2] = dz / l; };
-const askAt = (nx, ny, reach, aimed) => { // (aimed: a tap, whose line was taken as the finger went down; the view may have turned a little since)
-  const k = askK, n = askN, h = askH; if (!aimed) askAim(nx, ny);
+const askAt = (nx, ny, reach, aimed, key) => { // (aimed: a tap, whose line was taken as the finger went down; the view may have turned a little since)
+  const k = askK, n = askN, h = askH, shut = ckL.hidden; if (!aimed) askAim(nx, ny);
   askFrom(F[CX], F[CY], F[CZ], AD[0], AD[1], AD[2], reach);
-  if (k && (!askK || (askK === k && askN === n && (k < 3 || askH === h)))) { askOff(); return; }
+  if (k && (!askK || (askK === k && askN === n && (k < 3 || askH === h)))) { if (key && askK && shut) ckMore(true); else askOff(); return; } // (the key, asked at the same thing: first the rest of the card, then away)
   ring.style.left = (nx + 1) * 50 + '%'; ring.style.top = (1 - ny) * 50 + '%'; ring.hidden = false; ringA.currentTime = 0; ringA.play();
 };
 // every frame while a card is open: is what it names still drawn?
@@ -1118,7 +1156,7 @@ const key = (e, v) => {
       else if (e.code === 'Comma') stepDig(-1);
       else if (e.code === 'Period') stepDig(1);
       else if (e.code === 'KeyR') playOrStop();
-      else if (e.code === 'KeyY') askAt(0, 0);
+      else if (e.code === 'KeyY') askAt(0, 0, 0, 0, 1);
       else if (e.code >= 'Digit1' && e.code <= 'Digit9') lookAt(...POSES[e.code.charCodeAt(5) - 49]);
     }
   }
@@ -1138,7 +1176,7 @@ addEventListener('blur', release);
 let tapT = -1e9; // when the touch that may be a tap began
 const tapX = (x) => x / canvas.clientWidth * 2 - 1, tapY = (y) => 1 - (rot.matches ? y + innerWidth : y) / canvas.clientHeight * 2; // (on a page turned on its side the finger's y runs from minus the page's height)
 const touch = (e) => {
-  e.preventDefault(); if (mst > 1 || menu) return; sound(); const on = e.targetTouches, was = tId; tN = on.length; // (only the fingers that went down on the picture)
+  if (e.cancelable) e.preventDefault(); if (mst > 1 || menu) return; sound(); const on = e.targetTouches, was = tId; tN = on.length; // (only the fingers that went down on the picture)
   let f = null, first = false; for (let i = 0; i < tN; i++) if (on[i].identifier === tId) f = on[i];
   // (a finger that was let go of, by the menu or a lost window, takes hold again only when it is put down anew)
   if (!f) { tId = NaN; if (tN && (e.type === 'touchstart' || was === was)) { f = on[0]; tId = f.identifier; first = true; } else tN = 0; }

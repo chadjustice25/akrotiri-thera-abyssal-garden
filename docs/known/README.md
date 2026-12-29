@@ -39,7 +39,7 @@ The link goes to the repository. It stands there because it backs the sentence a
 
 ## 2. How asking works
 
-**What a viewer does.** The key **Y** asks at the middle of the view; a **tap** on the canvas asks where the finger was. A tap is one finger that stays within 12 pixels and lifts within 350 ms; it turns the view with the finger and moves the viewer nowhere (since the second review a finger held still goes on only after those 350 ms); a drag, a held finger or a second finger is not one. A ring marks for a moment where the press asked. A card then says what is there and how it is known. A press on the same thing, or where nothing answers, puts it away; a press on anything else asks about that (since 2026-12-28; before, every press with a card open only closed it). The menu puts it away too, and the thing itself when the picture stops showing it. The card stays when the viewer moves. It is one element made once at load, and it takes no clicks.
+**What a viewer does.** The key **Y** asks at the middle of the view; a **tap** on the canvas asks where the finger was. A tap is one finger that stays within 12 pixels and lifts within 350 ms; it turns the view with the finger and moves the viewer nowhere (since the second review a finger held still goes on only after those 350 ms); a drag, a held finger or a second finger is not one. A ring marks for a moment where the press asked. A card then says what is there and how it is known. **Since D113** the card is short, and "How we know" opens the rest in the same card. With the key, a second press on the same thing does that and a third puts the card away; with a finger, the card has buttons ("Close" among them, because the card can lie over the thing that was tapped), and it scrolls under the finger without turning the view. A tap on the same thing, or a press where nothing answers, puts it away; a press on anything else asks about that (since 2026-12-28; before, every press with a card open only closed it). The menu puts it away too, and the thing itself when the picture stops showing it. The card stays when the viewer moves. It is one element made once at load, and it takes no clicks.
 
 **What it asks.** One line from the eye, at the press (of the sky, one more for each body beside it that would answer better than the last, to see that it stands clear):
 
@@ -130,86 +130,34 @@ Whose a label is rests on T2b's check, "Which labels are what", on T8's check, c
 
 ## 4. Every fixed word
 
-**Status: approved by Chad, 2026-12-28; the words of the ground, of a house we added and of the plants' heading are his second verdict's, the same day (§15).** `tools/known/check.mjs` holds the same list a second time and fails when the page and the list differ. The dot between two parts of a line is " · ".
+**Status (2026-12-28, the short card, D113).** `tools/known/check.mjs` holds the same list a second time and fails when the page and the list differ. The list in the menu keeps the words approved on 2026-12-28 (D110, D111). Of the card, Chad marked an added house, the ground and a star "good" on the chooser and asked for the moon's reason; **the rest is proposed, and he judges it on the finished card.** The words of the long card that this one replaces are in git (`90a0b55`).
 
-| Words | Where |
-|---|---|
-| "not given" | where the data has nothing |
-| "never dug, so what stood here is not known" | the excavation, of a house by rule |
-| "none" | the claims, of a house by rule |
-| " (not checked)" | after a claim whose own check says it was not checked. None is marked since 2026-12-28, when the last three were checked: `T2b#35`, `T3c_Claude#203`, `T3c_Claude#204` |
-| "Layer" | the card and the list |
-| "Found"; "Inferred"; "Imagined" | the card and the list |
-| "the land is the same in every layer" | the layer, of the ground |
-| "Outline" | the card |
-| "about half or more of it from the public map of the excavated walls"; "reconstructed, inside the public map of the excavation"; "drawn by us beyond the excavated walls, about the size of the houses found inside them" | the card |
-| "Part of" | the card |
-| "Excavation" | the card |
-| "Begun in " | the card and the list |
-| "Not dated" | the card and the list |
-| "taken with " | the jar, which takes its square's year |
-| "Grade of that year" | the card and the list |
-| "Grade" | the card |
-| "Claims" | the card and the list |
-| "Claims checked by" | the card and the list |
-| "AI agents, and no archaeologist" | the card and the list |
-| "Liberty" | the card and the list |
-| "The ground here" | the card |
-| "This is today's land, changed back towards how it was before the eruption."; "What we changed here" | the card, of the ground |
-| "Grade of that change" | the card and the list |
-| "today's name" | after a name |
-| "later Greek" | before, or after, an old name |
-| "Place" | the card |
-| "Size, brightness and colour" | the card |
-| "Moon" | the card |
-| "Disc" | the card |
-| "Name from" | the card |
-| "the IAU Catalog of Star Names" | the card |
-| "T16, section 3" | the card |
-| "Sun"; "Moon"; "Mercury"; "Venus"; "Mars"; "Jupiter"; "Saturn" | the card |
-| "computed for this hour from the Hipparcos catalogue · grade A" | the card |
-| "computed for this hour by a model fitted to NASA JPL's DE441 · grade A" | the card |
-| "computed for this hour by a model fitted to NASA JPL's DE441 · grade B; its phase, grade A" | the card |
-| "along the galactic equator, turned with the stars; its clouds are placed by eye · grade C" | the card |
-| "made by eye · grade C" | the card |
-| "made by eye, the colour from the catalogue at half strength · grade C" | the card |
-| "made by eye, the brightness by today's formulas · grade C" | the card |
-| "drawn "; " times as wide as in life" | round the number |
-| "The town, in the order its excavation was begun" | the list |
-| "The land, by what we changed from today's" | the list |
-| "The plants that are drawn, each placed by us" | the list |
-| "Grade on Thera" | the list, of a plant |
-| "Go" | the list |
-| "not drawn at this step of the excavation" | the list |
-| "Show the list" | the menu row |
-| "Hide the list" | the menu row |
-| "https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/research/verification/" | the address a claim links to, followed by the lane and .md |
-| "not drawn in this layer"; "paving drawn with the houses beside it" | the dig's caption, as before this order; now the list too |
-
-In the page's text (`source/template.html`):
-
-- the menu row: "How it is known", "Show the list"; the menu row "Homer's lines", "Hidden", "Shown";
-- the key list: "Y", "Ask how a thing is known";
-- on the screen while Homer's lines are shown: "The lines join the constellations Homer names, in Greek poems some nine centuries later than this sky. They are not Minoan.";
-- in the About text: "Homer's lines (the row above, off at first) join the stars after a modern figure: Homer names these constellations and does not say which stars make them.";
-- in the About text, of the town (approved 2026-12-28, after the third look): "Everything beyond the edge of the excavated walls (key L, or the switch above) is our own reconstruction, to about 10 ha in all: nearly all of it laid out by a program, and at the edge the parts of buildings the excavation has only begun to show, like the back of Xeste 2. And no colour of any wall, roof or paving is sourced.";
-- the words of the link (§1).
-
-The card of the ground opens with "This is today's land, changed back towards how it was before the eruption." and then says what was changed at that place (`tools/known/land.json`; `check.mjs` holds the page to it, sees that each sentence speaks of its own change, and holds the two summits' "about 10 metres" to the terrain's build report). It stands in place of the edit's name, which the list still gives:
-
-| Edit | Where | "What we changed here" |
+| Where on the card | Words | Status |
 |---|---|---|
-| E3 | Land that lay under the ash | "We took off the ash and pumice the eruption left on this part of the island. How thick they lay between the measured places is our estimate, and at a few spots we took off none." |
-| E4 | The restored ring of land | "Much of what is sea here today was land, and it has been put back. That land is gone, so its shape here is our own." |
-| E6 | The strait to the north-west | "The wide strait here today was cut by the sea after the eruption. It is filled with low land and a narrow channel, whose width, depth and course are our own." |
-| E7 | The island in the bay | "An island stood in the bay, and the eruption destroyed most of it. Its size and its rock are published; its outline and height here are our own." |
-| E8 | The town and its surroundings | "The ground under and around the town was shaped into a ridge that falls gently towards the sea. The ridge, its fall to the east and two heights are published; the rest of its form is our own." |
-| E9 | Profitis Ilias | "We raised the summit of this old mountain by about 10 metres, to its published height, because the height data reads too low there. Where ash and pumice lay on its slopes, we took them off." |
-| E9b | Mesa Vouno | "We raised the summit of this old hill by about 10 metres, to its published height, because the height data reads too low there. Where ash and pumice lay on its slopes, we took them off." |
+| The mark | "Found by excavation" (green) | proposed |
+| | "Our reconstruction"; "Today's land, changed by us" (ochre) | approved |
+| | "Computed for this hour" (blue) | approved |
+| | "Drawn by eye along its real line" (ochre; the Milky Way) | proposed |
+| The buttons | "How we know"; "Show less" | approved |
+| | "Close" (touch screens only); " (Y)" after the first two where there is a keyboard | proposed |
+| A dug building | "Digging began here in "; "About half or more of this outline follows the public map of the excavated walls. The rest is our reconstruction." | proposed (the second is D110's, made a sentence) |
+| A building or terrace whose outline is ours, inside the map | "It stands inside the public map of the excavation, but its outline is our reconstruction."; "We have no exact year for any digging here." | proposed |
+| A house we added | "Nobody has dug here, so what stood here is not known. We drew this house about the size of the houses found inside the excavated walls."; "We have no evidence for this house itself." | approved |
+| How sure | "The date of the digging: "; "The building: "; "strong evidence", "partial evidence", "no direct evidence", "partial or no direct evidence", each followed by " (grade A)" and so on; "No grade is given." | "strong" and "partial" approved, the rest proposed |
+| When digging began | the date where the data has one, and ", taken with " its square (the jar) | proposed |
+| Shown in | "Found, the layer of what was dug up, and in Inferred."; "Inferred only. In Found it is not there."; "Every layer: the land is the same in all of them." | the last two approved |
+| Name | "A modern one. Its ancient name is not known." | proposed |
+| Sources | the claims, then "Checked by AI agents. No archaeologist has checked them yet."; "None."; "Written down as liberty ... in our records."; " (not checked)" after a claim whose own check says so (none now) | approved |
+| The ground | "The ground here"; the place's sentence; "It is today's land, changed back towards how it was before the eruption."; "This change: " | approved |
+| A star with nothing else to say | "The star stands where it stood at this date and hour. Its size and brightness are made by eye." | approved |
+| A planet | "The planet stands where it stood at this date and hour. Its size and colour are made by eye, and its brightness follows today's formulas." | proposed |
+| The sun, the moon | "The sun stands where it stood at this date and hour."; the phase and age, then "Its place and its phase are computed for this date and hour." | the moon's approved in substance |
+| Why they are wide | "We draw it 4 times as wide as in life, because a screen squeezes a wide view into a small space: at its true size it would look several times smaller than in life. You can choose its size in the menu."; at its true size: "We draw it at its true size, which looks several times smaller on a screen than in life. You can choose its size in the menu." | proposed, at his word that the reason be given; the reason is the About text's (D102) |
+| What Homer or Hesiod says | the sentence of `sky.json`, as before | approved (D110) |
+| Every card of the sky | "No star name has been read in any Aegean script." on the face, and the rest of the footnote he asked for (D110) under "Name"; the sun and the moon give all of it there | approved |
+| How sure, of the sky | the grades of `docs/sky/README.md` §5, in sentences | the star's and the moon's approved, the others proposed |
 
-On every card of the sky the sentence that no star name has been read in any Aegean script stands last, small, under a line: a footnote (Chad, 2026-12-28), for it is the same on each.
-
-The moon's phase and age are the menu's own words (work order 011).
+**One change to a source's sentence.** Under "Name" the footnote's second sentence stands alone, so "none is known" reads "no star name is known"; the check compares the two.
 
 ## 5. The states, as built
 
@@ -219,7 +167,8 @@ The moon's phase and age are the menu's own words (work order 011).
 |---|---|---|---|
 | every building of the excavated town, in the layer that draws it |  | 46 records, each its own | 46 of 46, each its own |
 | Inferred shown, at rest | the key, at a Found building | building beta_w | building beta_w · Complex Beta (Sector Beta) |
-| A second press | the key | nothing | nothing |
+| A second press | the key | the same card, with how we know | building beta_w · Complex Beta (Sector Beta) · open |
+| A third press | the key | nothing | nothing |
 | Inferred shown, at rest | the key, at a house by rule | building rule | building rule · a house we added |
 | Found shown, the dig at today | where a house by rule stood | building in Inferred, then ground in Found | building in Inferred, then ground E8 in Found |
 | Found shown, the dig at today | at a Found building | building beta_w | building beta_w · Complex Beta (Sector Beta) |
@@ -300,6 +249,7 @@ The moon's phase and age are the menu's own words (work order 011).
 | A tap in the air |  | the viewer does not move | 0 |
 | A finger held in the air |  | the viewer goes on, and nothing is asked | {"moved":57,"asked":"nothing"} |
 | A touch called off, then an end that is not its own |  | nothing, twice | ["nothing","nothing"] |
+| **The short card** (six rows) |  | §15, the end | as expected |
 | **The third look** (seven rows) |  | §15, the third look | as expected; each failed on the page before |
 | A claim that was not checked, on the card and in the list |  | no mark now, and the card says who checked; with two claims put in as not checked, both marked, and the card with no checked claim does not say who checked it | {"before":[0,false,true],"card":true,"who":false,"list":[4,1],"all":5} |
 
@@ -585,3 +535,12 @@ Kept: E4's and E6's sentences also answer under water inside their outlines, whe
 | "finger gestures for moving and simply trying to look around are super clumsy and we will need to improve greatly" | One finger looks, keeps turning while it is held away from where it went down, and goes forward after a third of a second. Nobody can look round without setting off; there is no way back or sideways | **Open:** it needs an order of its own |
 
 The group `ipad` of `states.mjs` has four rows, three of them with touches sent through the browser and not made in the page. On the page as it was, the rows of the first two faults failed; all four pass now. This is the Mac's Chrome and not Safari: only his iPad can say that both are cured there.
+
+**The short card (D113, 2026-12-28).** Chad on his iPhone: "the text is too small and the cards feel cluttered rather than informative." Measured at 844x390, the text was 9.4 px high, the labels 8.4 and the footnote 8. He chose among three cards on a private page. What the change found on its way:
+
+- The new card takes fingers where the old one let them through, so it needed its own way to be put away; hence "Close".
+- With another finger on the picture the browser makes no click and calls the touch one that cannot be stopped. The buttons answer the lifting of the finger, unless the card scrolled under it.
+- **Two rows of the tests lifted the wrong finger:** in Chrome's test interface a `touchEnd` names the fingers that are lifted, not those that stay. The menu button's row of the group `ipad` was one of them; corrected, it still passes.
+- The line of text over Homer's figures is now 14 px or more on every screen; it was 9.4 on the phone.
+
+The group `card` of `states.mjs` has six rows, five with the browser's own touches; the sixth opens the card of every kind of thing in the town and the sky at a phone's size (64 cards) and finds none under 16 px, off the screen, under the menu button or in need of scrolling before it is opened. **Not done:** the text of the menu, its list and the About page on the phone is 8 to 12 px high.

@@ -23,21 +23,32 @@ const VER = (lane) => path.join(root, 'docs', 'research', 'verification', lane +
 // Every fixed word of the card, the list and the lines (docs/known/README.md §4), written here a second time on purpose: a word
 // changed in the page and not here is a failure, so that no sentence reaches a viewer unread.
 const FIXED = {
-  none: 'not given', never: 'never dug, so what stood here is not known', no: 'none', unchecked: ' (not checked)', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], every: 'the land is the same in every layer',
-  how: 'Outline', hows: ['about half or more of it from the public map of the excavated walls', 'reconstructed, inside the public map of the excavation', 'drawn by us beyond the excavated walls, about the size of the houses found inside them'],
-  part: 'Part of', dug: 'Excavation', begun: 'Begun in ', undated: 'Not dated', as: 'taken with ', gradeYear: 'Grade of that year', grade: 'Grade',
-  claims: 'Claims', by: 'Claims checked by', who: 'AI agents, and no archaeologist', liberty: 'Liberty',
-  ground: 'The ground here', was: "This is today's land, changed back towards how it was before the eruption.", edit: 'What we changed here', gradeEdit: 'Grade of that change',
-  today: "today's name", greek: 'later Greek', place: 'Place', look: 'Size, brightness and colour', phase: 'Moon', disc: 'Disc', from: 'Name from', iau: 'the IAU Catalog of Star Names', t16: 'T16, section 3',
-  bodies: ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'],
-  hipp: 'computed for this hour from the Hipparcos catalogue · grade A', jpl: "computed for this hour by a model fitted to NASA JPL's DE441 · grade A", moonAt: "computed for this hour by a model fitted to NASA JPL's DE441 · grade B; its phase, grade A", band: 'along the galactic equator, turned with the stars; its clouds are placed by eye · grade C',
-  eye: 'made by eye · grade C', eyeStar: 'made by eye, the colour from the catalogue at half strength · grade C', eyePlanet: "made by eye, the brightness by today's formulas · grade C", times: ['drawn ', ' times as wide as in life'],
+  signs: ['Found by excavation', 'Our reconstruction', "Today's land, changed by us", 'Computed for this hour', 'Drawn by eye along its real line'],
+  more: 'How we know', less: 'Show less', close: 'Close', key: ' (Y)',
+  dugIn: ['Digging began here in ', '.'], noYear: 'We have no exact year for any digging here.',
+  hows: ['About half or more of this outline follows the public map of the excavated walls. The rest is our reconstruction.', 'It stands inside the public map of the excavation, but its outline is our reconstruction.', 'Nobody has dug here, so what stood here is not known. We drew this house about the size of the houses found inside the excavated walls.'],
+  sure: 'How sure', weigh: { A: 'strong evidence', B: 'partial evidence', C: 'no direct evidence', 'B/C': 'partial or no direct evidence' }, graded: [' (grade ', ')'], theYear: 'The date of the digging: ', itself: 'The building: ', noGrade: 'No grade is given.', noHouse: 'We have no evidence for this house itself.',
+  when: 'When digging began', as: ', taken with ', shown: 'Shown in', shownIn: ['Found, the layer of what was dug up, and in Inferred.', 'Inferred only. In Found it is not there.', 'Every layer: the land is the same in all of them.'],
+  part: 'Part of', name: 'Name', modern: 'A modern one. Its ancient name is not known.',
+  sources: 'Sources', ai: 'Checked by AI agents. No archaeologist has checked them yet.', written: ['Written down as liberty ', ' in our records.'], nothing: 'None.',
+  ground: 'The ground here', whole: 'The land as a whole', was: "It is today's land, changed back towards how it was before the eruption.", thisEdit: 'This change: ',
+  today: "today's name", greek: 'later Greek', greekName: 'Later Greek name', greekIn: 'Named in', bodies: ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'],
+  star: 'The star stands where it stood at this date and hour. Its size and brightness are made by eye.', planet: "The planet stands where it stood at this date and hour. Its size and colour are made by eye, and its brightness follows today's formulas.",
+  sun: 'The sun stands where it stood at this date and hour.', moon: '. Its place and its phase are computed for this date and hour.',
+  wide: ['We draw it ', ' times as wide as in life, because a screen squeezes a wide view into a small space: at its true size it would look several times smaller than in life. You can choose its size in the menu.'], trueSize: 'We draw it at its true size, which looks several times smaller on a screen than in life. You can choose its size in the menu.',
+  sureStar: 'Its place: strong evidence (grade A), from the Hipparcos catalogue. Its size, brightness and colour: made by eye (grade C), the colour from the catalogue at half strength.',
+  surePlanet: "Its place: strong evidence (grade A), by a model fitted to NASA JPL's DE441. Its size, brightness and colour: made by eye (grade C), the brightness by today's formulas.",
+  sureSun: "Its place: strong evidence (grade A), by a model fitted to NASA JPL's DE441. Its size, brightness and colour: made by eye (grade C).",
+  sureMoon: "Its phase: strong evidence (grade A). Its place: partial evidence (grade B), by a model fitted to NASA JPL's DE441. Its size, brightness and colour: made by eye (grade C).",
+  sureBand: 'It lies along the galactic equator and turns with the stars. Its clouds, brightness and colour: made by eye (grade C).',
+  scripts: 'Linear A and Cretan Hieroglyphic are undeciphered, and no star name is known from the Linear B tablets, which are palace accounts.', iau: 'From the IAU Catalog of Star Names. ', t16: 'T16, section 3',
+  none: 'not given', unchecked: ' (not checked)', layer: 'Layer', layers: ['Found', 'Inferred', 'Imagined'], begun: 'Begun in ', undated: 'Not dated', gradeYear: 'Grade of that year', gradeEdit: 'Grade of that change', claims: 'Claims', by: 'Claims checked by', who: 'AI agents, and no archaeologist', liberty: 'Liberty',
   town: 'The town, in the order its excavation was begun', land: "The land, by what we changed from today's", plants: 'The plants that are drawn, each placed by us', gradeThera: 'Grade on Thera', go: 'Go', notYet: 'not drawn at this step of the excavation',
   show: 'Show the list', hide: 'Hide the list', checks: 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/docs/research/verification/',
 };
 const NOSTAR = ['Achernar', 'Alcyone', 'Alnair', 'Ankaa', 'Miaplacidus', 'Nunki', 'Peacock', 'Tiaki', 'Toliman', 'Uridim']; // (docs/known/README.md, 8: why each is left out)
 // which field stands under which words, in the code that writes the card: a field under another heading would pass every test of the words alone
-const UNDER = ['ckPut(SAY.layer, SAY.layers[r.l])', 'SAY.hows[r.h]', 'ckPut(SAY.part, r.g)', 'ckPut(SAY.gradeYear, r.y || SAY.none)', 'ckPut(SAY.grade, r.q || SAY.none)', 'ckPut(SAY.liberty, r.b)', "ckPut('', SAY.was)", 'ckPut(SAY.edit, r.s)', 'ckPut(SAY.gradeEdit, r.q || SAY.none)', 'ckPut(SAY.by, SAY.who)', 'r.c.some(ckDone)', 'const ckDone = (c) => !UNCHK.includes(c);', '(n < 7 ? SAY.bodies[n] : n >= 100 ? SKYK.stars[n - 100][0] : t.n)', 'r.c.map(ckMark)', '(UNCHK.includes(c) ? c + SAY.unchecked : c)', "if (UNCHK.includes(s)) el('span', SAY.unchecked, to)", 'ckF.textContent = SKYK.aegean; ckF.hidden = false;', 'pair(t, SAY.gradeYear, p.y || SAY.none)', 'ckBuilding(TOWNK.recs[recOf[askR]])', 'const n = landAt(AK[0], AK[2], hAt(AK[0], AK[2])); if (n >= 0) { askK = 2; askN = n; ckLand(LANDK[n]); }', 't = n === 3 ? T.venus : n === 10 ? T.milky : n >= 100 ? SKT[n - 100] : n >= 20 ? SKG[n - 20] : null', 't.c.map(ckMark)', 't.c.some(ckDone)', 'pair(t, recs === LANDK ? SAY.gradeEdit : SAY.gradeThera, r.q || SAY.none)'];
+const UNDER = ["ckPut(SAY.shown, SAY.shownIn[r.l])", "ckSay(SAY.hows[r.h])", "ckPut(SAY.part, r.g)", "r.y ? SAY.theYear + ckGrade(r.y) : ''", "r.q ? SAY.itself + ckGrade(r.q) : ''", "ckPut(SAY.sure, r.h === 2 ? SAY.noHouse : [", "ckSay(y ? SAY.dugIn[0] + y + SAY.dugIn[1] : SAY.noYear)", "const y = r.s < DND ? TOWND.years[r.s - 1] : 0", "(b ? ' ' + SAY.written[0] + b + SAY.written[1] : '')", "ckPut(SAY.whole, SAY.was)", "ckSay(r.s);", "r.q ? SAY.thisEdit + ckGrade(r.q) : SAY.noGrade", "ckShow(SAY.ground, '', 2)", "ckClaims(r.c, r.b); ckShow(r.n, '', r.l);", "c.some(ckDone) ? SAY.ai : ''", "const ckDone = (c) => !UNCHK.includes(c);", "c.map(ckMark)", "(UNCHK.includes(c) ? c + SAY.unchecked : c)", "return SAY.weigh[g] + SAY.graded[0] + g + SAY.graded[1]", "ckS.lastChild.textContent = SAY.signs[sign]", "n < 7 ? SAY.bodies[n] : n >= 100 ? SKYK.stars[n - 100][0] : t.n", "group ? SAY.greek : SAY.today, n === 10 ? 4 : 3)", "ckSay(n === 0 ? SAY.sun : t ? t.s : star ? SAY.star : SAY.planet)", "ckSay(ckUp(moonSay(askM)) + SAY.moon)", "n < 2 ? (discs > 1 ? SAY.wide[0] + discs + SAY.wide[1] : SAY.trueSize) : SKYK.aegean.slice(0, AEG)", "n === 0 ? SAY.sureSun : n === 1 ? SAY.sureMoon : n === 10 ? SAY.sureBand : star ? SAY.sureStar : SAY.surePlanet", "(n < 2 ? SKYK.aegean : SAY.scripts)", "ckClaims(t && t.c.length ? t.c : [SAY.t16])", "t = n === 3 ? T.venus : n === 10 ? T.milky : n >= 100 ? SKT[n - 100] : n >= 20 ? SKG[n - 20] : null", "ckBuilding(TOWNK.recs[recOf[askR]])", "const n = landAt(AK[0], AK[2], hAt(AK[0], AK[2])); if (n >= 0) { askK = 2; askN = n; ckLand(LANDK[n]); }", "if (UNCHK.includes(s)) el('span', SAY.unchecked, to)", "pair(t, SAY.gradeYear, p.y || SAY.none)", "pair(t, recs === LANDK ? SAY.gradeEdit : SAY.gradeThera, r.q || SAY.none)", "SAY.by + ' ' + SAY.who"];
 // what each sentence of the ground must speak of, so that two of them exchanged in land.json itself are seen
 const GROUND = { E3: /ash and pumice.*our estimate/, E4: /sea here today was land/, E6: /strait.*channel/, E7: /island stood in the bay/, E8: /the town.*ridge/, E9: /this old mountain/, E9b: /this old hill/ };
 const UNCHECKED = []; // (T2b#35 and T3c_Claude#203 and #204 stood here until they were checked, 2026-12-28)
@@ -48,7 +59,7 @@ const PAGE = [`<p id=kn>The records of how each thing here is known are ${link('
   'The lines join the constellations Homer names, in Greek poems some nine centuries later than this sky. They are not Minoan.', "<span>Homer's lines</span><button>Hidden</button><button>Shown</button>", '<span>How it is known</span><button>Show the list</button>', 'Ask how a thing is known',
   "Homer's lines (the row above, off at first) join the stars after a modern figure: Homer names these constellations and does not say which stars make them."];
 // what the code that writes the card and the list may hold besides: joins, element names and ids, none of them a word for a viewer
-const LITERALS = new Set(['', ' ', ' · ', ', ', '.', '%', '.md', '_blank', 'noopener', 'a', 'b', 'br', 'button', 'div', 'em', 'h2', 'p', 'small', 'span', 'ck', 'f', 'ki', 'kl', 'zm', 'pleiades', 'hyades', 'bootes', 'dog', 'orion', 'bear']);
+const LITERALS = new Set(['', ' ', ' · ', ', ', '.', '%', '.md', '_blank', 'noopener', 'a', 'b', 'br', 'button', 'touchstart', 'touchend', 'div', 'dl', 'dt', 'dd', 'i', 's', 's s', '. ', '.', ' (', ',', 'em', 'h2', 'p', 'small', 'span', 'ck', 'ki', 'kl', 'zm', 'pleiades', 'hyades', 'bootes', 'dog', 'orion', 'bear']);
 // the cells of land the rule gives each edit on the page's own grid (docs/known/README.md §6; the comparison there is with a rebuild of the
 // terrain before its heights are packed, which rounds them: 451 fewer cells of the 93,393 are land on the page's grid)
 const CELLS = { E3: 47878, E4: 29034, E6: 1844, E7: 9534, E8: 600, E9: 3552, E9b: 486 }, NONE = 14;
@@ -158,8 +169,11 @@ function check(I, print = () => {}) {
   eq(S.KNOFF, MARKS, "the caption's marks");
   const code = I.main.slice(I.main.indexOf("const card = $('ck')"), I.main.indexOf('const key = (e, v)')).split('\n').map((l) => l.replace(/\/\/ .*$/, '')).join('\n');
   for (const m of code.matchAll(/'([^'\n]*)'|"([^"\n]*)"|`([^`]*)`/g)) { const s = m[1] ?? m[2] ?? m[3]; if (!LITERALS.has(s)) say(`the code of the card and the list holds "${s}", which is no fixed word`); }
-  for (const s of UNDER) if (code.split(s).length !== (s.includes('SAY.by') ? 3 : 2)) say(`the card's code does not hold "${s}" once`);
-  for (const k of ['gradeYear', 'grade', 'gradeEdit', 'gradeThera']) if ((code.match(new RegExp(`SAY\\.${k}\\b`, 'g')) || []).length !== { gradeYear: 2, grade: 1, gradeEdit: 2, gradeThera: 1 }[k]) say(`the heading "${FIXED[k]}" stands in another place than it did`);
+  for (const s of UNDER) if (code.split(s).length !== (2)) say(`the card's code does not hold "${s}" once`);
+  for (const k of ['gradeYear', 'gradeEdit', 'gradeThera', 'theYear', 'itself', 'thisEdit', 'ai', 'who']) if ((code.match(new RegExp(`SAY\\.${k}\\b`, 'g')) || []).length !== 1) say(`"${FIXED[k]}" stands in another place than it did`);
+  // every grade the card puts into words begins with a letter that has words, and the sentence on the scripts is the source's, but for "none"
+  for (const [w, q] of [...TOWNK.recs.flatMap((r) => [[r.i, r.y], [r.i, r.q]]), ...D.LANDK.filter((r) => r.at).map((r) => [r.i, r.q])]) if (q && !FIXED.weigh[q.split(' ')[0]]) say(`the grade "${q}" of ${w} has no words`);
+  if (FIXED.scripts !== K.aegean.text.slice(K.aegean.text.indexOf('.') + 2).replace('and none is known', 'and no star name is known')) say('the sentence on the scripts is not the one of sky.json');
   for (const s of PAGE) if (!I.page.includes(s)) say(`the page does not hold "${s}"`);
 
   // ---- no builder's label, and no note, in the page
@@ -262,7 +276,7 @@ if (process.argv.includes('--prove')) {
     ['a Found building called Inferred', sub('town', '{i:"west",n:"West House",l:0,h:0', '{i:"west",n:"West House",l:1,h:1')],
     ['the last place taken off the list', (I) => { const i = I.town.lastIndexOf(',{n:'); I.town = I.town.slice(0, i) + I.town.slice(I.town.indexOf(']}', I.town.indexOf('d:', i))); }],
     ["a place's claims exchanged for another's, in the list", (I) => { const i = I.town.indexOf('list:['); I.town = I.town.slice(0, i) + I.town.slice(i).replace('c:["T2b#41","T2b#42","T2b#43","T2#110"]', 'c:["T2#61","T2#62","T2b#53"]'); }],
-    ["the year's grade under the building's heading", sub('main', 'ckPut(SAY.grade, r.q || SAY.none)', 'ckPut(SAY.grade, r.y || SAY.none)')],
+    ["the year's grade under the building's heading", sub('main', 'SAY.itself + ckGrade(r.q)', 'SAY.itself + ckGrade(r.y)')],
     ['an invented "taken with"', sub('town', '{i:"west",n:"West House",', '{i:"west",n:"West House",a:"Cenotaph Square",')],
     ['the words of the opening link changed', sub('page', 'The records of how each thing here is known are', 'The excavation approves of these records, which are')],
     ['a star left out', (I) => { const m = /\["Vega",\d+\],/.exec(I.known); I.known = I.known.replace(m[0], ''); }],
@@ -272,7 +286,7 @@ if (process.argv.includes('--prove')) {
     // (and these for what Chad settled on 2026-12-28)
     ['a claim that was not checked, left unmarked', (I) => { const v = I.ver; I.ver = (l) => (l === 'T2b' ? spoilRow(v(l), 35, '**Could not check** (not re-measured)') : v(l)); }],
     ['a claim that was checked, marked as if it was not', sub('known', 'const UNCHK = [', 'const UNCHK = ["T2b#35"')],
-    ['the mark taken out of the card', sub('main', 'r.c.map(ckMark)', 'r.c')],
+    ['the mark taken out of the card', sub('main', 'c.map(ckMark)', 'c')],
     ['a star given its Mesopotamian name', (I) => { const s = matchStars(I.K, SKY).find((q) => q.name === 'Nunki'); I.known = I.known.replace('stars:[', `stars:[["Nunki",${s.i}],`); }],
     ["the rule's houses without their liberty", sub('town', 'h:2,c:[],b:"A-L1"', 'h:2,c:[]')],
     ["a grade of something the page does not show", (I) => { if (!/n:"Cenotaph Square",s:1,y:"B"/.test(I.town)) throw new Error('no such place'); I.town = I.town.replace('n:"Cenotaph Square",s:1,y:"B"', 'n:"Cenotaph Square",s:1,y:"B (1967); A (1969 pyre)"'); }],
@@ -301,11 +315,19 @@ if (process.argv.includes('--prove')) {
     ["two houses' rows, claims and places exchanged in the list", (I) => { const i = I.town.indexOf('list:['), l = I.town.slice(i), f = (n) => new RegExp(`\\{n:"${n}"[^{}]*\\}`).exec(l)[0], a = f('West House'), b = f('House of the Ladies'), tail = (s) => s.slice(s.indexOf('m:')); I.town = I.town.slice(0, i) + l.replace(a, '@').replace(b, b.replace(tail(b), tail(a))).replace('@', a.replace(tail(a), tail(b))); }],
     ['every ground answered as one', sub('main', 'ckLand(LANDK[n])', 'ckLand(LANDK[3])')],
     ['every building answered as one', sub('main', 'TOWNK.recs[recOf[askR]]', 'TOWNK.recs[10]')],
-    ["every body of the sky given Orion's claims", sub('main', 't.c.map(ckMark)', 'T.orion.c.map(ckMark)')],
+    ["every body of the sky given Orion's claims", sub('main', 'ckClaims(t && t.c.length ? t.c', 'ckClaims(t && t.c.length ? T.orion.c')],
     ['two sentences of the ground exchanged in both', (I) => { const c = I.L.changed, a = c.E3, b = c.E7; I.known = I.known.replace(a, '@').replace(b, a).replace('@', b); I.L.changed = { ...c, E3: b, E7: a }; }],
     ['a summit raised by another height than the sentence says', (I) => { I.rep.edits.E9.summits['Mesa Vouno'].raisedByMetres = 3; }],
     ['a verdict that opens like a yes: "Checked? No"', (I) => { const v = I.ver; I.ver = (l) => (l === 'T16' ? v(l).replace('| C50 | Confirmed |', '| C50 | Checked? No |') : v(l)); }],
     ['a verdict reworded, and the page no longer marking it', (I) => { const v = I.ver; I.ver = (l) => (l === 'T2b' ? spoilRow(v(l), 35, 'Unable to verify') : v(l)); }],
+    // (and these for the short card, D113)
+    ['every building said to be found', sub('main', "ckShow(r.n, '', r.l)", "ckShow(r.n, '', 0)")],
+    ['a grade C called strong', sub('main', "C: 'no direct evidence'", "C: 'strong evidence'")],
+    ['a grade with no words for it', (I) => { I.town = I.town.replace('s:5,y:"C"', 's:5,y:"D"'); I.T.masses.porch.dig.grade = 'D'; }],
+    ['the layers a thing is shown in exchanged', sub('main', 'SAY.shownIn[r.l]', 'SAY.shownIn[1 - r.l]')],
+    ["the Milky Way said to be computed", sub('main', 'n === 10 ? 4 : 3', '3')],
+    ['the reason for the larger discs left out', sub('main', 'because a screen squeezes a wide view into a small space: ', '')],
+    ['the liberty left off the card', sub('main', "(b ? ' ' + SAY.written[0] + b + SAY.written[1] : '')", "''")],
   ];
   console.log('\nmade to fail, one wrong input at a time:');
   for (const [what, spoil] of proofs) { const I = inputs(); let r; try { spoil(I); r = check(I).filter((m) => !bad.includes(m)); } catch (e) { r = null; console.log(`  ERROR ${what}: ${e.message}`); missed++; continue; } if (!r.length) missed++; console.log(`  ${r.length ? 'failed, as it must' : 'NOT CAUGHT'}: ${what}${r.length ? ` -> ${r[0].slice(0, 170)}` : ''}`); }

@@ -253,21 +253,30 @@ body:not(.g) #dc, body:not(.g) #ck, body:not(.g) #hl { display: none; }
 /* the line of text that stands on the screen while Homer's lines are shown (work order 012): under the stats line, over the card and the caption */
 #hl {
   position: absolute; top: 3.1em; left: 50%; width: max-content; max-width: min(48em, 82%); transform: translateX(-50%); margin: 0; box-sizing: border-box;
-  padding: .3em .8em; background: #1b1a17b8; color: #ecebe5; font: 400 .78em/1.35 system-ui, sans-serif; text-align: center; pointer-events: none;
+  padding: .3em .8em; background: #1b1a17b8; color: #ecebe5; font: 400 max(14px, .78em)/1.35 system-ui, sans-serif; text-align: center; pointer-events: none;
 }
 /* the card that says how a thing is known (work order 012): at the bottom left, clear of the caption, the stats line and the
    menu button; the ring marks for a moment where the press asked */
 #ck { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-#ck div {
-  position: absolute; left: 1em; bottom: 1em; box-sizing: border-box; max-width: min(34em, 46%); max-height: calc(100% - 7em); overflow: hidden;
-  padding: .55em .85em .65em; border-left: 3px solid #7fa3dc; background: #1b1a17e6; color: #ecebe5; font: 400 .78em/1.35 system-ui, sans-serif;
+#ck > div {
+  position: absolute; left: .8em; bottom: .8em; box-sizing: border-box; width: 23em; max-width: min(calc(100% - 1.6em), 60%); max-height: calc(100% - 1.6em); overflow: hidden auto; overscroll-behavior: contain;
+  padding: .75em 1em 0; border-radius: .7em; background: #1b1a17f0; color: #ecebe5; font: 400 max(16px, .95em)/1.4 system-ui, sans-serif; pointer-events: auto; touch-action: pan-x pan-y;
 }
-#ck b { display: block; margin-bottom: .25em; font-size: 1.2em; }
-#ck p { text-wrap: pretty; margin: .12em 0 0; }
-#ck small { margin-right: .5em; font-size: .9em; opacity: .78; }
+#ck b { display: block; font: 600 1.3em/1.15 Optima, Candara, "Gill Sans", "Segoe UI", system-ui, sans-serif; }
+#ck small { margin-left: .5em; font: 400 .68em/1 system-ui, sans-serif; opacity: .75; }
 #ck small:empty { display: none; }
-#ck .f { margin-top: .6em; padding-top: .45em; border-top: 1px solid #ecebe533; font-size: .86em; opacity: .78; }
-#ck i { position: absolute; width: 1.6em; height: 1.6em; margin: -.8em; box-sizing: border-box; border: 2px solid #ecebe5; border-radius: 50%; box-shadow: 0 0 3px #000; }
+#ck p { margin: 0 0 .4em; }
+/* found by excavation, ours, or computed: a colour beside the words that say it */
+#ck .s { display: flex; align-items: center; gap: .5em; margin: .35em 0 .4em; font-size: .94em; font-weight: 600; }
+#ck .s i { position: static; flex: none; width: .75em; height: .75em; margin: 0; border: 0; border-radius: 50%; box-shadow: none; background: #e8b04a; }
+#ck .s0 i { background: #8fc7a0; }
+#ck .s3 i { background: #9cc0f2; }
+#ck dl { margin: .5em 0 .2em; }
+#ck dt { font-weight: 600; margin-top: .55em; }
+#ck dd { margin: 0; overflow-wrap: anywhere; }
+#ck dl + div { position: sticky; bottom: 0; display: flex; justify-content: space-between; gap: 1em; margin: 0 -1em; padding: 0 1em .2em; background: #1b1a17; border-radius: 0 0 .7em .7em; }
+#ck button { min-height: 44px; padding: .3em 0; border: 0; background: none; box-shadow: none; clip-path: none; color: #9cc0f2; font: 600 1em/1.2 system-ui, sans-serif; letter-spacing: 0; text-transform: none; text-align: left; cursor: pointer; }
+#ck > i { position: absolute; width: 1.6em; height: 1.6em; margin: -.8em; box-sizing: border-box; border: 2px solid #ecebe5; border-radius: 50%; box-shadow: 0 0 3px #000; }
 #ck [hidden] { display: none; }
 /* #measure (work order 010; measure.js): the last screen of a reading: plain fixed-width text over everything, which
    measure.js sizes so that the window shows all of it */

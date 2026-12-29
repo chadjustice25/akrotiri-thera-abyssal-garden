@@ -49,7 +49,7 @@ It is built on the engine of **[Abyssal Garden](https://github.com/Noniv/abyssal
 | `L` | Draw the edge of the excavated plan on the ground, so you can see where the digging stops |
 | `T` | Time of day: dawn, noon, afternoon, golden hour, dusk, night |
 | `[` `]` | Move the date back or forward a week. The sun, the moon, the planets, the stars and the plants follow it |
-| `Y` | Ask how the thing in the middle of the view is known; press again to put the card away |
+| `Y` | Ask what the thing in the middle of the view is; press again for how it is known, and once more to put the card away |
 | `Esc` | The menu, which holds every option and the data credits |
 | `M`, `H` | Sound on or off; frame rate and resolution |
 
@@ -75,7 +75,7 @@ If loading crashes the tab, or the graphics device runs out of memory or gives u
 | **Plants and ground:** 22 plants, each placed by us, on eight kinds of ground (fields, groves, scrub and others), changing through the year | [`docs/plants/README.md`](docs/plants/README.md) |
 | **The sky:** the sun, the moon with its phase, the five planets the eye can see and 8,872 stars, computed for the town, the date and the hour. The sun, the moon and the planets are checked against NASA JPL's answers, and a sample of the stars against the catalogue. The Milky Way is drawn by eye along its real line, and the sun and the moon larger than life unless the visitor chooses their true size. The moon lights nothing yet | [`docs/sky/README.md`](docs/sky/README.md) |
 | **Layers and time:** two of the three layers, a date that moves, and a sun that follows the date. In the Found layer the excavated town can be stepped through the years of its excavation, 1967 to 1995, with a caption that names what was begun in each | [`docs/layers/README.md`](docs/layers/README.md) |
-| **How it is known:** press `Y`, or tap, and a card says what a building, the ground or something in the sky is and how that is known: its layer, its grade and the claims behind it, where the records give them. The menu lists the places of the excavation, the changes to the land and the plants, with links to the checks. Homer's constellations can be joined by lines, marked as later Greek and not Minoan | [`docs/known/README.md`](docs/known/README.md) |
+| **How it is known:** press `Y`, or tap, and a short card says what a building, the ground or something in the sky is, and whether it was found, is our reconstruction or is computed. "How we know" on the card opens its layer, its grade and the claims behind it, where the records give them. The menu lists the places of the excavation, the changes to the land and the plants, with links to the checks. Homer's constellations can be joined by lines, marked as later Greek and not Minoan | [`docs/known/README.md`](docs/known/README.md) |
 | **The opening page** | [`docs/opening-page/README.md`](docs/opening-page/README.md) |
 
 **Not built yet:** people, animals, boats, the insides of buildings, the wall paintings, the third layer (Imagined), and the years of the eruption. The Found layer is drawn in plain tones for now. Each of these waits for its own research and its own work order.
