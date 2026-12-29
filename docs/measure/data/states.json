@@ -120,7 +120,7 @@
      "loading": "Letting the light in…",
      "bands": false,
      "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"1\"}",
-     "first": "Thera, 1628 BCE · #measure · 2026-12-27 08:43 UTC / INTERRUPTED: the tab was hidden. This reading shows no figures. Load the page again to",
+     "first": "Thera, 1628 BCE · #measure · 2026-12-29 03:25 UTC / INTERRUPTED: the tab was hidden. This reading shows no figures. Load the page again to",
      "fits": true,
      "font": "18px",
      "copy": "Copy",
@@ -129,14 +129,14 @@
    },
    "wrong": [],
    "pictures": ".harness/views/010/states/s5-hidden-load",
-   "text": "Thera, 1628 BCE · #measure · 2026-12-27 08:43 UTC\nINTERRUPTED: the tab was hidden. This reading shows no figures. Load the page again to\ntake it.\nDetail High · canvas 1600x813 · pixel ratio 1 · bgra8unorm\nAdapter: apple | metal-3 · GPU timing offered\nStart, from the first script to the first frame: 0.5 s · device memory 16 GB ·\nJavaScript heap 64.8 MB before the run, 60.4 MB after\nMozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)\nHeadlessChrome/159.0.0.0 Safari/537.36\nPage bee8ed86 (198844 characters of script)",
+   "text": "Thera, 1628 BCE · #measure · 2026-12-29 03:25 UTC\nINTERRUPTED: the tab was hidden. This reading shows no figures. Load the page again to\ntake it.\nDetail High · canvas 1600x813 · pixel ratio 1 · bgra8unorm\nAdapter: apple | metal-3 · GPU timing offered\nStart, from the first script to the first frame: 2.0 s · device memory 16 GB ·\nJavaScript heap 98.9 MB before the run, 59.2 MB after\nMozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)\nHeadlessChrome/159.0.0.0 Safari/537.36\nPage d05a9f5f (428911 characters of script)",
    "logged": [],
    "read": {
     "interrupted": "the tab was hidden",
     "rows": [],
     "problems": [],
     "detail": "High",
-    "page": "bee8ed86",
+    "page": "d05a9f5f",
     "timing": "offered"
    }
   },
@@ -243,7 +243,7 @@
      "hash": "#measure",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"theraLook\":\"0\"}",
+     "stored": "{\"theraLook\":\"2\"}",
      "first": "",
      "fits": null,
      "font": "",
@@ -266,7 +266,7 @@
      "hash": "#measure",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"theraLook\":\"0\"}",
+     "stored": "{\"theraLook\":\"2\"}",
      "first": "",
      "fits": null,
      "font": "",
@@ -289,8 +289,8 @@
      "hash": "#measure",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"0\"}",
-     "first": "Thera, 1628 BCE · #measure · 2026-12-27 08:43 UTC / This page measured itself on this device. Frame times are in milliseconds.",
+     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"2\"}",
+     "first": "Thera, 1628 BCE · #measure · 2026-12-29 03:26 UTC / This page measured itself on this device. Frame times are in milliseconds.",
      "fits": true,
      "font": "18px",
      "copy": "Copy",
@@ -312,8 +312,8 @@
      "hash": "#measure",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"0\"}",
-     "first": "Thera, 1628 BCE · #measure · 2026-12-27 08:43 UTC / This page measured itself on this device. Frame times are in milliseconds.",
+     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"2\"}",
+     "first": "Thera, 1628 BCE · #measure · 2026-12-29 03:26 UTC / This page measured itself on this device. Frame times are in milliseconds.",
      "fits": true,
      "font": "18px",
      "copy": "Copied",
@@ -335,8 +335,8 @@
      "hash": "#measure",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"0\"}",
-     "first": "Thera, 1628 BCE · #measure · 2026-12-27 08:43 UTC / This page measured itself on this device. Frame times are in milliseconds.",
+     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"2\"}",
+     "first": "Thera, 1628 BCE · #measure · 2026-12-29 03:26 UTC / This page measured itself on this device. Frame times are in milliseconds.",
      "fits": true,
      "font": "18px",
      "copy": "Copied",
@@ -358,7 +358,7 @@
      "hash": "#measure",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"0\"}",
+     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"2\"}",
      "first": "",
      "fits": null,
      "font": "",
@@ -369,10 +369,10 @@
    "wrong": [],
    "pictures": ".harness/views/010/states/s1-load",
    "heap": {
-    "before": 1135756,
-    "after": 1303508
+    "before": 1374216,
+    "after": 1551044
    },
-   "text": "Thera, 1628 BCE · #measure · 2026-12-27 08:43 UTC\nThis page measured itself on this device. Frame times are in milliseconds.\n\nview       fps   99th  slowest  >33ms  >100ms  shortest  drawn at                GPU ms\n1         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           7.63\n2         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           7.87\n3         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)          10.50\n4         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           8.06\n5         60.0   16.8     16.8      0       0      16.6  1600x812 (100%)          11.43\n6         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           8.59\n7         60.0   16.8     16.8      0       0      16.6  1600x812 (100%)           5.14\n8         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           4.12\n9         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           5.53\n9 layer   60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           9.50\n9 dig     60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           9.60\n\nRows 1 to 9: each viewpoint at rest, 4 s to settle, then 4 s measured. 9 layer: one\nchange of layer there, to Found and back. 9 dig: one play of the excavation there, in\nFound.\n\"drawn at\": the size the page's own scaler had chosen, and its share of the canvas's\nwidth (a range where it changed while measured). \"shortest\" shows the display's own\npace.\nFixed for the run: layer Inferred, time Afternoon, date 25 May, excavation Today,\nexcavated edge Hidden.\nDetail High · canvas 1600x813 · pixel ratio 1 · bgra8unorm\nAdapter: apple | metal-3 · GPU timing offered\nStart, from the first script to the first frame: 0.7 s · device memory 16 GB ·\nJavaScript heap 57.2 MB before the run, 56.8 MB after\nMozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)\nHeadlessChrome/159.0.0.0 Safari/537.36\nPage bee8ed86 (198844 characters of script)",
+   "text": "Thera, 1628 BCE · #measure · 2026-12-29 03:26 UTC\nThis page measured itself on this device. Frame times are in milliseconds.\n\nview       fps   99th  slowest  >33ms  >100ms  shortest  drawn at                GPU ms\n1         60.0   16.8     16.8      0       0      16.5  1600x812 (85-100%)        7.94\n2         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           8.32\n3         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           9.84\n4         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)          10.00\n5         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           9.99\n6         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           9.99\n7         60.0   16.8     16.8      0       0      16.6  1600x812 (100%)           7.01\n8         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           7.17\n9         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           9.59\n9 layer   60.0   16.8     16.8      0       0      16.5  1600x812 (100%)          10.53\n9 dig     60.0   16.8     16.8      0       0      16.5  1600x812 (100%)          10.26\n\nRows 1 to 9: each viewpoint at rest, 4 s to settle, then 4 s measured. 9 layer: one\nchange of layer there, to Found and back. 9 dig: one play of the excavation there, in\nFound.\n\"drawn at\": the size the page's own scaler had chosen, and its share of the canvas's\nwidth (a range where it changed while measured). \"shortest\" shows the display's own\npace.\nFixed for the run: layer Inferred, time Afternoon, date 25 May, excavation Today,\nexcavated edge Hidden, sun and moon 4 times.\nDetail High · canvas 1600x813 · pixel ratio 1 · bgra8unorm\nAdapter: apple | metal-3 · GPU timing offered\nStart, from the first script to the first frame: 0.7 s · device memory 16 GB ·\nJavaScript heap 57.5 MB before the run, 57.5 MB after\nMozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)\nHeadlessChrome/159.0.0.0 Safari/537.36\nPage d05a9f5f (428911 characters of script)",
    "logged": [],
    "read": {
     "interrupted": null,
@@ -385,8 +385,8 @@
       "over33": 0,
       "over100": 0,
       "shortest": 16.5,
-      "drawnAt": "1600x812 (100%)",
-      "gpu": 7.63
+      "drawnAt": "1600x812 (85-100%)",
+      "gpu": 7.94
      },
      {
       "view": "2",
@@ -397,7 +397,7 @@
       "over100": 0,
       "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 7.87
+      "gpu": 8.32
      },
      {
       "view": "3",
@@ -408,7 +408,7 @@
       "over100": 0,
       "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 10.5
+      "gpu": 9.84
      },
      {
       "view": "4",
@@ -419,7 +419,7 @@
       "over100": 0,
       "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 8.06
+      "gpu": 10
      },
      {
       "view": "5",
@@ -428,9 +428,9 @@
       "slowest": 16.8,
       "over33": 0,
       "over100": 0,
-      "shortest": 16.6,
+      "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 11.43
+      "gpu": 9.99
      },
      {
       "view": "6",
@@ -441,7 +441,7 @@
       "over100": 0,
       "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 8.59
+      "gpu": 9.99
      },
      {
       "view": "7",
@@ -452,7 +452,7 @@
       "over100": 0,
       "shortest": 16.6,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 5.14
+      "gpu": 7.01
      },
      {
       "view": "8",
@@ -463,7 +463,7 @@
       "over100": 0,
       "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 4.12
+      "gpu": 7.17
      },
      {
       "view": "9",
@@ -474,7 +474,7 @@
       "over100": 0,
       "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 5.53
+      "gpu": 9.59
      },
      {
       "view": "9 layer",
@@ -485,7 +485,7 @@
       "over100": 0,
       "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 9.5
+      "gpu": 10.53
      },
      {
       "view": "9 dig",
@@ -496,12 +496,12 @@
       "over100": 0,
       "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 9.6
+      "gpu": 10.26
      }
     ],
     "problems": [],
     "detail": "High",
-    "page": "bee8ed86",
+    "page": "d05a9f5f",
     "timing": "offered"
    },
    "seconds": 100
@@ -2121,7 +2121,7 @@
      "hash": "",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"abyssalLoad\":\"1\",\"theraLook\":\"1\"}",
+     "stored": "{\"abyssalLoad\":\"1\",\"theraLook\":\"2\"}",
      "first": "",
      "fits": null,
      "font": "",
@@ -2144,7 +2144,7 @@
      "hash": "#measure",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"1\"}",
+     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"2\"}",
      "first": "",
      "fits": null,
      "font": "",
@@ -2167,7 +2167,7 @@
      "hash": "#measure",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"1\"}",
+     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"2\"}",
      "first": "",
      "fits": null,
      "font": "",
@@ -2190,8 +2190,8 @@
      "hash": "#measure",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"1\"}",
-     "first": "Thera, 1628 BCE · #measure · 2026-12-27 08:45 UTC / This page measured itself on this device. Frame times are in milliseconds.",
+     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"2\"}",
+     "first": "Thera, 1628 BCE · #measure · 2026-12-29 03:28 UTC / This page measured itself on this device. Frame times are in milliseconds.",
      "fits": true,
      "font": "18px",
      "copy": "Copy",
@@ -2213,8 +2213,8 @@
      "hash": "#measure",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"1\"}",
-     "first": "Thera, 1628 BCE · #measure · 2026-12-27 08:45 UTC / This page measured itself on this device. Frame times are in milliseconds.",
+     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"2\"}",
+     "first": "Thera, 1628 BCE · #measure · 2026-12-29 03:28 UTC / This page measured itself on this device. Frame times are in milliseconds.",
      "fits": true,
      "font": "18px",
      "copy": "Copied",
@@ -2236,8 +2236,8 @@
      "hash": "#measure",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"1\"}",
-     "first": "Thera, 1628 BCE · #measure · 2026-12-27 08:45 UTC / This page measured itself on this device. Frame times are in milliseconds.",
+     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"2\"}",
+     "first": "Thera, 1628 BCE · #measure · 2026-12-29 03:28 UTC / This page measured itself on this device. Frame times are in milliseconds.",
      "fits": true,
      "font": "18px",
      "copy": "Copied",
@@ -2259,7 +2259,7 @@
      "hash": "#measure",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"1\"}",
+     "stored": "{\"abyssalLoad\":\"\",\"theraLook\":\"2\"}",
      "first": "",
      "fits": null,
      "font": "",
@@ -2270,10 +2270,10 @@
    "wrong": [],
    "pictures": ".harness/views/010/states/s1-after",
    "heap": {
-    "before": 1206280,
-    "after": 1301724
+    "before": 1443712,
+    "after": 1552128
    },
-   "text": "Thera, 1628 BCE · #measure · 2026-12-27 08:45 UTC\nThis page measured itself on this device. Frame times are in milliseconds.\n\nview       fps   99th  slowest  >33ms  >100ms  shortest  drawn at                GPU ms\n1         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)          12.17\n2         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           8.61\n3         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)          10.83\n4         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           8.89\n5         60.0   16.8     16.8      0       0      16.6  1600x812 (100%)          11.59\n6         60.0   16.8     16.8      0       0      16.6  1600x812 (100%)          10.16\n7         60.0   16.8     16.8      0       0      16.6  1600x812 (100%)           5.32\n8         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           4.75\n9         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           8.00\n9 layer   60.0   16.8     16.8      0       0      16.5  1600x812 (100%)          11.24\n9 dig     60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           8.28\n\nRows 1 to 9: each viewpoint at rest, 4 s to settle, then 4 s measured. 9 layer: one\nchange of layer there, to Found and back. 9 dig: one play of the excavation there, in\nFound.\n\"drawn at\": the size the page's own scaler had chosen, and its share of the canvas's\nwidth (a range where it changed while measured). \"shortest\" shows the display's own\npace.\nFixed for the run: layer Inferred, time Afternoon, date 25 May, excavation Today,\nexcavated edge Hidden.\nDetail High · canvas 1600x813 · pixel ratio 1 · bgra8unorm\nAdapter: apple | metal-3 · GPU timing offered\nStart, from the first script to the first frame: 0.4 s · device memory 16 GB ·\nJavaScript heap 57.1 MB before the run, 56.6 MB after\nMozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)\nHeadlessChrome/159.0.0.0 Safari/537.36\nPage bee8ed86 (198844 characters of script)",
+   "text": "Thera, 1628 BCE · #measure · 2026-12-29 03:28 UTC\nThis page measured itself on this device. Frame times are in milliseconds.\n\nview       fps   99th  slowest  >33ms  >100ms  shortest  drawn at                GPU ms\n1         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)          12.58\n2         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           9.27\n3         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)          11.69\n4         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)          10.08\n5         60.0   16.8     16.8      0       0      16.6  1600x812 (100%)          11.83\n6         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)          10.44\n7         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           5.65\n8         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           5.08\n9         60.0   16.8     16.8      0       0      16.5  1600x812 (100%)           8.62\n9 layer   60.0   16.8     16.8      0       0      16.5  1482x754 (92-100%)       11.53\n9 dig     60.0   16.8     16.8      0       0      16.5  1600x812 (92-100%)       10.14\n\nRows 1 to 9: each viewpoint at rest, 4 s to settle, then 4 s measured. 9 layer: one\nchange of layer there, to Found and back. 9 dig: one play of the excavation there, in\nFound.\n\"drawn at\": the size the page's own scaler had chosen, and its share of the canvas's\nwidth (a range where it changed while measured). \"shortest\" shows the display's own\npace.\nFixed for the run: layer Inferred, time Afternoon, date 25 May, excavation Today,\nexcavated edge Hidden, sun and moon 4 times.\nDetail High · canvas 1600x813 · pixel ratio 1 · bgra8unorm\nAdapter: apple | metal-3 · GPU timing offered\nStart, from the first script to the first frame: 0.4 s · device memory 16 GB ·\nJavaScript heap 58.6 MB before the run, 58.0 MB after\nMozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)\nHeadlessChrome/159.0.0.0 Safari/537.36\nPage d05a9f5f (428911 characters of script)",
    "logged": [],
    "read": {
     "interrupted": null,
@@ -2287,7 +2287,7 @@
       "over100": 0,
       "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 12.17
+      "gpu": 12.58
      },
      {
       "view": "2",
@@ -2298,7 +2298,7 @@
       "over100": 0,
       "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 8.61
+      "gpu": 9.27
      },
      {
       "view": "3",
@@ -2309,7 +2309,7 @@
       "over100": 0,
       "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 10.83
+      "gpu": 11.69
      },
      {
       "view": "4",
@@ -2320,7 +2320,7 @@
       "over100": 0,
       "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 8.89
+      "gpu": 10.08
      },
      {
       "view": "5",
@@ -2331,7 +2331,7 @@
       "over100": 0,
       "shortest": 16.6,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 11.59
+      "gpu": 11.83
      },
      {
       "view": "6",
@@ -2340,9 +2340,9 @@
       "slowest": 16.8,
       "over33": 0,
       "over100": 0,
-      "shortest": 16.6,
+      "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 10.16
+      "gpu": 10.44
      },
      {
       "view": "7",
@@ -2351,9 +2351,9 @@
       "slowest": 16.8,
       "over33": 0,
       "over100": 0,
-      "shortest": 16.6,
+      "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 5.32
+      "gpu": 5.65
      },
      {
       "view": "8",
@@ -2364,7 +2364,7 @@
       "over100": 0,
       "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 4.75
+      "gpu": 5.08
      },
      {
       "view": "9",
@@ -2375,7 +2375,7 @@
       "over100": 0,
       "shortest": 16.5,
       "drawnAt": "1600x812 (100%)",
-      "gpu": 8
+      "gpu": 8.62
      },
      {
       "view": "9 layer",
@@ -2385,8 +2385,8 @@
       "over33": 0,
       "over100": 0,
       "shortest": 16.5,
-      "drawnAt": "1600x812 (100%)",
-      "gpu": 11.24
+      "drawnAt": "1482x754 (92-100%)",
+      "gpu": 11.53
      },
      {
       "view": "9 dig",
@@ -2396,13 +2396,13 @@
       "over33": 0,
       "over100": 0,
       "shortest": 16.5,
-      "drawnAt": "1600x812 (100%)",
-      "gpu": 8.28
+      "drawnAt": "1600x812 (92-100%)",
+      "gpu": 10.14
      }
     ],
     "problems": [],
     "detail": "High",
-    "page": "bee8ed86",
+    "page": "d05a9f5f",
     "timing": "offered"
    },
    "seconds": 100
@@ -3298,7 +3298,7 @@
      "loading": "Letting the light in…",
      "bands": false,
      "stored": "{\"abyssalLoad\":\"\",\"abyssal\":\"0,\",\"theraLook\":\"2\"}",
-     "first": "Thera, 1628 BCE · #measure · 2026-12-27 08:46 UTC / INTERRUPTED: the tab was hidden. This reading shows no figures. Load the page again to",
+     "first": "Thera, 1628 BCE · #measure · 2026-12-29 03:25 UTC / INTERRUPTED: the tab was hidden. This reading shows no figures. Load the page again to",
      "fits": true,
      "font": "18px",
      "copy": "Copy",
@@ -3307,14 +3307,14 @@
    },
    "wrong": [],
    "pictures": ".harness/views/010/states/s5-hidden-after",
-   "text": "Thera, 1628 BCE · #measure · 2026-12-27 08:46 UTC\nINTERRUPTED: the tab was hidden. This reading shows no figures. Load the page again to\ntake it.\nDetail High · canvas 1600x813 · pixel ratio 1 · bgra8unorm\nAdapter: apple | metal-3 · GPU timing offered\nStart, from the first script to the first frame: 0.4 s · device memory 16 GB ·\nJavaScript heap 59.5 MB before the run, 62.7 MB after\nMozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)\nHeadlessChrome/159.0.0.0 Safari/537.36\nPage bee8ed86 (198844 characters of script)",
+   "text": "Thera, 1628 BCE · #measure · 2026-12-29 03:25 UTC\nINTERRUPTED: the tab was hidden. This reading shows no figures. Load the page again to\ntake it.\nDetail High · canvas 1600x813 · pixel ratio 1 · bgra8unorm\nAdapter: apple | metal-3 · GPU timing offered\nStart, from the first script to the first frame: 0.4 s · device memory 16 GB ·\nJavaScript heap 60.4 MB before the run, 63.8 MB after\nMozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)\nHeadlessChrome/159.0.0.0 Safari/537.36\nPage d05a9f5f (428911 characters of script)",
    "logged": [],
    "read": {
     "interrupted": "the tab was hidden",
     "rows": [],
     "problems": [],
     "detail": "High",
-    "page": "bee8ed86",
+    "page": "d05a9f5f",
     "timing": "offered"
    }
   },
@@ -4514,7 +4514,7 @@
      "layer": "Found",
      "time": "Golden",
      "edge": "Shown",
-     "date": "19 Sep",
+     "date": "22 Sep",
      "wake": {
       "asked": 0,
       "let": 0
@@ -4523,7 +4523,7 @@
      "hash": "#measure",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"theraLook\":\"0\"}",
+     "stored": "{\"theraLook\":\"2\"}",
      "first": "",
      "fits": null,
      "font": "",
@@ -4550,7 +4550,7 @@
      "hash": "#measure",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"theraLook\":\"0\"}",
+     "stored": "{\"theraLook\":\"2\"}",
      "first": "",
      "fits": null,
      "font": "",
@@ -4577,8 +4577,8 @@
      "hash": "#measure",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"theraLook\":\"0\"}",
-     "first": "Thera, 1628 BCE · #measure · 2026-12-27 08:47 UTC / INTERRUPTED: Esc was pressed. This reading shows no figures. Load the page again to",
+     "stored": "{\"theraLook\":\"2\"}",
+     "first": "Thera, 1628 BCE · #measure · 2026-12-29 03:25 UTC / INTERRUPTED: Esc was pressed. This reading shows no figures. Load the page again to",
      "fits": true,
      "font": "18px",
      "copy": "Copy",
@@ -4587,14 +4587,14 @@
    },
    "wrong": [],
    "pictures": ".harness/views/010/states/s10-load",
-   "text": "Thera, 1628 BCE · #measure · 2026-12-27 08:47 UTC\nINTERRUPTED: Esc was pressed. This reading shows no figures. Load the page again to\ntake it.\nDetail High · canvas 1600x813 · pixel ratio 1 · bgra8unorm\nAdapter: apple | metal-3 · GPU timing offered\nStart, from the first script to the first frame: 0.6 s · device memory 16 GB ·\nJavaScript heap 61.3 MB before the run, 63.3 MB after\nMozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)\nHeadlessChrome/159.0.0.0 Safari/537.36\nPage bee8ed86 (198844 characters of script)",
+   "text": "Thera, 1628 BCE · #measure · 2026-12-29 03:25 UTC\nINTERRUPTED: Esc was pressed. This reading shows no figures. Load the page again to\ntake it.\nDetail High · canvas 1600x813 · pixel ratio 1 · bgra8unorm\nAdapter: apple | metal-3 · GPU timing offered\nStart, from the first script to the first frame: 2.4 s · device memory 16 GB ·\nJavaScript heap 100.9 MB before the run, 96.2 MB after\nMozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)\nHeadlessChrome/159.0.0.0 Safari/537.36\nPage d05a9f5f (428911 characters of script)",
    "logged": [],
    "read": {
     "interrupted": "Esc was pressed",
     "rows": [],
     "problems": [],
     "detail": "High",
-    "page": "bee8ed86",
+    "page": "d05a9f5f",
     "timing": "offered"
    }
   },
@@ -4835,7 +4835,7 @@
      "hash": "#measure",
      "loading": "Letting the light in…",
      "bands": false,
-     "stored": "{\"theraLook\":\"2\"}",
+     "stored": "{\"theraLook\":\"0\"}",
      "first": "",
      "fits": null,
      "font": "",
@@ -4858,7 +4858,7 @@
      "hash": "#measure",
      "loading": "The graphics device was lost. Reload the page to try again.",
      "bands": false,
-     "stored": "{\"theraLook\":\"2\"}",
+     "stored": "{\"theraLook\":\"0\"}",
      "first": "",
      "fits": null,
      "font": "",
@@ -4869,12 +4869,12 @@
    "wrong": [],
    "pictures": ".harness/views/010/states/s12-load",
    "logged": [
-    "exception: AbortError: Failed to execute 'mapAsync' on 'GPUBuffer': A valid external Instance reference no longer exists.\n    at fr (http://127.0.0.1:57517/:4:22449)\n    at fr (http://127.0.0.1:57517/:4:25631)\n    at ao (http://127.0.0.1:57517/:4:25221)",
-    "exception: AbortError: Failed to execute 'mapAsync' on 'GPUBuffer': A valid external Instance reference no longer exists.\n    at fr (http://127.0.0.1:57517/:4:22449)\n    at fr (http://127.0.0.1:57517/:4:25631)\n    at ao (http://127.0.0.1:57517/:4:25221)",
-    "exception: AbortError: Failed to execute 'mapAsync' on 'GPUBuffer': A valid external Instance reference no longer exists.\n    at fr (http://127.0.0.1:57517/:4:22449)\n    at fr (http://127.0.0.1:57517/:4:25631)\n    at ao (http://127.0.0.1:57517/:4:25221)",
-    "exception: AbortError: Failed to execute 'mapAsync' on 'GPUBuffer': A valid external Instance reference no longer exists.\n    at fr (http://127.0.0.1:57517/:4:22449)\n    at fr (http://127.0.0.1:57517/:4:25631)\n    at ao (http://127.0.0.1:57517/:4:25221)",
-    "exception: AbortError: Failed to execute 'mapAsync' on 'GPUBuffer': A valid external Instance reference no longer exists.\n    at fr (http://127.0.0.1:57517/:4:22449)\n    at fr (http://127.0.0.1:57517/:4:25631)\n    at ao (http://127.0.0.1:57517/:4:25221)",
-    "exception: AbortError: Failed to execute 'mapAsync' on 'GPUBuffer': A valid external Instance reference no longer exists.\n    at fr (http://127.0.0.1:57517/:4:22449)\n    at fr (http://127.0.0.1:57517/:4:25631)\n    at ao (http://127.0.0.1:57517/:4:25221)"
+    "exception: AbortError: Failed to execute 'mapAsync' on 'GPUBuffer': A valid external Instance reference no longer exists.\n    at y2 (http://127.0.0.1:52193/:206:25881)\n    at y2 (http://127.0.0.1:52193/:206:29115)\n    at z3 (http://127.0.0.1:52193/:206:28697)",
+    "exception: AbortError: Failed to execute 'mapAsync' on 'GPUBuffer': A valid external Instance reference no longer exists.\n    at y2 (http://127.0.0.1:52193/:206:25881)\n    at y2 (http://127.0.0.1:52193/:206:29115)\n    at z3 (http://127.0.0.1:52193/:206:28697)",
+    "exception: AbortError: Failed to execute 'mapAsync' on 'GPUBuffer': A valid external Instance reference no longer exists.\n    at y2 (http://127.0.0.1:52193/:206:25881)\n    at y2 (http://127.0.0.1:52193/:206:29115)\n    at z3 (http://127.0.0.1:52193/:206:28697)",
+    "exception: AbortError: Failed to execute 'mapAsync' on 'GPUBuffer': A valid external Instance reference no longer exists.\n    at y2 (http://127.0.0.1:52193/:206:25881)\n    at y2 (http://127.0.0.1:52193/:206:29115)\n    at z3 (http://127.0.0.1:52193/:206:28697)",
+    "exception: AbortError: Failed to execute 'mapAsync' on 'GPUBuffer': A valid external Instance reference no longer exists.\n    at y2 (http://127.0.0.1:52193/:206:25881)\n    at y2 (http://127.0.0.1:52193/:206:29115)\n    at z3 (http://127.0.0.1:52193/:206:28697)",
+    "exception: AbortError: Failed to execute 'mapAsync' on 'GPUBuffer': A valid external Instance reference no longer exists.\n    at y2 (http://127.0.0.1:52193/:206:25881)\n    at y2 (http://127.0.0.1:52193/:206:29115)\n    at z3 (http://127.0.0.1:52193/:206:28697)"
    ]
   },
   "s4-touch-camera": {
@@ -4913,7 +4913,7 @@
    }
   }
  },
- "page": "bee8ed86",
- "when": "2026-12-27T08:47:29.921Z",
- "note": "Written by tools/measure/states.mjs. Every device here is this Mac: a touch device is emulated in headless Chrome. These runs show what the page does; their frame rates and GPU figures are not a reading of anything. Run again on page bee8ed86 (2026-12-27, one at a time): s1, s4-touch, s5-hidden, s10 and s12. The others are of page 037e6b56 (2026-12-26, four at a time)."
+ "page": "d05a9f5f",
+ "when": "2026-12-29T03:25:17.880Z",
+ "note": "Written by tools/measure/states.mjs. Every device here is this Mac: a touch device is emulated in headless Chrome."
 }

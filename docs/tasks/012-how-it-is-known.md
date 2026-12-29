@@ -549,10 +549,11 @@ The nine views before and after, with four stills of what is new, are in the pri
 ### Review by another maker's model, 2026-12-28
 
 - **First look** (at `1a36f10`): "fix before acceptance", fourteen findings. The heaviest: the card said "checked by AI agents" over three claims that nobody had checked; the pick looked through the room on the West House's roof; a star behind a hill could answer; the lane's check of the words passed eleven of Astra's fifteen wrong inputs.
-- **Second look** (at `132a1aa`): "fix before acceptance". Six of the fourteen cured, eight partly, and thirteen points in all, some new: a constellation answered though its middle stood behind a wall, and a tap moved the viewer. All are mended but two, kept with their reasons: `placeAt()` may return 2 beside a building, and `town.liberty` was added outside the order's allowance.
-- **Not reviewed by Astra:** the mends after its second look, and the words Chad settled after it.
+- **Second look** (at `132a1aa`): "fix before acceptance". Six of the fourteen cured, eight partly, and thirteen points in all, some new: a constellation answered though its middle stood behind a wall, and a tap moved the viewer. All were taken up but two, kept with their reasons: `placeAt()` may return 2 beside a building, and `town.liberty` was added outside the order's allowance.
+- **Third look** (at the merged and published `31df1d1`): "fix before acceptance". Five of the thirteen cured, seven partly, one kept. The heaviest: the ground's card was untrue at some places, and two buildings the records call unexcavated stood in Found. All were mended the same day, with three sentences and one line of the About text approved by Chad and the two buildings moved to Inferred at his word (D112).
+- **Not reviewed by Astra:** the mends after its third look.
 
-The reports are `.harness/notes/review-012-astra.md` and `review-012b-astra.md` of the integrator's worktree (ignored by git).
+The reports are `.harness/notes/review-012-astra.md`, `review-012b-astra.md` and `review-012c-astra.md` of the integrator's worktree (ignored by git).
 
 ### Chad's own look, 2026-12-28
 

@@ -196,6 +196,10 @@ Durable lessons for this project, newest first. Only Chad's session edits this f
 - **Interpolating two angles needs the short way round** (2026-12-27). Mixing a longitude of -179.5 with one of 180 gave 36, and put a bright cloud's light on the far side of the sky. Look at the place opposite the one you worked on.
 - **The other projects' sessions use the same GPU.** Before a timing run, look for headless browsers that are not yours, wait for them or say they were there, and never stop them.
 
+- **A sentence shown for a place must be true at every place that gets it** (2026-12-28). The ground's new words were read and approved as sentences. Only the third review rebuilt the terrain and asked at each cell, and found one hill named for another and ash "taken off" where none was. Before new words go to Chad, test them against the data at every place that will show them.
+- **What the record says of a thing goes before a rule that sorts it** (2026-12-28). Two buildings stood in Found because the plan draws their walls, though two checks call them unexcavated.
+- **Runs side by side need a results file each** (2026-12-28): `tools/measure/states.mjs --data FILE --out DIR`. Four at once on the one file overwrote each other.
+
 ## Research agents (2026-11-18)
 - **A computed figure in a report needs its method checked, not only its arithmetic** (2026-12-27). T16's star heights agreed with the page's own sky to 0.1° for seven stars and were a degree out for the eighth, α Centauri: the report had left out the stars' own motions, which matter only for a near star.
 - **Ask the check what a source does not say.** T16's report called every one of Homer's constellations certain. The check, told to say what would justify a line between two stars, found that Homer describes no shape and that Bootes may be one star. That changed what is drawn.

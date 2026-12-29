@@ -12,8 +12,8 @@
    `bash ~/Developer/akrotiri-thera-004/.harness/notes/integrator.sh`
 3. **Work order 012, how it is known, is finished, merged and published (2026-12-28).** Chad judged the words and the cards and chose "Merge it" (D110, D111). The account is the order's Review; the rulings on Astra's two looks are `docs/known/README.md` §15. **What is left of it:**
    - Chad's own try of the card on his iPad and iPhone, tap included: he said on 2026-12-28 that he does it next;
-   - **Astra 6.3's third look,** at the merged commit, started at 17:32 that day at his word (`.harness/notes/review-012c.sh`; the report lands beside it as `review-012c-astra.md`);
-   - **the three claims shown as "(not checked)" are checked** (`T2b#35` and `T3c_Claude#203` hold in part, `#204` holds at second hand; the verdicts are in their check files), so the next build carries no mark. This is on the integrator's branch and goes up with the next push;
+   - **Astra 6.3's third look** (at `31df1d1`) said "fix before acceptance", and its faults are mended on the integrator's branch the same day: the account is `docs/known/README.md` §15. Chad approved the new words and moved two buildings from Found to Inferred (D112). **These mends are not published until his next push,** and Astra has not seen them;
+   - **the three claims once shown as "(not checked)" are checked** (`T2b#35` and `T3c_Claude#203` hold in part, `#204` at second hand), so the page carries no mark any more;
    - order 015 must know that `placeAt()` may return 2 beside a building (`docs/known/README.md` §7).
 4. **Then order 031** (lighter on phones and tablets; D100, D105, D106), then 013, then 032 (the eclipses; D109), then 014.
 

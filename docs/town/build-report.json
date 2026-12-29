@@ -1,6 +1,6 @@
 {
  "inputs": {
-  "townJson": "15d722cbd9aa4d7082582e9f9026cf3c71b8a21dcbb3d520688ad28c3e85aff6",
+  "townJson": "19464314dce543925b4ab16ae945c7ac59e8eb12f5c0b985d027176af7b42a4c",
   "tracedJson": "942840db89e6a048d9aaaff2e27481cf59ddda68f17b861b89c4f6b000eac896",
   "plan": {
    "file": "Map_Akrotiri_1600_BC-en.png",
@@ -17,8 +17,8 @@
  "masses": 463,
  "buildings": {
   "all": 452,
-  "excavated": 19,
-  "reconstructedInsideThePlan": 13,
+  "excavated": 17,
+  "reconstructedInsideThePlan": 15,
   "reconstructedByRule": 420
  },
  "storeys": {
@@ -472,22 +472,22 @@
    {
     "id": "swx_w",
     "label": "unnamed, south of Curetes Street",
-    "status": "excavated",
+    "status": "reconstructed",
     "shareOfOutlineOnDrawnWalls": 0.71,
     "squareMetres": 56,
     "storeys": 2,
     "groundMetres": 23.3,
-    "digStep": 9
+    "digStep": null
    },
    {
     "id": "swx_e",
     "label": "unnamed, south of Curetes Street",
-    "status": "excavated",
+    "status": "reconstructed",
     "shareOfOutlineOnDrawnWalls": 0.78,
     "squareMetres": 57,
     "storeys": 2,
     "groundMetres": 23.1,
-    "digStep": 9
+    "digStep": null
    }
   ]
  },
@@ -508,10 +508,10 @@
  "wave": {
   "rule": "distance",
   "excavatedCentre": [
-   -131.9,
-   5935
+   -131.7,
+   5933.4
   ],
-  "furthestBuildingMetres": 462,
+  "furthestBuildingMetres": 461,
   "townShare": 0.8,
   "landScaleMetres": 2500,
   "turnsOfTheExcavatedMasses": [
@@ -666,9 +666,7 @@
      "w2",
      "se_b1",
      "se_b2",
-     "se_a",
-     "swx_w",
-     "swx_e"
+     "se_a"
     ],
     "inferred": [
      "nhol",
@@ -682,7 +680,9 @@
      "dhe",
      "x2s",
      "bs",
-     "south"
+     "south",
+     "swx_w",
+     "swx_e"
     ],
     "open": [],
     "colourTurn": 0.8
@@ -695,7 +695,7 @@
  },
  "data": {
   "bytes": 12142,
-  "sha256": "3845b0e335ca1b0a7ff0de0a44ad44eb4a3ee213aa97ce8e819380080dc4e552",
+  "sha256": "44938d0c6d2b0e3251da9989c6e4d7b62710d08080a5c2f222ff46cedb795639",
   "textKilobytes": 15.8
  }
 }

@@ -41,7 +41,7 @@ The link goes to the repository. It stands there because it backs the sentence a
 
 **What a viewer does.** The key **Y** asks at the middle of the view; a **tap** on the canvas asks where the finger was. A tap is one finger that stays within 12 pixels and lifts within 350 ms; it turns the view with the finger and moves the viewer nowhere (since the second review a finger held still goes on only after those 350 ms); a drag, a held finger or a second finger is not one. A ring marks for a moment where the press asked. A card then says what is there and how it is known. The next press puts it away, and so do the menu, and the thing itself when the picture stops showing it. The card stays when the viewer moves. It is one element made once at load, and it takes no clicks.
 
-**What it asks.** One line from the eye, at the press (of the sky, one more for a body beside it that would answer, to see that it stands clear):
+**What it asks.** One line from the eye, at the press (of the sky, one more for each body beside it that would answer better than the last, to see that it stands clear):
 
 1. through the town's own table of buildings (`TGRID`, 0.2 m steps, up to 3,000 m), and only a building the layer and the dig's step draw whole; while a building comes or goes nothing answers there, though a card already open stays until none of it is drawn;
 2. to the ground (up to 20,000 m), with the curve of the Earth;
@@ -50,11 +50,11 @@ The link goes to the repository. It stands there because it backs the sentence a
 
 The town's records are `TOWNK` in `source/src/town-data.js`, written by `tools/town/build.mjs`; the land's, the plants' and the sky's are in `source/src/known-data.js`, written by `tools/known/build.mjs`. A record holds fields of the data and nothing composed. A field the data lacks is shown as "not given", or its line is left out where the order allows it.
 
-**What it cost.** With no card open, nothing of it runs in a frame but the drawing of Homer's lines where they are on. While a card is open, each frame looks whether its thing is still drawn; the end of a fade also goes once through the list, if it was built. A press makes a few short strings and small objects. One press is some hundredths of a millisecond, and the first of a visit up to about 2 ms (§10).
+**What it cost.** With no card open, nothing of it runs in a frame but the drawing of Homer's lines where they are on. While a card is open, each frame looks whether its thing is still drawn; with a card of the sky open, a frame in which the sky moves or houses come or go also follows one line to it (up to four for the sun and the moon). The end of a fade goes once through the list if it is open, card or no card. A press makes a few short strings and small objects. One press is some hundredths of a millisecond, and the first of a visit up to about 2 ms (§10).
 
 **In the development page only:** Y also flips work order 003's stand-in island (`source/src/spike-year.js` listens to the same key). The published page has no such listener.
 
-**The list.** The menu row "How it is known" opens a list of the 42 places of the town in the order their excavation was begun, the 12 records of the land and the 22 plants, each with its grade and claims. A claim whose lane has a check file is a link to it. Beside each place is "Go" (§7). The list is built the first time it is opened.
+**The list.** The menu row "How it is known" opens a list of the 42 places of the town in the order their excavation was begun, the 12 records of the land and the 22 plants, each with its grade and claims where the data gives them (18 places have no grade for their year, and eight no claim). A claim whose lane has a check file is a link to it. Beside each place is "Go" (§7). The list is built the first time it is opened.
 
 ## 3. The labels, whose they are, and the plain words
 
@@ -192,19 +192,20 @@ In the page's text (`source/template.html`):
 - the key list: "Y", "Ask how a thing is known";
 - on the screen while Homer's lines are shown: "The lines join the constellations Homer names, in Greek poems some nine centuries later than this sky. They are not Minoan.";
 - in the About text: "Homer's lines (the row above, off at first) join the stars after a modern figure: Homer names these constellations and does not say which stars make them.";
+- in the About text, of the town (approved 2026-12-28, after the third look): "Everything beyond the edge of the excavated walls (key L, or the switch above) is our own reconstruction, to about 10 ha in all: nearly all of it laid out by a program, and at the edge the parts of buildings the excavation has only begun to show, like the back of Xeste 2. And no colour of any wall, roof or paving is sourced.";
 - the words of the link (§1).
 
-The card of the ground opens with "This is today's land, changed back towards how it was before the eruption." and then says what was changed at that place (`tools/known/land.json`; `check.mjs` holds the page to it). It stands in place of the edit's name, which the list still gives:
+The card of the ground opens with "This is today's land, changed back towards how it was before the eruption." and then says what was changed at that place (`tools/known/land.json`; `check.mjs` holds the page to it, sees that each sentence speaks of its own change, and holds the two summits' "about 10 metres" to the terrain's build report). It stands in place of the edit's name, which the list still gives:
 
 | Edit | Where | "What we changed here" |
 |---|---|---|
-| E3 | Land that lay under the ash | "The ash and pumice the eruption left here were taken off. How thick they lay between the measured places is our estimate." |
+| E3 | Land that lay under the ash | "We took off the ash and pumice the eruption left on this part of the island. How thick they lay between the measured places is our estimate, and at a few spots we took off none." |
 | E4 | The restored ring of land | "Much of what is sea here today was land, and it has been put back. That land is gone, so its shape here is our own." |
 | E6 | The strait to the north-west | "The wide strait here today was cut by the sea after the eruption. It is filled with low land and a narrow channel, whose width, depth and course are our own." |
 | E7 | The island in the bay | "An island stood in the bay, and the eruption destroyed most of it. Its size and its rock are published; its outline and height here are our own." |
 | E8 | The town and its surroundings | "The ground under and around the town was shaped into a ridge that falls gently towards the sea. The ridge, its fall to the east and two heights are published; the rest of its form is our own." |
-| E9 | Profitis Ilias | "This old mountain kept its shape. Only its summit was raised, by a few metres, to its published height, which the elevation data misses." |
-| E9b | Mesa Vouno | "This old hill kept its shape. Only its summit was raised, by a few metres, to its published height, which the elevation data misses." |
+| E9 | Profitis Ilias | "We raised the summit of this old mountain by about 10 metres, to its published height, because the height data reads too low there. Where ash and pumice lay on its slopes, we took them off." |
+| E9b | Mesa Vouno | "We raised the summit of this old hill by about 10 metres, to its published height, because the height data reads too low there. Where ash and pumice lay on its slopes, we took them off." |
 
 On every card of the sky the sentence that no star name has been read in any Aegean script stands last, small, under a line: a footnote (Chad, 2026-12-28), for it is the same on each.
 
@@ -299,11 +300,12 @@ The moon's phase and age are the menu's own words (work order 011).
 | A tap in the air |  | the viewer does not move | 0 |
 | A finger held in the air |  | the viewer goes on, and nothing is asked | {"moved":57,"asked":"nothing"} |
 | A touch called off, then an end that is not its own |  | nothing, twice | ["nothing","nothing"] |
+| **The third look** (seven rows) |  | §15, the third look | as expected; each failed on the page before |
 | A claim that was not checked, on the card and in the list |  | no mark now, and the card says who checked; with two claims put in as not checked, both marked, and the card with no checked claim does not say who checked it | {"before":[0,false,true],"card":true,"who":false,"list":[4,1],"all":5} |
 
 Read with them:
 
-- **Of the buildings each was asked in the layer that draws it.** Five named places and nine unnamed buildings of the excavation's plan are drawn only in Inferred, because less than half of their outline follows walls on the public map, or because `town.json` says so of them; from Found, the line passes where they would be and meets the ground.
+- **Of the buildings each was asked in the layer that draws it.** Five named places and eleven unnamed buildings of the excavation's plan are drawn only in Inferred, because less than half of their outline follows walls on the public map, or because `town.json` says so of them; from Found, the line passes where they would be and meets the ground.
 - **By day and under water the text of Homer's lines still stands** while they are switched on, though the lines themselves are not to be seen: the text says what is switched on. The menu hides it.
 - **In the Hyades a finger near Aldebaran gets Aldebaran.** A star that has a name answers before the group, unless Homer's lines are on; the rest of the ring gives the group.
 - **An open card is put away when its star fades out of the picture:** for Vega when the sun is about 1.5° to 2° below the horizon, where a picture of it shows the star just gone; a fainter star goes sooner. (The scripted row moves the hour in steps of six minutes and sees the card gone a step later.)
@@ -324,7 +326,8 @@ Read with them:
 The heights in the page are packed, which rounds them, so 451 fewer of the 93,393 cells are land there; `check.mjs` holds the page's own counts.
 
 - **E0, E1, E2, E5 and the rock classes are in the list only.** They touch the whole surface, or the sea's floor, or have no field that says where; the card never names them.
-- **E9 has two outlines.** The second is named by its own key in the data, "Mesa Vouno", and not by the first hill's name.
+- **E9 has two outlines, and they overlap.** The second is named by its own key in the data, "Mesa Vouno", and not by the first hill's name. The terrain's builder lays it last, so where both cover a place it is Mesa Vouno's: `landAt()` asks for it first (since the third look; before that 70 cells, its summit among them, were called Profitis Ilias).
+- **E3 is what is left over, and at 162 cells of land its stripping took nothing off.** The card's sentence says so of the land as a whole; it does not know which spots they are.
 - **The floor of the sea answers nothing,** but where E4's or E6's outline covers it under water.
 
 **The plants: this part was stopped at the point asked, and they are in the list only.** What stands at a spot is decided in the shader, by strips whose hash is `fract(sin(x * 127.1) * 43758.5)`. WGSL promises `sin` only to 2⁻¹¹, so that number differs between graphics chips. A copy of the rule in JavaScript could agree on this Mac and name the wrong plant on another device, and no comparison here would show it. The rule also reads slopes and the town's cover from textures the processor does not hold. Reaching them needs work in the engine outside this order. So a press on planted ground names the ground, and the 22 plants stand in the list with their grade on Thera, claims and liberties. The liberty the order expected ("asking on planted ground names what the rule may place") does not arise.
@@ -334,7 +337,7 @@ The heights in the page are packed, which rounds them, so 451 fewer of the 93,39
 `placeAt(lat, lon, dir)` in `source/src/main.js`; `dev.place` in the development page.
 
 - **Takes** degrees north, degrees east and a bearing in degrees from true north through east. It takes no height, no layer and no date.
-- **Returns** 1: on the ground of 1628 BCE at eye height, on foot. 2: on top of a building the layer shown draws, or of the jar, at that place or within the 20 cm a body needs beside it; the viewer then stands up there, so 2 does not say that the building covers the very point. 3: over the water, 3 m up, flying. 0: outside the world's square, within a centimetre of its edge, or not a number; then nothing has changed.
+- **Returns** 1: on the ground of 1628 BCE at eye height, on foot. 2: on top of a building the layer shown draws, or of the jar, at that place or within the 20 cm a body needs beside it; the viewer then stands up there, so 2 does not say that the building covers the very point. A top less than 30 cm above the ground, as at places on the two terraces, counts as the ground: 1. 3: over the water, 3 m up, flying. 0: outside the world's square, within a centimetre of its edge, not a number, or a direction beyond a million degrees or so; then nothing has changed.
 - The degrees become metres by plain multiplications with the four numbers of `tools/terrain/lib.mjs` (25.405 E, 36.405 N, 89,706 m and 110,966 m a degree), as the map was made.
 - **At the shelter's centre (36.3517 N, 25.40345 E) it returns 2, not 1:** that point is inside Complex Delta, West house, so the viewer stands on its roof. It comes to x −139.0, z 5,914.5.
 - It can be called from any input and is no part of a frame. It does not leave the menu; the list's "Go" does that after it.
@@ -343,7 +346,7 @@ The heights in the page are packed, which rounds them, so 451 fewer of the 93,39
 
 ## 8. The sky
 
-**Asked only when the line meets no land, no sea and no building.** What answers, in this order: the sun or the moon, inside the disc as it is drawn and a little round it; the nearest planet or named star within 1° for the key and 2.9° for a finger, a brighter one winning over a slightly nearer faint one; the Pleiades or the Hyades inside their ring; the Milky Way within 9° of its middle line; else nothing. A thing answers only while the picture shows it: above the horizon, not under water, not behind the moon, and while the stars have come out far enough for that star. Its place is where it is drawn, lifted by the air.
+**Asked only when the line meets no land, no sea and no building.** What answers, in this order: the sun or the moon, inside the disc as it is drawn and a little round it; the nearest planet or named star within 1° for the key and 2.9° for a finger, a brighter one winning over a slightly nearer faint one; the Pleiades or the Hyades inside their ring, if its middle stands clear; the Milky Way within 9° of its middle line; else nothing. A thing answers only while the picture shows it: above the horizon, not under water, not behind the moon, and while the stars have come out far enough for that star. Its place is where it is drawn, lifted by the air.
 
 **The names.** `tools/known/sky.json` holds today's names from the IAU Catalog of Star Names (the names of the stars to magnitude 2.5, and those the lines need; read 2026-12-28), and the names in Homer and Hesiod from `docs/research/verification/T16.md` §3. No Mesopotamian or Egyptian name reaches the page: two of today's names, Nunki and Uridim, are Mesopotamian words. Those two stars are drawn and do not answer: a press there gets what else is there (a named star near by, the Milky Way, or nothing) (Chad, 2026-12-28; `unnamed` in `sky.json`). `tools/known/stars.mjs` matches each to the page's own star, within one arcminute and 0.3 of a magnitude, and refuses a doubtful match.
 
@@ -459,7 +462,7 @@ One Mac, headless Chrome on its own graphics chip, `node tools/known/measure.mjs
 
 **One press again, after the mends** (round 3, High): the first press 0.2 to 0.9 ms at the four places, the mean of 200 0.016 to 0.0575 ms; no frame over 33 ms, the longest 19 ms. These places have no named star beside the line; Astra's own count for Sirius low over the sea was some 0.5 ms, twice what it was without the second line.
 
-**The page:** 450,556 bytes, 440.0 kB (448,937 bytes when the lane closed; 412,712 bytes, 403.0 kB, before this order); 254.4 kB gzipped (242.8 before). It has no size budget (D62).
+**The page:** 452,511 bytes, 441.9 kB (451,782 at the merge; 448,937 bytes when the lane closed; 412,712 bytes, 403.0 kB, before this order); 256.1 kB gzipped (242.8 before). It has no size budget (D62).
 
 **The heap** grows by some 20 to 40 kB each time it is read, whether or not anything was pressed in between, so 200 presses add nothing that can be told from the page's own drift. The first 200 also load what a press needs (about 100 kB, once).
 
@@ -481,14 +484,14 @@ For the integrator to copy into `docs/HISTORICAL_STANDARD.md` §6. All are grade
 | K-L2 | **Homer's lines follow a modern figure.** Which stars are joined, the size of the rings and that there are lines at all are ours. | Homer gives names and no shape. Bootes may be a figure or Arcturus alone. | `tools/known/sky.json` |
 | K-L3 | **A building's parts are named as the data splits them:** the four houses of Complex Delta with their middle rooms, the parts of Beta, Gamma, Xeste 3 and Xeste 4. | The split was made to build them; not every division is published. | `tools/town/town.json` |
 | K-L4 | **The words for places without a published name are ours:** "unnamed building east of Double Horns Square", "a house we added", "a large stone jar (pithos)", "unnamed side street with cobbles". | The excavators' name for them, if there is one, is not known to us. | `layers.plainWords` |
-| K-L5 | **Where one edit of the land ends and the next begins** is a sharp line on the card; in the ground they blend. | The rule reads the edits' outlines and no more (§6). | `landAt()` |
+| K-L5 | **Where one edit of the land ends and the next begins** is a sharp line on the card; in the ground they blend. | The rule reads the edits' outlines, whether the place is above the sea, and E8's half metre (§6). | `landAt()` |
 | K-L6 | **Where "Go" stands and which way it looks** is one rule for all places, not a view anyone chose. | The data gives no viewpoint. | `goTo()` in `main.js` |
 | K-L7 | **How near a press must be to a star,** and how far a star must have come out to answer, are set by hand. | A star is a point; a finger is not. | `REACHK`, `REACHF`, `SKSEE` in `main.js` |
 
 ## 13. The checks
 
 - `node tools/known/build.mjs --check`: the generated file is what the data gives.
-- `node tools/known/check.mjs`: every string of the card and the list against the data or the fixed words, every claim beside its check file, the four numbers, the rule for the land over the whole grid, the old names, passages and sentences against T16 §3, and every named star against the page's own. With `--prove` it spoils 49 inputs, one at a time, and must fail on each. The lane's 17: a label, a builders' label, a year's grade, a claim, a grade, a fixed word, a sentence in the card's code, a note, one of the four numbers, the land's rule, a wrong star, a wrong line number (in the page; in the page and `sky.json` both), an added name (a star's; a thing's), a Babylonian name, a moved line. The rest are the reviewer's, from both looks, and five for what Chad settled (§15).
+- `node tools/known/check.mjs`: the strings of the card and the list against the data or the fixed words (what only a running page can show is for `states.mjs`), every claim beside its check file, the four numbers, the rule for the land over the whole grid, the old names, passages and sentences against T16 §3, and every named star against the page's own. With `--prove` it spoils 61 inputs, one at a time, and must fail on each. The lane's 17: a label, a builders' label, a year's grade, a claim, a grade, a fixed word, a sentence in the card's code, a note, one of the four numbers, the land's rule, a wrong star, a wrong line number (in the page; in the page and `sky.json` both), an added name (a star's; a thing's), a Babylonian name, a moved line. The rest are the reviewer's, from all three looks, and those for what Chad settled (§15).
 - **Every claim shown is now checked.** Three were not when the order was merged, and the page marked them "(not checked)": `T2b#35`, `T3c_Claude#203` and `#204`. The integrator's session checked them on 2026-12-28 (`T2b.md` row 35, `T3c_Claude.md` §7): #204 holds, at second hand; `T2b#35` and #203 hold in part, and nothing the page draws or says rests on the parts that do not. The list of marks is worked out from the checks at each build (`tools/known/verdicts.mjs`), which stops at a verdict it does not know; `check.mjs` looks for others in its own way, and both it and `states.mjs` put an unchecked claim in to see it marked. Eight claims name a correction and not a row.
 - `node tools/known/states.mjs`: §5.
 
@@ -512,13 +515,13 @@ Astra 6.3 read the branch at `1a36f10` and gave fourteen findings; the integrato
 | 2 | The pick and `placeAt()` did not know the room on the West House's roof | **Mended.** `topAt()` gives the room's top, so the pick meets it, `placeAt()` stands on it, and a walker on that roof is now stopped by its walls. The jar still answers within its cells of the grid, up to 44 cm beyond its drawn side |
 | 3 | A finger beside a hill could name a star behind it | **Mended:** a body beside the line asked along answers only if the line to it is clear |
 | 4 | Four labels hold builders' words and were listed as kept | **Settled:** "Complex Beta, east part"; the other three stay as they are, seen by Chad |
-| 5 | "Edit that shaped it" said more than the rule knows | E8 no longer answers for the 14 cells of its circle at half a metre or lower, which the terrain's builder leaves alone (E8: 600 cells of the page's grid). **Settled:** "Change made to today's land in this area", "Grade of that change" |
+| 5 | "Edit that shaped it" said more than the rule knows | E8 no longer answers for the 14 cells of its circle at half a metre or lower, 13 of which the terrain's builder leaves alone (one, at 0.51 m, it raises by 2 cm, and the packing rounds it to 0.50; E8: 600 cells of the page's grid). **Settled:** "Change made to today's land in this area", "Grade of that change" |
 | 6 | The moon's card gave the phase and age of before a glide | **Mended:** worked out at the press; the card is put away when they change |
 | 7 | A half-drawn building answered through its holes | **Mended:** while a building comes or goes it gives no answer |
-| 8 | A tap outlived the menu, and a finger lifted elsewhere still asked | **Mended.** That a short press may turn the view by a few pixels is kept: the view follows a finger at once, by an earlier choice |
+| 8 | A tap outlived the menu, and a finger lifted elsewhere still asked | **Mended.** The view still follows a finger at once, by an earlier choice, and may turn a few degrees during a tap; since the third look a tap asks along the line that was under the finger as it went down |
 | 9 | "Outline" and "Grade of the thing itself" claim more than the data | **Settled:** "about half or more of it from the public map of the excavated walls" (first "mostly", which the second look found too strong); "Grade" |
 | 10 | Orion's card went when its first star was not up | **Mended:** the card holds by the star asked at. In `#diag` a body may be named in a band that does not draw it: kept, for that page is a tool |
-| 11 | `placeAt()` took two of the four edges and called a steep slope a roof | **Mended:** 0 on every edge and for anything that is no number; 2 only where a building stands |
+| 11 | `placeAt()` took two of the four edges and called a steep slope a roof | **Mended:** 0 on every edge and for anything that is no number; 2 where a building or the jar stands, or within the 20 cm a body needs (§7) |
 | 12 | Four stars match the list only with the corrections of `sky.json` | Kept: Alsephina's and Mizar's places and Acrux's magnitude are the list's faults or a double's, Rigil Kentaurus moves; each has its reason there |
 | 13 | "Go" could start `#measure`'s tour, and Homer's lines stayed on in it | **Mended:** the list is not offered there, and the tour puts the lines off |
 | 14 | "Allocates nothing" and "one comparison" were too broad | The ring is one animation now. A press on the sky and the filling of a card still make a few short strings and objects. While a card is open, each frame looks whether its thing is still drawn |
@@ -553,3 +556,22 @@ The nine rows of the group `second` were run on the page Astra read: eight faile
 - a house by rule: "\"by rule\" does not mean much to a regular reader. Let's be clearer about it." No visitor reads "by rule" now: not on that card, nor in the heading of the plants in the list, nor in the About text, where the town beyond the excavated walls "is our own reconstruction, laid out by a program".
 
 **His second verdict, the same day:** all five sets of the new page right, and "Merge it", which approves these words. `check.mjs --prove` spoils 48 inputs with three for the ground's sentences.
+
+**The third look (2026-12-28, at the merged commit `31df1d1`).** Astra found five of its thirteen points cured, seven partly, and one kept on purpose, and said "fix before acceptance". The faults below were in the page that was published that day at 17:32; each has a row in the group `third` of `states.mjs`. All seven rows failed on that page and pass now.
+
+| # | Point | What was done |
+|---|---|---|
+| 1 | The ground's card was untrue at some places: Mesa Vouno's summit was called Profitis Ilias; E3's sentence said ash was taken off where none was; "a few metres" stood for 10.2 and 10.3, and "only its summit" left out the ash taken off the slopes | **Mended:** the order of the two outlines; **three new sentences, approved by Chad** (§4) |
+| 2 | Two buildings south of Curetes Street stood in Found, though the checks of T2b (row 38) and T8 (row 139) call them unexcavated | **Settled by Chad: Inferred** (D112). `status` in `town.json`, as the "South Building" beside them has it |
+| 3 | A walker's eye was inside the West House's upper room for some frames as the house came in round them | **Mended:** the eye is never lower than 30 cm above what is drawn under it |
+| 4 | A star's card stayed when a change of layer put a house before the star | **Mended:** looked at again while houses come or go |
+| 5 | The sun's card closed while much of its disc still stood above the sea | **Mended:** it stays while the disc's top or a side is clear, as a press on it is answered |
+| 6 | A finger that was down when the menu opened took hold again when it moved | **Mended:** behind the menu the picture takes no finger, and a finger let go of must be put down anew |
+| 7 | A finger that slipped six pixels during a tap turned the view enough to name the next star | **Mended:** a tap asks along the line that was under the finger as it went down |
+| 8 | About said everything beyond the excavated edge was laid out by a program; Xeste 2's back, and others at the edge, were not | **New words, approved by Chad** (§4) |
+| 9 | A verdict such as "Checked? No" passed for a yes, and the sky's cards could not show the mark | **Mended:** such a verdict stops the build; the sky's claims are marked like the rest |
+| 10 | `check.mjs` passed ten new wrong inputs | **Mended:** each of the ten is now one that `--prove` spoils. The mark's branch made unreachable still passes there, and is caught by `states.mjs` |
+| 11 | `placeAt()`'s returns were not all told | Told in §7 |
+| 12 | The two terraces' cards gave them the measured outline of a dug building; their rectangles are read off the plan by hand | **Mended** with words already approved: "reconstructed, inside the public map of the excavation", and liberty A-L10 |
+
+Kept: E4's and E6's sentences also answer under water inside their outlines, where they speak of the region and not of the spot. Astra has not seen these mends.

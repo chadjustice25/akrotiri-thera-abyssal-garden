@@ -37,7 +37,9 @@ const FIXED = {
 };
 const NOSTAR = ['Achernar', 'Alcyone', 'Alnair', 'Ankaa', 'Miaplacidus', 'Nunki', 'Peacock', 'Tiaki', 'Toliman', 'Uridim']; // (docs/known/README.md, 8: why each is left out)
 // which field stands under which words, in the code that writes the card: a field under another heading would pass every test of the words alone
-const UNDER = ['ckPut(SAY.layer, SAY.layers[r.l])', 'SAY.hows[r.h]', 'ckPut(SAY.part, r.g)', 'ckPut(SAY.gradeYear, r.y || SAY.none)', 'ckPut(SAY.grade, r.q || SAY.none)', 'ckPut(SAY.liberty, r.b)', "ckPut('', SAY.was)", 'ckPut(SAY.edit, r.s)', 'ckPut(SAY.gradeEdit, r.q || SAY.none)', 'ckPut(SAY.by, SAY.who)', 'r.c.some(ckDone)', 'const ckDone = (c) => !UNCHK.includes(c);', '(n < 7 ? SAY.bodies[n] : n >= 100 ? SKYK.stars[n - 100][0] : t.n)', 'r.c.map(ckMark)', '(UNCHK.includes(c) ? c + SAY.unchecked : c)', "if (UNCHK.includes(s)) el('span', SAY.unchecked, to)", 'ckF.textContent = SKYK.aegean; ckF.hidden = false;', 'pair(t, SAY.gradeYear, p.y || SAY.none)', 'pair(t, recs === LANDK ? SAY.gradeEdit : SAY.gradeThera, r.q || SAY.none)'];
+const UNDER = ['ckPut(SAY.layer, SAY.layers[r.l])', 'SAY.hows[r.h]', 'ckPut(SAY.part, r.g)', 'ckPut(SAY.gradeYear, r.y || SAY.none)', 'ckPut(SAY.grade, r.q || SAY.none)', 'ckPut(SAY.liberty, r.b)', "ckPut('', SAY.was)", 'ckPut(SAY.edit, r.s)', 'ckPut(SAY.gradeEdit, r.q || SAY.none)', 'ckPut(SAY.by, SAY.who)', 'r.c.some(ckDone)', 'const ckDone = (c) => !UNCHK.includes(c);', '(n < 7 ? SAY.bodies[n] : n >= 100 ? SKYK.stars[n - 100][0] : t.n)', 'r.c.map(ckMark)', '(UNCHK.includes(c) ? c + SAY.unchecked : c)', "if (UNCHK.includes(s)) el('span', SAY.unchecked, to)", 'ckF.textContent = SKYK.aegean; ckF.hidden = false;', 'pair(t, SAY.gradeYear, p.y || SAY.none)', 'ckBuilding(TOWNK.recs[recOf[askR]])', 'const n = landAt(AK[0], AK[2], hAt(AK[0], AK[2])); if (n >= 0) { askK = 2; askN = n; ckLand(LANDK[n]); }', 't = n === 3 ? T.venus : n === 10 ? T.milky : n >= 100 ? SKT[n - 100] : n >= 20 ? SKG[n - 20] : null', 't.c.map(ckMark)', 't.c.some(ckDone)', 'pair(t, recs === LANDK ? SAY.gradeEdit : SAY.gradeThera, r.q || SAY.none)'];
+// what each sentence of the ground must speak of, so that two of them exchanged in land.json itself are seen
+const GROUND = { E3: /ash and pumice.*our estimate/, E4: /sea here today was land/, E6: /strait.*channel/, E7: /island stood in the bay/, E8: /the town.*ridge/, E9: /this old mountain/, E9b: /this old hill/ };
 const UNCHECKED = []; // (T2b#35 and T3c_Claude#203 and #204 stood here until they were checked, 2026-12-28)
 const MARKS = ['not drawn in this layer', '', 'paving drawn with the houses beside it'];
 const REPO = 'https://github.com/chadjustice25/akrotiri-thera-abyssal-garden', link = (u, t) => `<a href="${REPO}${u}" target=_blank rel=noopener>${t}</a>`;
@@ -49,11 +51,11 @@ const PAGE = [`<p id=kn>The records of how each thing here is known are ${link('
 const LITERALS = new Set(['', ' ', ' · ', ', ', '.', '%', '.md', '_blank', 'noopener', 'a', 'b', 'br', 'button', 'div', 'em', 'h2', 'p', 'small', 'span', 'ck', 'f', 'ki', 'kl', 'zm', 'pleiades', 'hyades', 'bootes', 'dog', 'orion', 'bear']);
 // the cells of land the rule gives each edit on the page's own grid (docs/known/README.md §6; the comparison there is with a rebuild of the
 // terrain before its heights are packed, which rounds them: 451 fewer cells of the 93,393 are land on the page's grid)
-const CELLS = { E3: 47878, E4: 29034, E6: 1844, E7: 9534, E8: 600, E9: 3622, E9b: 416 }, NONE = 14;
+const CELLS = { E3: 47878, E4: 29034, E6: 1844, E7: 9534, E8: 600, E9: 3552, E9b: 486 }, NONE = 14;
 
 const inputs = () => ({
   town: read('source', 'src', 'town-data.js'), known: read('source', 'src', 'known-data.js'), main: read('source', 'src', 'main.js'), world: read('source', 'src', 'world.js'), page: read('index.html'),
-  T: JSON.parse(read('tools', 'town', 'town.json')), E: JSON.parse(read('tools', 'terrain', 'edits.json')), P: JSON.parse(read('tools', 'plants', 'plants.json')), R: JSON.parse(read('tools', 'plants', 'rules.json')), K: JSON.parse(read('tools', 'known', 'sky.json')), L: JSON.parse(read('tools', 'known', 'land.json')), t16: read('docs', 'research', 'verification', 'T16.md'), traced: JSON.parse(read('tools', 'town', 'traced.json')), ver: (lane) => (VERS[lane] ||= readFileSync(VER(lane), 'utf8')),
+  T: JSON.parse(read('tools', 'town', 'town.json')), E: JSON.parse(read('tools', 'terrain', 'edits.json')), P: JSON.parse(read('tools', 'plants', 'plants.json')), R: JSON.parse(read('tools', 'plants', 'rules.json')), K: JSON.parse(read('tools', 'known', 'sky.json')), L: JSON.parse(read('tools', 'known', 'land.json')), t16: read('docs', 'research', 'verification', 'T16.md'), traced: JSON.parse(read('tools', 'town', 'traced.json')), rep: JSON.parse(read('docs', 'terrain', 'build-report.json')), ver: (lane) => (VERS[lane] ||= readFileSync(VER(lane), 'utf8')),
 });
 const VERS = {}, cellRows = (s) => s.replace(/[*`\s]/g, '').split(',').flatMap((v) => { const m = /^([A-Z]?)(\d+)–\1(\d+)$/.exec(v); return m ? Array.from({ length: m[3] - m[2] + 1 }, (_, k) => m[1] + (+m[2] + k)) : [v]; });
 // the rows a check file's tables hold, by the first cell: "19–22" and "1, 3, 4" are the rows they name
@@ -80,7 +82,7 @@ function check(I, print = () => {}) {
     if (m.status && r.l !== (m.status === 'excavated' ? 0 : 1)) say(`${id} is ${m.status} and the page gives layer ${r.l}`);
     if (r.h !== r.l) say(`${id}: its outline and its layer disagree`);
   }
-  T.open.terraces.forEach((t, k) => { const r = rec['terrace' + (k + 1)] || {}; eq(yes({ n: r.n, l: r.l, h: r.h, s: r.s, w: r.w, y: r.y, c: r.c }), yes({ n: plain(t.label), l: 0, h: 0, ...dig(t.dig), c: t.claims }), `terrace ${k + 1}`); });
+  T.open.terraces.forEach((t, k) => { const r = rec['terrace' + (k + 1)] || {}; eq(yes({ n: r.n, l: r.l, h: r.h, s: r.s, w: r.w, y: r.y, c: r.c, q: r.q, b: r.b }), yes({ n: plain(t.label), l: 0, h: 1, ...dig(t.dig), c: t.claims, q: t.grade, b: 'A-L10' }), `terrace ${k + 1}`); });
   { const j = T.open.pithos, sq = [...T.open.squares, ...T.open.streets].find((o) => o.label === j.dig.takes); eq(yes({ ...rec.pithos, i: undefined }), yes({ n: plain('pithos'), l: 0, ...dig(sq.dig), a: plain(j.dig.takes), c: j.claims, b: j.dig.liberty }), 'the jar'); }
   eq(rec.rule, { i: 'rule', n: plain('house by rule'), l: 1, h: 2, c: [], b: 'A-L1' }, "the rule's houses");
   // whose record is whose: the packed town's own rows, in their order, against the records the runs give them
@@ -105,6 +107,9 @@ function check(I, print = () => {}) {
     shown.push(['list', p.n], ...[p.w, p.y].filter(Boolean).map((v) => [`list ${p.n}`, v]));
     if (!digs.some(([l, d]) => (soft(l) === p.n || soft(d.label) === p.n) && same(yes(dig(d)), yes({ s: p.s, w: p.w, y: p.y })))) say(`the list's "${p.n}" is no place of the data with that year and grade`);
     for (const c of p.c) if (!digs.some(([, , cs]) => (cs || []).includes(c))) say(`the list's "${p.n}" shows ${c}, which no place of the data cites`);
+    // its name is the name of what stands on its rows, and it is marked drawn, not drawn or paving as they are
+    for (const k of p.r) { const r = TOWNK.recs[k > NM ? k - NM + nm : k] || {}, m = T.masses[r.i], up = m && T.masses[m.partOf], t = /^terrace(\d)/.exec(r.i), o = t && T.open.terraces[t[1] - 1]; if (![m, up, o].filter(Boolean).some((q) => [soft(q.label), soft(q.dig.label)].includes(p.n))) say(`the list's "${p.n}" stands on row ${k}, which is "${r.n}"`); }
+    { const rs = p.r.map((k) => TOWNK.recs[k > NM ? k - NM + nm : k] || {}); eq(p.m, !rs.length ? 2 : rs.some((r) => r.l === 0) ? 1 : 0, `whether the list's "${p.n}" is drawn in Found`); }
     // its rows, and every claim of what stands on them (and of the street, square or terrace itself), no more and no fewer
     const on = p.r.map((k) => TOWNK.recs[k > NM ? k - NM + nm : k] || {}), open = p.m === 2 || on.some((r) => /^terrace/.test(r.i)) ? T.open.squares.concat(T.open.streets, T.open.terraces).filter((o) => [soft(o.label), soft(o.dig.label)].includes(p.n)) : [];
     eq([...p.c].sort(), [...new Set([...on.flatMap((r) => (T.masses[r.i] || {}).claims || []), ...open.flatMap((o) => o.claims || [])])].sort(), `the claims of the list's "${p.n}"`);
@@ -121,6 +126,10 @@ function check(I, print = () => {}) {
   { const rowsBy = new Map(); for (const [, d] of digs) if (!rowsBy.has(d.t8)) rowsBy.set(d.t8, d); // every row of T8 is in the caption, at its step, with its day or range
     for (const d of rowsBy.values()) if (!TOWND.rows.some((c) => c[0] === step(d) && c[1] === (other[d.label] || soft(d.label)) && c[2] === when(d))) say(`the caption lacks "${d.label}" at step ${step(d)}${when(d) ? ', ' + when(d) : ''}`);
     for (const c of TOWND.rows) if (![...rowsBy.values()].some((d) => c[0] === step(d) && c[1] === (other[d.label] || soft(d.label)) && c[2] === when(d))) say(`the caption's "${c[1]}", ${c[2] || 'with no day'}, at step ${c[0]}, is no row of the data`); }
+  { // each entry of the caption once, and marked drawn, not drawn or paving (and how many) as the layers of the town have it
+    const by = {}, tell = (l) => JSON.stringify(l.sort()); for (const c of TOWND.rows) { const d = digs.find(([, d]) => (other[d.label] || soft(d.label)) === c[1] && step(d) === c[0]); if (d) (by[d[1].t8] ||= []).push(c.slice(3)); }
+    for (const t8 in by) { const ms = masses.filter((id) => String(T.masses[id].dig.t8) === t8), own = ms.filter((id) => !T.masses[id].partOf), up = (id) => (rec[id] || {}).l === 0, a = own.filter(up).length, any = ms.some(up) || T.open.terraces.some((t) => String(t.dig.t8) === t8);
+      const want = own.length > 1 ? [[1, a], [0, own.length - a]].filter((v) => v[1]) : [[any ? 1 : ms.length ? 0 : 2, 0]]; if (tell(by[t8]) !== tell(want)) say(`the caption marks row ${t8} of T8 ${tell(by[t8])}, and the town has ${tell(want)}`); } }
   // a label the builders made up reaches the page only through its plain words
   const made = Object.keys(W.words).filter((k) => W.words[k] !== k);
 
@@ -128,6 +137,8 @@ function check(I, print = () => {}) {
   const edits = Object.keys(E).filter((k) => k !== 'grid' && E[k] && typeof E[k] === 'object'), hill = Object.keys(E.E9.basement);
   eq(D.LANDK.map((r) => r.i), edits.flatMap((k) => (k === 'E9' ? ['E9', 'E9b'] : [k])), 'the edits');
   for (const r of D.LANDK) { const e = E[r.i === 'E9b' ? 'E9' : r.i] || {}; eq(yes({ n: r.n, s: r.s, q: r.q, c: r.c, b: r.b }), yes({ n: r.i === 'E9b' ? hill[1] : e.name, s: r.at ? I.L.changed[r.i] || 'no sentence' : undefined, q: e.grade, c: e.claims, b: e.liberty }), `edit ${r.i}`); shown.push(...['n', 's', 'q', 'b'].filter((f) => r[f]).map((f) => [`land ${r.i}.${f}`, r[f]])); }
+  for (const k in GROUND) if (!GROUND[k].test(I.L.changed[k] || '')) say(`the sentence of ${k} does not speak of what ${k} is`);
+  E.E9.summits.forEach((s, i) => { const up = I.rep.edits.E9.summits[s.name].raisedByMetres, k = i ? 'E9b' : 'E9'; if (s.name !== hill[i] || !I.L.changed[k].includes(`by about ${Math.round(up)} metres`)) say(`the sentence of ${k} does not say how far the terrain raised ${s.name}: ${up} m`); });
   for (const r of D.PLANTK) { const u = R.plants[r.i] || {}, p = P.plants.find((q) => q.id === u.plant) || {}; eq(yes({ n: r.n, l: FIXED.layers[r.l].toLowerCase(), q: r.q, c: r.c, b: r.b }), yes({ n: p.name, l: p.layer, q: p.gradeOnThera || undefined, c: u.claims || [], b: (u.liberties || []).join(', ') }), `plant ${r.i}`); shown.push(...['n', 'q', 'b'].filter((f) => r[f]).map((f) => [`plant ${r.i}.${f}`, r[f]])); }
   eq(D.PLANTK.map((r) => r.i), Object.keys(R.plants).filter((k) => R.plants[k].plant), 'the plants, each once');
 
@@ -198,7 +209,7 @@ function check(I, print = () => {}) {
   for (const r of TOWNK.recs) for (const c of r.c || []) add(c, 'the town'); for (const p of TOWNK.list) for (const c of p.c) add(c, 'the town'); for (const r of D.LANDK) for (const c of r.c || []) add(c, 'the land'); for (const r of D.PLANTK) for (const c of r.c) add(c, 'the plants'); for (const k in D.SKYK.things) for (const c of D.SKYK.things[k].c) add(c, 'the sky');
   const lanes = new Map(); let lost = 0; for (const c of [...claims.keys()].sort()) { const [lane, row] = c.split('#'), key = lane.split(' ')[0]; if (!lanes.has(key)) lanes.set(key, []); const f = VER(key), t = existsSync(f) && rowsOf(key), hit = t && row && t.has(row); if (!hit) lost++; lanes.get(key).push(`${c.slice(key.length)}${hit ? '' : t ? row ? ' (row NOT FOUND)' : ' (names no row)' : ''}`); }
   // which of them were not checked: written here by hand, and looked for again in every row that names the claim, in any words and any marks
-  const NEG = /could not (be )?(check|open|verif)|not (yet )?(attempted|checked|verified|opened|re-measured)|unable to/i, not = [...claims.keys()].filter((c) => {
+  const NEG = /could not (be )?(check|open|verif)|not (yet )?(attempted|checked|verified|opened|re-measured)|unable to|(confirmed|checked|partly)\s*(\?|:\s*(no|pending)\b)/i, not = [...claims.keys()].filter((c) => {
     const [lane, row] = c.split('#'); if (!row) { const m = /^(\S+) correction (\d+)$/.exec(c); if (!m || !new RegExp(`^${m[2]}\\. \\S`, 'm').test(I.ver(m[1]))) say(`"${c}" names no correction of ${lane.split(' ')[0]}'s check`); return false; }
     const r = I.ver(lane).split('\n').filter((l) => l.startsWith('|') && cellRows(l.split('|')[1]).includes(row)); if (!r.length) { if (!UNCHECKED.includes(c)) say(`${c} has no row in its check`); return true; }
     return r.some((l) => NEG.test(l.replace(/[*_`]/g, '')));
@@ -281,6 +292,19 @@ if (process.argv.includes('--prove')) {
     ['the sentences of two changes to the land exchanged', (I) => { const s = I.L.changed; I.known = I.known.replace(s.E4, '@').replace(s.E6, s.E4).replace('@', s.E6); }],
     ['a sentence of the land left out', (I) => { I.known = I.known.replace(`s:${JSON.stringify(I.L.changed.E8)},`, ''); }],
     ['a sentence of the land reworded in the page only', sub('known', 'is our estimate', 'was measured')],
+    // (and the reviewer's of the third look, the same day: these passed too)
+    ['a terrace given a grade', sub('town', '{i:"terrace1",', '{i:"terrace1",q:"A",')],
+    ["a terrace given the added houses' liberty", (I) => { I.town = I.town.replace(/(\{i:"terrace2".*?b:")A-L10/, '$1A-L1'); }],
+    ['the first entry of the caption marked as not drawn', (I) => { const m = /rows:\[\[(.*?),1,0\]/.exec(I.town); I.town = I.town.replace(m[0], `rows:[[${m[1]},0,0]`); }],
+    ['the first entry of the caption twice', (I) => { const m = /rows:\[(\[.*?\]),/.exec(I.town); I.town = I.town.replace(m[0], `rows:[${m[1]},${m[1]},`); }],
+    ['the West House marked as paving', (I) => { I.town = I.town.replace(/(n:"West House",s:\d,.*?m:)1/, '$12'); }],
+    ["two houses' rows, claims and places exchanged in the list", (I) => { const i = I.town.indexOf('list:['), l = I.town.slice(i), f = (n) => new RegExp(`\\{n:"${n}"[^{}]*\\}`).exec(l)[0], a = f('West House'), b = f('House of the Ladies'), tail = (s) => s.slice(s.indexOf('m:')); I.town = I.town.slice(0, i) + l.replace(a, '@').replace(b, b.replace(tail(b), tail(a))).replace('@', a.replace(tail(a), tail(b))); }],
+    ['every ground answered as one', sub('main', 'ckLand(LANDK[n])', 'ckLand(LANDK[3])')],
+    ['every building answered as one', sub('main', 'TOWNK.recs[recOf[askR]]', 'TOWNK.recs[10]')],
+    ["every body of the sky given Orion's claims", sub('main', 't.c.map(ckMark)', 'T.orion.c.map(ckMark)')],
+    ['two sentences of the ground exchanged in both', (I) => { const c = I.L.changed, a = c.E3, b = c.E7; I.known = I.known.replace(a, '@').replace(b, a).replace('@', b); I.L.changed = { ...c, E3: b, E7: a }; }],
+    ['a summit raised by another height than the sentence says', (I) => { I.rep.edits.E9.summits['Mesa Vouno'].raisedByMetres = 3; }],
+    ['a verdict that opens like a yes: "Checked? No"', (I) => { const v = I.ver; I.ver = (l) => (l === 'T16' ? v(l).replace('| C50 | Confirmed |', '| C50 | Checked? No |') : v(l)); }],
     ['a verdict reworded, and the page no longer marking it', (I) => { const v = I.ver; I.ver = (l) => (l === 'T2b' ? spoilRow(v(l), 35, 'Unable to verify') : v(l)); }],
   ];
   console.log('\nmade to fail, one wrong input at a time:');

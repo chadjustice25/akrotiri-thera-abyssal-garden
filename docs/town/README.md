@@ -136,7 +136,7 @@ cd source && npm run build     # then rebuild index.html (also: npm run town)
 | `se_b1`, `se_b2`, `se_a` | unnamed, north and north-west of Xeste 4 | excavated | 92%, 87%, 94% | 108, 42, 72 | 2 | the plan |
 | `xeste4_w`, `xeste4_e` | Xeste 4 | excavated | 70%, 54% | 182 + 217 = 399 (plot about 367) | 3 | T2#24, T2#25, T2#110, T2b#38, T2b#51 |
 | `south` | "South Building" (the plan's label) | reconstructed | 65% | 66 | 2 | T2b#50, T2b#38 |
-| `swx_w`, `swx_e` | unnamed, south of Curetes Street | excavated | 71%, 78% | 56, 57 | 2 | T2b#38 |
+| `swx_w`, `swx_e` | unnamed, south of Curetes Street | reconstructed: the plan draws their walls, and the record calls them unexcavated (D112) | 71%, 78% | 56, 57 | 2 | T2b#38 |
 
 Notes:
 - **A share can flatter.** `nhol`, `eta`, `beta_e` and `south` have high shares partly because their outlines run beside a neighbour's drawn wall. Their status is fixed by the record, not by the share.
@@ -221,7 +221,7 @@ Departures from the evidence, or choices where there is none. They were entered 
 | | |
 |---|---|
 | Town | 9.95 ha inside its outline; 6.8 ha of it built on |
-| Buildings | **452**: 19 excavated, 13 reconstructed inside the plan, 420 reconstructed by rule (157 north, 255 far north, 8 east) |
+| Buildings | **452**: 17 excavated, 15 reconstructed inside the plan (19 and 13 until 2026-12-28, D112), 420 reconstructed by rule (157 north, 255 far north, 8 east) |
 | Masses | 463 (some buildings are several), with 2 terraces and the pithos |
 | Storeys | 332 buildings of two, 120 of three; Delta 16 is one low storey |
 | Lots | 485 cut, 420 kept; 7 dropped for their size, 58 thinned out, none on steep ground |
@@ -234,7 +234,7 @@ The town's plan, its rules and its look in the layer the world opens in are as t
 
 - **Each building has a turn in the wave** that a change of layer spreads as: one more byte a mass in `town-data.js`, and one each for the two terraces and the pithos (466 bytes). `build.mjs` writes it from the rule in `town.json` (`layers.wave`): today, distance from the excavated centre, the same for every part of one building (the masses of one `group`). The build report gives the centre (x −131.9, z 5935), the furthest building (462 m) and the turns of the excavated masses (6 to 36 of 255). It is liberty L-L2 of the layers record: a way of showing, not the order of the dig (D44).
 - **The page is given the wave's numbers** in `TOWNR.wave`: the centre, the furthest building, the town's share of the wave (0.8) and the scale of the land beyond it (2,500 m).
-- **A building's layer is not new data.** It is the `excavated` bit each mass already had: excavated is Found, reconstructed is Inferred. Of the 463 masses, 27 are excavated and 436 reconstructed.
+- **A building's layer is not new data.** It is the `excavated` bit each mass already had: excavated is Found, reconstructed is Inferred. Of the 463 masses, 25 are excavated and 438 reconstructed (27 and 436 until D112).
 - **In the page** (`buildTown` in `source/src/world.js`) every corner now carries its building's number, the triangles of what was found come first, each building has a row (layer, turn, foot, top), and the plan is two maps. Built by the old code and the new on the same ground, the mesh is the same in every corner's place, facing and material, the triangles are the same set, and the first plan map and the collision grid are byte for byte the same; a wall's length is now stored to 0.24 mm.
 
 One more thing moved, from Part A of the same order: the terrain was repacked, so the stored ground under the town differs from before by rounding (0.23 m rms over the terrace, 1.25 m at most on its slopes; `docs/terrain/README.md`, E4). `groundMetres` in the build report moved by 0.1 m for some masses. The houses are built on the stored ground when the page loads, so each stands that much higher or lower.
@@ -263,7 +263,7 @@ The town's plan, its rules and its look at rest are as they were. What changed i
 | 6 | 1972 | Xeste 4 (`xeste4_w`, `xeste4_e`) | | | 0.5 |
 | 7 | 1974 | Xeste 3, west part | | | 0.6 |
 | 8 | 1995 | nothing | | Curetes Street | 0.7 |
-| 9 | not dated | seven unnamed masses (`w1`, `w2`, `se_a`, `se_b1`, `se_b2`, `swx_w`, `swx_e`) | "Xeste 5" (1967–1974, a range), the House of the Anchor, the "South Building", nine unnamed masses | | 0.8 |
+| 9 | not dated | five unnamed masses (`w1`, `w2`, `se_a`, `se_b1`, `se_b2`) | "Xeste 5" (1967–1974, a range), the House of the Anchor, the "South Building", eleven unnamed masses | | 0.8 |
 | 10 | today | everything that was dug | | | |
 
 **The data**: 12,142 bytes (11,210 before), sha256 `3845b0e3…`, 15.8 kB as text in the page with `TOWND`. Run twice, `build.mjs` wrote the same `town-data.js` (sha256 `5ae34efa…`).

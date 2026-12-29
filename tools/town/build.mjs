@@ -52,7 +52,7 @@ const masses = TRC.buildings.map((t) => {
   return { id: t.id, label: m.label, group: m.group || t.id, partOf: m.partOf || null, status, by: 'plan', share: t.shareOnDrawnWalls, outline: o, storeys: m.storeys, stone: m.stone, kind: m.kind, stringCourses: !!m.stringCourses, bigWindows: !!m.bigWindows, lowStorey: !!m.lowStorey, features, area: Math.abs(area(o)), dig: m.dig, claims: m.claims, grade: m.grade, liberty: m.liberty };
 });
 const edge = TRC.edge;
-const terraces = T.open.terraces.map((t) => ({ label: t.label, outline: t.outlinePx.map(toWorld), dig: t.dig, claims: t.claims }));
+const terraces = T.open.terraces.map((t) => ({ label: t.label, outline: t.outlinePx.map(toWorld), dig: t.dig, claims: t.claims, liberty: t.liberty }));
 for (const t of terraces) for (const m of masses) if (polysOverlap(t.outline, m.outline)) fail(`a terrace overlaps ${m.id}`);
 const pithos = toWorld(T.open.pithos.atPx);
 for (const m of masses) if (inPoly(m.outline, pithos[0], pithos[1])) fail(`the pithos stands inside ${m.id}`);
@@ -281,7 +281,7 @@ const known = {
     { i: 'rule', n: shown('house by rule'), l: 1, h: 2, c: [], b: T.town.liberty },
     ...masses.map((m) => ({ i: m.id, n: shown(m.label), ...(m.group !== m.id && shown(m.group) !== shown(m.label) && !m.label.includes(`(${m.group})`) ? { g: shown(m.group) } : {}), ...(m.partOf ? { p: m.partOf } : {}),
       l: m.status === 'excavated' ? 0 : 1, h: m.status === 'excavated' ? 0 : 1, ...digOf(m.dig), ...(m.claims ? { c: m.claims } : {}), ...(m.grade ? { q: m.grade } : {}), ...(m.liberty ? { b: m.liberty } : {}) })),
-    ...terraces.map((t, k) => ({ i: 'terrace' + (k + 1), n: shown(t.label), l: 0, h: 0, ...digOf(t.dig), c: t.claims })),
+    ...terraces.map((t, k) => ({ i: 'terrace' + (k + 1), n: shown(t.label), l: 0, h: 1 /* its rectangle is read off the plan by hand */, ...digOf(t.dig), c: t.claims, b: t.liberty })),
     { i: 'pithos', n: shown('pithos'), l: 0, ...digOf(pithosDig), a: shown(T.open.pithos.dig.takes), c: T.open.pithos.claims, b: T.open.pithos.dig.liberty },
   ],
   // The list of what was found (Part D): one entry for each place of T8's table, in the dig's order. A row of T8 that names

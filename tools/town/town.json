@@ -449,12 +449,13 @@
       "note": "Probably of the last town, not excavated: built as an ordinary house (work order).",
       "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "\"South Building\" (the plan's label)", "t8": 26 }
     },
-    "swx_w": { "label": "unnamed, south of Curetes Street", "storeys": 2, "claims": ["T2b#38"], "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 } },
+    "swx_w": { "label": "unnamed, south of Curetes Street", "storeys": 2, "status": "reconstructed", "claims": ["T2b#38"], "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 } },
     "swx_e": {
       "label": "unnamed, south of Curetes Street",
       "storeys": 2,
+      "status": "reconstructed",
       "claims": ["T2b#38"],
-      "note": "Two unexcavated buildings on the street's south side form terraces in front of Xeste 4.",
+      "note": "Two unexcavated buildings on the street's south side form terraces in front of Xeste 4 (T2b#38; T8's check, row 139). The plan draws most of their walls, so the share alone would call them excavated: they are Inferred (D112).",
       "dig": { "begun": null, "sure": "unknown", "grade": "—", "label": "unnamed masses", "t8": 27 }
     }
   },
@@ -517,12 +518,14 @@
     "terraces": [
       {
         "label": "Double Horns Square, upper terrace (the plan's \"Terrace 2\")",
+        "liberty": "A-L10",
         "outlinePx": [[1500, 1648], [1684, 1648], [1684, 1790], [1500, 1790]],
         "claims": ["T2b#47"],
         "dig": { "begun": 1971, "sure": "to the year", "grade": "A", "label": "Double Horns Square (and its two terraces)", "t8": 18 }
       },
       {
         "label": "Double Horns Square, lower terrace (the plan's \"Terrace 1\")",
+        "liberty": "A-L10",
         "outlinePx": [[1500, 1794], [1684, 1794], [1684, 1908], [1500, 1908]],
         "claims": ["T2b#47"],
         "dig": { "begun": 1971, "sure": "to the year", "grade": "A", "label": "Double Horns Square (and its two terraces)", "t8": 18 }

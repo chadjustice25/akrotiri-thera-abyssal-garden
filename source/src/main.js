@@ -761,6 +761,7 @@ function frame(now) {
       // under the feet has risen there: a house coming in, which carries the walker to its roof however fast it comes (D56)
       else { vy = 0; ft += (gr - ft) * (1 - exp(-dt * 14)); }
       F[FEET] = ft; y += (ft + TOWNR.eye - y) * (1 - exp(-dt * 12));
+      if (y < gr + 0.3) y = gr + 0.3; // (a house that comes in faster than the eye follows: never inside its roof)
       // up and away (on a touch screen: look well up and keep going); or out of one's depth, and swimming
       if (ku || (go1 && pitch > 0.6)) { walk = 0; vy = 5; } else if (hAt(x, z) < 0.3 - TOWNR.eye) { walk = 0; vy = -2.5; }
     } else {
@@ -1005,7 +1006,7 @@ const ckSky = (n) => {
   if (n < 2 && discs > 1) ckPut(SAY.disc, SAY.times[0] + discs + SAY.times[1]);
   ckPut(SAY.look, star ? SAY.eyeStar : n > 1 && n < 7 ? SAY.eyePlanet : SAY.eye);
   if (n >= 100) ckPut(SAY.from, SAY.iau);
-  ckPut(SAY.claims, t && t.c.length ? t.c.join(', ') : SAY.t16); ckPut(SAY.by, SAY.who);
+  ckPut(SAY.claims, t && t.c.length ? t.c.map(ckMark).join(', ') : SAY.t16); if (!t || !t.c.length || t.c.some(ckDone)) ckPut(SAY.by, SAY.who);
   ckF.textContent = SKYK.aegean; ckF.hidden = false; // (a footnote, the same on every card of the sky: Chad, 2026-12-28)
   ckShow(group ? t.o + ' · ' + SAY.greek : (n < 7 ? SAY.bodies[n] : n >= 100 ? SKYK.stars[n - 100][0] : t.n) + ' · ' + SAY.today);
 };
@@ -1020,22 +1021,29 @@ const askFrom = (ox, oy, oz, dx, dy, dz, reach) => {
 };
 // a press at a place on the screen (nx, ny: -1 to 1, right and up): puts an open card away, or asks. FLAT SCREEN: a
 // headset would ask along the hand's own line, by askFrom(). The ring marks for a moment where the press asked.
-const askAt = (nx, ny, reach) => {
+const AD = new Float64Array(3), askAim = (nx, ny) => { const a = nx * TANH * W / H, b = ny * TANH, dx = F[FX] + F[RX] * a + F[UX] * b, dy = F[FY] + F[UY] * b, dz = F[FZ] + F[RZ] * a + F[UZ] * b, l = hypot(dx, dy, dz); AD[0] = dx / l; AD[1] = dy / l; AD[2] = dz / l; };
+const askAt = (nx, ny, reach, aimed) => { // (aimed: a tap, whose line was taken as the finger went down; the view may have turned a little since)
   if (askK) { askOff(); return; }
-  const a = nx * TANH * W / H, b = ny * TANH, dx = F[FX] + F[RX] * a + F[UX] * b, dy = F[FY] + F[UY] * b, dz = F[FZ] + F[RZ] * a + F[UZ] * b, l = hypot(dx, dy, dz);
-  askFrom(F[CX], F[CY], F[CZ], dx / l, dy / l, dz / l, reach);
+  if (!aimed) askAim(nx, ny);
+  askFrom(F[CX], F[CY], F[CZ], AD[0], AD[1], AD[2], reach);
   ring.style.left = (nx + 1) * 50 + '%'; ring.style.top = (1 - ny) * 50 + '%'; ring.hidden = false; ringA.currentTime = 0; ringA.play();
 };
 // every frame while a card is open: is what it names still drawn?
-// (a body of the sky must also stand clear of land and walls from where the viewer is, looked at only when the sky has moved: a card stays
-// when it is the viewer who walks on)
+// (a body of the sky must also stand clear of land and walls from where the viewer is, looked at only when the sky has moved or houses are
+// coming or going: a card stays when it is the viewer who walks on)
 const askSkyAt = () => F[YEAR] * 8784 + F[DAY] * 24 + F[HOUR];
 const askHold = () => {
   if (askK === 1) { if (SHOWN[askN] <= 0) askOff(); return; }
   if (askK !== 3) return;
   if (askH >= 0 ? !homer || !skSeen(askH) : !skSeen(askN) || (askN === 1 && moonNow() !== askM)) { askOff(); return; }
-  const at = askSkyAt(); if (at === askT) return; askT = at; if (askN === 10) return;
-  AO[0] = F[CX]; AO[1] = F[CY]; AO[2] = F[CZ]; if (!skClear()) askOff();
+  const at = askSkyAt(); if (at === askT && !fading) return; askT = at; if (askN === 10) return;
+  AO[0] = F[CX]; AO[1] = F[CY]; AO[2] = F[CZ]; if (skClear()) return;
+  // the sun and the moon are wide: they answer a press while any of the disc shows, so their card stays while its top or a side does
+  if (askN < 2) {
+    const r = UB[askN ? 111 : 124] * 0.95, x = DV[0], y = DV[1], z = DV[2], h = hypot(x, z) + 1e-9;
+    for (let i = 0; i < 3; i++) { const s = i === 1 ? r : i === 2 ? -r : 0; DV[0] = x - z / h * s; DV[1] = i ? y : y + r; DV[2] = z + x / h * s; const l = hypot(DV[0], DV[1], DV[2]); DV[0] /= l; DV[1] /= l; DV[2] /= l; if (skClear()) return; }
+  }
+  askOff();
 };
 // ---------------------------------------------------------------- the one way to a place on the Earth (work order 012, Part D; D43, D45)
 // placeAt(lat, lon, dir): puts the viewer at a latitude and a longitude, in degrees north and east, looking level in the
@@ -1127,21 +1135,22 @@ addEventListener('mousemove', (e) => { if (document.pointerLockElement === canva
 addEventListener('blur', release);
 // (Safari numbers a finger with any whole number, below zero too: whether one is down is tN, never the sign of tId)
 let tapT = -1e9; // when the touch that may be a tap began
+const tapX = (x) => x / canvas.clientWidth * 2 - 1, tapY = (y) => 1 - (rot.matches ? y + innerWidth : y) / canvas.clientHeight * 2; // (on a page turned on its side the finger's y runs from minus the page's height)
 const touch = (e) => {
-  e.preventDefault(); if (mst > 1) return; sound(); const on = e.targetTouches, was = tId; tN = on.length; // (only the fingers that went down on the picture)
+  e.preventDefault(); if (mst > 1 || menu) return; sound(); const on = e.targetTouches, was = tId; tN = on.length; // (only the fingers that went down on the picture)
   let f = null, first = false; for (let i = 0; i < tN; i++) if (on[i].identifier === tId) f = on[i];
-  if (!f) { tId = NaN; if (tN) { f = on[0]; tId = f.identifier; first = true; } }
+  // (a finger that was let go of, by the menu or a lost window, takes hold again only when it is put down anew)
+  if (!f) { tId = NaN; if (tN && (e.type === 'touchstart' || was === was)) { f = on[0]; tId = f.identifier; first = true; } else tN = 0; }
   if (f) {
     // the touch axes turn with the page when it lies on its side
     const x = rot.matches ? f.clientY : f.clientX, y = rot.matches ? -f.clientX : f.clientY, s = 1100 / min(innerWidth, innerHeight);
-    if (first) { tx0 = x; ty0 = y; tapT = tN === 1 && e.type === 'touchstart' ? e.timeStamp : -1e9; } else { mdx += (x - tx) * s; mdy += (y - ty) * s; } // the view follows the finger at once
+    if (first) { tx0 = x; ty0 = y; tapT = tN === 1 && e.type === 'touchstart' ? e.timeStamp : -1e9; if (tapT > 0) askAim(tapX(x), tapY(y)); } else { mdx += (x - tx) * s; mdy += (y - ty) * s; } // the view follows the finger at once
     tx = x; ty = y;
     if (tN > 1 || hypot(x - tx0, y - ty0) > TAPPX) tapT = -1e9; // a drag or a second finger is not a tap
   } else {
     const quick = e.type === 'touchend' && !menu && e.timeStamp - tapT < TAPMS; tapT = -1e9; let c = null; for (let i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].identifier === was) c = e.changedTouches[i];
     if (!quick || !c || hypot((rot.matches ? c.clientY : c.clientX) - tx0, (rot.matches ? -c.clientX : c.clientY) - ty0) > TAPPX) return; // (called off, another finger, or lifted elsewhere with no move told)
-    const w = canvas.clientWidth, h = canvas.clientHeight; // (on a page turned on its side the finger's y runs from minus the page's height)
-    askAt(tx / w * 2 - 1, 1 - (rot.matches ? ty + innerWidth : ty) / h * 2, REACHF);
+    askAt(tapX(tx0), tapY(ty0), REACHF, 1);
   }
 };
 for (const n of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) canvas.addEventListener(n, touch, { passive: false });
