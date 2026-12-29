@@ -9,6 +9,12 @@ Durable lessons for this project, newest first. Only Chad's session edits this f
 - **From Uruk: grade evidence by its distance in time, not only by whether it exists.** State how far each piece of evidence is from the target moment. A text or image made centuries later is grade C, even when it is famous.
 - **From Uruk and unghost: reports carry errors that only a check against the sources catches.** Nothing from a report is adopted until its claim is checked (`docs/research/verification/`).
 
+## A shared limit, and a size rule that did not come home (2026-12-29)
+- **A usage limit is shared by every project, so look at it before starting a review, and never queue one to start by itself.** An Astra review was set to begin when a check ended. It began minutes before Chad asked to keep the rest of the OpenAI limit for another project, and had to be stopped part-way. Codex writes the share used into its session files (`rate_limits` in `~/.codex/sessions/`), so it can be read without spending anything; the review scripts now read it first and refuse when much of it is gone.
+- **A stopped `codex exec` is not lost: resume it, do not begin again.** Its session file keeps what it had read. `codex exec resume SESSION_ID` takes it up; the id is at the top of the run's log. Name the commit it was reading, because the branch may have moved on.
+- **Hold a new rule against the one it replaces, not only against its own cases.** The size rule of order 031 passed its 43 cases, then 49, and three reviews each found ordinary devices on which the published rule did better. The comparison with the published rule should have been the first check written.
+- **Set the bar for giving up before the last round.** "If it is worse than the published rule on any case, the published rule stays" was written down before the lane began, so the decision took minutes.
+
 ## Reviewing Lane 012 (2026-12-28)
 - **A check of words does not see where the words stand.** The lane's check passed with two records exchanged, a grade under the wrong heading and an invented link sentence. Check the attachment, not only the vocabulary.
 - **"Has a row in the check file" is not "was checked".** Three claims stood under "checked by AI agents" whose rows say they could not be, or were not, checked. Read the verdict in the row.
