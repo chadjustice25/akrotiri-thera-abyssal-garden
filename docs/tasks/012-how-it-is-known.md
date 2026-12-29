@@ -1,5 +1,5 @@
 # 012-how-it-is-known: the page links to its records, and the world answers "how do we know?" where the viewer asks
-**Status:** open · **Branch:** `task/012-how-it-is-known`
+**Status:** merged · **Branch:** `task/012-how-it-is-known`
 
 Written on 2026-12-11 by a session Chad asked for the next work orders, from the records and from its own map of the code. **Read by the integrator on 2026-12-17 and corrected from Chad's answers of that day: D77 governs it, with D71 (when it runs), D72 (who builds and who reviews), D73 (no chooser), D74 (pausing) and D78 (013 waits for this order's labels and link).** Chad decided what it is for in November (D25, read with D42), and the standards audit of 2026-12-07 names it as the project's second most serious gap. It needs no new research: it shows what the data files already hold. The draft's four choices are decided by D77 and built as decided; no chooser page is made (D73).
 
@@ -17,7 +17,7 @@ It runs as **Lane 012** on Claude Opus 5.6 at effort high (D107, D77, D72): it i
  "id": "012-how-it-is-known",
  "family": "code",
  "task_type": "procedural-world",
- "status": "open",
+ "status": "merged",
  "assignee": {"person": "Chad", "agent": "claude-code", "model": "claude-opus-5-6"},
  "branch": "task/012-how-it-is-known",
  "owns": [

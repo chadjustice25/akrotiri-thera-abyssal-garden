@@ -1,5 +1,5 @@
 # 011-the-sky: the sun, the moon and the stars where they stood
-**Status:** open · **Branch:** `task/011-the-sky`
+**Status:** merged · **Branch:** `task/011-the-sky`
 
 Written on 2026-12-11 by a session Chad asked for the next work orders, from the records and a read-only map of the code. **Read on 2026-12-17 for the integrator (by an Opus agent, spot-checked by the integrator) and corrected from Chad's answers of that day** (D71, D72, D73, D74, D75, D76). D76 split it: this order builds the sun, the moon and the stars; **the air and its light, which were its Part C, are now work order 026 (`docs/tasks/026-the-air.md`).** **Corrected again on 2026-12-26 by the integrator against research lane T9 and its check** (`docs/research/verification/T9.md`), with the catalogues' terms and JPL Horizons' clock read that day at their sources.
 
@@ -15,7 +15,7 @@ It runs as **Lane 011** on Claude Fable 5.2 at effort high (D14, D72: the build,
  "id": "011-the-sky",
  "family": "code",
  "task_type": "procedural-world",
- "status": "open",
+ "status": "merged",
  "assignee": {"person": "Chad", "agent": "claude-code", "model": "claude-fable-5-2"},
  "branch": "task/011-the-sky",
  "owns": [

@@ -1,5 +1,5 @@
 # 024-second-reports-compared: the four unread Neon reports are set against the adopted record
-**Status:** open · **Branch:** `task/024-second-reports-compared`
+**Status:** merged · **Branch:** `task/024-second-reports-compared`
 
 Written on 2026-12-11 by a Claude Fable 5.2 agent, in a few minutes, from the handoff, the lessons, the model check and a listing of the research folders. Read by the integrator on 2026-12-17 and corrected from Chad's answers of that day: **D89** governs it (it starts now, on Opus 5.5, one report at a time, each committed when done; Astra 6.3 re-checks every fifth row; how far W2 goes), with D74 (pausing) and D81 (016 waits for the T3 comparison). It is a research order: it changes no page, no data file and no decision. Its three questions are decided (D89) and are written below as decided. **It waits for nothing and starts first** (D71, D89).
 
@@ -11,7 +11,7 @@ It runs as **Lane 024** on Claude Opus 5.5 at effort high (D89; D14: research st
  "id": "024-second-reports-compared",
  "family": "code",
  "task_type": "comparison-of-research-reports",
- "status": "open",
+ "status": "merged",
  "assignee": {"person": "Chad", "agent": "claude-code", "model": "claude-opus-5-5"},
  "branch": "task/024-second-reports-compared",
  "owns": [

@@ -1,5 +1,5 @@
 # 010-the-page-measures-itself: the page takes its own reading on any device, and the Mac gets a table of what each pass costs
-**Status:** open · **Branch:** `task/010-the-page-measures-itself`
+**Status:** merged · **Branch:** `task/010-the-page-measures-itself`
 
 Written on 2026-12-11 by a session Chad asked for the next work orders, from the records and from a reading of the code made that day. **Read by the integrator on 2026-12-17 and corrected from Chad's answers of that day** (D71, D72, D73, D74, and his answer "8. Approved." to the three choices below, recorded in D71). It waits for nothing: by D71 it is the first of the builds, and 011 follows it.
 
@@ -11,7 +11,7 @@ It runs as **Lane 010** on Claude Fable 5.2 at effort high (D14, D72), and its b
  "id": "010-the-page-measures-itself",
  "family": "code",
  "task_type": "procedural-world",
- "status": "open",
+ "status": "merged",
  "assignee": {"person": "Chad", "agent": "claude-code", "model": "claude-fable-5-2"},
  "branch": "task/010-the-page-measures-itself",
  "owns": [
