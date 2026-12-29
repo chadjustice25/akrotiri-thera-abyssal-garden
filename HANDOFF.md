@@ -1,5 +1,14 @@
 # Handoff
 
+**Start here (written 2026-12-29, 08:10, by the Coordinator of the night's chain).** Nothing was pushed in the night: GitHub's `main`, the public page and the main folder stand at `605f14b`. The chain of D116 runs on `chain/2026-12-29` (`~/Developer/akrotiri-thera-chain`); the notes of the night, with the state after every step, are in `.harness/notes/chain-2026-12-29/STATE.md`.
+
+1. **The front page is written and waits for Chad's word and his push** (`f2dd49f`: `README.md` and its pictures; the world does not change). The text of a first release, v0.1.0, is written too. He judges both on the private page <https://claude.ai/artifact/YAjQYnTK53YY14fmDPd6qC>. The commands are `push-front-page.sh` and then `make-release.sh` in the notes folder.
+2. **Order 033, Part A (moving by touch) is built, and was refused twice by its reviewer.** By the chain's rule it is **not** on the chain. It stands on `task/033-moving-by-touch` with its Result and Review; the list for a third round is `mends-033b.md` in the notes folder. It is not ready to be tried: a double tap can still end inside a house or beside a roof.
+3. **Order 031, Parts A and C (lighter on phones and tablets) are built** on `task/031-lighter-on-phones-and-tablets` (`bd512f3`). The outside review and the integrator's checks were running when this was written. Part B waits for readings from his devices.
+4. **Order 013, Part A (the town's candidate finishes and one choice for him)** starts when 031 has joined the chain. Its brief is written (`brief-013.md`).
+
+**What was written at 00:30, for the night's session:**
+
 **Start here (written 2026-12-29, 00:30, for the night's session).** GitHub's `main`, the public page and the main folder stand at `605f14b`. Orders 012, the short card (D113), the works under Sources and the larger menu (D114) are published. Records written after that wait on the integrator's branch, `task/004-layers-and-time`.
 
 **A new Coordinator session owns the project from this point** (it is also the Integrator: the one session that edits this file, `LESSONS.md` and `docs/DECISIONS.md`). The session that wrote this stands down when it starts. Its plan is the chain of D116:
