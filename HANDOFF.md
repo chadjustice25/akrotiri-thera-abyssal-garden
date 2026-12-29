@@ -11,7 +11,8 @@
    A fresh integrator session starts with
    `bash ~/Developer/akrotiri-thera-004/.harness/notes/integrator.sh`
 3. **Work order 012, how it is known, is finished, merged and published (2026-12-28).** Chad judged the words and the cards and chose "Merge it" (D110, D111). The account is the order's Review; the rulings on Astra's two looks are `docs/known/README.md` §15. **What is left of it:**
-   - Chad's own try of the card on his iPad and iPhone, tap included: still to do, on the version published at 20:10 on 2026-12-28 (he said so that evening). Ask him about a tap on a building, the ground and a star, a finger held still, and the menu opened with a finger down;
+   - **Chad tried the iPad on 2026-12-28; the iPhone is still to come.** The ground's card and the menu button had a fault each. Both are mended on the integrator's branch and **not yet published**; he has to try them again (`docs/known/README.md` §15, the end);
+   - **the touch controls need a redesign** (his words: "super clumsy and we will need to improve greatly"). One finger looks, turns and walks at once. No order exists for it: the next free number is 033. How moving should work is his to choose, by trying it on the device;
    - **Astra 6.3's third look** (at `31df1d1`) said "fix before acceptance", and its faults are mended on the integrator's branch the same day: the account is `docs/known/README.md` §15. Chad approved the new words and moved two buildings from Found to Inferred (D112). **They were published at his word the same evening** (`f3424e5`, read back at 20:10: byte for byte `index.html`, 452,511 bytes). Astra has not seen them: its review of order 031 is to cover them;
    - **the three claims once shown as "(not checked)" are checked** (`T2b#35` and `T3c_Claude#203` hold in part, `#204` at second hand), so the page carries no mark any more;
    - order 015 must know that `placeAt()` may return 2 beside a building (`docs/known/README.md` §7).

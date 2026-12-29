@@ -169,5 +169,21 @@ const third = { args: ['--device', '844x390'], steps: [...sset, { run: as(finger
   q('A finger that was down when the menu opened, moved again', as(`await K.time(66,12);dev.look(-135,500,6400,-135,500,5000);await K.wait(30);const a=dev.state();K.fing('touchstart',420,190);document.getElementById('o').click();K.fing('touchmove',422,190);await new Promise((r)=>setTimeout(r,300));document.getElementById('d').click();K.fing('touchmove',424,190);await new Promise((r)=>setTimeout(r,300));K.fing('touchend',424,190);await K.wait(20);const b=dev.state();const k=K.said().kind;dev.askOff();return{moved:+Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z).toFixed(2),asked:k}`), (v) => ({ ok: v && v.moved < 0.05 && v.asked === 'nothing', want: 'the viewer does not move, and nothing is asked', got: v })),
   q('A tap whose finger slips six pixels', as(`dev.layer(1,1);await K.time(200,23);K.air();await K.wait(10);const d=dev.skyAt(100+dev.skyNames().indexOf('Sirius')).d;K.face(d);await K.wait(5);const c=document.getElementById('c'),x=c.clientWidth/2,y=c.clientHeight/2;K.fing('touchstart',x,y);await K.wait(1);K.fing('touchmove',x+6,y);await new Promise((r)=>setTimeout(r,230));K.fing('touchend',x+6,y);const k=K.said().id;dev.askOff();return k`), (v) => ({ ok: v === 'Sirius', want: 'Sirius, which was under the finger as it went down', got: v })),
 ] };
-export const groups = { found, desk, diag, touch, upright, place, list, names, sky, lines, phone, mended, second, third };
+// ---- what Chad's iPad showed (2026-12-28): real touches, through the browser, so that it makes a click or does not
+const fing = (type, pts, wait) => ({ cdp: ['Input.dispatchTouchEvent', { type, touchPoints: pts.map(([id, x, y]) => ({ id, x, y })) }], wait });
+const PAGEIS = '[document.body.className]';
+const ipad = { args: ['--device', '1180x820'], steps: [...sset, { run: as(fingers), wait: 30 }, { run: "for(const e of document.querySelectorAll('body>div:not([id])'))e.style.setProperty('display','none','important');document.getElementById('o').style.setProperty('visibility','visible','important')", wait: 30 },
+  { run: as('await K.time(66,12);dev.askOff();window.SAID=[];return 1'), wait: 50 }, { key: 'Digit7', wait: 900 },
+  ...[[880, 300], [590, 740], [590, 740], [590, 740], [880, 300], [880, 300]].flatMap(([x, y]) => [fing('touchStart', [[0, x, y]], 60), fing('touchEnd', [], 120), { run: 'SAID.push(dev.state().asked.kind)', wait: 20 }]),
+  q('A building, then the ground, the ground twice more, the building twice', 'SAID', (v) => ({ ok: v && v.join() === 'building,ground,nothing,ground,building,nothing', want: 'building, ground, nothing, ground, building, nothing', got: v })),
+  q('A thing asked at with a card open, then nothing at all', as(`dev.askOff();dev.look(-135,60,5900,-135,20,5960);await K.wait(10);const a=(dev.askAt(0,0),K.said().kind);dev.look(-135,60,5900,-135,900,5960);await K.wait(10);dev.askAt(0,0);return[a,K.said().kind]`), (v) => ({ ok: v && v[0] !== 'nothing' && v[1] === 'nothing', want: 'a card, then none', got: v })),
+  { run: "document.activeElement.blur();dev.askOff()", wait: 100 },
+  fing('touchStart', [[0, 1151, 27]], 60), fing('touchEnd', [], 400),
+  q('The menu button, one finger', PAGEIS, (v) => ({ ok: v && v[0] === 'm', want: 'the menu', got: v })),
+  { click: '#d', wait: 900 },
+  { run: "window.CLICKS=0;document.getElementById('o').addEventListener('click',()=>CLICKS++);dev.look(-135,500,6400,-135,500,5000)", wait: 200 },
+  fing('touchStart', [[0, 400, 500]], 500), fing('touchStart', [[0, 400, 500], [1, 1151, 27]], 80), fing('touchEnd', [[0, 400, 500]], 400), fing('touchEnd', [], 400),
+  q('The menu button, another finger held on the picture', '[document.body.className,CLICKS]', (v) => ({ ok: v && v[0] === 'm' && v[1] === 0, want: 'the menu, though the browser made no click', got: v })),
+] };
+export const groups = { found, desk, diag, touch, upright, place, list, names, sky, lines, phone, mended, second, third, ipad };
 for (const k in groups) groups[k].steps = groups[k].steps.map(own);

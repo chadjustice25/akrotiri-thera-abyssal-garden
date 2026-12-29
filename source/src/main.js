@@ -1019,13 +1019,14 @@ const askFrom = (ox, oy, oz, dx, dy, dz, reach) => {
   else if (k === 0) { const n = askSky(dx, dy, dz, reach || REACHK); if (n >= 0) { askK = 3; askN = n; askT = askSkyAt(); ckSky(n); } }
   return askK > 0;
 };
-// a press at a place on the screen (nx, ny: -1 to 1, right and up): puts an open card away, or asks. FLAT SCREEN: a
+// a press at a place on the screen (nx, ny: -1 to 1, right and up): asks. On the thing whose card is open, or on nothing, it puts
+// the card away; on anything else it asks about that (Chad on his iPad, 2026-12-28: the ground gave no card after a building's). FLAT SCREEN: a
 // headset would ask along the hand's own line, by askFrom(). The ring marks for a moment where the press asked.
 const AD = new Float64Array(3), askAim = (nx, ny) => { const a = nx * TANH * W / H, b = ny * TANH, dx = F[FX] + F[RX] * a + F[UX] * b, dy = F[FY] + F[UY] * b, dz = F[FZ] + F[RZ] * a + F[UZ] * b, l = hypot(dx, dy, dz); AD[0] = dx / l; AD[1] = dy / l; AD[2] = dz / l; };
 const askAt = (nx, ny, reach, aimed) => { // (aimed: a tap, whose line was taken as the finger went down; the view may have turned a little since)
-  if (askK) { askOff(); return; }
-  if (!aimed) askAim(nx, ny);
+  const k = askK, n = askN, h = askH; if (!aimed) askAim(nx, ny);
   askFrom(F[CX], F[CY], F[CZ], AD[0], AD[1], AD[2], reach);
+  if (k && (!askK || (askK === k && askN === n && (k < 3 || askH === h)))) { askOff(); return; }
   ring.style.left = (nx + 1) * 50 + '%'; ring.style.top = (1 - ny) * 50 + '%'; ring.hidden = false; ringA.currentTime = 0; ringA.play();
 };
 // every frame while a card is open: is what it names still drawn?
@@ -1173,6 +1174,8 @@ const go = () => {
   if (mst === 1) meGo(); else if (!mob) capture(); // (a tour takes no mouse: it flies by itself)
 };
 bDive.onclick = go; $('o').onclick = () => ui(true);
+// (no browser makes a click of a touch while another finger is down, so the menu's button answers the finger itself)
+$('o').addEventListener('touchend', (e) => { const c = e.changedTouches[0]; e.preventDefault(); if (document.elementFromPoint(c.clientX, c.clientY) === $('o')) ui(true); });
 // detail buttons, Low and High: the current level is lit, the other reloads the page with its own
 $('q').querySelectorAll('button').forEach((b, i) => { if ((i ? 0 : 2) === LV) b.className = 'on'; else b.onclick = () => { keep('abyssal', i ? 0 : 2); location.reload(); }; });
 document.addEventListener('pointerlockchange', () => ui(!document.pointerLockElement));

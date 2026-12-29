@@ -39,7 +39,7 @@ The link goes to the repository. It stands there because it backs the sentence a
 
 ## 2. How asking works
 
-**What a viewer does.** The key **Y** asks at the middle of the view; a **tap** on the canvas asks where the finger was. A tap is one finger that stays within 12 pixels and lifts within 350 ms; it turns the view with the finger and moves the viewer nowhere (since the second review a finger held still goes on only after those 350 ms); a drag, a held finger or a second finger is not one. A ring marks for a moment where the press asked. A card then says what is there and how it is known. The next press puts it away, and so do the menu, and the thing itself when the picture stops showing it. The card stays when the viewer moves. It is one element made once at load, and it takes no clicks.
+**What a viewer does.** The key **Y** asks at the middle of the view; a **tap** on the canvas asks where the finger was. A tap is one finger that stays within 12 pixels and lifts within 350 ms; it turns the view with the finger and moves the viewer nowhere (since the second review a finger held still goes on only after those 350 ms); a drag, a held finger or a second finger is not one. A ring marks for a moment where the press asked. A card then says what is there and how it is known. A press on the same thing, or where nothing answers, puts it away; a press on anything else asks about that (since 2026-12-28; before, every press with a card open only closed it). The menu puts it away too, and the thing itself when the picture stops showing it. The card stays when the viewer moves. It is one element made once at load, and it takes no clicks.
 
 **What it asks.** One line from the eye, at the press (of the sky, one more for each body beside it that would answer better than the last, to see that it stands clear):
 
@@ -462,7 +462,7 @@ One Mac, headless Chrome on its own graphics chip, `node tools/known/measure.mjs
 
 **One press again, after the mends** (round 3, High): the first press 0.2 to 0.9 ms at the four places, the mean of 200 0.016 to 0.0575 ms; no frame over 33 ms, the longest 19 ms. These places have no named star beside the line; Astra's own count for Sirius low over the sea was some 0.5 ms, twice what it was without the second line.
 
-**The page:** 452,511 bytes, 441.9 kB (451,782 at the merge; 448,937 bytes when the lane closed; 412,712 bytes, 403.0 kB, before this order); 256.1 kB gzipped (242.8 before). It has no size budget (D62).
+**The page:** 452,723 bytes, 442.1 kB (452,511 before Chad's try on the iPad; 451,782 at the merge; 448,937 bytes when the lane closed; 412,712 bytes, 403.0 kB, before this order); 256.1 kB gzipped (242.8 before). It has no size budget (D62).
 
 **The heap** grows by some 20 to 40 kB each time it is read, whether or not anything was pressed in between, so 200 presses add nothing that can be told from the page's own drift. The first 200 also load what a press needs (about 100 kB, once).
 
@@ -575,3 +575,13 @@ The nine rows of the group `second` were run on the page Astra read: eight faile
 | 12 | The two terraces' cards gave them the measured outline of a dug building; their rectangles are read off the plan by hand | **Mended** with words already approved: "reconstructed, inside the public map of the excavation", and liberty A-L10 |
 
 Kept: E4's and E6's sentences also answer under water inside their outlines, where they speak of the region and not of the spot. Astra has not seen these mends.
+
+**Chad's try on his iPad (2026-12-28, the page of `f3424e5`).** Buildings and stars gave a card, the text was big enough and the card covered nothing he needed. Three things were not right:
+
+| What he said | Why | What was done |
+|---|---|---|
+| "The ground does not show any card when tapping but buildings and stars do" | With a card open, a tap only closed it, wherever it fell. After a building's card the ground therefore gave none. Made again on this Mac at an iPad's size, where the ground did answer with no card open; that this is what he met is an inference | **Mended:** a press on something else asks about it |
+| "The menue would not open", with a finger held on the picture | Browsers make no click of a touch while another finger is down, and the menu's button waited for a click | **Mended:** the button answers the finger itself |
+| "finger gestures for moving and simply trying to look around are super clumsy and we will need to improve greatly" | One finger looks, keeps turning while it is held away from where it went down, and goes forward after a third of a second. Nobody can look round without setting off; there is no way back or sideways | **Open:** it needs an order of its own |
+
+The group `ipad` of `states.mjs` has four rows, three of them with touches sent through the browser and not made in the page. On the page as it was, the rows of the first two faults failed; all four pass now. This is the Mac's Chrome and not Safari: only his iPad can say that both are cured there.
