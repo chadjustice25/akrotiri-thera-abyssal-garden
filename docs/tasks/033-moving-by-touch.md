@@ -1,7 +1,7 @@
 # 033-moving-by-touch: on a phone or a tablet, looking and moving are two different things
 **Status:** open · **Branch:** `task/033-moving-by-touch`
 
-**Draft.** Written on 2026-12-28 by the integrator from Chad's test on his iPad: "finger gestures for moving and simply trying to look around are super clumsy and we will need to improve greatly." He has been told the design in outline and has not yet agreed to it. **No lane starts before he has** (the questions are at the end). Proposed place: before 031, because every visitor on a touch screen meets the controls first.
+**Agreed by Chad on 2026-12-29 (D115); ready to start.** Written on 2026-12-28 by the integrator from Chad's test on his iPad: "finger gestures for moving and simply trying to look around are super clumsy and we will need to improve greatly." He said yes to all three questions at the end: the design with its trial, its place before 031, and the trial on the public page behind `#touch`. It runs before 031, because every visitor on a touch screen meets the controls first.
 
 It would run as **Lane 033** on Claude Fable 5.2 at effort high (D14: it changes how the page runs). Astra 6.3 at high reviews its branch (D72); the integrator starts that review. Its checkpoint file is `.harness/notes/033-checkpoint.md` in its worktree (D74).
 
@@ -117,7 +117,8 @@ Only Chad's fingers can say whether that is reached. So the order builds a trial
 | D77, D113 | The card appears only when asked for, by a tap; its form and words are settled |
 | D73 | Chad answers in words. The trial is the one thing here he has to try |
 | D106 | A touch device opens at Low |
-| O39 | How moving by touch should work: open, and settled by the trial |
+| D115 | The design below, its place before 031, and the trial on the public page behind `#touch`. The push of the trial is asked for by itself |
+| O39 | Which of the ways becomes the page's: open, and settled by the trial |
 
 ## Read first
 
@@ -232,7 +233,7 @@ The sizes, the dead middle of the control, the pace and the turn are starting va
 - The keyboard and the mouse, the card's words and form, the text sizes of the menu, the detail levels (031), standpoints and turning with the device (015).
 - A setting for the controls in the menu.
 
-## Questions for Chad
+## Questions for Chad, all answered yes (2026-12-29, D115)
 
 1. **Is this the way to go:** looking and moving apart, the thumb control as the main way, and double tap beside it in the trial?
 2. **May it run before 031?**
