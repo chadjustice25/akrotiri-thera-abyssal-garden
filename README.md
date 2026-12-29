@@ -4,7 +4,7 @@
 
 **[Open the world](https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/)** in Chrome or Edge on a computer. It is one HTML file of 466 kB with no image, model or sound file in it: the land, the sea, the town and the plants are worked out by code and drawn with WebGPU.
 
-**Status, 29 December 2026: the first milestone, the island, the town and its sky, is finished.** You can fly over the island, walk the town's streets, move the date and the hour under a computed sky, and ask anything in view how it is known. The town is seen from outside only, and it is empty: [what is not built yet](#what-is-in-the-world-today).
+**Status, 29 December 2026: the first milestone, the island, the town from outside and the sky of its date, is built and published.** You can fly over the island, walk the town's streets, move the date and the hour, and ask a building, the ground or the sky how it is known. The buildings have no insides yet, and the town is empty: [what is not built yet](#what-is-in-the-world-today).
 
 ![The reconstructed town at Akrotiri from above its flat roofs, with fields, trees and the sea beyond](.github/screenshots/thera-town.jpg)
 
@@ -16,8 +16,8 @@
 
 This repository is two things, and each has its own part of this page:
 
-1. **A work of virtual archaeology with written evidence rules.** Claims about the past are checked against their sources and graded before they are used, every departure from the evidence is written down, and the viewer can switch between what was excavated and what was added to it. → [How it keeps to the evidence](#how-it-keeps-to-the-evidence)
-2. **A worked example of agentic engineering.** One person directs; AI agents research, check, write the code and keep the records, under a written rulebook, work orders and automatic checks. What the agents were told, what was decided and what went wrong are all in the repository. → [How it was built](#how-it-was-built-one-person-and-many-agents)
+1. **A work of virtual archaeology with written evidence rules.** The rule is that a claim about the past is checked against its sources (by AI agents so far) and graded before it is used, and that every departure from the evidence is written down. The viewer can switch between what was excavated and what was added to it. → [How it keeps to the evidence](#how-it-keeps-to-the-evidence)
+2. **A worked example of agentic engineering.** One person directs; AI agents research, check, write the code and keep the records, under a written rulebook, work orders and automatic checks. The work orders, the decisions and what went wrong are in the repository. → [How it was built](#how-it-was-built-one-person-and-many-agents)
 
 It is made by Chad Justice ([@chadjustice25](https://github.com/chadjustice25)), a citizen scientist. **No archaeologist has reviewed it yet,** and it is a work in progress: this page describes it as it stood on 29 December 2026, a little over six weeks after its first commit.
 
@@ -27,8 +27,8 @@ It is built on the engine of **[Abyssal Garden](https://github.com/Noniv/abyssal
 |---|---|
 | ![The whole island from the air, with a bay inside the ring and an island in the bay](.github/screenshots/thera-island.jpg) | ![The bay and the island in it, seen over scrub on the slope above the shore](.github/screenshots/thera-bay.jpg) |
 | **The whole island, looking north** (key `3`). Before the eruption it was a ring of land round a shallow bay, with an island in the bay. This is a model, built from present-day elevation data reshaped to undo the eruption. | **The north bay and the island in it, from the ring's rim** (key `2`). The island is called Pre-Kameni, a modern label. |
-| ![The town on its shore, seen from the sea, with fields and a hill beside it](.github/screenshots/thera-from-the-sea.jpg) | ![A paved square in the town, between stone and plastered house fronts](.github/screenshots/thera-square.jpg) |
-| **The terrace at Akrotiri from the sea to its south** (key `1`), with the town on it. | **On foot in Double Horns Square, facing the north front of Xeste 2** (key `8`). Both names are modern excavation labels. Only the outsides of the buildings are built so far. |
+| ![The coast at Akrotiri from the sea: the town is the low line of buildings behind the fields](.github/screenshots/thera-from-the-sea.jpg) | ![A paved square in the town, between stone and plastered house fronts](.github/screenshots/thera-square.jpg) |
+| **The terrace at Akrotiri from the sea to its south** (key `1`), with the town in the distance. | **On foot in Double Horns Square, facing the north front of Xeste 2** (key `8`). Both names are modern excavation labels. Only the outsides of the buildings are built so far. |
 | ![The Milky Way standing over the town's flat roofs and the sea, by night](.github/screenshots/thera-night.jpg) | ![A card beside a stone front: Xeste 2, found by excavation, with how sure that is and its sources](.github/screenshots/thera-card-found.jpg) |
 | **Late May, 1628 BCE, half an hour before midnight, looking south.** The stars stand where a model puts them for that night. The Milky Way lies on its real line and its clouds are drawn by eye. The night is shown far brighter than it was. | **"How is this known?"** (key `Y`, or a tap). This front was found, and the card says how sure each part is and where it comes from. A house that was added says so: "Nobody has dug here, so what stood here is not known." |
 
@@ -55,6 +55,7 @@ It is built on the engine of **[Abyssal Garden](https://github.com/Noniv/abyssal
 | `1` to `9` | Nine viewpoints: six of the island, three of the town |
 | `K` | Change the layer: **Found** (only what was dug up) or **Inferred** (what the evidence points to) |
 | `L` | Draw the edge of the excavated plan on the ground, so you can see where the digging stops |
+| `,` `.`, `R` | Step through the years of the excavation, or play them (in Found) |
 | `T` | Time of day: dawn, noon, afternoon, golden hour, dusk, night |
 | `[` `]` | Move the date back or forward a week. The sun, the moon, the planets, the stars and the plants follow it |
 | `Y` | Ask what the thing in the middle of the view is; press again for how it is known, and once more to put the card away |
@@ -72,7 +73,7 @@ It is built on the engine of **[Abyssal Garden](https://github.com/Noniv/abyssal
 | **High** | The full world | Computers |
 | **Low** | The land's height and shading maps at half the resolution, smaller shadow maps, no anti-aliasing, a coarser mesh for the land and the sea, cheaper filtering and fewer steps in the light shafts | Phones and tablets, and computers with 4 GB of memory or less |
 
-If loading crashes the tab, or the graphics device runs out of memory or gives up, the page starts again one level lower. Your browser remembers the level and the resolution the page settled on.
+If loading crashes the tab, or the graphics device runs out of memory or gives up, a page on High starts again on Low. Your browser remembers the level and the resolution the page settled on.
 
 ## What is in the world today
 
@@ -95,11 +96,11 @@ Nothing in the page is a picture or a model. It holds numbers and rules, and bui
 - **The land** is a grid of 640 by 640 cells of 40 m, a square of 25.6 km, with a height and a kind of rock for each cell. [`tools/terrain/`](tools/terrain/) builds it from two public elevation datasets and a list of recorded edits that undo the eruption, and packs it into 55 kB. When the page opens, the grid is baked into height and shading maps, and the land and the sea are drawn as nested rings of mesh.
 - **The town** is 463 building outlines and the numbers its houses are built from. A generator raises every house from its outline when the page loads. No house is stored as a model.
 - **The plants** are not stored at all. Every frame, the graphics card looks at each small patch of ground round the viewer, works out what kind of ground it is from the land itself, decides which plant stands there, and draws it. Nothing is kept from one frame to the next, and no JavaScript runs for any one plant.
-- **The sky** is a model fitted to NASA JPL's DE441 ephemeris, with the stars of ESA's Hipparcos catalogue carried back by their own motions. It agrees with JPL's answers to about an arcminute. How far the Earth had turned by a given moment is known only to about 40 minutes, so the moon could stand two thirds of its own width from where it is drawn. The same day of the year moves the ground and every plant through its months.
-- **A change of layer, date or time never reloads or pauses the world.** Things fade in and out, and a change of layer spreads outward from the excavated centre over three seconds. What was found comes in by the year its excavation began.
+- **The sky** is a model fitted to NASA JPL's DE441 ephemeris, with the stars of ESA's Hipparcos catalogue carried back by their own motions. It agrees with JPL's answers to about an arcminute. How far the Earth had turned by a given moment is known only to about 40 minutes, so the moon could stand two thirds of its own width from where it is drawn. The same day of the year moves the ground and the plants through their months.
+- **A change of layer, date or time never reloads the world.** Things fade in and out, and a change of layer spreads outward from the excavated centre over three seconds. What was found comes in by the year its excavation began. On the iPad and the iPhone measured, a change of layer has held a single frame for up to half a second; the cause is being looked for.
 - **The drawing** is done with WebGPU directly. No game engine or 3D library is used. The water, the light shafts and the look under the sea are the original engine's.
 - **The sound** is made live with the Web Audio API, and so far only under the sea. There is none above the water yet.
-- **Speed.** The page aims for 60 frames a second, and once a second it changes how many pixels it draws to hold that. On the Mac that runs the project's checks, all nine viewpoints hold 60 frames a second at full resolution on High. On the one iPad and the one iPhone measured so far, Low holds 52 to 60 with the sky in the page, at a softer picture, and High is slow ([`docs/measure/README.md`](docs/measure/README.md)).
+- **Speed.** The page aims for 60 frames a second, and once a second it changes how many pixels it draws to hold that. On the Mac that runs the project's checks, all nine viewpoints hold 60 frames a second at full resolution on High. At the same viewpoints, by day, Low held 52 to 60 on the one iPad measured and 60 on the one iPhone, with a softer picture, before the cards were added; High is slow on both ([`docs/measure/README.md`](docs/measure/README.md)).
 
 ## How it keeps to the evidence
 
@@ -116,7 +117,7 @@ A reconstruction that looks convincing can mislead, because a viewer cannot see 
 
 ### Grades
 
-Every claim that reaches the world carries one grade. There are matching tables for claims about the land and about the modern excavation.
+A claim that reaches the world carries one grade. Where the records give none, the card says so. There are matching tables for claims about the land and about the modern excavation.
 
 | Grade | Meaning |
 |---|---|
@@ -139,7 +140,7 @@ The same view of the town in each state, from the air to its north-east:
 | Found | Inferred | Inferred, with the excavated edge shown (key `L`) |
 |---|---|---|
 | ![The Found layer: a small cluster of excavated buildings on bare, plain land beside the sea](.github/screenshots/thera-layer-found.jpg) | ![The Inferred layer: the whole town, with fields, groves and scrub round it](.github/screenshots/thera-layer-inferred.jpg) | ![The Inferred layer with the excavated edge shown: the rule-built town is pale and the excavated buildings keep their colour](.github/screenshots/thera-layer-edge.jpg) |
-| Only the excavated buildings, on land in a plain tone. They stand whole, which is a recorded liberty. | The town we added beyond the excavation, and the fields, groves and scrub. | Everything we added turns pale, so the excavated buildings stand out in colour at the far end. |
+| Only the excavated buildings, on land in a plain tone. They stand whole, which is a recorded liberty. | The town we added beyond the excavation, and the fields, groves and scrub. | Every building we added turns pale, so the excavated buildings stand out in colour at the far end. |
 
 ### From a question to the world
 
@@ -147,16 +148,16 @@ The same view of the town in each state, from the air to its north-east:
 flowchart LR
   P["Research prompt<br>one lane, one question"] --> R["Report<br>Gemini Deep Research<br>or a Claude agent"]
   R --> V["Check by a different agent<br>each key claim against its source"]
-  V --> C["Checked claim<br>with a grade and a reference<br>such as T2#14"]
+  V --> C["Checked claim<br>with a grade and a reference<br>such as T2#14<br>(report T2, claim 14)"]
   V --> X["Corrected, downgraded<br>or dropped"]
-  C --> D["Data files and rules<br>every number keeps its claim"]
+  C --> D["Data files and rules<br>a number names its claim<br>or its liberty"]
   D --> W["The world<br>in the layer its grade gives it"]
   L["A choice the evidence<br>does not settle"] --> T["Liberties table<br>with its reason"]
   T --> W
 ```
 
 - **Prompts** are in [`docs/research/prompts/`](docs/research/prompts/), one per lane: the land, the town, the plants, the people, the ships, the paintings, the end, the history of the dig, the sky, the animals and the world clock among them.
-- **Reports** are in [`docs/research/claude/`](docs/research/claude/) (19), [`docs/research/neon/`](docs/research/neon/) (9), [`docs/research/carbon/`](docs/research/carbon/) (1) and [`docs/research/astra/`](docs/research/astra/) (1), each folder named for the model that wrote them. An agent may cite only sources it actually opened.
+- **Reports** are in [`docs/research/claude/`](docs/research/claude/) (19), [`docs/research/neon/`](docs/research/neon/) (9), [`docs/research/carbon/`](docs/research/carbon/) (1) and [`docs/research/astra/`](docs/research/astra/) (1), each folder named for the model that wrote them (Claude; Google's Neon and Carbon; OpenAI's Astra). An agent may cite only sources it actually opened.
 - **Checks** are in [`docs/research/verification/`](docs/research/verification/) (31). The agent that wrote a report never checks it. The check of the world-clock report, for example, confirmed 85 claims, found 6 only partly supported, and found no invented source. Every check so far has found real corrections: misread numbers, grades set too high, the wrong scholar credited.
 - **Records of what was built** name the claim behind each rule, in the `docs/*/README.md` files listed above.
 
@@ -167,14 +168,14 @@ Virtual archaeology has two international standards.
 - The **[London Charter](https://www.londoncharter.org/)** for the computer-based visualisation of cultural heritage (version 2.1, 2009) asks, among much else, that it be "made clear to users what a computer-based visualisation seeks to represent", and "the extent and nature of any factual uncertainty". Its word for the record of how interpretive choices were made is **paradata**.
 - The **[Seville Principles](https://icomos.es/wp-content/uploads/2020/06/Seville-Principles-IN-ES-FR.pdf)**, the International Principles of Virtual Archaeology, apply the Charter to archaeology. The ICOMOS General Assembly endorsed them in 2017. Their test of authenticity: "it should always be possible to distinguish what is real, genuine or authentic from what is not".
 
-The grades, the layers, the liberties table and the check of every report are this project's answer to them. **How well it answers is checked clause by clause in [`docs/STANDARDS_AUDIT.md`](docs/STANDARDS_AUDIT.md).** That audit was made by an AI research agent on 7 December 2026 from the texts themselves, and told to be strict. A second pass then found 24 of its quotations in the texts, word for word. It is a self-assessment: no archaeologist has read it.
+The grades, the layers, the liberties table and the check of every report are this project's answer to them. **How well it answers is checked clause by clause in [`docs/STANDARDS_AUDIT.md`](docs/STANDARDS_AUDIT.md).** That audit was made by an AI research agent on 7 December 2026 from the texts themselves, and told to be strict. The integrator, another AI session, then found 24 of its quotations in the texts, word for word. It is a self-assessment: no archaeologist has read it.
 
 | | Met | Partly | Not met | Not applicable yet |
 |---|--:|--:|--:|--:|
 | London Charter, 28 clauses | 6 | 17 | 4 | 1 |
 | Seville Principles, 29 clauses | 6 | 12 | 9 | 2 |
 
-**Where it does well** is its records. Sources are graded and visual sources are treated with care. Every liberty has its reason. The methods are described so that the data can be made again. The whole work process is public.
+**Where it does well** is its records. Sources are graded and visual sources are treated with care. Every liberty has its reason. The methods are described so that the data can be made again. Most of the work process is public.
 
 **Where it falls short,** most serious first:
 
@@ -199,7 +200,9 @@ Start a research lane from [`docs/research/prompts/TEMPLATE-site.md`](docs/resea
 
 ## How it was built: one person and many agents
 
-One person decided what to build, answered the design questions, looked at the results and published them. AI agents did the research, the checking and the record-keeping, and wrote the code. What makes that workable is the structure around the models, and all of it is in the repository.
+One person decided what to build, answered the design questions, looked at the results and decided what was published. AI agents did the research, the checking and the record-keeping, and wrote the code. What makes that workable is the structure around the models. The rules, the orders, the decisions and the records are in the repository; the program that checks the form of an order is a separate project.
+
+Two words used below: the **integrator** is an AI session that writes the orders, checks the finished work and keeps the records, and a **lane** is one agent with one piece of work.
 
 | | |
 |---|---|
@@ -209,12 +212,12 @@ One person decided what to build, answered the design questions, looked at the r
 | Numbered decisions, each with who decided, when and why | 116 |
 | Research reports, and written checks | 30, and 31 |
 | Recorded liberties in force | 77 |
-| Engine source, upstream's and this fork's together | About 3,500 lines of JavaScript and WGSL, without the generated data, and with no engine or 3D library |
+| Engine source, upstream's and this fork's together | About 3,500 lines of JavaScript and WGSL, without the generated data and the development tools, and with no engine or 3D library |
 
 ```mermaid
 flowchart TB
   H["The person<br>decides, looks, merges, publishes"]
-  I["Integrator session<br>writes work orders, reviews,<br>keeps the records"]
+  I["Integrator, an AI session<br>writes work orders, reviews,<br>keeps the records"]
   W["Worker session<br>one work order,<br>its own git worktree"]
   RA["Research agent<br>one lane"]
   VA["Checking agent<br>never the writer"]
@@ -230,22 +233,22 @@ flowchart TB
   I -- "prompt" --> RA
   RA -- "report" --> VA
   VA -- "checked claims" --> I
-  H -- "merge and push" --> M
+  H -- "approves merge and push" --> M
 ```
 
 ### The parts
 
-- **One rulebook for every model.** [`AGENTS.md`](AGENTS.md) holds the rules; `CLAUDE.md` and `GEMINI.md` only import it. Every session starts by reading the handoff, the lessons, the historical standard and the decisions, in that order.
-- **Work orders as contracts.** Each task is one file in [`docs/tasks/`](docs/tasks/): the goal, what to read first, which paths the worker may change and which it may not, the check it must pass, and when it is done. An order cannot give its worker the order itself or its gate to change: a lint refuses it. The worker's result and the integrator's review are written into the same file afterwards.
-- **A worktree for each worker.** A worker gets its own session and its own git worktree, so sessions working at the same time cannot sweep each other's files into a commit.
+- **One rulebook for every model.** [`AGENTS.md`](AGENTS.md) holds the rules; `CLAUDE.md` and `GEMINI.md` only import it. Every session is told to start with the handoff, the lessons and the decisions, and to read the historical standard before it writes anything a viewer will see.
+- **Work orders as contracts.** Each task is one file in [`docs/tasks/`](docs/tasks/): the goal, what to read first, which paths the worker may change and which it may not, the check it must pass, and when it is done. An order cannot give its worker the order itself or its gate to change: a program that checks the order's form refuses it. The worker's result and the integrator's review are written into the same file afterwards.
+- **A worktree for each worker.** A worker gets its own session and its own copy of the files (a git worktree), so sessions working at the same time cannot sweep each other's files into a commit.
 - **Checks a model cannot talk its way past.**
   - [`checks/build.sh`](checks/build.sh) rebuilds the page from source in a scratch folder and requires the committed page to match byte for byte, with nothing loaded at run time.
-  - [`checks/views.mjs`](checks/views.mjs) opens the page in headless Chrome on a real GPU, visits nine viewpoints, saves a picture of each, and fails any view that runs below 55 frames a second or has to drop below 60% of full resolution.
+  - [`checks/views.mjs`](checks/views.mjs) opens the page in headless Chrome on a real GPU, visits nine viewpoints, and saves a picture of each. Run with its speed limits, as visual orders require, it fails any view below 55 frames a second or below 60% of full resolution.
   - The sky, the cards, the excavation's years, the plants' data and the page's reading of its own speed each have a check of their own, listed in [`AGENTS.md`](AGENTS.md) §6 and in their records.
-- **A reviewer from another maker.** Since work order 009, a finished branch of the page is read by a model from a different company than the one that wrote it. The reviewer changes nothing and is asked what a visitor would see. The integrator rules on each finding against the code, and both are kept in the order. The first such review found eleven real faults in work the integrator had passed. The review of the cards found three claims marked "checked" that nobody had checked.
-- **A pass is not a look.** The views check proves the page drew something. It does not prove the picture is right. So every record says who looked at the pictures, an agent or the person, and no one reports a visual result that nobody saw.
-- **Decisions, lessons and a handoff, kept as files.** [`docs/DECISIONS.md`](docs/DECISIONS.md) is never rewritten: a new decision amends an old one. [`LESSONS.md`](LESSONS.md) holds what went wrong and the rule that came of it. [`HANDOFF.md`](HANDOFF.md) says where things stand, so a new session, or a recovery after a lost one, starts from the repository and not from a chat. It has been tested: after a power cut the integrator's session could not be recovered, and the work was picked up from these files.
-- **The person keeps the irreversible steps.** Only the person merges into `main` and pushes. An agent prepares the exact command and stops. Since the repository is public, a push is a publication.
+- **A reviewer from another maker.** Since work order 009, a finished branch of the page is read by a model from a different company than the one that wrote it. The reviewer changes nothing and is asked what a visitor would see. The integrator rules on each finding against the code, and both are kept in the order. The first such review found eleven real faults in work the integrator had passed. The review of the cards found three claims marked "checked" that nobody had checked. The last changes to the cards, made after its third look, have not been reviewed yet.
+- **A pass is not a look.** The views check proves the page drew something. It does not prove the picture is right. So the rule is that a record says who looked at the pictures, an agent or the person, and that no one reports a visual result nobody saw.
+- **Decisions, lessons and a handoff, kept as files.** [`docs/DECISIONS.md`](docs/DECISIONS.md) changes by new decisions that name the old ones; small corrections are made in place, and git keeps them. [`LESSONS.md`](LESSONS.md) holds what went wrong and the rule that came of it. [`HANDOFF.md`](HANDOFF.md) says where things stand, so a new session, or a recovery after a lost one, starts from the repository and not from a chat. It has been tested: after a power cut the integrator's session could not be recovered, and the work was picked up from these files and one other session's log.
+- **The person decides the irreversible steps.** Nothing is merged into `main` or pushed without the person's word. Sometimes they run the command an agent has prepared, and sometimes an agent runs it once they have approved it. Since the repository is public, a push is a publication.
 - **Design choices come as a chooser.** When a choice is a matter of taste (how thick the scrub is, how a layer fades in), the agent builds one small page with each option shown and defined, the person picks in the page, and the session reads the answer back.
 
 ### Which model does what
@@ -253,11 +256,11 @@ flowchart TB
 | Job | Model | Why |
 |---|---|---|
 | Engine and visual work orders | Claude Fable 5.2, high effort; Claude Opus for two orders that were mostly data and words (009 and 012) | Long, hard engine work is where the most capable model pays |
-| Review of a finished branch | OpenAI Astra 6.2, then 6.3, high effort; three Gemini 4 Carbon reviewers once, when Astra's allowance was used up | A model from another maker does not share the writer's blind spots |
-| Research reports | Gemini Deep Research, or one Claude Opus agent per lane; one lane by Astra and half of one by Carbon, as [a trial](docs/research/model-trial.md) | Long cited reports. Where both ran the same lane, the second found points the first and its check had missed |
+| Review of a finished branch | OpenAI Astra 6.2, then 6.3, high effort; three reviewers on Google's Gemini 4 Carbon once, when Astra's allowance was used up | A model from another maker does not share the writer's blind spots |
+| Research reports | Gemini Deep Research, or one Claude Opus agent per lane; one lane by OpenAI's Astra and half of one by Google's Carbon, as [a trial](docs/research/model-trial.md) | Long cited reports. Where both ran the same lane, the second found points the first and its check had missed |
 | Checks of reports | A separate Claude Opus agent; Astra then checked every fifth row of ten of those checks | The checker must not be the writer |
 | Copying checked tables into a data file | Gemini 4 Neon | Careful reading work, which does not need the model kept for the engine. It wrote 744 cells in 23 minutes; an independent check by a second model found 8 to fix and nothing invented |
-| Work orders, review and records | One long-running Claude Code session | It holds the thread between the others |
+| Work orders, first check and records (the integrator) | One long-running Claude Code session at a time, on Claude Fable 5.2 at first and Claude Opus since | It holds the thread between the others |
 
 ### What went wrong, and what came of it
 
@@ -268,7 +271,7 @@ The lessons file is the most useful thing here for anyone building this way. A f
 - **A research run can hand back your own prompt.** One Deep Research "report" was the prompt itself under a line of preamble. Reports are now tested for links and numbered rows before they are saved.
 - **A test tool that is tidier than the real thing hides the bug.** On some visits a finger held on an iPhone turned the view and moved nobody. The page used -1 to mean "no finger", and Safari starts numbering fingers at a random whole number, below zero in 3 of 10 fresh starts. The headless browser used for the tests numbers them from 0, so every check had passed.
 - **Approved in a list is not understood on the screen.** The person approved all 62 texts of the cards one by one. Seeing a finished card, they asked what it was about, and the text on an iPhone was too small to read. The card was made short, and words are now judged where a visitor will meet them.
-- **A good-looking effect is read as a claim about the past.** A layer change spreads outward from the centre of the dig. The person took it to show the order of the excavation, which it did not. Each such effect is now recorded as a liberty, and since work order 009 the Found layer does follow that order, from the years in the excavators' reports.
+- **A good-looking effect is read as a claim about the past.** A layer change spreads outward from the centre of the dig. The person took it to show the order of the excavation, which it did not. Each such effect is now recorded as a liberty, and since work order 009 the Found layer does follow that order, from the years AI agents read in the excavators' reports.
 
 ## Repository map
 
