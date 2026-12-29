@@ -130,32 +130,32 @@ Whose a label is rests on T2b's check, "Which labels are what", on T8's check, c
 
 ## 4. Every fixed word
 
-**Status (2026-12-28, the short card, D113).** `tools/known/check.mjs` holds the same list a second time and fails when the page and the list differ. The list in the menu keeps the words approved on 2026-12-28 (D110, D111). Of the card, Chad marked an added house, the ground and a star "good" on the chooser and asked for the moon's reason; **the rest is proposed, and he judges it on the finished card.** The words of the long card that this one replaces are in git (`90a0b55`).
+**Status (2026-12-28, the short card, D113).** `tools/known/check.mjs` holds the same list a second time and fails when the page and the list differ. The list in the menu keeps the words approved on 2026-12-28 (D110, D111). Of the card, Chad marked an added house, the ground and a star "good" on the chooser and asked for the moon's reason; **he approved the rest on the finished card the same day** (a before-and-after page: eight of nine parts "right", "Merge it", and one change, below). The words of the long card that this one replaces are in git (`90a0b55`).
 
 | Where on the card | Words | Status |
 |---|---|---|
-| The mark | "Found by excavation" (green) | proposed |
+| The mark | "Found by excavation" (green) | approved |
 | | "Our reconstruction"; "Today's land, changed by us" (ochre) | approved |
 | | "Computed for this hour" (blue) | approved |
-| | "Drawn by eye along its real line" (ochre; the Milky Way) | proposed |
+| | "Drawn by eye along its real line" (ochre; the Milky Way) | approved |
 | The buttons | "How we know"; "Show less" | approved |
-| | "Close" (touch screens only); " (Y)" after the first two where there is a keyboard | proposed |
-| A dug building | "Digging began here in "; "About half or more of this outline follows the public map of the excavated walls. The rest is our reconstruction." | proposed (the second is D110's, made a sentence) |
-| A building or terrace whose outline is ours, inside the map | "It stands inside the public map of the excavation, but its outline is our reconstruction."; "We have no exact year for any digging here." | proposed |
+| | "Close" (touch screens only); " (Y)" after the first two where there is a keyboard | approved |
+| A dug building | "Digging began here in "; "About half or more of this outline follows the public map of the excavated walls. The rest is our reconstruction." | approved (the second is D110's, made a sentence) |
+| A building or terrace whose outline is ours, inside the map | "It stands inside the public map of the excavation, but its outline is our reconstruction."; "We have no exact year for any digging here." | approved |
 | A house we added | "Nobody has dug here, so what stood here is not known. We drew this house about the size of the houses found inside the excavated walls."; "We have no evidence for this house itself." | approved |
-| How sure | "The date of the digging: "; "The building: "; "strong evidence", "partial evidence", "no direct evidence", "partial or no direct evidence", each followed by " (grade A)" and so on; "No grade is given." | "strong" and "partial" approved, the rest proposed |
-| When digging began | the date where the data has one, and ", taken with " its square (the jar) | proposed |
-| Shown in | "Found, the layer of what was dug up, and in Inferred."; "Inferred only. In Found it is not there."; "Every layer: the land is the same in all of them." | the last two approved |
-| Name | "A modern one. Its ancient name is not known." | proposed |
+| How sure | "The date of the digging: "; "The building: "; "strong evidence", "partial evidence", "no direct evidence", "partial or no direct evidence", each followed by " (grade A)" and so on; "No grade is given." | approved |
+| When digging began | the date where the data has one, and ", taken with " its square (the jar) | approved |
+| Shown in | "Found, the layer of what was dug up, and in Inferred."; "Inferred only. In Found it is not there."; "Every layer: the land is the same in all of them." | approved |
+| Name | "A modern one. Its ancient name is not known." | approved |
 | Sources | the claims, then "Checked by AI agents. No archaeologist has checked them yet."; "None."; "Written down as liberty ... in our records."; " (not checked)" after a claim whose own check says so (none now) | approved |
 | The ground | "The ground here"; the place's sentence; "It is today's land, changed back towards how it was before the eruption."; "This change: " | approved |
 | A star with nothing else to say | "The star stands where it stood at this date and hour. Its size and brightness are made by eye." | approved |
-| A planet | "The planet stands where it stood at this date and hour. Its size and colour are made by eye, and its brightness follows today's formulas." | proposed |
-| The sun, the moon | "The sun stands where it stood at this date and hour."; the phase and age, then "Its place and its phase are computed for this date and hour." | the moon's approved in substance |
-| Why they are wide | "We draw it 4 times as wide as in life, because a screen squeezes a wide view into a small space: at its true size it would look several times smaller than in life. You can choose its size in the menu."; at its true size: "We draw it at its true size, which looks several times smaller on a screen than in life. You can choose its size in the menu." | proposed, at his word that the reason be given; the reason is the About text's (D102) |
+| A planet | "The planet stands where it stood at this date and hour. Its size and colour are made by eye, and its brightness follows today's formulas." | approved |
+| The sun, the moon | "The sun stands where it stood at this date and hour."; the phase and age, then "Its place and its phase are computed for this date and hour." | approved |
+| Why they are wide | "We draw it 4 times as wide as in life, because a screen squeezes a wide view into a small space: at its true size it would look several times smaller than in life. You can choose its size in the menu."; at its true size: "We draw it at its true size, which looks several times smaller on a screen than in life. You can choose its size in the menu." | approved, in smaller letters than the rest: "It's almost a footnote with a pointer to the user controls." The reason is the About text's (D102) |
 | What Homer or Hesiod says | the sentence of `sky.json`, as before | approved (D110) |
 | Every card of the sky | "No star name has been read in any Aegean script." on the face, and the rest of the footnote he asked for (D110) under "Name"; the sun and the moon give all of it there | approved |
-| How sure, of the sky | the grades of `docs/sky/README.md` §5, in sentences | the star's and the moon's approved, the others proposed |
+| How sure, of the sky | the grades of `docs/sky/README.md` §5, in sentences | approved |
 
 **One change to a source's sentence.** Under "Name" the footnote's second sentence stands alone, so "none is known" reads "no star name is known"; the check compares the two.
 
@@ -544,3 +544,5 @@ The group `ipad` of `states.mjs` has four rows, three of them with touches sent 
 - The line of text over Homer's figures is now 14 px or more on every screen; it was 9.4 on the phone.
 
 The group `card` of `states.mjs` has six rows, five with the browser's own touches; the sixth opens the card of every kind of thing in the town and the sky at a phone's size (64 cards) and finds none under 16 px, off the screen, under the menu button or in need of scrolling before it is opened. **Not done:** the text of the menu, its list and the About page on the phone is 8 to 12 px high.
+
+**His verdict (2026-12-28):** "Merge it", after one small fix: the line on the size of the moon and the sun "can be smaller than the other text. It's almost a footnote with a pointer to the user controls." It is now .82 of the card's text and never under 13 px (13.1 px on his iPhone). It is the one line of the card under 16 px, and the sixth row of the group `card` holds it to that.

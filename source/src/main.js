@@ -974,7 +974,7 @@ function askRay(ox, oy, oz, dx, dy, dz) {
   }
   return 0;
 }
-const ckSay = (text) => { ckP[ckN++].textContent = text; }; // a sentence of the card's face
+const ckSay = (text, note) => { const p = ckP[ckN++]; p.textContent = text; p.className = note ? 'f' : ''; }; // a sentence of the card's face, or a note in smaller letters
 const ckPut = (label, value) => { const [t, d] = ckD[ckK++]; t.textContent = label; d.textContent = value; }; // a line of what the button opens
 const ckUp = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const ckShow = (title, small, sign) => { // (sign: a number of SAY.signs, which also picks the mark's colour)
@@ -1041,7 +1041,7 @@ const ckSky = (n) => {
   // (Venus is the evening star when it stands east of the sun, the morning star when west)
   const west = n === 3 && SKEQ[0] * SKEQ[10] - SKEQ[1] * SKEQ[9] < 0;
   if (n === 1) { askM = moonNow(); ckSay(ckUp(moonSay(askM)) + SAY.moon); } else ckSay(n === 0 ? SAY.sun : t ? t.s : star ? SAY.star : SAY.planet);
-  ckSay(n < 2 ? (discs > 1 ? SAY.wide[0] + discs + SAY.wide[1] : SAY.trueSize) : SKYK.aegean.slice(0, AEG));
+  ckSay(n < 2 ? (discs > 1 ? SAY.wide[0] + discs + SAY.wide[1] : SAY.trueSize) : SKYK.aegean.slice(0, AEG), n < 2);
   ckPut(SAY.sure, n === 0 ? SAY.sureSun : n === 1 ? SAY.sureMoon : n === 10 ? SAY.sureBand : star ? SAY.sureStar : SAY.surePlanet);
   if (t && t.o) ckPut(group ? SAY.greekIn : SAY.greekName, (group ? '' : (west ? t.o2 : t.o) + ' · ') + (west ? t.p2 : t.p));
   ckPut(SAY.name, (n >= 100 ? SAY.iau : '') + (n < 2 ? SKYK.aegean : SAY.scripts));

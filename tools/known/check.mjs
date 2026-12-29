@@ -59,7 +59,7 @@ const PAGE = [`<p id=kn>The records of how each thing here is known are ${link('
   'The lines join the constellations Homer names, in Greek poems some nine centuries later than this sky. They are not Minoan.', "<span>Homer's lines</span><button>Hidden</button><button>Shown</button>", '<span>How it is known</span><button>Show the list</button>', 'Ask how a thing is known',
   "Homer's lines (the row above, off at first) join the stars after a modern figure: Homer names these constellations and does not say which stars make them."];
 // what the code that writes the card and the list may hold besides: joins, element names and ids, none of them a word for a viewer
-const LITERALS = new Set(['', ' ', ' · ', ', ', '.', '%', '.md', '_blank', 'noopener', 'a', 'b', 'br', 'button', 'touchstart', 'touchend', 'div', 'dl', 'dt', 'dd', 'i', 's', 's s', '. ', '.', ' (', ',', 'em', 'h2', 'p', 'small', 'span', 'ck', 'ki', 'kl', 'zm', 'pleiades', 'hyades', 'bootes', 'dog', 'orion', 'bear']);
+const LITERALS = new Set(['', ' ', ' · ', ', ', '.', '%', '.md', '_blank', 'noopener', 'a', 'b', 'br', 'button', 'touchstart', 'touchend', 'div', 'dl', 'dt', 'dd', 'i', 's', 's s', 'f', '. ', '.', ' (', ',', 'em', 'h2', 'p', 'small', 'span', 'ck', 'ki', 'kl', 'zm', 'pleiades', 'hyades', 'bootes', 'dog', 'orion', 'bear']);
 // the cells of land the rule gives each edit on the page's own grid (docs/known/README.md §6; the comparison there is with a rebuild of the
 // terrain before its heights are packed, which rounds them: 451 fewer cells of the 93,393 are land on the page's grid)
 const CELLS = { E3: 47878, E4: 29034, E6: 1844, E7: 9534, E8: 600, E9: 3552, E9b: 486 }, NONE = 14;
