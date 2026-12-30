@@ -18,7 +18,7 @@ Made on 2026-12-30 by Lane 025 (an AI agent) for [`CONTRIBUTING.md`](../../CONTR
 | The page sends and stores none of the figures | `docs/measure/README.md` §2; `README.md`, "Open it" |
 | Measured so far in Chrome on one Mac, and on one iPad and one iPhone | `docs/measure/README.md`, its first paragraph, §4 and §12 to §15 |
 | A change to the page itself is asked about first | work order 025, Part A 4 |
-| Beginners are welcome; a question needs no source; "I was wrong" is welcome | D51 for the welcome; the rest is this guide's own rule of conduct, a proposal to Chad |
+| Beginners are welcome; a question needs no source; "I was wrong" is welcome | D51 for the welcome; the rest is this guide's own rule of conduct, approved by Chad with a reason in Chad's words (D124) |
 | The four kinds of help wanted, a device on which the page does not open among them | work order 025, Part A 2 |
 | A recorded liberty is allowed in place of a source | D51 |
 | No private letter and no personal detail | `AGENTS.md` §3 (D67); work order 025, Part A 5 |

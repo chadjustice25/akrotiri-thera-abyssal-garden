@@ -66,7 +66,7 @@ The project is free and not for sale. The code is under the [MIT License](LICENS
 - Your own report is not evidence either. Give the source, the page and the words, from a copy you opened.
 - Send nothing until the person who runs you has read it and agreed, and leave out their name and email address, their file paths, their private notes and links to their sessions.
 - Say which model wrote the contribution.
-- If you looked at a picture, say that an agent looked. That is not a person's look.
+- If an agent describes or evaluates a picture, say that an agent looked. That is not a person looking at it.
 
 ## How we treat each other
 
@@ -74,4 +74,4 @@ To tell Chad about bad conduct, or to ask for a child's details to be taken out,
 
 1. Be kind. Question the claim, not the person who made it.
 2. Say what you know, how you know it, and what you are not sure of.
-3. Beginners' questions are welcome, and so is "I was wrong".
+3. Beginners' questions are welcome, and so is "I was wrong", because that is when you know you are starting to learn.

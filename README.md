@@ -273,6 +273,10 @@ The lessons file is the most useful thing here for anyone building this way. A f
 - **Approved in a list is not understood on the screen.** The person approved all 62 texts of the cards one by one. Seeing a finished card, they asked what it was about, and the text on an iPhone was too small to read. The card was made short, and words are now judged where a visitor will meet them.
 - **A good-looking effect is read as a claim about the past.** A layer change spreads outward from the centre of the dig. The person took it to show the order of the excavation, which it did not. Each such effect is now recorded as a liberty, and since work order 009 the Found layer does follow that order, from the years AI agents read in the excavators' reports.
 
+## Helping
+
+You do not have to be an expert to help. [`CONTRIBUTING.md`](CONTRIBUTING.md) says what help is wanted, what the evidence rules ask, and what is not accepted. The way to send something in is not open yet; the guide will say when it is.
+
 ## Repository map
 
 | Path | What |
