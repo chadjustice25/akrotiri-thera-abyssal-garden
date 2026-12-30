@@ -12,7 +12,7 @@ The first three tasks are checks. A code such as `T2#71` means report T2, claim 
 
 **An example.** Report T2, claim 71, says that Palyvou gives about 0.20 m of packed earth on page 128. You open the book at page 128. If it says about 0.20 m, you copy that sentence and say "the source says so". If it gives another figure, you copy that one. If the page is about something else, you say "it does not say".
 
-All three answers are useful. For "it says something else", the correction form on GitHub fits. For the other two, a blank issue is enough (an issue is a public message to the project: leave out anything private, as [the guide](../../CONTRIBUTING.md#how-to-send-it) says). Neither is open yet: see [the guide](../../CONTRIBUTING.md#how-to-send-it).
+All three answers are useful. For "it says something else", the correction form on GitHub fits. For the other two, a blank issue is enough (an issue is a public message to the project: leave out anything private, as [the guide](../../CONTRIBUTING.md#how-to-send-it) says).
 
 ## 1. If you can borrow a book: Palyvou 2005
 

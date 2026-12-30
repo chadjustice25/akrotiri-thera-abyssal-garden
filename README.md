@@ -275,7 +275,7 @@ The lessons file is the most useful thing here for anyone building this way. A f
 
 ## Helping
 
-You do not have to be an expert to help. [`CONTRIBUTING.md`](CONTRIBUTING.md) says what help is wanted, what the evidence rules ask, and what is not accepted. The way to send something in is not open yet; the guide will say when it is.
+You do not have to be an expert to help. [`CONTRIBUTING.md`](CONTRIBUTING.md) says what help is wanted, what the evidence rules ask, and what is not accepted. You can send something in as an issue; the guide says how.
 
 ## Repository map
 

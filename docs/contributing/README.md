@@ -111,3 +111,5 @@ Each round is a new Claude agent that had seen none of the work. It got a copy o
 **Round 9 (another fresh agent, after those mends): no must-fix point; three smaller ones, all mended.** The licence page's line on quotations left no room for a contributor's own words; the device form did not say that words may be reused, and did not name age, school and address. It opened the publisher's copy of the Fournier article and found the quotation true, and all 132 relative links led somewhere. No fresh agent has read the text since these three. Chad approved the five changed sentences of these two rounds the same day: "yes", to a list of all five.
 
 **Chad read all of it on 2026-12-30 and approved the words (D124),** with three passages in Chad's own wording: the rule for an agent that describes or evaluates a picture, why "I was wrong" is welcome, and the front page's line on who makes this. No child, parent or archaeologist has tried to follow it.
+
+**Issues were switched on at Chad's word on 2026-12-30 (D127).** The guide's "Not open yet" became "Open for issues", in words he approved, and the two smaller lines that said so came out of the guide and the tasks.

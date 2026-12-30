@@ -12,7 +12,7 @@ One person directs the work. AI agents do the research, the checking and the pro
 
 **If you are the parent of a young contributor,** please be the one who sends things. GitHub's terms ask for an age of 13 or older, and more in some countries, so a younger child may not have an account there. What is sent to this project is public, and your GitHub account name stands beside it. Leave out your child's name, age, school and picture.
 
-**Not open yet.** The project is not taking anything in yet, by an issue or by a pull request. This page will say when it does, and how. Until then, this is what helping will look like.
+**Open for issues.** You can send a correction, a question or a report from your device as an issue. Pull requests are not being taken in yet.
 
 ## What help is wanted
 
@@ -42,7 +42,7 @@ The full rules are in [`docs/HISTORICAL_STANDARD.md`](docs/HISTORICAL_STANDARD.m
 
 ## How to send it
 
-Not open yet: see the top of this page. When it is, this holds for everyone and for every way of sending:
+This holds for everyone and for every way of sending:
 
 **Everything sent here is public, and may stay public after you delete it.** Leave out your age, school and address, anything else that is private, and pictures of people. A picture is public as soon as you add it, before you send. You do not need to give your real name; an adult may sign if they wish. If you are under 13, or under the age GitHub asks for in your country, ask a parent to send it from their own account.
 
