@@ -38,6 +38,6 @@ Made on 2026-12-30 by Lane 025 (an AI agent) for [`CONTRIBUTING.md`](../../CONTR
 | The MIT License lets anyone use, change and sell the code | `LICENSE` |
 | The licence for the written records and for words sent in an issue is not settled | none found in `README.md`, `LICENSE` or `CITATION.cff`: a question for Chad |
 | Send only what you have the right to give | GitHub Terms of Service D.6, in [the record](README.md#pages-read-on-the-day) |
-| The star data may not be used commercially | `README.md`, "Credits and licences" (CC BY-NC) |
+| The star data may not be used commercially without ESA's permission | `README.md`, "Credits and licences" (CC BY-NC) |
 | `AGENTS.md` is the rulebook for every agent; much of it is for sessions inside the project; nothing goes into `main` without Chad's word | `AGENTS.md`, its first lines, §2 and §3 |
 | An agent's look is not a person's | `AGENTS.md` §6: "an agent's look is not Chad's" |

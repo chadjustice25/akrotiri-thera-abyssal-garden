@@ -100,4 +100,6 @@ Each round is a new Claude agent that had seen none of the work. It got a copy o
 | The closed door stood after every invitation; the example gave no figure to check; a child was never spoken to; an agent was not told to ask its person first; the forms were strict on names, short on ages and silent on the date in the reading | Each mended |
 | There is no private way to report bad conduct, or to have a child's details removed | **Left for Chad,** before anything opens |
 
+**Round 6 (another fresh agent): one must-fix point and four smaller ones, all mended.** A pull request publishes the name and email address set in the sender's git program, and nothing said so. The correction form's warning was shorter than the guide's; the line beside blank issues had none; the reading gives the size the page is drawn at and not the screen's; the star data may be used commercially with ESA's permission. **The next round waits for Chad's decisions,** because they change the text.
+
 **No person has read it until Chad does.** No child, parent or archaeologist has tried to follow it.

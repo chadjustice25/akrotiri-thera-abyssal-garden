@@ -34,7 +34,7 @@ body:
     attributes:
       label: The page's own reading, if you took one
       description: |
-        Open https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/#measure and press "Enter 1628 BCE" once. Leave the page alone for about two minutes, with the screen kept on. It ends on one screen of figures: press Copy there and paste it here. The first line gives the date and time. The lines at the end describe your device: its graphics chip, its memory if the browser tells it, the size of the screen, and the browser's own name for itself and your system. They help, but you may delete any of them. If it says INTERRUPTED, or never gets that far, tell us that instead.
+        Open https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/#measure and press "Enter 1628 BCE" once. Leave the page alone for about two minutes, with the screen kept on. It ends on one screen of figures: press Copy there and paste it here. The first line gives the date and time. The lines at the end describe your device: its graphics chip, its memory if the browser tells it, the size the page is drawn at, and the browser's own name for itself and your system. They help, but you may delete any of them. If it says INTERRUPTED, or never gets that far, tell us that instead.
       render: text
     validations:
       required: false

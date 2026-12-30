@@ -46,6 +46,8 @@ Not open yet: see the top of this page. When it is, this holds for everyone and 
 
 **Everything sent here is public, and may stay public after you delete it.** Leave out your age, school and address, anything else that is private, and pictures of people. You do not need to give your real name; an adult may sign if they wish. If you are under 13, or under the age GitHub asks for in your country, ask a parent to send it from their own account.
 
+A pull request also publishes the name and the email address set in your git program. Before your first commit, set a name you are happy to show and the no-reply address GitHub gives you.
+
 ## What is not accepted
 
 - Anything about the past with neither a source nor a recorded liberty (rule 5).
@@ -56,7 +58,7 @@ Not open yet: see the top of this page. When it is, this holds for everyone and 
 
 ## Licences
 
-The project is free and not for sale. The code is under the [MIT License](LICENSE), which lets anyone use, change and even sell the code, including what you add to it. The licence for the written records, and for words sent in an issue, is not settled yet. The land and sea-floor data, the star data and the town's outlines are under other terms, and the README names them, with the credits they ask for, under [Credits and licences](README.md#credits-and-licences). A contribution comes under the licence of the file it changes; a file that holds several things, like the built page, keeps the terms of each. Send only what you made yourself or have the right to give on those terms, and leave the credits and notices in place. The star data may not be used commercially.
+The project is free and not for sale. The code is under the [MIT License](LICENSE), which lets anyone use, change and even sell the code, including what you add to it. The licence for the written records, and for words sent in an issue, is not settled yet. The land and sea-floor data, the star data and the town's outlines are under other terms, and the README names them, with the credits they ask for, under [Credits and licences](README.md#credits-and-licences). A contribution comes under the licence of the file it changes; a file that holds several things, like the built page, keeps the terms of each. Send only what you made yourself or have the right to give on those terms, and leave the credits and notices in place. The star data may not be used commercially without ESA's permission.
 
 ## If you are an AI agent, or you run one
 
