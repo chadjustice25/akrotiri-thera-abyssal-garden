@@ -28,7 +28,7 @@ Made on 2026-12-30 by Lane 025 (an AI agent) for [`CONTRIBUTING.md`](../../CONTR
 | The rules do not promise that it was always done well; the project's audit of itself was made by an AI agent and lists where it falls short | `docs/STANDARDS_AUDIT.md` §1 and §2 |
 | The three grades | `docs/HISTORICAL_STANDARD.md` §3, the first table, shortened |
 | Separate grades for the land, the sky, the history of the dig, and the art of another place | `docs/HISTORICAL_STANDARD.md` §3 (D28, D75, D50, D26) |
-| The project is not taking anything in yet, by an issue or a pull request | D90 for issues, read as off with `gh` on 2026-12-30. **For pull requests this is a proposal to Chad:** they are switched on at GitHub that day |
+| The project is not taking anything in yet, by an issue or a pull request | D90 for issues, read as off with `gh` on 2026-12-30; D122 (1) for pull requests, which stay switched on |
 | No image, model or sound file in the world; everything in it is made by code | `AGENTS.md` §5, law 2; D11 |
 | No traced photograph, no copy of a drawing whose rights are not clear | `docs/HISTORICAL_STANDARD.md` §5; D6; work order 025, Part A 5. D22 records the one exception, the town's plan |
 | Free and not for sale | D27 |
@@ -36,7 +36,9 @@ Made on 2026-12-30 by Lane 025 (an AI agent) for [`CONTRIBUTING.md`](../../CONTR
 | Land and sea floor, stars and town outlines under other terms | `README.md`, "Credits and licences" |
 | A contribution comes under the licence of the file it changes; a mixed file keeps the terms of each part | D90; `README.md`, "Credits and licences" |
 | The MIT License lets anyone use, change and sell the code | `LICENSE` |
-| The licence for the written records and for words sent in an issue is not settled | none found in `README.md`, `LICENSE` or `CITATION.cff`: a question for Chad |
+| The written records are under CC BY 4.0 | D122; `docs/LICENSE.md` |
+| Words sent in an issue may be used in the records under the same licence | a proposal to Chad: D122 settles the records, not this sentence |
+| A private address will stand in the guide before anything opens | D122 (3) |
 | Send only what you have the right to give | GitHub Terms of Service D.6, in [the record](README.md#pages-read-on-the-day) |
 | The star data may not be used commercially without ESA's permission | `README.md`, "Credits and licences" (CC BY-NC) |
 | `AGENTS.md` is the rulebook for every agent; much of it is for sessions inside the project; nothing goes into `main` without Chad's word | `AGENTS.md`, its first lines, §2 and §3 |

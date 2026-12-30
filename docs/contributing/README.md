@@ -84,7 +84,7 @@ Each round is a new Claude agent that had seen none of the work. It got a copy o
 | The device form asked for a picture before it warned that everything is public; a picture is public as soon as it is added; the page's reading describes the device | The warning stands first, says so, asks for a cropped picture and speaks to children; the lines about the device may be left out. The correction form asks where in the reconstruction, not "where you were" |
 | `claims.md` left out several permissions and refusals | They are there with their records, and the two that are only proposals say so |
 | "Nobody can read it yet" said more than "undeciphered"; "nothing is merged" said more than "into `main`" | Both cut back |
-| "Not open yet" did not fit pull requests, which are switched on | The guide says that the project takes nothing in yet by either way. For pull requests this waits for Chad |
+| "Not open yet" did not fit pull requests, which are switched on | The guide says that the project takes nothing in yet by either way. Chad agreed (D122) |
 | The tasks led to reports that link to copies that look unlicensed | The tasks warn of them and give the book's ISBN and the article's DOI. (The publisher's address that the review gave does not open) |
 | The licence line said nothing of mixed files, or of the right to give what is sent | One sentence each, and the star data's non-commercial terms |
 | Nobody had read the text after round 4's changes | Round 5, below |
@@ -95,10 +95,10 @@ Each round is a new Claude agent that had seen none of the work. It got a copy o
 |---|---|
 | A blank issue carries no privacy warning | The guide warns everyone under "How to send it", and the tasks point there |
 | "Not for sale" beside the MIT License could mislead a parent | The guide says that the licence lets anyone sell the code |
-| No licence is stated for the written records or for words in an issue | The guide says so. **Chad decides it** |
+| No licence is stated for the written records or for words in an issue | Chad chose CC BY 4.0 for the records the same day (D122) |
 | "Some of the older reports" left out T10, which task 1 links | T10 is named |
 | The closed door stood after every invitation; the example gave no figure to check; a child was never spoken to; an agent was not told to ask its person first; the forms were strict on names, short on ages and silent on the date in the reading | Each mended |
-| There is no private way to report bad conduct, or to have a child's details removed | **Left for Chad,** before anything opens |
+| There is no private way to report bad conduct, or to have a child's details removed | Chad makes a separate address for the project, and the guide names it before anything opens (D122) |
 
 **Round 6 (another fresh agent): one must-fix point and four smaller ones, all mended.** A pull request publishes the name and email address set in the sender's git program, and nothing said so. The correction form's warning was shorter than the guide's; the line beside blank issues had none; the reading gives the size the page is drawn at and not the screen's; the star data may be used commercially with ESA's permission. **The next round waits for Chad's decisions,** because they change the text.
 

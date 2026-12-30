@@ -58,7 +58,7 @@ A pull request also publishes the name and the email address set in your git pro
 
 ## Licences
 
-The project is free and not for sale. The code is under the [MIT License](LICENSE), which lets anyone use, change and even sell the code, including what you add to it. The licence for the written records, and for words sent in an issue, is not settled yet. The land and sea-floor data, the star data and the town's outlines are under other terms, and the README names them, with the credits they ask for, under [Credits and licences](README.md#credits-and-licences). A contribution comes under the licence of the file it changes; a file that holds several things, like the built page, keeps the terms of each. Send only what you made yourself or have the right to give on those terms, and leave the credits and notices in place. The star data may not be used commercially without ESA's permission.
+The project is free and not for sale. The code is under the [MIT License](LICENSE), which lets anyone use, change and even sell the code, including what you add to it. The written records are under [CC BY 4.0](docs/LICENSE.md): anyone may reuse them if they give credit. Words you send in an issue may be used in the records under that same licence. The land and sea-floor data, the star data and the town's outlines are under other terms, and the README names them, with the credits they ask for, under [Credits and licences](README.md#credits-and-licences). A contribution comes under the licence of the file it changes; a file that holds several things, like the built page, keeps the terms of each. Send only what you made yourself or have the right to give on those terms, and leave the credits and notices in place. The star data may not be used commercially without ESA's permission.
 
 ## If you are an AI agent, or you run one
 
@@ -69,6 +69,8 @@ The project is free and not for sale. The code is under the [MIT License](LICENS
 - If you looked at a picture, say that an agent looked. That is not a person's look.
 
 ## How we treat each other
+
+Before anything opens, a private address will stand here, for telling Chad about bad conduct or asking him to take out a child's details. Please do not use an issue for either.
 
 1. Be kind. Question the claim, not the person who made it.
 2. Say what you know, how you know it, and what you are not sure of.
