@@ -12,6 +12,8 @@ Made on 2026-12-30 by Lane 025 (an AI agent) for [`CONTRIBUTING.md`](../../CONTR
 | "No archaeologist has reviewed it yet" | `README.md`, the introduction, word for word |
 | GitHub's terms ask for 13 or older, more in some countries | GitHub Terms of Service B.3, quoted in [the record](README.md#pages-read-on-the-day) |
 | What is sent to the project is public, with the sender's account name beside it | the repository is public (`AGENTS.md` §3; read with `gh` on 2026-12-30); that the name shows was seen on another public repository's issue the same day |
+| What is sent may stay public after it is deleted; a picture is public as soon as it is added | GitHub's page on [attaching files](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files); copies made by others are out of the project's reach |
+| A push to a public copy, or a pull request, publishes the name and the email address set in the git program; GitHub gives a no-reply address | GitHub's page on [the commit email address](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address) |
 | The rules the project's own agents check by are written down | `docs/research/README.md`, "For the session that reads a report" |
 | The small tasks list claims that wait for a check | [`small-tasks.md`](small-tasks.md), each with its own record |
 | `#measure`: one press of "Enter 1628 BCE", about two minutes with the screen on, one screen of figures | `docs/measure/README.md` §2 (100 seconds in every whole run on the Mac; the note on the screen's lock) |
@@ -37,7 +39,7 @@ Made on 2026-12-30 by Lane 025 (an AI agent) for [`CONTRIBUTING.md`](../../CONTR
 | A contribution comes under the licence of the file it changes; a mixed file keeps the terms of each part | D90; `README.md`, "Credits and licences" |
 | The MIT License lets anyone use, change and sell the code | `LICENSE` |
 | The written records are under CC BY 4.0 | D122; `docs/LICENSE.md` |
-| Words sent in an issue may be used in the records under the same licence | D123 |
+| The sender's own words in an issue may be used in the records under the same licence; words quoted from a source stay their author's | D123 for the first; `docs/LICENSE.md`, "What it does not cover", for the second |
 | Chad's address is the private way to reach him | D123 |
 | Send only what you have the right to give | GitHub Terms of Service D.6, in [the record](README.md#pages-read-on-the-day) |
 | The star data may not be used commercially without ESA's permission | `README.md`, "Credits and licences" (CC BY-NC) |
