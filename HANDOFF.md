@@ -18,7 +18,7 @@
 5. **Publishing the chain.** After 1 to 3: join it to `task/004-layers-and-time`, bring the figures of `README.md` up to date, and ask him for the push by itself.
 6. **The contributors' guide (025), D122.** On its own branch, reviewed and mended. His own email address is the contact, in the guide and on the front page (D123). He approved the words on 2026-12-30, with three passages in his own wording (D124). Still to come: a last fresh reader, the reviewer's second look, and his word before anything is pushed or issues are switched on. The records' licence (`docs/LICENSE.md`, CC BY 4.0) and the reports without their links to unofficial copies are on `task/004-layers-and-time`, not pushed.
 
-**After that:** the rest of 013, order 034 (the third round of 033), then 014 (the plants), then 032 (the eclipses) (D120, Chad 2026-12-30).
+**After that:** the rest of 013, order 034 (the third round of 033), then 014 (the plants), then 035 (shop fronts, doors and shutters; a draft), then 032 (the eclipses) (D120, D125, Chad 2026-12-30).
 
 **Seen and not mended:** the phone's menu button is about 28 px; some source links are under 44 px, or out of a mouse's reach on a desktop; `read.mjs` accepts five kinds of wrong screen (listed at its head); faint bands on the water at view 2; flecks of sunlight in the street's shadow at the golden hour (view 7).
 
