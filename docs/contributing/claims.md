@@ -5,7 +5,7 @@ Made on 2026-12-30 by Lane 025 (an AI agent) for [`CONTRIBUTING.md`](../../CONTR
 | The guide says | Its record |
 |---|---|
 | "The island of Thera (Santorini) … what the evidence points to." | `README.md`, the opening line, word for word |
-| Chad Justice directs the project | `README.md`: "It is made by Chad Justice"; "One person directs" |
+| Chad Justice directs the project | `README.md`: "This digital archaeological simulation is made by Chad Justice"; "One person directs" |
 | His words, 21 November 2026 | `docs/DECISIONS.md`, D51, word for word |
 | One person directs; AI agents do the research, the checking and the programming | `README.md`, "How it was built: one person and many agents" |
 | On top of an engine by Noniv, Abyssal Garden | `README.md`, "Credits and licences"; D63 |
