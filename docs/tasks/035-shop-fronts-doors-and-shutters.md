@@ -113,7 +113,13 @@ D19 (outsides only; no interior is built), D62 (photorealism; the frame-pace flo
 
 ## Read first
 
-- `AGENTS.md`, `HANDOFF.md`, `LESSONS.md`, `docs/tasks/README.md` ("Pausing and resuming", D74), and the other files of the list above.
+- `AGENTS.md`, `HANDOFF.md`, `LESSONS.md`, `docs/tasks/README.md` ("Pausing and resuming", D74).
+- The standard and the plan: `docs/DECISIONS.md`, `docs/HISTORICAL_STANDARD.md`, `docs/STANDARDS_AUDIT.md`, `docs/ARCHITECTURE.md`.
+- The evidence, already checked: `docs/research/verification/T2.md`, `docs/research/verification/T2b.md`, `docs/research/verification/T4.md`, `docs/research/verification/T7.md`.
+- The records beside the town's: `docs/layers/README.md`, `docs/known/README.md`.
+- The town's data and tools: `tools/town/town.json`, `tools/town/build.mjs`, `tools/town/dig-check.mjs`, `tools/town/shot.mjs`.
+- The page's code: `source/build.mjs`, `source/template.html`, `source/src/main.js`, `source/src/shaders.js`, `source/src/world.js`, `source/src/dev.js`.
+- The checks, which you may not change: `checks/build.sh`, `checks/views.mjs`.
 - `docs/town/README.md`: the openings' table, liberties A-L6 and A-L13, and the paragraph "Sourced and not shown", which already names Delta 16's awning sockets and the gap in its parapet (T2#56, T2#73).
 - `docs/tasks/013-the-town-made-real.md`, its Result: how the frames, the varied openings and the level timbers are made. Map the code again before building on it.
 
