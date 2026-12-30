@@ -3,7 +3,7 @@
 
 Written on 2026-12-11 by a session Chad asked for the next work orders, from the records and from a short reading of the repository made that day. Read by the integrator on 2026-12-17 and corrected from Chad's answers of that day: **D90** governs it (the model; the issue forms with issues switched off; three lines of conduct; speaking to the parent; D51's words quoted; the licence of a contribution), with D72 (the reviewer), D73 (no chooser) and D74 (pausing). All five of its questions are decided (D90) and are written below as decided.
 
-It is a documents order: it changes no byte of the page, and it owns no path another draft order owns, so it can run beside any of them. D71 does not place it in its sequence; when it starts is the integrator's to propose and Chad's to say. It runs as **Lane 025** on Claude Opus 5.5 at effort high (D90: it is writing, and D14 keeps Fable 5.2 for the engine), and its branch is reviewed by another maker's model, **Astra 6.3 at effort high**, before the integrator checks it (D72; unghost's `ROUTING.md` §4: the reviewer comes from another maker than the writer). The lane follows "Pausing and resuming" in `docs/tasks/README.md` (D74); its checkpoint file is `.harness/notes/lane-025-checkpoint.md` in its worktree (that folder is ignored by git, so the file stays on disk and is not committed).
+It is a documents order: it changes no byte of the page, and it owns no path another draft order owns, so it can run beside any of them. D71 does not place it in its sequence; when it starts is the integrator's to propose and Chad's to say. It runs as **Lane 025** on Claude Opus 5.6 at effort high (Chad, 2026-12-30, amending D90's Opus 5.5; D90: it is writing, and D14 keeps Fable 5.2 for the engine), and its branch is reviewed by another maker's model, **Astra 6.3 at effort high**, before the integrator checks it (D72; unghost's `ROUTING.md` §4: the reviewer comes from another maker than the writer). The lane follows "Pausing and resuming" in `docs/tasks/README.md` (D74); its checkpoint file is `.harness/notes/lane-025-checkpoint.md` in its worktree (that folder is ignored by git, so the file stays on disk and is not committed).
 
 ```harness-spec
 {
@@ -12,7 +12,7 @@ It is a documents order: it changes no byte of the page, and it owns no path ano
  "family": "code",
  "task_type": "procedural-world",
  "status": "open",
- "assignee": {"person": "Chad", "agent": "claude-code", "model": "claude-opus-5-5"},
+ "assignee": {"person": "Chad", "agent": "claude-code", "model": "claude-opus-5-6"},
  "branch": "task/025-a-guide-for-contributors",
  "owns": [
   "CONTRIBUTING.md",
