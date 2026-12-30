@@ -1,6 +1,30 @@
 # Handoff
 
-**Start here (written 2026-12-29, 08:10, by the Coordinator of the night's chain).** Nothing was pushed in the night. **In the morning Chad said yes to publishing the front page, and the Coordinator ran the push: GitHub's `main` and the main folder stand at `f2dd49f`** (read with `git ls-remote origin main`; the README and its pictures were read back from GitHub and are the committed ones). The world did not change. **The first release, v0.1.0, is public since the same morning** (tag at `f2dd49f`, with `index.html` and the film of 43 seconds; both read back from GitHub or compared by SHA-256): <https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/releases/tag/v0.1.0>. It has no DOI and deposits nothing (D66 stands). The chain of D116 runs on `chain/2026-12-29` (`~/Developer/akrotiri-thera-chain`); the notes of the night, with the state after every step, are in `.harness/notes/chain-2026-12-29/STATE.md`.
+**Start here (written 2026-12-29, about 16:20, by the Coordinator of the chain of D116).** GitHub's `main`, the public page and release v0.1.0 stand at `f2dd49f`. Nothing has been pushed since. The chain has stopped where it was meant to stop. The state after every step is in `.harness/notes/chain-2026-12-29/STATE.md` (ignored by git).
+
+| Order | Where it stands |
+|---|---|
+| **031, Parts A and C** | Joined on `chain/2026-12-29` (`50e2ade`, page 472,280 bytes) **without the new size rule**, which did worse than the published one when a phone heats and cools (`docs/measure/SIZE_RULE_TRIED.md`). **D105 is not met and stays open;** a next try starts from readings of his iPhone and iPad. Part B is not begun |
+| **012, the last mends of the cards** | Joined on the same branch. The new words are approved (D117). He has not seen these cards |
+| **013, Part A** | Built and checked on `task/013-the-town-made-real` (`ee7f099`), **not joined:** no other maker's model has reviewed it. The released page is unchanged by it. Part B waits for his choice |
+| **033, Part A** | Refused twice, off the chain. The list for a third round is `mends-033b.md` in the notes folder |
+
+**Waits on Chad, in this order:**
+
+1. **The outside of the rubble walls:** <https://claude.ai/artifact/ATmyeeYV6LLq2XcCjqEh4C> ("Thera Town 013", private). A session reads his answer from the collection `answers`, documents `walls` and `shown`. The page also shows the sign and Found's land, and takes a note on them. The sea floor's sand and rock in Found is the lane's own choice, for him to overrule.
+2. **"OpenAI is OK".** On 2026-12-29 he asked for no new OpenAI session until he says so; the reset of the limit does not lift it. After his word: remove `HOLD-OPENAI` in the notes folder, resume Astra's stopped look at the join (`resume-lane.sh`; the line is in `STATE.md`, and tell it of `e3829e7`), then the review of 013 (`review-lane.sh 013`; the prompt is ready). Gemini 4 Carbon read the join in Astra's place and said "accept with small mends"; its five findings are mended, and those mends are unreviewed.
+3. **The words of the two measuring screens** (`#measure`, `#measure-parts`): listed in the Review of order 031.
+4. **O34,** the words of Found's menu line, before 013 is merged; and with it the words of a card that says a found building's surface is invented.
+5. **Publishing the chain.** After 1 to 3: join it to `task/004-layers-and-time`, bring the figures of `README.md` up to date, and ask him for the push by itself.
+6. unghost's pull request 64 (what this project learned about shared usage limits), his to merge.
+
+**After that:** 013 Part B, the third round of 033, then 032 (the eclipses), then 014.
+
+**Seen and not mended:** the phone's menu button is about 28 px; some source links are under 44 px, or out of a mouse's reach on a desktop; `read.mjs` accepts five kinds of wrong screen (listed at its head); faint bands on the water at view 2; flecks of sunlight in the street's shadow at the golden hour (view 7).
+
+**What was written at 08:10 the same day, kept as the record:**
+
+**(Written 2026-12-29, 08:10, by the Coordinator of the night's chain.)** Nothing was pushed in the night. **In the morning Chad said yes to publishing the front page, and the Coordinator ran the push: GitHub's `main` and the main folder stand at `f2dd49f`** (read with `git ls-remote origin main`; the README and its pictures were read back from GitHub and are the committed ones). The world did not change. **The first release, v0.1.0, is public since the same morning** (tag at `f2dd49f`, with `index.html` and the film of 43 seconds; both read back from GitHub or compared by SHA-256): <https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/releases/tag/v0.1.0>. It has no DOI and deposits nothing (D66 stands). The chain of D116 runs on `chain/2026-12-29` (`~/Developer/akrotiri-thera-chain`); the notes of the night, with the state after every step, are in `.harness/notes/chain-2026-12-29/STATE.md`.
 
 1. **The front page and the first release are published at Chad's word** (`f2dd49f`: `README.md` and its pictures; the world does not change). The text of a first release, v0.1.0, is written too. He judges both on the private page <https://claude.ai/artifact/YAjQYnTK53YY14fmDPd6qC>. He marked all 22 items right and chose "publish". Both scripts have been run.
 2. **Order 033, Part A (moving by touch) is built, and was refused twice by its reviewer.** By the chain's rule it is **not** on the chain. It stands on `task/033-moving-by-touch` with its Result and Review; the list for a third round is `mends-033b.md` in the notes folder. It is not ready to be tried: a double tap can still end inside a house or beside a roof.
