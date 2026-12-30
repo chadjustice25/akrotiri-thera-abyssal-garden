@@ -4,7 +4,7 @@
 
 **Credit:** "Akrotiri–Thera, directed by Chad Justice, <https://github.com/chadjustice25/akrotiri-thera-abyssal-garden>, CC BY 4.0".
 
-**What it covers:** the project's own words in `README.md`, `HANDOFF.md`, `LESSONS.md`, `AGENTS.md`, `CONTRIBUTING.md` and this folder, `docs/`. Most were written by AI agents under Chad Justice's direction. The licence gives whatever rights the project has in them, and in some countries there may be none.
+**What it covers:** the project's own words in `README.md`, `HANDOFF.md`, `LESSONS.md`, `AGENTS.md`, `CONTRIBUTING.md`, `tools/plants/NOTES.md` and this folder, `docs/`. Most were written by AI agents under Chad Justice's direction. The licence gives whatever rights the project has in them, and in some countries there may be none.
 
 **What it does not cover,** because it is not the project's to give:
 
