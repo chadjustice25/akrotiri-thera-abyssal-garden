@@ -23,7 +23,7 @@ Made on 2026-12-30 by Lane 025 (an AI agent) for [`CONTRIBUTING.md`](../../CONTR
 | What a liberty is | `docs/HISTORICAL_STANDARD.md` §6; `README.md`, "Six laws", 5 |
 | The rules do not promise that it was always done well; the project's audit of itself was made by an AI agent and lists where it falls short | `docs/STANDARDS_AUDIT.md` §1 and §2 |
 | The three grades | `docs/HISTORICAL_STANDARD.md` §3, the first table, shortened |
-| Separate grades for the land, the sky and the history of the dig | `docs/HISTORICAL_STANDARD.md` §3 (D28, D75, D50) |
+| Separate grades for the land, the sky, the history of the dig, and the art of another place | `docs/HISTORICAL_STANDARD.md` §3 (D28, D75, D50, D26) |
 | The way to send a correction, or anything else, is not open yet | D90; issues read as off with `gh` on 2026-12-30 |
 | No image, model or sound file in the world; everything in it is made by code | `AGENTS.md` §5, law 2; D11 |
 | No traced photograph, no copy of a drawing whose rights are not clear | `docs/HISTORICAL_STANDARD.md` §5; D6; D22 |

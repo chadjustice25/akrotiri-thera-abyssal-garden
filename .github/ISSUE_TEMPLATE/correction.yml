@@ -9,7 +9,7 @@ body:
 
         The rules this project follows are in [the guide](https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/CONTRIBUTING.md). If you are not sure about an answer, say so.
 
-        This form is for something you have a source for. If something only looks wrong, or you checked a claim and it was right, open a blank issue instead: a plain message, with no form.
+        This form is for something you have a source for. If something only looks wrong, or you checked a claim and it was right, or the source does not say, open a blank issue instead: a plain message, with no form.
   - type: textarea
     id: where
     attributes:

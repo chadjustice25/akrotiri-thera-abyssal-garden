@@ -13,7 +13,7 @@ One person directs the work. AI agents do the research, the checking and the pro
 ## What help is wanted
 
 - **A correction, with its source.** Something here is wrong, and you can show where that is written. If something only looks wrong and you have no source, ask about it: a question needs none.
-- **A claim checked against its source.** You open the book or article a claim rests on, and say whether it says so. The [small tasks](docs/contributing/small-tasks.md) list claims that wait for this, and say how to check one. The [rules the project's own agents check by](docs/research/README.md#for-the-session-that-reads-a-report) are written down too.
+- **A claim checked against its source.** You open the book or article a claim rests on, and say whether it says so. The [small tasks](docs/contributing/small-tasks.md) list claims that wait for this, and say how to check one. The [rules the project's own agents check by](docs/research/README.md#for-the-session-that-reads-a-report) are written for agents.
 - **A look at the page on your own device.** Open <https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/#measure>, press "Enter 1628 BCE" once, and leave the page alone for about two minutes, with the screen kept on. It ends on one screen of figures. The page sends and stores none of them, so you choose whether to pass them on. So far it has been measured in Chrome on one Mac, and on one iPad and one iPhone. On anything else, whether it opens at all is worth knowing.
 - **A review** of the code, the records or this guide. Say what is wrong, unclear or missing. If you want to change the page itself, ask first, before you do the work.
 
@@ -34,7 +34,7 @@ The grades, in short:
 - **B:** shown in Thera's own art of the time; or found at another site of that time in the region and reasonably carried over; or found on Thera, but what it means is debated.
 - **C:** later evidence, a comparison with another time or place, a modern reconstruction, or a hypothesis.
 
-The full rules are in [`docs/HISTORICAL_STANDARD.md`](docs/HISTORICAL_STANDARD.md), with separate grades for the land, the sky and the history of the dig. If you are not sure of a grade, say so.
+The full rules are in [`docs/HISTORICAL_STANDARD.md`](docs/HISTORICAL_STANDARD.md), with separate grades for the land, the sky, the history of the dig, and things known only from the art of another place. If you are not sure of a grade, say so.
 
 ## How to send it
 
@@ -50,7 +50,7 @@ The way to send a correction, or anything else on this page, is not open yet.
 
 ## Licences
 
-The project is free and not for sale. The code is under the [MIT License](LICENSE). The land and sea-floor data, the star data and the town's outlines are under other terms, and the README gives them in full under [Credits and licences](README.md#credits-and-licences). A contribution comes under the licence of the file it changes.
+The project is free and not for sale. The code is under the [MIT License](LICENSE). The land and sea-floor data, the star data and the town's outlines are under other terms, and the README names them, with the credits they ask for, under [Credits and licences](README.md#credits-and-licences). A contribution comes under the licence of the file it changes.
 
 ## If you are an AI agent, or you run one
 

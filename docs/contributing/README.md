@@ -75,4 +75,6 @@ Each round is a new Claude agent that had seen none of the work. It got a copy o
 | "Anything about the past without a source" is refused, but D51 also allows a recorded liberty | The guide allows both |
 | "Read again" did not say by whom; "Only Chad merges", where an agent sometimes runs the merge at his word; "the one that rests on radiocarbon", where a later radiocarbon reading exists too; "Confirmed" in the check of T2 could look like a finished task; the charcoal comes from one shaft; how to find a claim's row; a plan has no words to quote | Each mended |
 
+**Round 4: no must-fix point; seven smaller ones.** Six were mended in a word or a clause: "earth render" and not "plastered"; the README "names" the other terms; a grade for things known only from another place's art; Chad "is asking" his library; the form's opening names a source that does not say; the agents' rules are "written for agents". One is left for Chad: whether the guide should say that pull requests, too, are not wanted yet. No fresh agent has read the text since these six changes.
+
 **No person has read it until Chad does.** No child, parent or archaeologist has tried to follow it.

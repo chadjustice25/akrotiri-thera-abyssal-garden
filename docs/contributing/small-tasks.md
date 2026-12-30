@@ -14,7 +14,7 @@ All three answers are useful. For "it says something else", the correction form 
 
 ## 1. If you can borrow a book: Palyvou 2005
 
-Clairy Palyvou, *Akrotiri Thera: An Architecture of Affluence 3,500 Years Old* (INSTAP Academic Press, 2005). The project has no copy it can use, and Chad has asked his library for one. The AI agent that wrote [report T10](../research/astra/T10_Astra.md) used a copy on a website that does not appear to have the publisher's leave. The project does not rely on that copy, so what T10 says of the book waits for the printed one. Where the check of T2 says "Confirmed" below, it confirmed only that a later article gives the figure as Palyvou's; the book itself is still to be opened.
+Clairy Palyvou, *Akrotiri Thera: An Architecture of Affluence 3,500 Years Old* (INSTAP Academic Press, 2005). The project has no copy it can use, and Chad is asking his library for one. The AI agent that wrote [report T10](../research/astra/T10_Astra.md) used a copy on a website that does not appear to have the publisher's leave. The project does not rely on that copy, so what T10 says of the book waits for the printed one. Where the check of T2 says "Confirmed" below, it confirmed only that a later article gives the figure as Palyvou's; the book itself is still to be opened.
 
 | Page | The question | Where it matters |
 |---|---|---|
@@ -22,7 +22,7 @@ Clairy Palyvou, *Akrotiri Thera: An Architecture of Affluence 3,500 Years Old* (
 | 26–29 | Does a typical house cover 96–187 square metres of ground? (`T2#6`) | The size of the houses added here |
 | 38 | Is the Square of the Benches at least 8 m across, up to where the digging stops? (`T10#66`) | What lies south of the building called Xeste 3 ([the check of T10](../research/verification/T10.md), which could not open the book) |
 | 31–33 | Is Koureton (Curetes) Street 1.60–2.00 m wide at its narrow points, and Telchines Street at least 2 m? (`T10#67`) | The streets |
-| any | Were the outsides of the rubble walls plastered? | No source the project has opened says. The houses are to be shown plastered, as a liberty (A-L2 in [the standard](../HISTORICAL_STANDARD.md); decision D118 in [the decisions](../DECISIONS.md)) |
+| any | Were the outsides of the rubble walls plastered? | No source the project has opened says. The rubble walls are to be shown under a whole coat of earth render, as a liberty (A-L2 in [the standard](../HISTORICAL_STANDARD.md); decision D118 in [the decisions](../DECISIONS.md)) |
 
 ## 2. If you can read a journal behind a paywall: Asouti 2003
 
