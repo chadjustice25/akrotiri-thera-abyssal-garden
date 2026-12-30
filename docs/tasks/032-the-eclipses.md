@@ -1,7 +1,7 @@
 # 032-the-eclipses: a visitor can go to an eclipse of the sun or the moon and watch it over the town
 **Status:** open · **Branch:** `task/032-the-eclipses`
 
-Written on 2026-12-28 by the integrator, after work order 011 put a computed sky in the page (Chad, 2026-12-26: "Wait for 011."). **Chad answered its four questions the same day (D108, D109), and it is built as decided.** It waits for its turn: after 013 and before 014, with 011, 012, 031 and 013 merged. Read it against those as merged before the lane starts.
+Written on 2026-12-28 by the integrator, after work order 011 put a computed sky in the page (Chad, 2026-12-26: "Wait for 011."). **Chad answered its four questions the same day (D108, D109), and it is built as decided.** It waits for its turn: **after 014, the plants (D120, Chad 2026-12-30; it was to run before them)**, with 011, 012, 031, 013 and 014 merged. Read it against those as merged before the lane starts.
 
 It runs as **Lane 032** on Claude Fable 5.2 at effort high (D14: it changes what the world looks like). Astra 6.3 at high reviews its branch (D72); the integrator starts that review. Its checkpoint file is `.harness/notes/032-checkpoint.md` in its worktree (D74).
 
@@ -104,7 +104,7 @@ It is a computation, not a record. Nothing in it says that anyone on Thera saw i
 | D91 (4) | The hour is local solar time |
 | D102 | The sun and the moon are drawn at true size, 2 times or 4 times, by the visitor's choice, and open at 4 times, "so that eclipses can look right" |
 | D108 | An eclipse of the sun is drawn with the gap at the same scale as the discs (it closed O37) |
-| D109 | The published page may leave 1628 BCE for the four eclipses below and comes back; 032 runs after 013 and before 014 |
+| D109 | The published page may leave 1628 BCE for the four eclipses below and comes back; 032 was to run after 013 and before 014; **D120 now puts it after 014** |
 | D91 (2), D97 | No year control in the published page until 028's Part B is merged. D109 is the one exception, for the eclipses only |
 | D83, `docs/WORLD_CLOCK.md` §1 | The town is whole from 1628 BCE to about 1623 BCE, the earliest it can have stood damaged |
 | D62, engine law 6 | The look aimed for is photorealism |

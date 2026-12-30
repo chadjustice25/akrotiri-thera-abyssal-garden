@@ -3,7 +3,7 @@
 
 Written on 2026-12-11 by a Claude Fable 5.2 agent from the records and from its own map of the code, in one short sitting. **Read by the integrator on 2026-12-17 and corrected from Chad's answers of that day: D79 governs it, with D71 (when it runs), D72 (who reviews), D73 (a chooser only where pictures decide) and D74 (pausing).** By D79 it builds its Parts A and B only. **The four painted plants, the draft's Part C, are now work order 027** (`docs/tasks/027-the-painted-plants.md`), the first content of the Imagined layer. **The pea is left out:** its height has no source, as well as its months (D79).
 
-**When it runs.** By D71 it comes after 010, 011, 012 and 013, and before 022. It builds on what 013 did to the ground's shader (Found's land, and the grass and herb cover tied to Inferred) and to the About text; it waits for 013 to be merged.
+**When it runs.** By D71 it comes after 010, 011, 012 and 013, and before 022. **By D120 (Chad, 2026-12-30) it also comes before 032, the eclipses,** and after 034, moving by touch. It builds on what 013 did to the ground's shader (Found's land, and the grass and herb cover tied to Inferred) and to the About text; it waits for 013 to be merged.
 
 Work order 005 planted the island: 22 plants that follow the year, placed by the graphics card, in the Inferred layer. The handoff says of them: "The plants are the part of the island furthest from D62's look (rounded lobes, blob shadows). They need an order of their own." This is that order. It needs no new research. Its one choice that is still Chad's is marked **(leaning)** and called O-new: the integrator numbers it.
 

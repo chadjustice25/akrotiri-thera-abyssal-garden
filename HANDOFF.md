@@ -17,7 +17,7 @@
 4. **O34,** the words of Found's menu line, before 013 is merged; and with it the words of a card that says a found building's surface is invented.
 5. **Publishing the chain.** After 1 to 3: join it to `task/004-layers-and-time`, bring the figures of `README.md` up to date, and ask him for the push by itself.
 
-**After that:** the rest of 013, order 034 (the third round of 033), then 032 (the eclipses), then 014.
+**After that:** the rest of 013, order 034 (the third round of 033), then 014 (the plants), then 032 (the eclipses) (D120, Chad 2026-12-30).
 
 **Seen and not mended:** the phone's menu button is about 28 px; some source links are under 44 px, or out of a mouse's reach on a desktop; `read.mjs` accepts five kinds of wrong screen (listed at its head); faint bands on the water at view 2; flecks of sunlight in the street's shadow at the golden hour (view 7).
 
