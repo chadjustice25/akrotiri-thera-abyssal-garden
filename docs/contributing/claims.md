@@ -18,18 +18,24 @@ Made on 2026-12-30 by Lane 025 (an AI agent) for [`CONTRIBUTING.md`](../../CONTR
 | The page sends and stores none of the figures | `docs/measure/README.md` §2; `README.md`, "Open it" |
 | Measured so far in Chrome on one Mac, and on one iPad and one iPhone | `docs/measure/README.md`, its first paragraph, §4 and §12 to §15 |
 | A change to the page itself is asked about first | work order 025, Part A 4 |
+| Beginners are welcome; a question needs no source; "I was wrong" is welcome | D51 for the welcome; the rest is this guide's own rule of conduct, a proposal to Chad |
+| The four kinds of help wanted, a device on which the page does not open among them | work order 025, Part A 2 |
+| A recorded liberty is allowed in place of a source | D51 |
+| No private letter and no personal detail | `AGENTS.md` §3 (D67); work order 025, Part A 5 |
 | The world opens in 1628 BCE under the high chronology, which rests on radiocarbon | `docs/HISTORICAL_STANDARD.md` §1; D15; D36 |
 | The six rules | `AGENTS.md` §4; `docs/HISTORICAL_STANDARD.md` §4 |
 | What a liberty is | `docs/HISTORICAL_STANDARD.md` §6; `README.md`, "Six laws", 5 |
 | The rules do not promise that it was always done well; the project's audit of itself was made by an AI agent and lists where it falls short | `docs/STANDARDS_AUDIT.md` §1 and §2 |
 | The three grades | `docs/HISTORICAL_STANDARD.md` §3, the first table, shortened |
 | Separate grades for the land, the sky, the history of the dig, and the art of another place | `docs/HISTORICAL_STANDARD.md` §3 (D28, D75, D50, D26) |
-| The way to send a correction, or anything else, is not open yet | D90; issues read as off with `gh` on 2026-12-30 |
+| The project is not taking anything in yet, by an issue or a pull request | D90 for issues, read as off with `gh` on 2026-12-30. **For pull requests this is a proposal to Chad:** they are switched on at GitHub that day |
 | No image, model or sound file in the world; everything in it is made by code | `AGENTS.md` §5, law 2; D11 |
-| No traced photograph, no copy of a drawing whose rights are not clear | `docs/HISTORICAL_STANDARD.md` §5; D6; D22 |
+| No traced photograph, no copy of a drawing whose rights are not clear | `docs/HISTORICAL_STANDARD.md` §5; D6; work order 025, Part A 5. D22 records the one exception, the town's plan |
 | Free and not for sale | D27 |
 | The code is under the MIT License | `LICENSE`; `README.md`, "Credits and licences" |
 | Land and sea floor, stars and town outlines under other terms | `README.md`, "Credits and licences" |
-| A contribution comes under the licence of the file it changes | D90 |
-| `AGENTS.md` is the rulebook for every agent; much of it is for sessions inside the project; nothing is merged without Chad's word | `AGENTS.md`, its first lines, §2 and §3 |
+| A contribution comes under the licence of the file it changes; a mixed file keeps the terms of each part | D90; `README.md`, "Credits and licences" |
+| Send only what you have the right to give | GitHub Terms of Service D.6, in [the record](README.md#pages-read-on-the-day) |
+| The star data may not be used commercially | `README.md`, "Credits and licences" (CC BY-NC) |
+| `AGENTS.md` is the rulebook for every agent; much of it is for sessions inside the project; nothing goes into `main` without Chad's word | `AGENTS.md`, its first lines, §2 and §3 |
 | An agent's look is not a person's | `AGENTS.md` §6: "an agent's look is not Chad's" |

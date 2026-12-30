@@ -77,4 +77,16 @@ Each round is a new Claude agent that had seen none of the work. It got a copy o
 
 **Round 4: no must-fix point; seven smaller ones.** Six were mended in a word or a clause: "earth render" and not "plastered"; the README "names" the other terms; a grade for things known only from another place's art; Chad "is asking" his library; the form's opening names a source that does not say; the agents' rules are "written for agents". One is left for Chad: whether the guide should say that pull requests, too, are not wanted yet. No fresh agent has read the text since these six changes.
 
+**The review by another maker's model** (OpenAI's Astra 6.3, high, 2026-12-30): "Fix before acceptance", seven findings. The integrator checked each against the files, found that all held, and mended them the same day:
+
+| It found | What was done |
+|---|---|
+| The device form asked for a picture before it warned that everything is public; a picture is public as soon as it is added; the page's reading describes the device | The warning stands first, says so, asks for a cropped picture and speaks to children; the lines about the device may be left out. The correction form asks where in the reconstruction, not "where you were" |
+| `claims.md` left out several permissions and refusals | They are there with their records, and the two that are only proposals say so |
+| "Nobody can read it yet" said more than "undeciphered"; "nothing is merged" said more than "into `main`" | Both cut back |
+| "Not open yet" did not fit pull requests, which are switched on | The guide says that the project takes nothing in yet by either way. For pull requests this waits for Chad |
+| The tasks led to reports that link to copies that look unlicensed | The tasks warn of them and give the book's ISBN and the article's DOI. (The publisher's address that the review gave does not open) |
+| The licence line said nothing of mixed files, or of the right to give what is sent | One sentence each, and the star data's non-commercial terms |
+| Nobody had read the text after round 4's changes | Round 5, below |
+
 **No person has read it until Chad does.** No child, parent or archaeologist has tried to follow it.

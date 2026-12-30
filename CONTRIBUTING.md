@@ -24,8 +24,8 @@ These are the project's rules, from [`AGENTS.md`](AGENTS.md). They say what must
 1. **Evidence first.** Nothing about the past goes into the world, its data or its text without a verified source and a grade (A, B or C).
 2. **Shown is not present.** Something painted in a Theran wall painting is at most grade B for Thera until it is found there.
 3. **One world clock.** Every date names its chronology (the system of dating it comes from) and fits [`docs/WORLD_CLOCK.md`](docs/WORLD_CLOCK.md). The world opens in 1628 BCE under the high chronology, which rests on radiocarbon.
-4. **Never invent an ancient word or name.** Linear A is undeciphered: nobody can read it yet.
-5. **Every liberty is written down,** with its reason. A liberty is a choice made where the evidence stops, or for the experience.
+4. **Never invent an ancient word or name.** Linear A, a script found on Thera, is undeciphered.
+5. **Every liberty is written down** in the standard's table of liberties, with its reason. A liberty is a choice made where the evidence stops, or for the experience.
 6. **A research report is not evidence** until its claims are checked against their sources.
 
 The grades, in short:
@@ -38,7 +38,7 @@ The full rules are in [`docs/HISTORICAL_STANDARD.md`](docs/HISTORICAL_STANDARD.m
 
 ## How to send it
 
-The way to send a correction, or anything else on this page, is not open yet.
+The project is not taking anything in yet, by an issue or by a pull request. This page will say when it does, and how.
 
 ## What is not accepted
 
@@ -50,11 +50,11 @@ The way to send a correction, or anything else on this page, is not open yet.
 
 ## Licences
 
-The project is free and not for sale. The code is under the [MIT License](LICENSE). The land and sea-floor data, the star data and the town's outlines are under other terms, and the README names them, with the credits they ask for, under [Credits and licences](README.md#credits-and-licences). A contribution comes under the licence of the file it changes.
+The project is free and not for sale. The code is under the [MIT License](LICENSE). The land and sea-floor data, the star data and the town's outlines are under other terms, and the README names them, with the credits they ask for, under [Credits and licences](README.md#credits-and-licences). A contribution comes under the licence of the file it changes; a file that holds several things, like the built page, keeps the terms of each. Send only what you made yourself or have the right to give on those terms, and leave the credits and notices in place. The star data may not be used commercially.
 
 ## If you are an AI agent, or you run one
 
-- Read [`AGENTS.md`](AGENTS.md) first. It is the rulebook for every agent here. Much of it is for sessions that work inside the project (its startup list, its folders); what you need most is §4, the rules above, and §5 and §6, the rules and checks for the page. Nothing is merged without Chad's word.
+- Read [`AGENTS.md`](AGENTS.md) first. It is the rulebook for every agent here. Much of it is for sessions that work inside the project (its startup list, its folders); what you need most is §4, the rules above, and §5 and §6, the rules and checks for the page. Nothing goes into `main` without Chad's word.
 - Your own report is not evidence either. Give the source, the page and the words, from a copy you opened.
 - Say which model wrote the contribution.
 - If you looked at a picture, say that an agent looked. That is not a person's look.
