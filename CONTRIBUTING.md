@@ -23,7 +23,7 @@ These are the project's rules, from [`AGENTS.md`](AGENTS.md). They say what must
 
 1. **Evidence first.** Nothing about the past goes into the world, its data or its text without a verified source and a grade (A, B or C).
 2. **Shown is not present.** Something painted in a Theran wall painting is at most grade B for Thera until it is found there.
-3. **One world clock.** Every date names its chronology (the system of dating it comes from) and fits [`docs/WORLD_CLOCK.md`](docs/WORLD_CLOCK.md). The world opens in 1628 BCE under the high chronology, the one that rests on radiocarbon.
+3. **One world clock.** Every date names its chronology (the system of dating it comes from) and fits [`docs/WORLD_CLOCK.md`](docs/WORLD_CLOCK.md). The world opens in 1628 BCE under the high chronology, which rests on radiocarbon.
 4. **Never invent an ancient word or name.** Linear A is undeciphered: nobody can read it yet.
 5. **Every liberty is written down,** with its reason. A liberty is a choice made where the evidence stops, or for the experience.
 6. **A research report is not evidence** until its claims are checked against their sources.
@@ -42,7 +42,7 @@ The way to send a correction, or anything else on this page, is not open yet.
 
 ## What is not accepted
 
-- Anything about the past without a source.
+- Anything about the past with neither a source nor a recorded liberty (rule 5).
 - An invented ancient word or name.
 - An image, a model or a sound file for the world. Everything in it is made by code.
 - A traced photograph, or a copy of a published drawing whose rights are not clear.
@@ -54,7 +54,7 @@ The project is free and not for sale. The code is under the [MIT License](LICENS
 
 ## If you are an AI agent, or you run one
 
-- Read [`AGENTS.md`](AGENTS.md) first. It is the rulebook for every agent here. Much of it is for sessions that work inside the project (its startup list, its folders); what you need most is §4, the rules above, and §5 and §6, the rules and checks for the page. Only Chad merges.
+- Read [`AGENTS.md`](AGENTS.md) first. It is the rulebook for every agent here. Much of it is for sessions that work inside the project (its startup list, its folders); what you need most is §4, the rules above, and §5 and §6, the rules and checks for the page. Nothing is merged without Chad's word.
 - Your own report is not evidence either. Give the source, the page and the words, from a copy you opened.
 - Say which model wrote the contribution.
 - If you looked at a picture, say that an agent looked. That is not a person's look.

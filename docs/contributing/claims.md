@@ -31,5 +31,5 @@ Made on 2026-12-30 by Lane 025 (an AI agent) for [`CONTRIBUTING.md`](../../CONTR
 | The code is under the MIT License | `LICENSE`; `README.md`, "Credits and licences" |
 | Land and sea floor, stars and town outlines under other terms | `README.md`, "Credits and licences" |
 | A contribution comes under the licence of the file it changes | D90 |
-| `AGENTS.md` is the rulebook for every agent; much of it is for sessions inside the project; only Chad merges | `AGENTS.md`, its first lines, §2 and §3 |
+| `AGENTS.md` is the rulebook for every agent; much of it is for sessions inside the project; nothing is merged without Chad's word | `AGENTS.md`, its first lines, §2 and §3 |
 | An agent's look is not a person's | `AGENTS.md` §6: "an agent's look is not Chad's" |

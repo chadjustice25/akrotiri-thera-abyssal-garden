@@ -34,7 +34,7 @@ body:
     id: quotation
     attributes:
       label: What does the source say, in its own words?
-      description: One or two sentences, copied exactly. If it is not in English, copy the original and add your own translation.
+      description: One or two sentences, copied exactly. If it is not in English, copy the original and add your own translation. If the source is a plan or a picture, give its figure number and say what it shows.
     validations:
       required: true
   - type: textarea

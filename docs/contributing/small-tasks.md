@@ -1,20 +1,20 @@
 # Small tasks
 
-Things that need doing, for people who came by [the guide](../../CONTRIBUTING.md). Each was read again in the project's records on 2026-12-30 and was still open that day.
+Things that need doing, for people who came by [the guide](../../CONTRIBUTING.md). An AI agent read each again in the project's records on 2026-12-30, and it was still open that day.
 
 ## How to check a claim
 
-The first three tasks are checks. A code such as `T2#71` means report T2, claim 71. The reports were written by AI agents, and so were the checks of them linked below. The project's rule is that nothing in a report counts as evidence until it is checked against its source.
+The first three tasks are checks. A code such as `T2#71` means report T2, claim 71: look for 71 in the first column of the report's table. The reports were written by AI agents, and so were the checks of them linked below. The project's rule is that nothing in a report counts as evidence until it is checked against its source.
 
 1. Open the source yourself, in a copy you have bought, borrowed or been given access to. The project does not use pirate copies.
 2. Find the page, and copy the words that matter exactly.
 3. Say which it is: the source says so; it says something else (and what); or it does not say.
 
-All three answers are useful. For "it says something else", the correction form on GitHub fits. For the other two, a blank issue is enough (an issue is a public message to the project). Neither is open yet:  see [the guide](../../CONTRIBUTING.md#how-to-send-it).
+All three answers are useful. For "it says something else", the correction form on GitHub fits. For the other two, a blank issue is enough (an issue is a public message to the project). Neither is open yet: see [the guide](../../CONTRIBUTING.md#how-to-send-it).
 
 ## 1. If you can borrow a book: Palyvou 2005
 
-Clairy Palyvou, *Akrotiri Thera: An Architecture of Affluence 3,500 Years Old* (INSTAP Academic Press, 2005). The project has no copy it can use, and Chad has asked his library for one. The AI agent that wrote [report T10](../research/astra/T10_Astra.md) used a copy on a website that does not appear to have the publisher's leave. The project does not rely on that copy, so what T10 says of the book waits for the printed one.
+Clairy Palyvou, *Akrotiri Thera: An Architecture of Affluence 3,500 Years Old* (INSTAP Academic Press, 2005). The project has no copy it can use, and Chad has asked his library for one. The AI agent that wrote [report T10](../research/astra/T10_Astra.md) used a copy on a website that does not appear to have the publisher's leave. The project does not rely on that copy, so what T10 says of the book waits for the printed one. Where the check of T2 says "Confirmed" below, it confirmed only that a later article gives the figure as Palyvou's; the book itself is still to be opened.
 
 | Page | The question | Where it matters |
 |---|---|---|
@@ -28,7 +28,7 @@ Clairy Palyvou, *Akrotiri Thera: An Architecture of Affluence 3,500 Years Old* (
 
 E. Asouti, "Wood charcoal from Santorini (Thera): new evidence for climate, vegetation and timber imports in the Aegean Bronze Age", *Antiquity* 77 (297), pages 471–484. The AI agent that checked the claims could read only its summary.
 
-Which trees and shrubs does it find at Akrotiri in the last period before the eruption (Late Cycladic I), and in what shares? [Report T3b](../research/neon/T3b_Neon.md) gives 68.0% olive (`T3b#19`); 7.0% pine, 7.0% cypress or juniper, 5.5% deciduous oak and 3.9% evergreen oak (`T3b#20`); and small shares of shrubs (`T3b#23`). All three are marked "could not check" in [the check of T3b](../research/verification/T3b.md).
+Which trees and shrubs does it find in the charcoal of pillar shaft 63A at Akrotiri, in the last period before the eruption (Late Cycladic I), and in what shares? [Report T3b](../research/neon/T3b_Neon.md) gives 68.0% olive (`T3b#19`); 7.0% pine, 7.0% cypress or juniper, 5.5% deciduous oak and 3.9% evergreen oak (`T3b#20`); and small shares of shrubs (`T3b#23`). All three are marked "could not check" in [the check of T3b](../research/verification/T3b.md).
 
 ## 3. If you read Greek: the excavation's yearly reports
 

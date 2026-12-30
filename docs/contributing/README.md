@@ -68,4 +68,11 @@ Each round is a new Claude agent that had seen none of the work. It got a copy o
 | The record for the 0.2 m roof was the wrong one; three reports were not linked; a blank issue was not explained; the audit was not called the project's own; the form had no place for a grade; the guide did not say whether changes to the page are wanted | Each mended |
 | "Round 1 below" was not there | Nothing: the rounds had been taken out of the agent's copy |
 
+**Round 3: one must-fix point and seven smaller ones.** What was changed:
+
+| It found | What was done |
+|---|---|
+| "Anything about the past without a source" is refused, but D51 also allows a recorded liberty | The guide allows both |
+| "Read again" did not say by whom; "Only Chad merges", where an agent sometimes runs the merge at his word; "the one that rests on radiocarbon", where a later radiocarbon reading exists too; "Confirmed" in the check of T2 could look like a finished task; the charcoal comes from one shaft; how to find a claim's row; a plan has no words to quote | Each mended |
+
 **No person has read it until Chad does.** No child, parent or archaeologist has tried to follow it.
