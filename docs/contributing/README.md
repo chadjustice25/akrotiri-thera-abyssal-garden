@@ -1,39 +1,10 @@
-# For contributors: small tasks, and the record of the guide
+# The record of the contributors' guide
 
-The guide is [`CONTRIBUTING.md`](../../CONTRIBUTING.md). This page has two parts: a short list of things that need doing, and the record of how the guide was written.
-
-## Small tasks
-
-Read again in the project's records on 2026-12-30; each was still open that day. A code such as `T2#71` means report T2, claim 71: the report and its check are in [`docs/research/`](../research/README.md). Use only a copy of a book that you have bought, borrowed or been given access to: the project does not use pirate copies. "The book does not say" and "the claim is wrong" are both good answers. Whoever wrote a claim does not check it.
-
-### 1. If you can borrow a book: Palyvou 2005
-
-Clairy Palyvou, *Akrotiri Thera: An Architecture of Affluence 3,500 Years Old* (INSTAP Academic Press, 2005). The project has not read it; Chad has asked his library for it. It would answer:
-
-- **Page 128:** how thick was the packed earth of a roof? One article quotes the book as about 0.20 m. The excavator gives 10–15 cm (`T2#71`, [the check](../research/verification/T2.md)). The houses here are drawn with 0.2 m.
-- **Pages 26–29:** does a typical house cover 96–187 square metres? (`T2#6`, [the check](../research/verification/T2.md))
-- **Page 38, pages 31–33 and pages 98–100:** the Square of the Benches, the widths of two streets, and the stair of the South House (`T10#66`, `#67` and `#68`, [the check](../research/verification/T10.md)).
-- **Anywhere in it:** were the outsides of the rubble walls plastered? No source the project has opened says (liberty A-L2 in [the standard](../HISTORICAL_STANDARD.md), and decision D118 in [the decisions](../DECISIONS.md)).
-
-### 2. If you can read a journal behind a paywall: Asouti 2003
-
-E. Asouti, "Wood charcoal from Santorini (Thera): new evidence for climate, vegetation and timber imports in the Aegean Bronze Age", *Antiquity* 77 (297), pages 471–484. Only its summary could be read here. Which trees and shrubs does it find at Akrotiri just before the eruption, and in what shares? The report's figures for olive, pine, cypress or juniper, oak and shrubs are `T3b#19`, `#20` and `#23`, all marked "could not check" in [the check](../research/verification/T3b.md).
-
-### 3. If you read Greek: the excavation's yearly reports
-
-Nine claims about the dig in 1976 to 1990 rest on the yearly reports in *Το Έργον* for 1976, 1978, 1980–1983, 1986, 1987 and 1990. The checker did not open those nine years. The claims are `T8#75`, `#79` to `#83`, `#86`, `#87` and `#89`. Each stands with a link to its report in [the research report](../research/claude/T8_Claude.md), and [the check](../research/verification/T8.md) (§7) lists them as not checked.
-
-### 4. If you have a computer, a tablet or a phone
-
-The page's own readings of its speed on record come from one Mac, one iPad and one iPhone ([`docs/measure/README.md`](../measure/README.md), §1 and §12 to §15). A Windows computer, an Android phone, or another tablet would tell us something new. [The guide](../../CONTRIBUTING.md#what-help-is-wanted) says how to take a reading.
-
----
-
-## The record of the guide
+This page is about how [`CONTRIBUTING.md`](../../CONTRIBUTING.md) was written. **If you came to help, read the guide, then the [small tasks](small-tasks.md).**
 
 Written on 2026-12-30 by Lane 025 (Claude Opus 5.6, effort high), under work order [`025-a-guide-for-contributors.md`](../tasks/025-a-guide-for-contributors.md).
 
-### What was written, and why it is as it is
+## What was written, and why it is as it is
 
 | Part | Choice | From |
 |---|---|---|
@@ -43,6 +14,7 @@ Written on 2026-12-30 by Lane 025 (Claude Opus 5.6, effort high), under work ord
 | A reading on a device | `#measure` is in the published page (`main` at `f2dd49f`), so the guide asks for it and not for the **Stats** button | the order, Part A 2 |
 | The evidence rules | `AGENTS.md` §4, in its words. Rules 3 to 6 are shortened or have a word explained. The grades are the standard's §3, shortened; "Late Cycladic I" is kept because older finds from Thera are not grade A | the order, Part A 3 |
 | How to send it | One sentence: the way in is not open yet. GitHub's issues are off | D90 |
+| The small tasks | A page of their own, [`small-tasks.md`](small-tasks.md), not in this file as the order had it: the fresh agent found that a newcomer ran straight on into this record | the order, Part C; round 1 below |
 | Licences | A contribution comes under the licence of the file it changes. The guide names three kinds of data under other terms, where the order named two: the star data came with work order 011 | D90, D27, `README.md` |
 | Conduct | Three lines in the lane's own words; no published code is adopted or quoted | D90 |
 | The forms | A correction and a device report | D90 |
@@ -51,7 +23,7 @@ Written on 2026-12-30 by Lane 025 (Claude Opus 5.6, effort high), under work ord
 
 Every sentence of the guide that says what the project is or does is listed with its record in [`claims.md`](claims.md).
 
-### Pages read on the day
+## Pages read on the day
 
 All read on 2026-12-30, from GitHub's own documentation.
 
@@ -62,14 +34,27 @@ All read on 2026-12-30, from GitHub's own documentation.
 
 The repository's settings, read the same day with `gh`: issues off, discussions off, **pull requests on**, wiki on. So a pull request can be opened today, although the guide says the way in is not open.
 
-### What was run
+## What was run
 
 On a Mac, in a fresh clone of the public repository: `npm ci`, `npm run check` (PASS) and `npm run build` (the same `index.html`, byte for byte). The guide itself gives a newcomer no command to run. Its one instruction, the `#measure` reading, was not run by this lane: the steps and the button's words were read in `source/src/measure.js`, `source/template.html` and `docs/measure/README.md`.
 
 The forms parse as YAML and use only keys that GitHub's pages list. **Nobody has seen them working:** they are not live until the branch is on GitHub's `main` and Chad has switched issues on.
 
-### Who has read the guide
+## Who has read the guide
 
-_The rounds of the fresh agent are still to be written here._
+Each round is a new Claude agent that had seen none of the work. It got a copy of the repository without the order and without `claims.md`, and two questions: does any sentence say more than the records do, or let a reader assume that a person, an archaeologist or an institution did, checked or approved something? And can a parent, an archaeologist and someone who runs an AI agent follow it? It worked from the files only: it opened neither the page nor GitHub.
+
+**Round 1: six must-fix points and eight smaller ones.** No sentence implied that an archaeologist or an institution had a part. What was changed:
+
+| It found | What was done |
+|---|---|
+| "The project has not read" Palyvou 2005, although report T10 quotes it from a website | The task now says so |
+| "AI agents wrote the code", with no word of the engine's maker | Noniv and Abyssal Garden are named |
+| The guide asked for Chrome, an iPad or an iPhone, and the tasks for an Android phone | The guide says what the page is known to open on, and that anything else is worth trying |
+| No form fits a claim that proves right, or that a book does not mention | The tasks and the correction form send those to a blank issue |
+| Someone who sees a mistake and has no source had no way to say so | The guide says that a question needs no source |
+| The link on how to check a claim led to instructions for an AI session | Three plain steps stand at the head of the small tasks |
+| "Not open yet" spoke of corrections only | It covers anything else on the page |
+| 1628 BCE stood without its chronology; a wrong claim number (`T2#71` for `T2#70`); the street widths were not given; `AGENTS.md` was not explained to an outsider; the account name that shows was not mentioned; a minute and a half was short of the 100 seconds measured; the tasks ran on into this record | Each mended |
 
 **No person has read it until Chad does.** No child, parent or archaeologist has tried to follow it.

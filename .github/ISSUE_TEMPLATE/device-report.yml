@@ -12,7 +12,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Everything you write here is public. Please do not give your name, where you are, or anything else that is private, and check that a picture shows none of it.
+        Everything you write here is public, and your GitHub account name stands beside it. Please do not add your real name, where you are, or anything else that is private, and check that a picture shows none of it.
   - type: input
     id: device
     attributes:
@@ -32,7 +32,7 @@ body:
     attributes:
       label: The page's own reading, if you took one
       description: |
-        Open https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/#measure and press "Enter 1628 BCE" once. Leave the page alone for about a minute and a half. It ends on one screen of figures: press Copy there and paste it here, or add a picture of it to the first box. The last lines include your browser's own description of itself and your system. If it says INTERRUPTED, or never gets that far, tell us that instead.
+        Open https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/#measure and press "Enter 1628 BCE" once. Leave the page alone for about two minutes, with the screen kept on. It ends on one screen of figures: press Copy there and paste it here, or add a picture of it to the first box. The last lines include your browser's own description of itself and your system. If it says INTERRUPTED, or never gets that far, tell us that instead.
       render: text
     validations:
       required: false

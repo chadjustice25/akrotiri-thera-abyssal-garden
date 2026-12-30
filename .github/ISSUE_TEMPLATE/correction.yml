@@ -5,9 +5,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for helping. Everything you write here is public, so please leave out names, addresses and anything else that is private.
+        Thank you for helping. Everything you write here is public, and your GitHub account name stands beside it. Please leave out real names, addresses and anything else that is private.
 
         The rules this project follows are in [the guide](https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/CONTRIBUTING.md). If you are not sure about an answer, say so.
+
+        This form is for something you have a source for. If something only looks wrong, or you checked a claim and it was right, open a blank issue instead.
   - type: textarea
     id: where
     attributes:
@@ -40,14 +42,14 @@ body:
     attributes:
       label: How far is the source from the time it describes?
       description: |
-        For the ancient town: is it about something from around 1628 BCE, or from an earlier or later time, or another place? For the modern dig: is it the excavators' own report of that season, or a later account? "I do not know" is a good answer.
+        For the ancient town: is it about something from around 1628 BCE (the year this world opens in, by the high or radiocarbon chronology), or from an earlier or later time, or another place? For the modern dig: is it the excavators' own report of that season, or a later account? "I do not know" is a good answer.
     validations:
       required: true
   - type: dropdown
     id: who
     attributes:
       label: Who wrote this report?
-      description: No name is needed.
+      description: Your real name is not needed.
       options:
         - A person
         - An AI agent
