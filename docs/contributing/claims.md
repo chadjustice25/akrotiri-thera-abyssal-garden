@@ -37,8 +37,8 @@ Made on 2026-12-30 by Lane 025 (an AI agent) for [`CONTRIBUTING.md`](../../CONTR
 | A contribution comes under the licence of the file it changes; a mixed file keeps the terms of each part | D90; `README.md`, "Credits and licences" |
 | The MIT License lets anyone use, change and sell the code | `LICENSE` |
 | The written records are under CC BY 4.0 | D122; `docs/LICENSE.md` |
-| Words sent in an issue may be used in the records under the same licence | a proposal to Chad: D122 settles the records, not this sentence |
-| A private address will stand in the guide before anything opens | D122 (3) |
+| Words sent in an issue may be used in the records under the same licence | D123 |
+| Chad's address is the private way to reach him | D123 |
 | Send only what you have the right to give | GitHub Terms of Service D.6, in [the record](README.md#pages-read-on-the-day) |
 | The star data may not be used commercially without ESA's permission | `README.md`, "Credits and licences" (CC BY-NC) |
 | `AGENTS.md` is the rulebook for every agent; much of it is for sessions inside the project; nothing goes into `main` without Chad's word | `AGENTS.md`, its first lines, §2 and §3 |

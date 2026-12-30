@@ -70,7 +70,7 @@ The project is free and not for sale. The code is under the [MIT License](LICENS
 
 ## How we treat each other
 
-Before anything opens, a private address will stand here, for telling Chad about bad conduct or asking him to take out a child's details. Please do not use an issue for either.
+To tell Chad about bad conduct, or to ask for a child's details to be taken out, write to <chadjustice@gmail.com>. Please do not use an issue for either.
 
 1. Be kind. Question the claim, not the person who made it.
 2. Say what you know, how you know it, and what you are not sure of.

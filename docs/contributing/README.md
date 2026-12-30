@@ -98,7 +98,7 @@ Each round is a new Claude agent that had seen none of the work. It got a copy o
 | No licence is stated for the written records or for words in an issue | Chad chose CC BY 4.0 for the records the same day (D122) |
 | "Some of the older reports" left out T10, which task 1 links | T10 is named |
 | The closed door stood after every invitation; the example gave no figure to check; a child was never spoken to; an agent was not told to ask its person first; the forms were strict on names, short on ages and silent on the date in the reading | Each mended |
-| There is no private way to report bad conduct, or to have a child's details removed | Chad makes a separate address for the project, and the guide names it before anything opens (D122) |
+| There is no private way to report bad conduct, or to have a child's details removed | The guide names Chad's own address (D123) |
 
 **Round 6 (another fresh agent): one must-fix point and four smaller ones, all mended.** A pull request publishes the name and email address set in the sender's git program, and nothing said so. The correction form's warning was shorter than the guide's; the line beside blank issues had none; the reading gives the size the page is drawn at and not the screen's; the star data may be used commercially with ESA's permission. The next round waited for Chad's decisions, because they change the text.
 
