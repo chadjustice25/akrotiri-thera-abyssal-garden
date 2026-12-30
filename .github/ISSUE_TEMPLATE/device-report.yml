@@ -1,0 +1,38 @@
+name: What I saw on my device
+description: You opened the page on your own computer, tablet or phone. Tell us what happened, good or bad.
+title: "On my device: "
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: In your own words. You can add a picture of the page here.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Everything you write here is public. Please do not give your name, where you are, or anything else that is private, and check that a picture shows none of it.
+  - type: input
+    id: device
+    attributes:
+      label: What device was it?
+      description: The kind and, if you know it, the model and its age.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Which browser, and which version?
+      description: The browser's own "About" page gives the version. "I do not know" is fine.
+    validations:
+      required: true
+  - type: textarea
+    id: reading
+    attributes:
+      label: The page's own reading, if you took one
+      description: |
+        Open https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/#measure and press "Enter 1628 BCE" once. Leave the page alone for about a minute and a half. It ends on one screen of figures: press Copy there and paste it here, or add a picture of it to the first box. The last lines include your browser's own description of itself and your system. If it says INTERRUPTED, or never gets that far, tell us that instead.
+      render: text
+    validations:
+      required: false

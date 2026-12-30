@@ -1,0 +1,62 @@
+name: A correction, with its source
+description: Something the page or its records say is wrong, and you can show where the right answer is written.
+title: "Correction: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping. Everything you write here is public, so please leave out names, addresses and anything else that is private.
+
+        The rules this project follows are in [the guide](https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/CONTRIBUTING.md). If you are not sure about an answer, say so.
+  - type: textarea
+    id: where
+    attributes:
+      label: What is wrong, and where is it?
+      description: Copy the words that are wrong and name the file. If it is in the page itself, say what the page shows and where you were.
+    validations:
+      required: true
+  - type: textarea
+    id: should-be
+    attributes:
+      label: What should it be?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Where is that written?
+      description: The book, article or web page, with the author, the year, and the page number if it has one. Please give only a source you have opened yourself.
+    validations:
+      required: true
+  - type: textarea
+    id: quotation
+    attributes:
+      label: What does the source say, in its own words?
+      description: One or two sentences, copied exactly. If it is not in English, copy the original and add your own translation.
+    validations:
+      required: true
+  - type: textarea
+    id: distance
+    attributes:
+      label: How far is the source from the time it describes?
+      description: |
+        For the ancient town: is it about something from around 1628 BCE, or from an earlier or later time, or another place? For the modern dig: is it the excavators' own report of that season, or a later account? "I do not know" is a good answer.
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who wrote this report?
+      description: No name is needed.
+      options:
+        - A person
+        - An AI agent
+        - A person and an AI agent together
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: If an AI agent helped, which model was it?
+    validations:
+      required: false
