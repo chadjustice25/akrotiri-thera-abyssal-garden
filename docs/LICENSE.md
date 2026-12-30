@@ -11,6 +11,7 @@
 - **Quotations** from books, articles, web pages and people. They belong to their authors.
 - **Pictures inside the research reports,** which came with the reports.
 - **Data under other terms,** here and in the tables made from it: the land and the sea floor (`docs/terrain/`), the town's plan and outlines (`docs/town/`, CC BY-SA 4.0), and the stars (`docs/sky/`, CC BY-NC 3.0 IGO). [`README.md`](../README.md#credits-and-licences) gives the terms and the credits of each.
-- **The code,** wherever it stands. It is under the [MIT License](../LICENSE).
+- **The code,** wherever it stands. It is under the [MIT License](../LICENSE), except the parts of the sky's code that follow ERFA, which keep [ERFA's licence](sky/ERFA-LICENSE.txt).
+- **The pictures of the world** that `README.md` shows (`.github/screenshots/`). No licence has been stated for them yet.
 
 A claim about the past is not made true by this licence. Go to the source it names before you rely on it.
