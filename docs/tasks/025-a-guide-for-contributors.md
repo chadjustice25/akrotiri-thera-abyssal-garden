@@ -214,7 +214,7 @@ No chooser page is built (D73): none of these is decided by pictures.
 - Any contact with the excavation (D46, D66, D67).
 
 ## Result
-_(The lane's final report is pasted here by the integrator.)_
+Built on 2026-12-30 by Lane 025 (Opus 5.6, high): the guide (`CONTRIBUTING.md`), two issue forms, four small tasks, the register of claims and the record. The record, `docs/contributing/README.md`, has the nine rounds of fresh readers and what each changed. The integrator added the records' licence (`docs/LICENSE.md`, D122), the contact (D123) and the front page's section "Helping". Chad approved the words (D124). Nothing is pushed, and issues are off.
 
 ## Review
-_(Astra 6.3's findings (D72) and the integrator's check go here.)_
+**Astra 6.3, high, 2026-12-30.** First look: "Fix before acceptance", seven findings, all held and were mended. Second look: "Accept with small mends", three, all mended. **The integrator's check:** the gate passes, `index.html` is unchanged, only the order's paths changed besides those named above, the forms parse, and every relative link resolves (round 9's reader). Not tested: the forms on GitHub, which need issues switched on.

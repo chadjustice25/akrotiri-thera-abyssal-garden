@@ -1,0 +1,42 @@
+name: What I saw on my device
+description: You opened the page on your own computer, tablet or phone. Tell us what happened, good or bad.
+title: "On my device: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Before you begin.** Everything you put here is public, with your GitHub account name beside it, and a picture is on the internet as soon as you add it, before you send the form. Please leave out your age, school and address, where you are, pictures of people, and anything else that is private. You do not need to give your real name. If you add a picture, cut it down to the page itself, without tabs, bookmarks or messages.
+
+        Your own words may be used in the project's records under CC BY 4.0, which lets anyone reuse them with credit.
+
+        If you are under 13, or under the age GitHub asks for in your country, ask a parent to send this for you, from their own account.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: In your own words. You can add a picture of the page here.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: What device was it?
+      description: The kind and, if you know it, the model and its age.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Which browser, and which version?
+      description: The browser's own "About" page gives the version. "I do not know" is fine.
+    validations:
+      required: true
+  - type: textarea
+    id: reading
+    attributes:
+      label: The page's own reading, if you took one
+      description: |
+        Open https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/#measure and press "Enter 1628 BCE" once. Leave the page alone for about two minutes, with the screen kept on. It ends on one screen of figures: press Copy there and paste it here. The first line gives the date and time. The lines at the end describe your device: its graphics chip, its memory if the browser tells it, the size the page is drawn at, and the browser's own name for itself and your system. They help, but you may delete any of them. If it says INTERRUPTED, or never gets that far, tell us that instead.
+      render: text
+    validations:
+      required: false

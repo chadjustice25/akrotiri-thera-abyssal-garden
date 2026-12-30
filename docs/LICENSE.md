@@ -8,7 +8,7 @@
 
 **What it does not cover,** because it is not the project's to give:
 
-- **Quotations** from books, articles, web pages and people. They belong to their authors.
+- **Quotations** from books, articles, web pages and people. They belong to their authors. The one exception is a contributor's own words, sent in an issue: they may be used here under this licence, as [the guide](../CONTRIBUTING.md#licences) says.
 - **Pictures inside the research reports,** which came with the reports.
 - **Data under other terms,** here and in the tables made from it: the land and the sea floor (`docs/terrain/`), the town's plan and outlines (`docs/town/`, CC BY-SA 4.0), and the stars (`docs/sky/`, CC BY-NC 3.0 IGO). [`README.md`](../README.md#credits-and-licences) gives the terms and the credits of each.
 - **The code,** wherever it stands. It is under the [MIT License](../LICENSE), except the parts of the sky's code that follow ERFA, which keep [ERFA's licence](sky/ERFA-LICENSE.txt).

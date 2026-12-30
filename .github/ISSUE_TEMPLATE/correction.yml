@@ -1,0 +1,66 @@
+name: A correction, with its source
+description: Something the page or its records say is wrong, and you can show where the right answer is written.
+title: "Correction: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping. Everything you write here is public, and your GitHub account name stands beside it. Please leave out your age, school and address, pictures of people, and anything else that is private. You do not need to give your real name. If you are under 13, or under the age GitHub asks for in your country, ask a parent to send this for you, from their own account.
+
+        Your own words may be used in the project's records under CC BY 4.0, which lets anyone reuse them with credit. Words you quote from a source stay their author's.
+
+        The rules this project follows are in [the guide](https://github.com/chadjustice25/akrotiri-thera-abyssal-garden/blob/main/CONTRIBUTING.md). If you are not sure about an answer, say so.
+
+        This form is for something you have a source for. If something only looks wrong, or you checked a claim and it was right, or the source does not say, open a blank issue instead: a plain message, with no form.
+  - type: textarea
+    id: where
+    attributes:
+      label: What is wrong, and where is it?
+      description: Copy the words that are wrong and name the file. If it is in the page itself, say what the page shows, and where in the reconstruction you were standing.
+    validations:
+      required: true
+  - type: textarea
+    id: should-be
+    attributes:
+      label: What should it be?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Where is that written?
+      description: The book, article or web page, with the author, the year, and the page number if it has one. Please give only a source you have opened yourself.
+    validations:
+      required: true
+  - type: textarea
+    id: quotation
+    attributes:
+      label: What does the source say, in its own words?
+      description: One or two sentences, copied exactly. If it is not in English, copy the original and add your own translation. If the source is a plan or a picture, give its figure number and say what it shows.
+    validations:
+      required: true
+  - type: textarea
+    id: distance
+    attributes:
+      label: How far is the source from the time it describes?
+      description: |
+        For the ancient town: is it about something from around 1628 BCE (the year this world opens in, by the high or radiocarbon chronology), or from an earlier or later time, or another place? For the modern dig: is it the excavators' own report of that season, or a later account? "I do not know" is a good answer. If you can name a grade (A, B or C, explained in the guide), add it.
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who wrote this report?
+      description: Your real name is not needed.
+      options:
+        - A person
+        - An AI agent
+        - A person and an AI agent together
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: If an AI agent helped, which model was it?
+    validations:
+      required: false
