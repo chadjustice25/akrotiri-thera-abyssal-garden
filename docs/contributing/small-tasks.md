@@ -24,7 +24,7 @@ Clairy Palyvou, *Akrotiri Thera: An Architecture of Affluence 3,500 Years Old* (
 | 26–29 | Does a typical house cover 96–187 square metres of ground? (`T2#6`) | The size of the houses added here |
 | 38 | Is the Square of the Benches at least 8 m across, up to where the digging stops? (`T10#66`) | What lies south of the building called Xeste 3 ([the check of T10](../research/verification/T10.md), which could not open the book) |
 | 31–33 | Is Koureton (Curetes) Street 1.60–2.00 m wide at its narrow points, and Telchines Street at least 2 m? (`T10#67`) | The streets |
-| any | Were the outsides of the rubble walls plastered? | No source the project has opened says. The rubble walls are to be shown under a whole coat of earth render (a coating of earth, like plaster), as a liberty (A-L2 in [the standard](../HISTORICAL_STANDARD.md); decision D118 in [the decisions](../DECISIONS.md)) |
+| any | Were the outsides of the rubble walls plastered? | One article says that the monumental façades of the building called Xeste 3 were "of cut stone or plastered" (`T4#72`; Fournier 2016, p. 17, in French, citing Vlachopoulos 2010, p. 175). It does not say whether the plaster was on rubble, and no source the project has checked settles it for the houses. The rubble walls are to be shown under a whole coat of earth render (a coating of earth, like plaster), as a liberty (A-L2 in [the standard](../HISTORICAL_STANDARD.md); decision D118 in [the decisions](../DECISIONS.md)) |
 
 ## 2. If you can read a journal behind a paywall: Asouti 2003
 
