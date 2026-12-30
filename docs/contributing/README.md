@@ -89,4 +89,15 @@ Each round is a new Claude agent that had seen none of the work. It got a copy o
 | The licence line said nothing of mixed files, or of the right to give what is sent | One sentence each, and the star data's non-commercial terms |
 | Nobody had read the text after round 4's changes | Round 5, below |
 
+**Round 5 (a fresh Claude Opus 5.6 agent, after those mends): four must-fix points and nine smaller ones.** No sentence implied that an archaeologist or an institution had a part. What was changed:
+
+| It found | What was done |
+|---|---|
+| A blank issue carries no privacy warning | The guide warns everyone under "How to send it", and the tasks point there |
+| "Not for sale" beside the MIT License could mislead a parent | The guide says that the licence lets anyone sell the code |
+| No licence is stated for the written records or for words in an issue | The guide says so. **Chad decides it** |
+| "Some of the older reports" left out T10, which task 1 links | T10 is named |
+| The closed door stood after every invitation; the example gave no figure to check; a child was never spoken to; an agent was not told to ask its person first; the forms were strict on names, short on ages and silent on the date in the reading | Each mended |
+| There is no private way to report bad conduct, or to have a child's details removed | **Left for Chad,** before anything opens |
+
 **No person has read it until Chad does.** No child, parent or archaeologist has tried to follow it.

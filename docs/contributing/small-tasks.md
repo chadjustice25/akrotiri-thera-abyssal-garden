@@ -6,17 +6,17 @@ Things that need doing, for people who came by [the guide](../../CONTRIBUTING.md
 
 The first three tasks are checks. A code such as `T2#71` means report T2, claim 71: look for 71 in the first column of the report's table. The reports were written by AI agents, and so were the checks of them linked below. The project's rule is that nothing in a report counts as evidence until it is checked against its source.
 
-1. Open the source yourself, on paper or as an e-book, in a copy you have bought, borrowed or been given access to. The project does not use pirate copies. Some of the older reports still carry links to copies that may not have the publisher's leave: please do not use those.
+1. Open the source yourself, on paper or as an e-book, in a copy you have bought, borrowed or been given access to. The project does not use pirate copies. Some of the reports, T10 among them, still carry links to copies that may not have the publisher's leave: please do not use those.
 2. Find the page, and copy the words that matter exactly.
 3. Say which it is: the source says so; it says something else (and what); or it does not say.
 
-**An example.** Report T2, claim 71, says that Palyvou gives a layer of packed earth on page 128. You open the book at page 128. If it gives the thickness, you copy that sentence and say "the source says so". If it gives another figure, you copy that one. If the page is about something else, you say "it does not say".
+**An example.** Report T2, claim 71, says that Palyvou gives about 0.20 m of packed earth on page 128. You open the book at page 128. If it says about 0.20 m, you copy that sentence and say "the source says so". If it gives another figure, you copy that one. If the page is about something else, you say "it does not say".
 
-All three answers are useful. For "it says something else", the correction form on GitHub fits. For the other two, a blank issue is enough (an issue is a public message to the project). Neither is open yet: see [the guide](../../CONTRIBUTING.md#how-to-send-it).
+All three answers are useful. For "it says something else", the correction form on GitHub fits. For the other two, a blank issue is enough (an issue is a public message to the project: leave out anything private, as [the guide](../../CONTRIBUTING.md#how-to-send-it) says). Neither is open yet: see [the guide](../../CONTRIBUTING.md#how-to-send-it).
 
 ## 1. If you can borrow a book: Palyvou 2005
 
-Clairy Palyvou, *Akrotiri Thera: An Architecture of Affluence 3,500 Years Old* (INSTAP Academic Press, 2005; ISBN 978-1-931534-14-7). The project has no copy it can use, and Chad is asking his library for one. The AI agent that wrote [report T10](../research/astra/T10_Astra.md) used a copy on a website that does not appear to have the publisher's leave. The project does not rely on that copy, so what T10 says of the book waits for the printed one. Where the check of T2 says "Confirmed" below, it confirmed only that a later article gives the figure as Palyvou's; the book itself is still to be opened.
+Clairy Palyvou, *Akrotiri Thera: An Architecture of Affluence 3,500 Years Old* (INSTAP Academic Press, 2005; ISBN 978-1-931534-14-7). The project has no copy it can use, and Chad is asking his library for one. The AI agent that wrote [report T10](../research/astra/T10_Astra.md) used a copy on a website that does not appear to have the publisher's leave. The project does not rely on that copy, so what T10 says of the book waits for the printed one. The check of T2 marks claims 6 and 71 "Confirmed", but only that a later article gives the figures as Palyvou's; the book itself is still to be opened.
 
 | Page | The question | Where it matters |
 |---|---|---|

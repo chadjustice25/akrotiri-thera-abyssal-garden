@@ -5,9 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Before you begin.** Everything you put here is public, with your GitHub account name beside it, and a picture is on the internet as soon as you add it, before you send the form. Please leave out your real name, where you are, and anything else that is private. If you add a picture, cut it down to the page itself, without tabs, bookmarks or messages.
+        **Before you begin.** Everything you put here is public, with your GitHub account name beside it, and a picture is on the internet as soon as you add it, before you send the form. Please leave out where you are, pictures of people, and anything else that is private. You do not need to give your real name. If you add a picture, cut it down to the page itself, without tabs, bookmarks or messages.
 
-        If you are under 13, ask a parent to send this for you, from their own account.
+        If you are under 13, or under the age GitHub asks for in your country, ask a parent to send this for you, from their own account.
   - type: textarea
     id: what-happened
     attributes:
@@ -34,7 +34,7 @@ body:
     attributes:
       label: The page's own reading, if you took one
       description: |
-        Open https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/#measure and press "Enter 1628 BCE" once. Leave the page alone for about two minutes, with the screen kept on. It ends on one screen of figures: press Copy there and paste it here. The lines at the end describe your device: its graphics chip, its memory if the browser tells it, the size of the screen, and the browser's own name for itself and your system. They help, but you may delete any of them. If it says INTERRUPTED, or never gets that far, tell us that instead.
+        Open https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/#measure and press "Enter 1628 BCE" once. Leave the page alone for about two minutes, with the screen kept on. It ends on one screen of figures: press Copy there and paste it here. The first line gives the date and time. The lines at the end describe your device: its graphics chip, its memory if the browser tells it, the size of the screen, and the browser's own name for itself and your system. They help, but you may delete any of them. If it says INTERRUPTED, or never gets that far, tell us that instead.
       render: text
     validations:
       required: false

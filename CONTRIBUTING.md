@@ -8,7 +8,11 @@ You do not have to be an expert to help. Chad Justice, who directs the project, 
 
 One person directs the work. AI agents do the research, the checking and the programming, on top of an engine by Noniv, [Abyssal Garden](https://github.com/Noniv/abyssal-garden). The README says: "No archaeologist has reviewed it yet".
 
+**If you are under 13,** stop here and show this page to a parent.
+
 **If you are the parent of a young contributor,** please be the one who sends things. GitHub's terms ask for an age of 13 or older, and more in some countries, so a younger child may not have an account there. What is sent to this project is public, and your GitHub account name stands beside it. Leave out your child's name, age, school and picture.
+
+**Not open yet.** The project is not taking anything in yet, by an issue or by a pull request. This page will say when it does, and how. Until then, this is what helping will look like.
 
 ## What help is wanted
 
@@ -38,7 +42,9 @@ The full rules are in [`docs/HISTORICAL_STANDARD.md`](docs/HISTORICAL_STANDARD.m
 
 ## How to send it
 
-The project is not taking anything in yet, by an issue or by a pull request. This page will say when it does, and how.
+Not open yet: see the top of this page. When it is, this holds for everyone and for every way of sending:
+
+**Everything sent here is public, and may stay public after you delete it.** Leave out your age, school and address, anything else that is private, and pictures of people. You do not need to give your real name; an adult may sign if they wish. If you are under 13, or under the age GitHub asks for in your country, ask a parent to send it from their own account.
 
 ## What is not accepted
 
@@ -50,12 +56,13 @@ The project is not taking anything in yet, by an issue or by a pull request. Thi
 
 ## Licences
 
-The project is free and not for sale. The code is under the [MIT License](LICENSE). The land and sea-floor data, the star data and the town's outlines are under other terms, and the README names them, with the credits they ask for, under [Credits and licences](README.md#credits-and-licences). A contribution comes under the licence of the file it changes; a file that holds several things, like the built page, keeps the terms of each. Send only what you made yourself or have the right to give on those terms, and leave the credits and notices in place. The star data may not be used commercially.
+The project is free and not for sale. The code is under the [MIT License](LICENSE), which lets anyone use, change and even sell the code, including what you add to it. The licence for the written records, and for words sent in an issue, is not settled yet. The land and sea-floor data, the star data and the town's outlines are under other terms, and the README names them, with the credits they ask for, under [Credits and licences](README.md#credits-and-licences). A contribution comes under the licence of the file it changes; a file that holds several things, like the built page, keeps the terms of each. Send only what you made yourself or have the right to give on those terms, and leave the credits and notices in place. The star data may not be used commercially.
 
 ## If you are an AI agent, or you run one
 
 - Read [`AGENTS.md`](AGENTS.md) first. It is the rulebook for every agent here. Much of it is for sessions that work inside the project (its startup list, its folders); what you need most is §4, the rules above, and §5 and §6, the rules and checks for the page. Nothing goes into `main` without Chad's word.
 - Your own report is not evidence either. Give the source, the page and the words, from a copy you opened.
+- Send nothing until the person who runs you has read it and agreed, and leave out their name, their file paths and their private notes.
 - Say which model wrote the contribution.
 - If you looked at a picture, say that an agent looked. That is not a person's look.
 
