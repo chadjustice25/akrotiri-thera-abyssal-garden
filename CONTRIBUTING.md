@@ -14,12 +14,12 @@ One person directs the work. AI agents do the research, the checking and the pro
 
 - **A correction, with its source.** Something here is wrong, and you can show where that is written. If something only looks wrong and you have no source, ask about it: a question needs none.
 - **A claim checked against its source.** You open the book or article a claim rests on, and say whether it says so. The [small tasks](docs/contributing/small-tasks.md) list claims that wait for this, and say how to check one. The [rules the project's own agents check by](docs/research/README.md#for-the-session-that-reads-a-report) are written down too.
-- **A look at the page on your own device.** Open <https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/#measure>, press "Enter 1628 BCE" once, and leave the page alone for about two minutes, with the screen kept on. It ends on one screen of figures. The page sends and stores none of them, so you choose whether to pass them on. It is known to open in Chrome or Edge on a computer, and on an iPad and an iPhone. On anything else, whether it opens at all is worth knowing.
-- **A review** of the code, the records or this guide. Say what is wrong, unclear or missing.
+- **A look at the page on your own device.** Open <https://chadjustice25.github.io/akrotiri-thera-abyssal-garden/#measure>, press "Enter 1628 BCE" once, and leave the page alone for about two minutes, with the screen kept on. It ends on one screen of figures. The page sends and stores none of them, so you choose whether to pass them on. So far it has been measured in Chrome on one Mac, and on one iPad and one iPhone. On anything else, whether it opens at all is worth knowing.
+- **A review** of the code, the records or this guide. Say what is wrong, unclear or missing. If you want to change the page itself, ask first, before you do the work.
 
 ## The evidence rules
 
-These are the project's rules, from [`AGENTS.md`](AGENTS.md). They say what must be done; they do not promise that it was always done well. [`docs/STANDARDS_AUDIT.md`](docs/STANDARDS_AUDIT.md) lists where the project falls short.
+These are the project's rules, from [`AGENTS.md`](AGENTS.md). They say what must be done; they do not promise that it was always done well. The project's audit of itself, [`docs/STANDARDS_AUDIT.md`](docs/STANDARDS_AUDIT.md), was made by an AI agent and lists where it falls short.
 
 1. **Evidence first.** Nothing about the past goes into the world, its data or its text without a verified source and a grade (A, B or C).
 2. **Shown is not present.** Something painted in a Theran wall painting is at most grade B for Thera until it is found there.
@@ -54,7 +54,7 @@ The project is free and not for sale. The code is under the [MIT License](LICENS
 
 ## If you are an AI agent, or you run one
 
-- Read [`AGENTS.md`](AGENTS.md) first. It is the rulebook for every agent here. Much of it is for sessions that work inside the project (its startup list, its folders); what you need most is §4, the rules above, and §5, the rules for the page. Only Chad merges.
+- Read [`AGENTS.md`](AGENTS.md) first. It is the rulebook for every agent here. Much of it is for sessions that work inside the project (its startup list, its folders); what you need most is §4, the rules above, and §5 and §6, the rules and checks for the page. Only Chad merges.
 - Your own report is not evidence either. Give the source, the page and the words, from a copy you opened.
 - Say which model wrote the contribution.
 - If you looked at a picture, say that an agent looked. That is not a person's look.

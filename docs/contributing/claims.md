@@ -16,11 +16,12 @@ Made on 2026-12-30 by Lane 025 (an AI agent) for [`CONTRIBUTING.md`](../../CONTR
 | The small tasks list claims that wait for a check | [`small-tasks.md`](small-tasks.md), each with its own record |
 | `#measure`: one press of "Enter 1628 BCE", about two minutes with the screen on, one screen of figures | `docs/measure/README.md` §2 (100 seconds in every whole run on the Mac; the note on the screen's lock) |
 | The page sends and stores none of the figures | `docs/measure/README.md` §2; `README.md`, "Open it" |
-| Known to open in Chrome or Edge on a computer, and on an iPad and an iPhone | `README.md`, "Open it", 2 |
+| Measured so far in Chrome on one Mac, and on one iPad and one iPhone | `docs/measure/README.md`, its first paragraph, §4 and §12 to §15 |
+| A change to the page itself is asked about first | work order 025, Part A 4 |
 | The world opens in 1628 BCE under the high chronology, which rests on radiocarbon | `docs/HISTORICAL_STANDARD.md` §1; D15; D36 |
 | The six rules | `AGENTS.md` §4; `docs/HISTORICAL_STANDARD.md` §4 |
 | What a liberty is | `docs/HISTORICAL_STANDARD.md` §6; `README.md`, "Six laws", 5 |
-| The rules do not promise that it was always done well; the audit lists where the project falls short | `docs/STANDARDS_AUDIT.md` §2 |
+| The rules do not promise that it was always done well; the project's audit of itself was made by an AI agent and lists where it falls short | `docs/STANDARDS_AUDIT.md` §1 and §2 |
 | The three grades | `docs/HISTORICAL_STANDARD.md` §3, the first table, shortened |
 | Separate grades for the land, the sky and the history of the dig | `docs/HISTORICAL_STANDARD.md` §3 (D28, D75, D50) |
 | The way to send a correction, or anything else, is not open yet | D90; issues read as off with `gh` on 2026-12-30 |

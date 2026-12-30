@@ -57,4 +57,15 @@ Each round is a new Claude agent that had seen none of the work. It got a copy o
 | "Not open yet" spoke of corrections only | It covers anything else on the page |
 | 1628 BCE stood without its chronology; a wrong claim number (`T2#71` for `T2#70`); the street widths were not given; `AGENTS.md` was not explained to an outsider; the account name that shows was not mentioned; a minute and a half was short of the 100 seconds measured; the tasks ran on into this record | Each mended |
 
+**Round 2: four must-fix points and seven smaller ones.** What was changed:
+
+| It found | What was done |
+|---|---|
+| "Known to open in Chrome or Edge on a computer": the records show Chrome on one Mac, and none show Edge | The guide says what the page was measured on |
+| The quotation of Palyvou's page 128 hid that the article prints "o,2o cm", and that both claims speak of floors as well as roofs | Both are in the task |
+| "The checker" let a reader think of a person | It says "the AI agent that checked" |
+| The copy of the book that T10 used was not called what it appears to be | The task says that it does not appear to have the publisher's leave |
+| The record for the 0.2 m roof was the wrong one; three reports were not linked; a blank issue was not explained; the audit was not called the project's own; the form had no place for a grade; the guide did not say whether changes to the page are wanted | Each mended |
+| "Round 1 below" was not there | Nothing: the rounds had been taken out of the agent's copy |
+
 **No person has read it until Chad does.** No child, parent or archaeologist has tried to follow it.
