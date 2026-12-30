@@ -4,6 +4,10 @@ Fourteen files are in `prompts/`. Ten are lanes for Gemini 4 Argon Deep Research
 
 **Neon replaced Argon on 2026-11-19 (D30).** Gemini removed Argon from Chad's list of models. New lanes run on Neon, and their reports go to `neon/<lane>_Neon.md`. Where this file names Argon for the first ten lanes, it is the plan as it was written. Those lanes were in the end researched by Claude agents (D13), and their reports are in `claude/`. What was learned about Argon (stalls on long prompts, a picture embedded in each report) is assumed to hold for Neon until a run shows otherwise.
 
+## Links taken out
+
+On 2026-12-30 (D122) 140 links to 70 addresses were taken out of ten reports: `T10_Astra`, and `T1`, `T3`, `T3b`, `T3c`, `T3d`, `T6`, `T16`, `W2` and `X1` of Neon. They led to copies of books and articles on dokumen.pub, Scribd, pdfcoffee and epdf, and nothing there shows that the copy may be there. Each place now says "(link to an unofficial copy removed, D122)", or leads here. **Nothing else in the reports was changed:** the works are still named, and a claim that rested on such a copy is no better and no worse for it. Use the published edition. The checks in `verification/` say which copies were opened. Copies on other sites (a scan of Morgan 1988 on the Internet Archive, for example) were not looked at in this round.
+
 ## Lanes and run order
 
 | Order | Lane | Prompt | Save the report as | What it settles |

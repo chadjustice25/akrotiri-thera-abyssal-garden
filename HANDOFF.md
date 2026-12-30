@@ -16,6 +16,7 @@
 3. **The words of the two measuring screens** (`#measure`, `#measure-parts`): listed in the Review of order 031.
 4. **O34,** the words of Found's menu line, before 013 is merged; and with it the words of a card that says a found building's surface is invented.
 5. **Publishing the chain.** After 1 to 3: join it to `task/004-layers-and-time`, bring the figures of `README.md` up to date, and ask him for the push by itself.
+6. **The contributors' guide (025), D122.** On its own branch, reviewed and mended. **Chad makes a separate email address for the project;** the guide then names it as the private way to reach him. He has not yet approved the guide's words. Nothing opens before both. The records' licence (`docs/LICENSE.md`, CC BY 4.0) and the reports without their links to unofficial copies are on `task/004-layers-and-time`, not pushed.
 
 **After that:** the rest of 013, order 034 (the third round of 033), then 014 (the plants), then 032 (the eclipses) (D120, Chad 2026-12-30).
 
@@ -202,9 +203,10 @@ After those come the rest of 033, 031 and 013, then 032 (the eclipses), then 014
   - **Pre-Kameni is to be redrawn together with the restored ring** (D57, closes O28), as its own order, before the plants. Chad's "2. Yes." of 2026-11-21 is in the log of the session that built work order 004, in answer to "Whether to redraw Pre-Kameni together with E4 to reach 17.1 km³. That needs its own order." The integrator of November had it second-hand and left it open; this session read it first-hand and said it back to Chad on 2026-12-03. **If he says he meant otherwise, D57 is amended before any order is written.**
   - **This session is the integrator** (above).
 - **Research:** X1, T1, T1b, T1c, T2, T2b and T3–T7 are in `docs/research/claude/`, each checked in `docs/research/verification/`. T1c is applied to the terrain; T2 and T2b to the town.
-- **Two kinds of data in the page are not MIT.**
+- **Three kinds of data in the page are not MIT.**
   - The terrain stays under the Copernicus WorldDEM-30 licence and CC BY 4.0 (EMODnet).
   - The town's outlines are under CC BY-SA 4.0.
+  - The stars are under CC BY-NC 3.0 IGO (ESA), for non-commercial use.
   - Their notices are in the page's menu, `README.md`, the two generated data files and the two records, and must travel with the page.
 
 ## Next

@@ -20,8 +20,9 @@ abstract: >-
   decisions, research reports and checks are kept in the repository. It has been
   checked against the London Charter and the Seville Principles
   (docs/STANDARDS_AUDIT.md), with the gaps listed. No archaeologist has reviewed it
-  yet. The code is under the MIT License; the terrain and town data inside the page
-  are under other terms, which the README gives in full.
+  yet. The code is under the MIT License and the written records are under CC BY 4.0;
+  the terrain, star and town data inside the page are under other terms, which
+  the README gives in full.
 keywords:
   - virtual archaeology
   - digital heritage

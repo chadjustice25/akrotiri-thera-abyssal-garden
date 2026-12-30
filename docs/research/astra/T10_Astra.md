@@ -268,7 +268,7 @@ Links are the editions consulted. Unless specified, no reuse licence was visible
 [clock]: ../../WORLD_CLOCK.md
 [D16]: https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf#page=23
 [Mo]: https://ancmed.ulb.be/Bibliography/Morgan%2C%20Paintings%2C%20harbors%20and%20intercultural%20relations%20%282007%29.pdf#page=5
-[Pa]: https://dokumen.pub/akrotiri-thera-an-architecture-of-affluence-3500-years-old-prehistory-monographs-1931534144-9781931534147.html
+[Pa]: ../README.md#links-taken-out
 [Go]: https://www.academia.edu/42047962/Geomorphological_study_of_Thera_Island_and_Akrotiri_archaeological_site
 [Vl]: https://kokkino-vouno.project.uoi.gr/κόκκινο-βουνό/
 
@@ -315,7 +315,7 @@ Links are the editions consulted. Unless specified, no reuse licence was visible
 - [Wa] S. Wachsmann, “Which Way Forward? On the Directionality of Minoan/Cycladic Ships,” *Skyllis* 11.2, figs. 2, 8–10.
 
 [Pp]: https://instappress.com/product/minoan-shipwreck-at-pseira-crete/
-[Ps]: https://www.scribd.com/document/906682977/Minoan-Shipwreck-at-Crete-Marder-Cutler
+[Ps]: ../README.md#links-taken-out
 [Ko]: https://ienae.gr/wp-content/uploads/2023/02/EnaliaXI_teliko.pdf#page=7
 [Ka]: https://honorfrostfoundation.org/wp-content/uploads/2019/07/Under-the-Mediterranean-Cyprus-October-2017.pdf#page=61
 [On]: https://nauticalarch.org/wp-content/uploads/2019/03/TINA-Denizcilik-Arkeolojisi-Dergisi-10.-Say%C4%B1-.pdf#page=94
@@ -333,7 +333,7 @@ Links are the editions consulted. Unless specified, no reuse licence was visible
 
 [St]: https://www.academia.edu/4715122/_Location_and_Perspective_in_the_Theran_Flotilla_Fresco_Journal_of_Mediterranean_Archaeology
 [Ly]: https://www.academia.edu/44715885/The_Miniature_Wall_Paintings_of_Thera_A_Study_in_Aegean_Culture_and_Iconography_Part_I_Text_pp_1_172_Lyvia_Morgan
-[Wr]: https://www.scribd.com/document/791656435/the-miniature-fresco-from-the-west-house-at-akrotiri-thera-and-its-aegean-setting
+[Wr]: ../README.md#links-taken-out
 [He]: https://www.uni-heidelberg.de/presse/ruca/2010-2/2arch.html
 [Jo]: https://www.academia.edu/43201862/Resurrection_of_Atlantis_Minoica_A_new_localization_of_the_Akrotiri_Santorini_Greece_West_House_room_five_fresco_scenes_in_view_of_current_geological_findings_Part_1
 [My]: https://www.academia.edu/89332093/Mylona_Processed_fish_Bronze_Age_Akrotiri_Thera
