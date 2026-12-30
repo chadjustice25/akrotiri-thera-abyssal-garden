@@ -32,7 +32,7 @@ Made on 2026-12-30 by Lane 025 (an AI agent) for [`CONTRIBUTING.md`](../../CONTR
 | No image, model or sound file in the world; everything in it is made by code | `AGENTS.md` §5, law 2; D11 |
 | No traced photograph, no copy of a drawing whose rights are not clear | `docs/HISTORICAL_STANDARD.md` §5; D6; work order 025, Part A 5. D22 records the one exception, the town's plan |
 | Free and not for sale | D27 |
-| The code is under the MIT License | `LICENSE`; `README.md`, "Credits and licences" |
+| The code is under the MIT License, except the parts of the sky's code that follow ERFA | `LICENSE`; `docs/sky/ERFA-LICENSE.txt`; `README.md`, "Credits and licences" |
 | Land and sea floor, stars and town outlines under other terms | `README.md`, "Credits and licences" |
 | A contribution comes under the licence of the file it changes; a mixed file keeps the terms of each part | D90; `README.md`, "Credits and licences" |
 | The MIT License lets anyone use, change and sell the code | `LICENSE` |

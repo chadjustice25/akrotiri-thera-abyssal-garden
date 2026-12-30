@@ -6,7 +6,7 @@ Things that need doing, for people who came by [the guide](../../CONTRIBUTING.md
 
 The first three tasks are checks. A code such as `T2#71` means report T2, claim 71: look for 71 in the first column of the report's table. The reports were written by AI agents, and so were the checks of them linked below. The project's rule is that nothing in a report counts as evidence until it is checked against its source.
 
-1. Open the source yourself, on paper or as an e-book, in a copy you have bought, borrowed or been given access to. The project does not use pirate copies. Some of the reports, T10 among them, were written from copies that may not have had the publisher's leave; the links to them have been [taken out](../research/README.md#links-taken-out).
+1. Open the source yourself, on paper or as an e-book, in a copy you have bought, borrowed or been given access to. The project's rule is not to rely on pirate copies. Some reports, T10 among them, were written from copies that may not have had the publisher's leave. Many of those links have been [taken out](../research/README.md#links-taken-out); a few may remain, so please do not use them.
 2. Find the page, and copy the words that matter exactly.
 3. Say which it is: the source says so; it says something else (and what); or it does not say.
 
