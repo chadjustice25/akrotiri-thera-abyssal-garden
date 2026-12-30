@@ -6,19 +6,18 @@
 |---|---|
 | **031, Parts A and C** | Joined on `chain/2026-12-29` (`50e2ade`, page 472,280 bytes) **without the new size rule**, which did worse than the published one when a phone heats and cools (`docs/measure/SIZE_RULE_TRIED.md`). **D105 is not met and stays open;** a next try starts from readings of his iPhone and iPad. Part B is not begun |
 | **012, the last mends of the cards** | Joined on the same branch. The new words are approved (D117). He has not seen these cards |
-| **013, Part A** | Built and checked on `task/013-the-town-made-real` (`ee7f099`), **not joined:** no other maker's model has reviewed it. The released page is unchanged by it. He chose (b) (D118); Part B is not started |
-| **033, Part A** | Refused twice, off the chain. The list for a third round is `mends-033b.md` in the notes folder |
+| **013, Part A** | Built and checked on `task/013-the-town-made-real` (`ee7f099`), **not joined:** no other maker's model has reviewed it. The released page is unchanged by it. He chose (b) (D118). **Part B is built on the same branch and is being mended** after the integrator looked at its pictures (specks on corner blocks, ragged paving joints, a vein pattern on Found's land) |
+| **033, Part A** | Refused twice, off the chain. **The third round is order 034, and a new Coordinator session runs it with unghost's harness (D119).** Everything for it is in `.harness/notes/touch-034/`; it starts with `start.sh` there, once 013 is handed over (the file `READY`) |
 
 **Waits on Chad, in this order:**
 
-1. **The outside of the rubble walls: answered.** Chad chose (b), the render whole (D118), in the session; the chooser's store holds nothing. Part B has not been started. He is asking his library for Palyvou 2005 (does it say whether Akrotiri's rubble walls were plastered outside?), and Shaw 2009 needs checking against print; both are in the record of order 013. Still his to overrule: the sea floor's sand and rock in Found, the lane's own choice.
-2. **"OpenAI is OK".** On 2026-12-29 he asked for no new OpenAI session until he says so; the reset of the limit does not lift it. After his word: remove `HOLD-OPENAI` in the notes folder, resume Astra's stopped look at the join (`resume-lane.sh`; the line is in `STATE.md`, and tell it of `e3829e7`), then the review of 013 (`review-lane.sh 013`; the prompt is ready). Gemini 4 Carbon read the join in Astra's place and said "accept with small mends"; its five findings are mended, and those mends are unreviewed.
+1. **The outside of the rubble walls: answered.** Chad chose (b), the render whole (D118), in the session; the chooser's store holds nothing. He is asking his library for Palyvou 2005 (does it say whether Akrotiri's rubble walls were plastered outside?), and Shaw 2009 needs checking against print; both are in the record of order 013. Still his to overrule: the sea floor's sand and rock in Found, the lane's own choice.
+2. **OpenAI: he lifted the hold the same evening.** Astra has finished its look at the join; its points are mended on `chain/2026-12-29` (`bd5032b`) and go into its next review, that of 013 (`review-lane.sh 013`; the prompt is ready). Earlier, Gemini 4 Carbon read the join in Astra's place and said "accept with small mends"; its five findings are mended.
 3. **The words of the two measuring screens** (`#measure`, `#measure-parts`): listed in the Review of order 031.
 4. **O34,** the words of Found's menu line, before 013 is merged; and with it the words of a card that says a found building's surface is invented.
 5. **Publishing the chain.** After 1 to 3: join it to `task/004-layers-and-time`, bring the figures of `README.md` up to date, and ask him for the push by itself.
-6. unghost's pull request 64 (what this project learned about shared usage limits), his to merge.
 
-**After that:** 013 Part B, the third round of 033, then 032 (the eclipses), then 014.
+**After that:** the rest of 013, order 034 (the third round of 033), then 032 (the eclipses), then 014.
 
 **Seen and not mended:** the phone's menu button is about 28 px; some source links are under 44 px, or out of a mouse's reach on a desktop; `read.mjs` accepts five kinds of wrong screen (listed at its head); faint bands on the water at view 2; flecks of sunlight in the street's shadow at the golden hour (view 7).
 

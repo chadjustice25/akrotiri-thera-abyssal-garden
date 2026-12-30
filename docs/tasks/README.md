@@ -30,6 +30,7 @@ Orders 018 to 025 were written the same day in a second sitting of a few minutes
 
 | # | Order | Status |
 |---|---|---|
+| 034 | `034-moving-by-touch-mended.md`: the touch trial of 033 mended so that Chad can try it; the first order run with unghost's harness from beginning to end (Fable 5.2, effort high; D119) | written 2026-12-29; lint and gate rehearsed; not started. **Runs after 013,** by a new Coordinator session |
 | 033 | `033-moving-by-touch.md`: on a phone or a tablet, looking and moving are two different things; a trial on Chad's devices first (Fable 5.2, effort high; O39) | written 2026-12-28 from Chad's iPad test; his three questions answered yes 2026-12-29 (D115); ready to start. **Runs before 031**; Part A, the trial, stops for his test |
 | 032 | `032-the-eclipses.md`: a visitor goes to an eclipse of the sun or the moon, watches it over the town and comes back (Fable 5.2, effort high; D33, D102, D108, D109) | written 2026-12-28; its four questions answered by Chad the same day; not started. **Runs after 013 and before 014** (D109) |
 | 031 | `031-lighter-on-phones-and-tablets.md`: Low kept fast and made to look better on an iPad and an iPhone, the page's choice of size put right, and the pause in a change of layer found (Fable 5.2, effort high; D100) | written 2026-12-27; not started. **Runs after 011 and before 013;** its target is set from the devices' readings at Low. Since 2026-12-27 it also changes how the page chooses the size it draws at (D105) |
