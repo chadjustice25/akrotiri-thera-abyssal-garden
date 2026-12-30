@@ -6,12 +6,12 @@
 |---|---|
 | **031, Parts A and C** | Joined on `chain/2026-12-29` (`50e2ade`, page 472,280 bytes) **without the new size rule**, which did worse than the published one when a phone heats and cools (`docs/measure/SIZE_RULE_TRIED.md`). **D105 is not met and stays open;** a next try starts from readings of his iPhone and iPad. Part B is not begun |
 | **012, the last mends of the cards** | Joined on the same branch. The new words are approved (D117). He has not seen these cards |
-| **013, Part A** | Built and checked on `task/013-the-town-made-real` (`ee7f099`), **not joined:** no other maker's model has reviewed it. The released page is unchanged by it. Part B waits for his choice |
+| **013, Part A** | Built and checked on `task/013-the-town-made-real` (`ee7f099`), **not joined:** no other maker's model has reviewed it. The released page is unchanged by it. He chose (b) (D118); Part B is not started |
 | **033, Part A** | Refused twice, off the chain. The list for a third round is `mends-033b.md` in the notes folder |
 
 **Waits on Chad, in this order:**
 
-1. **The outside of the rubble walls:** <https://claude.ai/artifact/ATmyeeYV6LLq2XcCjqEh4C> ("Thera Town 013", private). A session reads his answer from the collection `answers`, documents `walls` and `shown`. The page also shows the sign and Found's land, and takes a note on them. The sea floor's sand and rock in Found is the lane's own choice, for him to overrule.
+1. **The outside of the rubble walls: answered.** Chad chose (b), the render whole (D118), in the session; the chooser's store holds nothing. Part B has not been started. He is asking his library for Palyvou 2005 (does it say whether Akrotiri's rubble walls were plastered outside?), and Shaw 2009 needs checking against print; both are in the record of order 013. Still his to overrule: the sea floor's sand and rock in Found, the lane's own choice.
 2. **"OpenAI is OK".** On 2026-12-29 he asked for no new OpenAI session until he says so; the reset of the limit does not lift it. After his word: remove `HOLD-OPENAI` in the notes folder, resume Astra's stopped look at the join (`resume-lane.sh`; the line is in `STATE.md`, and tell it of `e3829e7`), then the review of 013 (`review-lane.sh 013`; the prompt is ready). Gemini 4 Carbon read the join in Astra's place and said "accept with small mends"; its five findings are mended, and those mends are unreviewed.
 3. **The words of the two measuring screens** (`#measure`, `#measure-parts`): listed in the Review of order 031.
 4. **O34,** the words of Found's menu line, before 013 is merged; and with it the words of a card that says a found building's surface is invented.
