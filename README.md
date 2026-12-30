@@ -350,7 +350,7 @@ A procedural, real-time reconstruction in virtual archaeology, built in the demo
 
 **The engine** is a fork of **[Abyssal Garden](https://github.com/Noniv/abyssal-garden)** by Noniv: a procedural underwater world in one HTML file, under the MIT License ([`LICENSE`](LICENSE)). Its renderer, water, light and build are the base this world stands on. The original world, with its own README and pictures, is at its own repository; you can open it at <https://noniv.github.io/abyssal-garden/>.
 
-**The code** of this fork is under the same MIT License. The data inside the page is not:
+**The code** of this fork is under the same MIT License. **The written records** are under CC BY 4.0, with exceptions: see [`docs/LICENSE.md`](docs/LICENSE.md). The data inside the page is under neither:
 
 **Data credits.** The terrain inside `index.html` and `source/src/terrain-data.js` is **not under the MIT licence** of the code. It is derived from two datasets and stays under their terms; if you pass the page on, these notices must go with it:
 
