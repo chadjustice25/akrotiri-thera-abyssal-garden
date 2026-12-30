@@ -16,7 +16,7 @@
 3. **The words of the two measuring screens** (`#measure`, `#measure-parts`): listed in the Review of order 031.
 4. **O34,** the words of Found's menu line, before 013 is merged; and with it the words of a card that says a found building's surface is invented.
 5. **Publishing the chain.** After 1 to 3: join it to `task/004-layers-and-time`, bring the figures of `README.md` up to date, and ask him for the push by itself.
-6. **The contributors' guide (025), D122.** On its own branch, reviewed and mended. **Chad makes a separate email address for the project;** the guide then names it as the private way to reach him. He has not yet approved the guide's words. Nothing opens before both. The records' licence (`docs/LICENSE.md`, CC BY 4.0) and the reports without their links to unofficial copies are on `task/004-layers-and-time`, not pushed.
+6. **The contributors' guide (025), D122.** On its own branch, reviewed and mended. His own email address is the contact, in the guide and on the front page (D123). He has not yet approved the guide's words, nor the front page's contact line. Nothing opens before that. The records' licence (`docs/LICENSE.md`, CC BY 4.0) and the reports without their links to unofficial copies are on `task/004-layers-and-time`, not pushed.
 
 **After that:** the rest of 013, order 034 (the third round of 033), then 014 (the plants), then 032 (the eclipses) (D120, Chad 2026-12-30).
 
